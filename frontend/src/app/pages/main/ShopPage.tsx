@@ -1086,7 +1086,10 @@ export function ShopPage() {
           </div>
         ) : (
           <>
-            {CATEGORIES.filter(c => c !== 'ALL').slice(0, 6).map(cat => {
+            {/* Every branded category gets a row (previously only the first 6
+                showed, hiding SIGNAGE, BAGS and TECH). Any new tag added to a
+                product later also gets a row automatically. */}
+            {[...new Set([...CATEGORIES.filter(c => c !== 'ALL'), ...PRODUCTS.map(p => p.tag)])].map(cat => {
               const rowProducts = PRODUCTS.filter(p => p.tag === cat);
               if (rowProducts.length === 0) return null;
               return (

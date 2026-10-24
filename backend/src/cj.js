@@ -10,7 +10,8 @@
  *   CJ_API_KEY            (required) CJ API key — "CJUserNum@api@xxxx"
  *   CJ_SOURCE             "my" (default) = products in your CJ "My Products" list
  *                         "search"       = CJ catalogue search using CJ_KEYWORDS
- *   CJ_KEYWORDS           comma list, only for CJ_SOURCE=search (e.g. "cap,tote bag,umbrella")
+ *                         "both"         = My Products first, then keyword search fills the rest
+ *   CJ_KEYWORDS           comma list, used when CJ_SOURCE=search or both (e.g. "cap,tote bag,umbrella")
  *   CJ_PRODUCT_IDS        optional comma list of extra CJ product ids (pid) to always include
  *   CJ_MAX_PRODUCTS       max products to show (default 60)
  *   CJ_SYNC_INTERVAL_MIN  how often to re-sync (default 360 = every 6 hours)
@@ -140,18 +141,11 @@ async function collectProductIds() {
 
   c.extraIds.forEach(add);
 
-  if (c.source === 'search') {
-    const kws = c.keywords.length ? c.keywords : [''];
-    const perKw = Math.max(1, Math.ceil(c.max / kws.length));
-    for (const kw of kws) {
-      const data = await cjGet('/product/listV2', { keyWord: kw, page: 1, size: Math.min(100, perKw) });
-      const list = (data?.content || []).flatMap(x => x.productList || []);
-      list.forEach(p => add(p.id));
-      await sleep(1100);
-      if (ids.length >= c.max) break;
-    }
-  } else {
-    // "My Products" — the products you've added in your CJ dashboard.
+  const useMy = c.source === 'my' || c.source === 'both';
+  const useSearch = c.source === 'search' || c.source === 'both';
+
+  // 1) Hand-picked "My Products" first — these always win a slot.
+  if (useMy) {
     for (let page = 1; page <= 20 && ids.length < c.max; page++) {
       const data = await cjGet('/product/myProduct/query', { pageNumber: page, pageSize: 100 });
       const list = data?.content || data?.list || [];
@@ -159,6 +153,19 @@ async function collectProductIds() {
       await sleep(1100);
       const totalPages = data?.totalPages || 1;
       if (page >= totalPages || list.length === 0) break;
+    }
+  }
+
+  // 2) Keyword search fills whatever space is left up to CJ_MAX_PRODUCTS.
+  if (useSearch && ids.length < c.max) {
+    const kws = c.keywords.length ? c.keywords : [''];
+    const perKw = Math.max(1, Math.ceil((c.max - ids.length) / kws.length));
+    for (const kw of kws) {
+      if (ids.length >= c.max) break;
+      const data = await cjGet('/product/listV2', { keyWord: kw, page: 1, size: Math.min(100, perKw) });
+      const list = (data?.content || []).flatMap(x => x.productList || []);
+      list.slice(0, perKw).forEach(p => add(p.id));
+      await sleep(1100);
     }
   }
   return ids;
