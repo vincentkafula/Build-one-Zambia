@@ -44,6 +44,9 @@ function cleanPresidential(rows) {
     province: str(r.province, 80),
     district: str(r.district, 80),
     constituency: str(r.constituency, 120),
+    // Optional per-constituency figures (repeated on each candidate row).
+    registered: num(r.registered),
+    rejected: num(r.rejected),
   })).filter(r => r.candidate && r.votes >= 0);
 }
 
@@ -61,8 +64,12 @@ function cleanParliamentary(rows) {
   })).filter(r => r.constituency && r.candidate);
 }
 
-/** National presidential totals — sums per-province/constituency rows if given. */
-function nationalPresidential(rows) {
+/**
+ * Candidate totals for a set of rows. Percentages follow ECZ's method —
+ * share of TOTAL VOTES CAST (valid + rejected) — whenever the total cast is
+ * known, so figures match the official ECZ notices. Otherwise share of valid votes.
+ */
+function nationalPresidential(rows, totalCast = 0) {
   const map = new Map();
   for (const r of rows) {
     const k = `${r.candidate}|${r.party}`;
@@ -71,9 +78,23 @@ function nationalPresidential(rows) {
     map.set(k, cur);
   }
   const list = [...map.values()].sort((a, b) => b.votes - a.votes);
-  const total = list.reduce((s, r) => s + r.votes, 0);
+  const valid = list.reduce((s, r) => s + r.votes, 0);
+  const total = totalCast > valid ? totalCast : valid;
   return list.map(r => ({ ...r, pct: total ? Math.round((r.votes / total) * 10000) / 100 : 0 }));
 }
+
+/** Rejected ballots per constituency (stored on each candidate row), summed once per constituency. */
+function rejectedSum(rows) {
+  const seen = new Map();
+  for (const r of rows) {
+    if (!r.constituency || !r.rejected) continue;
+    const k = `${r.province}|${r.constituency}`;
+    if (!seen.has(k)) seen.set(k, r.rejected);
+  }
+  return [...seen.values()].reduce((s, n) => s + n, 0);
+}
+
+function validSum(rows) { return rows.reduce((s, r) => s + r.votes, 0); }
 
 /** One entry per constituency with its winner and margin. */
 function constituencyWinners(rows) {
@@ -108,8 +129,12 @@ function partySeats(constituencies) {
   return [...m.entries()].map(([party, seats]) => ({ party, seats })).sort((a, b) => b.seats - a.seats);
 }
 
+function nationalCast(rec) {
+  return rec.summary?.totalVotesCast || (validSum(rec.presidential) + rejectedSum(rec.presidential));
+}
+
 function summaryFor(rec) {
-  const nat = nationalPresidential(rec.presidential);
+  const nat = nationalPresidential(rec.presidential, nationalCast(rec));
   const seats = partySeats(constituencyWinners(rec.parliamentary));
   return {
     id: rec.id,
@@ -142,15 +167,46 @@ export function getElection(id, { includeDrafts = false } = {}) {
   const rec = kv.get(key(id));
   if (!rec || (!rec.published && !includeDrafts)) return null;
 
-  const presidentialNational = nationalPresidential(rec.presidential);
+  const presidentialNational = nationalPresidential(rec.presidential, nationalCast(rec));
   const hasRegional = rec.presidential.some(r => r.province);
   const presidentialByProvince = hasRegional
     ? [...new Set(rec.presidential.map(r => r.province).filter(Boolean))].sort().map(province => ({
         province,
-        results: nationalPresidential(rec.presidential.filter(r => r.province === province)),
+        results: (() => {
+          const rows = rec.presidential.filter(r => r.province === province);
+          return nationalPresidential(rows, validSum(rows) + rejectedSum(rows));
+        })(),
       }))
     : [];
   const constituencies = constituencyWinners(rec.parliamentary);
+
+  // Presidential results per constituency (when the upload has a constituency column).
+  const byConst = new Map();
+  for (const r of rec.presidential) {
+    if (!r.constituency) continue;
+    const k = `${r.province}|${r.constituency}`;
+    if (!byConst.has(k)) byConst.set(k, { province: r.province, district: r.district, constituency: r.constituency, rows: [], registered: 0, rejected: 0 });
+    const c = byConst.get(k);
+    c.rows.push(r);
+    if (!c.registered && r.registered) c.registered = r.registered;
+    if (!c.rejected && r.rejected) c.rejected = r.rejected;
+  }
+  const presidentialByConstituency = [...byConst.values()].map(c => {
+    const validVotes = validSum(c.rows);
+    const cast = validVotes + c.rejected;
+    const results = nationalPresidential(c.rows, cast);
+    return {
+      province: c.province,
+      district: c.district,
+      constituency: c.constituency,
+      validVotes,
+      rejected: c.rejected || null,
+      registered: c.registered || null,
+      turnoutPct: c.registered ? Math.round((cast / c.registered) * 10000) / 100 : null,
+      margin: results.length > 1 ? results[0].votes - results[1].votes : null,
+      results,
+    };
+  }).sort((a, b) => (a.province + a.constituency).localeCompare(b.province + b.constituency));
 
   return {
     id: rec.id,
@@ -165,6 +221,7 @@ export function getElection(id, { includeDrafts = false } = {}) {
     updatedAt: rec.updatedAt,
     presidential: presidentialNational,
     presidentialByProvince,
+    presidentialByConstituency,
     constituencies,
     partySeats: partySeats(constituencies),
   };

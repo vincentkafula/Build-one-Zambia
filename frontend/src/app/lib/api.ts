@@ -2226,11 +2226,24 @@ export interface PastElectionDetail {
   updatedAt: string;
   presidential: PastCandidateResult[];
   presidentialByProvince: { province: string; results: PastCandidateResult[] }[];
+  presidentialByConstituency: PastPresidentialConstituency[];
   constituencies: PastConstituency[];
   partySeats: { party: string; seats: number }[];
 }
 
-export interface PastPresidentialRow { candidate: string; party: string; votes: number; province?: string; district?: string; constituency?: string }
+export interface PastPresidentialRow { candidate: string; party: string; votes: number; province?: string; district?: string; constituency?: string; registered?: number; rejected?: number }
+
+export interface PastPresidentialConstituency {
+  province: string;
+  district: string;
+  constituency: string;
+  validVotes: number;
+  rejected: number | null;
+  registered: number | null;
+  turnoutPct: number | null;
+  margin: number | null;
+  results: PastCandidateResult[];
+}
 export interface PastParliamentaryRow { province: string; district: string; constituency: string; candidate: string; party: string; votes: number; winner?: string }
 
 export interface PastElectionRaw {

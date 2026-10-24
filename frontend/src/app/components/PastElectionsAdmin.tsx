@@ -23,6 +23,8 @@ const ALIASES: Record<string, string[]> = {
   district: ['district'],
   constituency: ['constituency', 'constituency name'],
   winner: ['winner', 'elected', 'status', 'result'],
+  registered: ['registered', 'registered voters', 'total registered voters'],
+  rejected: ['rejected', 'rejected ballots', 'rejected ballot papers'],
 };
 
 function mapHeaders(row: Record<string, unknown>) {
@@ -47,7 +49,7 @@ const toNum = (v: string) => Number(String(v || '').replace(/[,\s]/g, '')) || 0;
 
 function downloadTemplate(kind: 'presidential' | 'parliamentary') {
   const header = kind === 'presidential'
-    ? 'candidate,party,votes,province,district,constituency'
+    ? 'candidate,party,votes,province,district,constituency,registered,rejected'
     : 'province,district,constituency,candidate,party,votes,winner';
   const blob = new Blob([header + '\n'], { type: 'text/csv' });
   const a = document.createElement('a');
@@ -102,6 +104,7 @@ function Editor({ initial, onBack }: { initial: Draft; onBack: () => void }) {
         const parsed = rows.filter(r => r.candidate).map(r => ({
           candidate: r.candidate, party: r.party || '', votes: toNum(r.votes),
           province: r.province || '', district: r.district || '', constituency: r.constituency || '',
+          registered: toNum(r.registered), rejected: toNum(r.rejected),
         }));
         set({ presidential: parsed });
         setMsg({ ok: true, text: `Loaded ${parsed.length} presidential rows from ${file.name}. Click Save to keep them.` });
@@ -222,7 +225,7 @@ function Editor({ initial, onBack }: { initial: Draft; onBack: () => void }) {
               <p style={{ ...H, fontSize: '0.85rem', opacity: 0.7 }}>{kind === 'presidential' ? 'PRESIDENTIAL RESULTS' : 'PARLIAMENTARY (MP) RESULTS'}</p>
               <p className="mt-2 mb-3" style={{ color: 'rgba(255,255,255,0.5)', fontSize: '0.75rem', lineHeight: 1.5 }}>
                 {kind === 'presidential'
-                  ? 'CSV or Excel. Columns: candidate, party, votes. Optional province / district / constituency columns give a provincial breakdown — national totals are added up automatically.'
+                  ? 'CSV or Excel. Columns: candidate, party, votes. Add province and constituency columns to show results per province and per constituency (national totals are added up automatically). Optional registered / rejected columns show each constituency\'s turnout.'
                   : 'CSV or Excel, one row per candidate. Columns: province, district, constituency, candidate, party, votes. Winners are worked out from the votes; use the optional "winner" column (yes) for unopposed seats.'}
               </p>
               <p className="mb-3 text-xs" style={{ color: pending != null ? '#FCD34D' : 'rgba(255,255,255,0.75)' }}>
