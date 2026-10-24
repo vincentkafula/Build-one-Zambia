@@ -21,6 +21,7 @@ import * as elections from './elections.js';
 import * as docs from './documents.js';
 import * as results from './results.js';
 import * as shop from './shop.js';
+import * as cj from './cj.js';
 import * as streams from './streams.js';
 import * as voterRoll from './voterRoll.js';
 import * as voterRegister from './voterRegister.js';
@@ -668,6 +669,13 @@ app.delete(`${BASE}/candidates/:id/hard`, auth.requireAuth, auth.requireRole('su
 app.post(`${BASE}/candidates/:id/restore`, auth.requireAuth, auth.requireRole('super_admin'), (req, res) => res.json({ success: true, id: req.params.id }));
 
 // ─── Shop ─────────────────────────────────────────────────────────────────────
+// ─── CJ Dropshipping (key stays on the backend: env CJ_API_KEY) ─────────────
+app.get(`${BASE}/shop/cj/products`, (req, res) => { const products = cj.listPublicCjProducts(); res.set('Cache-Control', 'public, max-age=300'); res.json({ products, count: products.length }); });
+app.get(`${BASE}/shop/cj/status`, auth.requireAuth, auth.requireRole('admin', 'super_admin'), (req, res) => res.json(cj.getCjStatus()));
+app.get(`${BASE}/shop/cj/admin/products`, auth.requireAuth, auth.requireRole('admin', 'super_admin'), (req, res) => { const products = cj.listAdminCjProducts(); res.json({ products, count: products.length }); });
+app.post(`${BASE}/shop/cj/sync`, auth.requireAuth, auth.requireRole('admin', 'super_admin'), async (req, res) => { const r = await cj.syncCjProducts(); res.status(r.ok ? 200 : 400).json(r); });
+app.post(`${BASE}/shop/cj/products/:pid/hide`, auth.requireAuth, auth.requireRole('admin', 'super_admin'), (req, res) => res.json({ success: true, ...cj.setCjHidden(req.params.pid, true) }));
+app.post(`${BASE}/shop/cj/products/:pid/unhide`, auth.requireAuth, auth.requireRole('admin', 'super_admin'), (req, res) => res.json({ success: true, ...cj.setCjHidden(req.params.pid, false) }));
 app.get(`${BASE}/shop/products`, (req, res) => { const products = shop.listProducts({ category: req.query.category, search: req.query.search, featured: req.query.featured === 'true', includeInactive: req.query.includeInactive === 'true' }); res.json({ products, count: products.length }); });
 app.get(`${BASE}/shop/products/:id`, (req, res) => { const p = shop.getProduct(req.params.id); if (!p) return res.status(404).json({ error: 'Not found' }); res.json({ product: p }); });
 app.get(`${BASE}/shop/products/:id/image`, (req, res) => { const img = shop.getProductImage(req.params.id); if (!img) return res.status(404).json({ error: 'No image' }); const [meta, b64] = img.split(','); res.setHeader('Content-Type', meta.replace('data:', '').replace(';base64', '')); res.send(Buffer.from(b64, 'base64')); });
@@ -683,7 +691,7 @@ app.post(`${BASE}/shop/payments/:ref/confirm`, (req, res) => { const p = shop.co
 app.post(`${BASE}/shop/payments/:ref/fail`, auth.requireAuth, auth.requireRole('admin', 'super_admin'), (req, res) => { const p = shop.failPayment(req.params.ref, req.body.reason); if (!p) return res.status(404).json({ error: 'Not found' }); res.json({ success: true, payment: p }); });
 app.get(`${BASE}/shop/payments`, auth.requireAuth, auth.requireRole('admin', 'super_admin'), (req, res) => { const payments = shop.listPayments({ status: req.query.status, method: req.query.method }); res.json({ payments, count: payments.length }); });
 app.get(`${BASE}/shop/stats`, auth.requireAuth, auth.requireRole('admin', 'super_admin'), (req, res) => res.json(shop.getStats()));
-app.post(`${BASE}/orders`, (req, res) => { try { res.json({ success: true, message: 'Order received', order: shop.createOrder(req.body) }); } catch (err) { res.status(400).json({ error: err.message }); } });
+app.post(`${BASE}/orders`, (req, res) => { try { res.json({ success: true, message: 'Order received', order: shop.createOrder(cj.enrichOrderBody(req.body)) }); } catch (err) { res.status(400).json({ error: err.message }); } });
 app.get(`${BASE}/orders`, auth.requireAuth, auth.requireRole('admin', 'super_admin'), (req, res) => { const orders = shop.listOrders({ status: req.query.status }); res.json({ orders, count: orders.length }); });
 app.patch(`${BASE}/orders/:id/status`, auth.requireAuth, auth.requireRole('admin', 'super_admin'), (req, res) => { const o = shop.updateOrderStatus(req.params.id, req.body.status, req.body.paymentRef); if (!o) return res.status(404).json({ error: 'Not found' }); res.json({ success: true, order: o }); });
 // Admin-only, and deliberately did not exist before — the only way to
@@ -3275,6 +3283,7 @@ app.listen(PORT, '0.0.0.0', () => {
   console.log(`   🔗  Private: http://${internalHost}:${PORT}`);
   console.log(`   📁  DB: ${IS_RAILWAY ? '/tmp/boz-data' : './data'}/kv.json`);
   console.log(`   🔑  Admin: ${process.env.ADMIN_USERNAME || 'superadmin'}\n`);
+  cj.startCjSync();
 });
 
 export default app;

@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import { createPortal } from 'react-dom';
 import { useNavigate } from 'react-router';
 import { ShoppingBag, Search, ShoppingCart, ChevronLeft, ChevronRight, User } from 'lucide-react';
@@ -6,6 +6,7 @@ import { ShopCheckout, CartItem } from '../../components/ShopCheckout';
 import { BuyerAuth } from '../../components/BuyerAuth';
 import { WaveBackground } from '../../components/WaveBackground';
 import { buyerApi, BuyerProfile, getToken } from '../../lib/api';
+import { ShopItem, useCjProducts } from '../../lib/shopCatalog';
 
 // Shared 6-colour choice available on every product. Only the jacket has
 // real distinct photography per colour (colors[].img set) — every other
@@ -22,7 +23,7 @@ export const SHOP_COLORS = [
   { name: 'Red',    swatch: '#C81E3A' },
 ];
 
-export const PRODUCTS = [
+export const PRODUCTS: ShopItem[] = [
   { id: 1,  name: 'BOZ Campaign T-Shirt',         price: 'K150',  priceNum: 150,  tag: 'APPAREL',     desc: 'Branded with the party logo, slogan, and candidate\'s name. Available in all sizes.',            img: '/products/tshirt-gold.png',
     sizes: ['S', 'M', 'L', 'XL', 'XXL'],
     colors: [
@@ -270,7 +271,7 @@ const RED = '#dc2626';
 const RED_DARK = '#98281A';
 const CANVAS = '#DE8A2A';
 
-type Product = typeof PRODUCTS[0];
+type Product = ShopItem;
 
 const STAR_COLOR = '#FFA41C';
 const BUY_YELLOW = '#FFD814';
@@ -552,7 +553,8 @@ function ProductDetailModal({
   // other real items for "frequently bought together". No fabricated
   // ratings or review counts here (unlike the reference), since that
   // would mean inventing customer activity that never happened.
-  const related = PRODUCTS.filter(p => p.tag === product.tag && p.id !== product.id).slice(0, 4);
+  const { cjProducts } = useCjProducts();
+  const related = [...PRODUCTS, ...cjProducts].filter(p => p.tag === product.tag && p.id !== product.id).slice(0, 4);
   const bundleExtras = PRODUCTS.filter(p => p.id !== product.id && p.tag !== product.tag).slice(0, 2);
   const bundleTotal = product.priceNum + bundleExtras.reduce((s, p) => s + p.priceNum, 0);
 
@@ -927,7 +929,17 @@ export function ShopPage() {
 
   const cartCount = cart.reduce((s, i) => s + i.qty, 0);
 
-  const searchFiltered = PRODUCTS.filter(p => {
+  // Branded BOZ products (hard-coded above) + products synced from CJ by the
+  // backend. Branded items always come first and never depend on CJ.
+  const { cjProducts } = useCjProducts();
+  const allProducts = useMemo(() => [...PRODUCTS, ...cjProducts], [cjProducts]);
+  const cjRows = useMemo(() => {
+    const rows: Product[][] = [];
+    for (let i = 0; i < cjProducts.length; i += 12) rows.push(cjProducts.slice(i, i + 12));
+    return rows;
+  }, [cjProducts]);
+
+  const searchFiltered = allProducts.filter(p => {
     const matchSearch = !search || p.name.toLowerCase().includes(search.toLowerCase()) || p.desc.toLowerCase().includes(search.toLowerCase());
     return matchSearch;
   });
@@ -1073,15 +1085,27 @@ export function ShopPage() {
             )}
           </div>
         ) : (
-          CATEGORIES.filter(c => c !== 'ALL').slice(0, 6).map(cat => {
-            const rowProducts = PRODUCTS.filter(p => p.tag === cat);
-            if (rowProducts.length === 0) return null;
-            return (
-              <div key={cat} style={{ marginBottom: '20px' }}>
+          <>
+            {CATEGORIES.filter(c => c !== 'ALL').slice(0, 6).map(cat => {
+              const rowProducts = PRODUCTS.filter(p => p.tag === cat);
+              if (rowProducts.length === 0) return null;
+              return (
+                <div key={cat} style={{ marginBottom: '20px' }}>
+                  <MovingRow products={rowProducts} cart={cart} addedId={addedId} onAdd={addToCart} onBuyNow={openCheckout} />
+                </div>
+              );
+            })}
+            {cjRows.length > 0 && (
+              <h2 style={{ fontFamily: 'Oswald, sans-serif', letterSpacing: '0.08em', color: '#F0EAD6', textAlign: 'center', fontSize: '1.35rem', margin: '36px 0 14px' }}>
+                MORE FROM THE BOZ STORE
+              </h2>
+            )}
+            {cjRows.map((rowProducts, i) => (
+              <div key={`cj-row-${i}`} style={{ marginBottom: '20px' }}>
                 <MovingRow products={rowProducts} cart={cart} addedId={addedId} onAdd={addToCart} onBuyNow={openCheckout} />
               </div>
-            );
-          })
+            ))}
+          </>
         )}
       </section>
       </div>
