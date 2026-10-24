@@ -2180,3 +2180,89 @@ export const pressApi = {
   download: (id: string) =>
     request<{ success: boolean; dataUrl: string; fileName: string; mimeType: string }>('GET', `/press/${id}/download`),
 };
+
+// ─── Previous elections (historical ECZ results uploaded by admins) ───────────
+
+export type PastElectionType = 'general' | 'presidential-by-election' | 'parliamentary-by-election' | 'referendum' | 'local-government';
+
+export interface PastElectionSummary {
+  id: string;
+  year: number;
+  type: PastElectionType;
+  title: string;
+  date: string;
+  published: boolean;
+  updatedAt: string;
+  winner: { candidate: string; party: string; pct: number } | null;
+  topParty: { party: string; seats: number } | null;
+  turnoutPct: number | null;
+  hasPresidential: boolean;
+  hasParliamentary: boolean;
+}
+
+export interface PastCandidateResult { candidate: string; party: string; votes: number; pct?: number }
+
+export interface PastConstituency {
+  province: string;
+  district: string;
+  constituency: string;
+  totalVotes: number;
+  winner: PastCandidateResult;
+  margin: number | null;
+  unopposed: boolean;
+  candidates: PastCandidateResult[];
+}
+
+export interface PastElectionDetail {
+  id: string;
+  year: number;
+  type: PastElectionType;
+  title: string;
+  date: string;
+  sourceUrl: string;
+  notes: string;
+  summary: { registeredVoters: number; totalVotesCast: number; rejectedBallots: number; turnoutPct: number | null };
+  published: boolean;
+  updatedAt: string;
+  presidential: PastCandidateResult[];
+  presidentialByProvince: { province: string; results: PastCandidateResult[] }[];
+  constituencies: PastConstituency[];
+  partySeats: { party: string; seats: number }[];
+}
+
+export interface PastPresidentialRow { candidate: string; party: string; votes: number; province?: string; district?: string; constituency?: string }
+export interface PastParliamentaryRow { province: string; district: string; constituency: string; candidate: string; party: string; votes: number; winner?: string }
+
+export interface PastElectionRaw {
+  id: string; year: number; type: PastElectionType; title: string; date: string; sourceUrl: string; notes: string;
+  summary: { registeredVoters: number; totalVotesCast: number; rejectedBallots: number; turnoutPct: number | null };
+  presidential: PastPresidentialRow[];
+  parliamentary: (PastParliamentaryRow & { winner?: boolean | string })[];
+  published: boolean;
+}
+
+export interface PastElectionInput {
+  id?: string;
+  year: number;
+  type: PastElectionType;
+  title?: string;
+  date?: string;
+  sourceUrl?: string;
+  notes?: string;
+  summary?: { registeredVoters?: number | string; totalVotesCast?: number | string; rejectedBallots?: number | string; turnoutPct?: number | string };
+  presidential?: PastPresidentialRow[];
+  parliamentary?: PastParliamentaryRow[];
+  published?: boolean;
+}
+
+export const pastElectionsApi = {
+  list: () => request<{ elections: PastElectionSummary[] }>('GET', '/results/history'),
+  get: (id: string) => request<{ election: PastElectionDetail }>('GET', `/results/history/${encodeURIComponent(id)}`),
+  // Admin
+  listAll: () => request<{ elections: PastElectionSummary[] }>('GET', '/results/history/admin/all', undefined, true),
+  getRaw: (id: string) => request<{ election: PastElectionRaw }>('GET', `/results/history/admin/raw/${encodeURIComponent(id)}`, undefined, true),
+  preview: (id: string) => request<{ election: PastElectionDetail }>('GET', `/results/history/${encodeURIComponent(id)}/preview`, undefined, true),
+  save: (data: PastElectionInput) => request<{ success: boolean; election: PastElectionSummary }>('PUT', '/results/history', data, true),
+  publish: (id: string, published: boolean) => request<{ success: boolean; election: PastElectionSummary }>('POST', `/results/history/${encodeURIComponent(id)}/publish`, { published }, true),
+  remove: (id: string) => request<{ success: boolean }>('DELETE', `/results/history/${encodeURIComponent(id)}`, undefined, true),
+};

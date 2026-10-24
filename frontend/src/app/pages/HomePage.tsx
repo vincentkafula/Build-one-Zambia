@@ -5,6 +5,7 @@ import { StatCard } from '../components/StatCard';
 import { CandidateCard } from '../components/CandidateCard';
 import { CandidateCardCompact } from '../components/CandidateCardCompact';
 import { ResultsStatusBar, ResultStage } from '../components/ResultsStatusBar';
+import { PreviousElections } from '../components/PreviousElections';
 import {
   presidentialCandidates,
   getAllPollingStations,
@@ -350,6 +351,9 @@ export function HomePage() {
             </Link>
           ))}
         </div>
+
+        {/* Previous elections — historical ECZ results uploaded by admins */}
+        <PreviousElections />
 
         {/* Transparency Notice */}
         <div className="mt-8 bg-muted border border-border rounded-lg p-6">

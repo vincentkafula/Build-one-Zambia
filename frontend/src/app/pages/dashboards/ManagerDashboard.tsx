@@ -2,7 +2,7 @@ import { useState, useMemo, lazy, Suspense } from 'react';
 import { useNavigate } from 'react-router';
 import {
   LayoutDashboard, BarChart2, MapPin, UserCircle, Lock, ShieldCheck,
-  Edit2, Save, TrendingUp, Users, CheckCircle, Clock, ExternalLink, Radio, FileText, Activity, Scale, ShoppingBag, Newspaper, Crown, Building2, Mail, Award, Vote, ScanLine, Server, Shield, Calendar, User, Upload, Music
+  Edit2, Save, TrendingUp, Users, CheckCircle, Clock, ExternalLink, Radio, FileText, Activity, Scale, ShoppingBag, Newspaper, Crown, Building2, Mail, Award, Vote, ScanLine, Server, Shield, Calendar, User, Upload, Music, Archive
 } from 'lucide-react';
 import { DashboardShell, DashCard, StatCard } from '../../components/DashboardShell';
 import { SuperAdminGate, getSuperAdminToken } from '../../components/SuperAdminGate';
@@ -39,6 +39,7 @@ const ElectionUserManager     = lazy(() => import('../../components/ElectionUser
 const NoticeBoard             = lazy(() => import('../../components/NoticeBoard').then(m => ({ default: m.NoticeBoard })));
 const EventsManager           = lazy(() => import('../../components/EventsManager').then(m => ({ default: m.EventsManager })));
 const MusicManager            = lazy(() => import('../../components/MusicManager').then(m => ({ default: m.MusicManager })));
+const PastElectionsAdmin      = lazy(() => import('../../components/PastElectionsAdmin').then(m => ({ default: m.PastElectionsAdmin })));
 
 function SectionLoader() {
   return (
@@ -57,7 +58,7 @@ type SectionKey = 'overview' | 'notice-board' | 'system-setup' | 'election-users
   'voter-turnout' | 'ballot-scan' | 'registrations' | 'security-centre' |
   'events' | 'music' | 'shop' | 'news' | 'leadership' | 'membership-admin' | 'adoption-certs' | 'appointment-certs' |
   'press-statements' | 'email' | 'chamber-amendments' | 'live-streams' | 'documents' |
-  'personal-details' | 'security' | 'presidential-runoff';
+  'personal-details' | 'security' | 'presidential-runoff' | 'past-elections';
 
 const NAV: { group: string; items: { key: SectionKey; label: string; icon: React.ReactNode }[] }[] = [
   {
@@ -298,7 +299,7 @@ export default function ManagerDashboard() {
     'system-setup', 'election-users', 'candidates', 'shadow-cabinet', 'shop', 'news', 'leadership',
     'membership-admin', 'registrations', 'press-statements', 'email', 'adoption-certs', 'appointment-certs',
     'chamber-amendments', 'security-centre', 'live-streams', 'documents', 'events', 'music',
-    'voter-roll-upload',
+    'voter-roll-upload', 'past-elections',
   ]);
 
   function renderSection() {
@@ -377,6 +378,7 @@ export default function ManagerDashboard() {
       case 'presidential-runoff': return <Suspense fallback={<SectionLoader />}><PresidentialRunoffAdmin /></Suspense>;
       case 'system-setup':       return <Suspense fallback={<SectionLoader />}><SystemSetupDashboard /></Suspense>;
       case 'voter-roll-upload':  return <Suspense fallback={<SectionLoader />}><VoterRollUpload /></Suspense>;
+      case 'past-elections':     return <Suspense fallback={<SectionLoader />}><PastElectionsAdmin /></Suspense>;
       case 'election-users':     return <Suspense fallback={<SectionLoader />}><ElectionUserManager /></Suspense>;
       case 'notice-board':       return <Suspense fallback={<SectionLoader />}><NoticeBoard /></Suspense>;
       case 'shop':               return <Suspense fallback={<SectionLoader />}><ShopManager /></Suspense>;
@@ -500,6 +502,7 @@ export default function ManagerDashboard() {
                   { key: 'registrations',     label: 'Registrations',         desc: 'Approve or reject member registrations.',                           icon: <CheckCircle size={18} />, color: '#00712B' },
                   { key: 'results-approval',  label: 'Results Approval',      desc: 'Verify and approve polling station results.',                       icon: <CheckCircle size={18} />, color: '#00712B' },
                   { key: 'presidential-runoff', label: 'Presidential Runoff', desc: 'Declare an Article 101 runoff & archive concluded election years.', icon: <Shield size={18} />,      color: '#00712B' },
+                  { key: 'past-elections',    label: 'Previous Elections',    desc: 'Upload official results for past Zambian elections (1964–2021).',  icon: <Archive size={18} />,     color: '#00712B' },
                   { key: 'voter-roll-upload', label: 'Voter Roll Upload',     desc: 'Upload the official ECZ voter roll CSV.',                           icon: <FileText size={18} />,    color: '#00712B' },
                   { key: 'email',             label: 'Email Settings',        desc: 'Configure Resend email service.',                                   icon: <Mail size={18} />,        color: '#00712B' },
                   { key: 'security-centre',   label: 'Security Centre',       desc: 'Monitor system security and access logs.',                          icon: <ShieldCheck size={18} />, color: '#00712B' },

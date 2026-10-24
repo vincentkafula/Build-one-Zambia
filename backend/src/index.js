@@ -22,6 +22,7 @@ import * as docs from './documents.js';
 import * as results from './results.js';
 import * as shop from './shop.js';
 import * as cj from './cj.js';
+import * as pastElections from './pastElections.js';
 import * as streams from './streams.js';
 import * as voterRoll from './voterRoll.js';
 import * as voterRegister from './voterRegister.js';
@@ -1433,6 +1434,17 @@ app.patch(`${BASE}/elections/presidential/config`, auth.requireAuth, auth.requir
   saveElectionConfig();
   res.json({ success: true, config: electionConfigStore.presidential });
 });
+
+// ─── Previous Zambian elections (uploaded historical ECZ results) ──────────
+const historyAdmin = [auth.requireAuth, auth.requireRole('admin', 'super_admin')];
+app.get(`${BASE}/results/history`, (req, res) => res.json({ elections: pastElections.listElections() }));
+app.get(`${BASE}/results/history/admin/all`, ...historyAdmin, (req, res) => res.json({ elections: pastElections.listElections({ includeDrafts: true }) }));
+app.get(`${BASE}/results/history/admin/raw/:id`, ...historyAdmin, (req, res) => { const r = pastElections.getRaw(req.params.id); if (!r) return res.status(404).json({ error: 'Not found' }); res.json({ election: r }); });
+app.get(`${BASE}/results/history/:id`, (req, res) => { const e = pastElections.getElection(req.params.id); if (!e) return res.status(404).json({ error: 'Results for this election have not been published yet' }); res.json({ election: e }); });
+app.get(`${BASE}/results/history/:id/preview`, ...historyAdmin, (req, res) => { const e = pastElections.getElection(req.params.id, { includeDrafts: true }); if (!e) return res.status(404).json({ error: 'Not found' }); res.json({ election: e }); });
+app.put(`${BASE}/results/history`, ...historyAdmin, (req, res) => { try { res.json({ success: true, election: pastElections.upsertElection(req.body, req.user?.username) }); } catch (err) { res.status(400).json({ error: err.message }); } });
+app.post(`${BASE}/results/history/:id/publish`, ...historyAdmin, (req, res) => { const e = pastElections.setPublished(req.params.id, req.body?.published !== false); if (!e) return res.status(404).json({ error: 'Not found' }); res.json({ success: true, election: e }); });
+app.delete(`${BASE}/results/history/:id`, ...historyAdmin, (req, res) => { if (!pastElections.deleteElection(req.params.id)) return res.status(404).json({ error: 'Not found' }); res.json({ success: true }); });
 
 // ─── Concluded election archive ──────────────────────────────────────────────
 app.get(`${BASE}/elections/:electionType/archive`, (req, res) => {

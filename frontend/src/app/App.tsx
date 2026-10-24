@@ -66,6 +66,7 @@ const PresidentialPage = lazy(() => import('./pages/PresidentialPage'));
 const ParliamentPage   = lazy(() => import('./pages/ParliamentPage'));
 const MayoralPage      = lazy(() => import('./pages/MayoralPage'));
 const CouncillorPage   = lazy(() => import('./pages/CouncillorPage'));
+const PastElectionPage = lazy(() => import('./pages/PastElectionPage'));
 const DataEntryPage    = lazy(() => import('./pages/DataEntryPage'));
 const ECZEntryPage     = lazy(() => import('./pages/ECZEntryPage'));
 const LoginPage        = lazy(() => import('./pages/LoginPage'));
@@ -175,6 +176,7 @@ const PortalLayout = memo(function PortalLayout() {
               <Route path="parliament"    element={<ParliamentPage />} />
               <Route path="mayoral"       element={<MayoralPage />} />
               <Route path="councillor"    element={<CouncillorPage />} />
+              <Route path="history/:id"   element={<PastElectionPage />} />
               <Route path="data-entry"    element={<Navigate to="/dashboard-login" replace />} />
               <Route path="ecz-entry"     element={<Navigate to="/dashboard-login" replace />} />
               <Route path="*"             element={<NotFoundPage />} />
