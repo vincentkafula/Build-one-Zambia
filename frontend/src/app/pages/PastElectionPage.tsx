@@ -1,9 +1,9 @@
 import { Fragment, useEffect, useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router';
-import { ArrowLeft, Users, Vote, FileX, TrendingUp, ExternalLink, Search, Trophy, ChevronDown, ChevronUp } from 'lucide-react';
+import { ArrowLeft, Users, Vote, FileX, TrendingUp, ExternalLink, Search, Trophy, ChevronDown, ChevronUp, ChevronRight, MapPin } from 'lucide-react';
 import { MovingStars } from '../components/MovingStars';
 import { StatCard } from '../components/StatCard';
-import { pastElectionsApi, type PastElectionDetail, type PastCandidateResult } from '../lib/api';
+import { pastElectionsApi, type PastElectionDetail, type PastCandidateResult, type PastDrillDown, type PastLevel } from '../lib/api';
 import { KNOWN_ZAMBIAN_ELECTIONS, TYPE_LABELS, electionId } from '../data/pastElections';
 
 const BAR_COLORS = ['#198754', '#DC2626', '#F59E0B', '#3B82F6', '#8B5CF6', '#EC4899', '#10B981', '#F97316', '#06B6D4', '#84CC16', '#6366F1', '#14B8A6'];
@@ -43,26 +43,89 @@ function ResultBars({ results, order }: { results: PastCandidateResult[]; order:
   );
 }
 
+const LEVELS: PastLevel[] = ['province', 'district', 'constituency', 'ward', 'station'];
+const LEVEL_LABEL: Record<PastLevel, string> = { province: 'Province', district: 'District', constituency: 'Constituency', ward: 'Ward', station: 'Polling Station' };
+const LEVEL_PLURAL: Record<PastLevel, string> = { province: 'Provinces', district: 'Districts', constituency: 'Constituencies', ward: 'Wards', station: 'Polling Stations' };
+
+/** Same look as the 2026 results "Filter by Location" panel, but the options come from this election's own data. */
+function PastDrillDownFilters({ drill, sel, onChange }: {
+  drill: PastDrillDown | null;
+  sel: Partial<Record<PastLevel, string>>;
+  onChange: (level: PastLevel, value: string) => void;
+}) {
+  return (
+    <div className="bg-gradient-to-br from-card to-card/80 border border-border rounded-xl p-6 shadow-md mb-8">
+      <h3 className="font-semibold text-foreground mb-5 flex items-center gap-2">
+        <div className="w-1 h-5 bg-gradient-to-b from-[#198754] to-[#DC2626] rounded-full"></div>
+        Filter by Location
+      </h3>
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+        {LEVELS.map(level => {
+          const hasLevel = !!drill?.levels[level];
+          const opts = drill?.options[level] || [];
+          const disabled = !hasLevel || opts.length === 0;
+          return (
+            <div key={level}>
+              <label className="block text-sm mb-2">{LEVEL_LABEL[level]}</label>
+              <select
+                value={sel[level] || ''}
+                onChange={e => onChange(level, e.target.value)}
+                disabled={disabled}
+                className="w-full px-3 py-2 bg-input-background border border-border rounded-lg text-foreground focus:outline-none focus:ring-2 focus:ring-ring disabled:opacity-50 disabled:cursor-not-allowed"
+              >
+                <option value="">{hasLevel ? `All ${LEVEL_PLURAL[level]}` : 'Not available for this election'}</option>
+                {opts.map(o => <option key={o} value={o}>{o}</option>)}
+              </select>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
 export default function PastElectionPage() {
   const { id = '' } = useParams();
   const [data, setData] = useState<PastElectionDetail | null>(null);
   const [error, setError] = useState('');
-  const [province, setProvince] = useState('ALL');
+  const [sel, setSel] = useState<Partial<Record<PastLevel, string>>>({});
+  const [drill, setDrill] = useState<PastDrillDown | null>(null);
+  const [drillLoading, setDrillLoading] = useState(false);
+  const [childSearch, setChildSearch] = useState('');
   const [search, setSearch] = useState('');
-  const [seatProvince, setSeatProvince] = useState('ALL');
   const [open, setOpen] = useState<string | null>(null);
-  const [pcSearch, setPcSearch] = useState('');
-  const [pcProvince, setPcProvince] = useState('ALL');
-  const [pcOpen, setPcOpen] = useState<string | null>(null);
 
   useEffect(() => {
-    setData(null); setError('');
+    setData(null); setError(''); setSel({}); setDrill(null);
     pastElectionsApi.get(id)
       .then(({ election }) => setData(election))
       .catch(e => setError(e instanceof Error ? e.message : 'Could not load results'));
   }, [id]);
 
+  useEffect(() => {
+    if (!data || data.presidential.length === 0) return;
+    setDrillLoading(true);
+    pastElectionsApi.drill(id, sel)
+      .then(setDrill)
+      .catch(() => setDrill(null))
+      .finally(() => setDrillLoading(false));
+  }, [id, data, sel]);
+
+  useEffect(() => { setChildSearch(''); }, [sel]);
+
   const known = KNOWN_ZAMBIAN_ELECTIONS.find(k => electionId(k.year, k.type) === id);
+
+  // Changing a level clears every level below it — same as the 2026 results page.
+  const changeLevel = (level: PastLevel, value: string) => {
+    setSel(prev => {
+      const next: Partial<Record<PastLevel, string>> = {};
+      for (const l of LEVELS) {
+        if (l === level) { if (value) next[l] = value; break; }
+        if (prev[l]) next[l] = prev[l];
+      }
+      return next;
+    });
+  };
 
   // Stable colour per party across every chart on the page.
   const partyOrder = useMemo(() => {
@@ -72,41 +135,42 @@ export default function PastElectionPage() {
     return seen;
   }, [data]);
 
-  const provinces = useMemo(() => [...new Set((data?.constituencies || []).map(c => c.province).filter(Boolean))].sort(), [data]);
+  const children = useMemo(() => {
+    const q = childSearch.trim().toLowerCase();
+    return (drill?.children || []).filter(c => !q || c.name.toLowerCase().includes(q) || (c.winner?.candidate || '').toLowerCase().includes(q));
+  }, [drill, childSearch]);
 
-  const filteredConstituencies = useMemo(() => {
-    if (!data) return [];
-    const q = search.trim().toLowerCase();
-    return data.constituencies.filter(c =>
-      (seatProvince === 'ALL' || c.province === seatProvince) &&
-      (!q || [c.constituency, c.district, c.province, c.winner.candidate, c.winner.party].some(x => x.toLowerCase().includes(q)))
-    );
-  }, [data, search, seatProvince]);
-
-  const presConstituencies = useMemo(() => {
-    if (!data) return [];
-    const q = pcSearch.trim().toLowerCase();
-    return data.presidentialByConstituency.filter(c =>
-      (pcProvince === 'ALL' || c.province === pcProvince) &&
-      (!q || [c.constituency, c.district, c.province, c.results[0]?.candidate || '', c.results[0]?.party || ''].some(x => x.toLowerCase().includes(q)))
-    );
-  }, [data, pcSearch, pcProvince]);
-  const pcProvinces = useMemo(() => [...new Set((data?.presidentialByConstituency || []).map(c => c.province).filter(Boolean))].sort(), [data]);
-  const pcHasTurnout = (data?.presidentialByConstituency || []).some(c => c.turnoutPct != null);
-  // How many constituencies each candidate won — shown above the table.
-  const pcWins = useMemo(() => {
+  const childWins = useMemo(() => {
     const m = new Map<string, { candidate: string; party: string; won: number }>();
-    for (const c of presConstituencies) {
-      const w = c.results[0]; if (!w) continue;
-      const k = `${w.candidate}|${w.party}`;
-      const cur = m.get(k) || { candidate: w.candidate, party: w.party, won: 0 };
+    for (const c of drill?.children || []) {
+      if (!c.winner) continue;
+      const k = `${c.winner.candidate}|${c.winner.party}`;
+      const cur = m.get(k) || { candidate: c.winner.candidate, party: c.winner.party, won: 0 };
       cur.won += 1; m.set(k, cur);
     }
     return [...m.values()].sort((a, b) => b.won - a.won);
-  }, [presConstituencies]);
+  }, [drill]);
 
-  const totalSeats = data?.partySeats.reduce((s, p) => s + p.seats, 0) || 0;
-  const presResults = province === 'ALL' ? data?.presidential || [] : data?.presidentialByProvince.find(p => p.province === province)?.results || [];
+  // Parliamentary table follows the same location filter (by name).
+  const filteredConstituencies = useMemo(() => {
+    if (!data) return [];
+    const q = search.trim().toLowerCase();
+    const eq = (a: string, b?: string) => !b || a.toLowerCase() === b.toLowerCase();
+    return data.constituencies.filter(c =>
+      eq(c.province, sel.province) && (!c.district || eq(c.district, sel.district)) && eq(c.constituency, sel.constituency) &&
+      (!q || [c.constituency, c.district, c.province, c.winner.candidate, c.winner.party].some(x => x.toLowerCase().includes(q)))
+    );
+  }, [data, search, sel]);
+  const filteredSeats = useMemo(() => {
+    const m = new Map<string, number>();
+    filteredConstituencies.forEach(c => m.set(c.winner.party, (m.get(c.winner.party) || 0) + 1));
+    return [...m.entries()].map(([party, seats]) => ({ party, seats })).sort((a, b) => b.seats - a.seats);
+  }, [filteredConstituencies]);
+  const totalSeats = filteredSeats.reduce((s, p) => s + p.seats, 0);
+
+  const f = drill?.figures;
+  const scopeName = drill?.scope.level === 'national' || !drill ? 'National' : `${drill.scope.name} ${LEVEL_LABEL[drill.scope.level as PastLevel]}`;
+  const crumbs = LEVELS.filter(l => sel[l]);
 
   return (
     <div className="min-h-screen bg-background">
@@ -147,8 +211,34 @@ export default function PastElectionPage() {
               )}
             </div>
 
-            {/* Summary */}
-            {(data.summary.registeredVoters > 0 || data.summary.totalVotesCast > 0) && (
+            {/* Location drop-downs (Province → District → Constituency → Ward → Polling Station) */}
+            {data.presidential.length > 0 && <PastDrillDownFilters drill={drill} sel={sel} onChange={changeLevel} />}
+
+            {/* Breadcrumb */}
+            {crumbs.length > 0 && (
+              <div className="flex flex-wrap items-center gap-1.5 text-sm mb-6 -mt-4">
+                <MapPin className="w-4 h-4 text-[#198754]" />
+                <button onClick={() => setSel({})} className="text-[#198754] hover:underline">Zambia</button>
+                {crumbs.map((l, i) => (
+                  <span key={l} className="flex items-center gap-1.5">
+                    <ChevronRight className="w-3.5 h-3.5 text-muted-foreground" />
+                    {i === crumbs.length - 1
+                      ? <span className="text-foreground font-medium">{sel[l]}</span>
+                      : <button onClick={() => changeLevel(LEVELS[LEVELS.indexOf(l) + 1], '')} className="text-[#198754] hover:underline">{sel[l]}</button>}
+                  </span>
+                ))}
+              </div>
+            )}
+
+            {/* Figures for the selected area */}
+            {f && (f.registered || f.validVotes) ? (
+              <div className={`grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8 transition-opacity ${drillLoading ? 'opacity-60' : ''}`}>
+                <StatCard title="Registered Voters" value={f.registered ? fmt(f.registered) : '—'} subtitle={scopeName} icon={Users} color="primary" />
+                <StatCard title="Votes Cast" value={fmt(f.totalCast)} subtitle={scopeName} icon={Vote} color="success" />
+                <StatCard title="Voter Turnout" value={f.turnoutPct != null ? `${f.turnoutPct.toFixed(2)}%` : '—'} subtitle={scopeName} icon={TrendingUp} color="warning" />
+                <StatCard title="Rejected Ballots" value={f.rejected != null ? fmt(f.rejected) : '—'} subtitle={scopeName} icon={FileX} color="danger" />
+              </div>
+            ) : (data.summary.registeredVoters > 0 || data.summary.totalVotesCast > 0) && (
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
                 <StatCard title="Registered Voters" value={fmt(data.summary.registeredVoters)} icon={Users} color="primary" />
                 <StatCard title="Votes Cast" value={fmt(data.summary.totalVotesCast)} icon={Vote} color="success" />
@@ -157,86 +247,48 @@ export default function PastElectionPage() {
               </div>
             )}
 
-            {/* Presidential */}
+            {/* Presidential results for the selected area */}
             {data.presidential.length > 0 && (
-              <div className="bg-gradient-to-br from-card via-card to-card/80 border-2 border-border rounded-2xl p-6 md:p-8 mb-8 shadow-xl">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
-                  <h2 className="text-2xl font-bold text-foreground flex items-center gap-2">
-                    <div className="w-1 h-8 bg-gradient-to-b from-[#198754] to-[#DC2626] rounded-full" />
-                    Presidential Results
-                  </h2>
-                  {data.presidentialByProvince.length > 0 && (
-                    <select value={province} onChange={e => setProvince(e.target.value)}
-                      className="px-3 py-2 rounded-lg border border-border bg-background text-foreground text-sm">
-                      <option value="ALL">National</option>
-                      {data.presidentialByProvince.map(p => <option key={p.province} value={p.province}>{p.province}</option>)}
-                    </select>
-                  )}
-                </div>
-                <ResultBars results={presResults} order={partyOrder} />
+              <div className={`bg-gradient-to-br from-card via-card to-card/80 border-2 border-border rounded-2xl p-6 md:p-8 mb-8 shadow-xl transition-opacity ${drillLoading ? 'opacity-60' : ''}`}>
+                <h2 className="text-2xl font-bold text-foreground flex items-center gap-2 mb-6">
+                  <div className="w-1 h-8 bg-gradient-to-b from-[#198754] to-[#DC2626] rounded-full" />
+                  Presidential Results — {scopeName}
+                </h2>
+                <ResultBars results={drill?.results || data.presidential} order={partyOrder} />
                 <p className="text-xs text-muted-foreground mt-4">
                   Percentages are of total votes cast (including rejected ballots), as published by the Electoral Commission of Zambia.
                 </p>
-
-                {province === 'ALL' && data.presidentialByProvince.length > 0 && (
-                  <div className="mt-8 overflow-x-auto">
-                    <h3 className="font-semibold text-foreground mb-3">Winner by province</h3>
-                    <table className="w-full text-sm">
-                      <thead><tr className="text-left text-muted-foreground border-b border-border">
-                        <th className="py-2 pr-4">Province</th><th className="py-2 pr-4">Leading candidate</th><th className="py-2 pr-4">Party</th><th className="py-2 text-right">Share</th>
-                      </tr></thead>
-                      <tbody>
-                        {data.presidentialByProvince.map(p => {
-                          const w = p.results[0];
-                          return w ? (
-                            <tr key={p.province} className="border-b border-border/60">
-                              <td className="py-2 pr-4 text-foreground">{p.province}</td>
-                              <td className="py-2 pr-4 text-foreground font-medium">{w.candidate}</td>
-                              <td className="py-2 pr-4"><span className="inline-block w-2 h-2 rounded-full mr-1.5" style={{ background: partyColor(w.party, partyOrder) }} />{w.party}</td>
-                              <td className="py-2 text-right text-foreground">{(w.pct ?? 0).toFixed(1)}%</td>
-                            </tr>
-                          ) : null;
-                        })}
-                      </tbody>
-                    </table>
-                  </div>
-                )}
               </div>
             )}
 
-
-            {/* Presidential — per constituency */}
-            {data.presidentialByConstituency.length > 0 && (
+            {/* Breakdown by the next level down — click a row to drill in */}
+            {drill?.childLevel && drill.children.length > 0 && (
               <div className="bg-gradient-to-br from-card via-card to-card/80 border-2 border-border rounded-2xl p-6 md:p-8 mb-8 shadow-xl">
-                <h2 className="text-2xl font-bold text-foreground flex items-center gap-2 mb-1">
-                  <div className="w-1 h-8 bg-gradient-to-b from-[#198754] to-[#F59E0B] rounded-full" />
-                  Presidential Results by Constituency
-                </h2>
-                <p className="text-sm text-muted-foreground ml-3 mb-5">
-                  {data.presidentialByConstituency.length} constituencies · tap a constituency to see every candidate
-                </p>
-
-                <div className="flex flex-col sm:flex-row gap-3 mb-4">
-                  <div className="relative flex-1">
-                    <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
-                    <input value={pcSearch} onChange={e => setPcSearch(e.target.value)} placeholder="Search constituency, province or candidate…"
-                      className="w-full pl-9 pr-3 py-2 rounded-lg border border-border bg-background text-foreground text-sm" />
+                <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-5">
+                  <div>
+                    <h2 className="text-2xl font-bold text-foreground flex items-center gap-2 mb-1">
+                      <div className="w-1 h-8 bg-gradient-to-b from-[#198754] to-[#F59E0B] rounded-full" />
+                      Results by {LEVEL_LABEL[drill.childLevel]}
+                    </h2>
+                    <p className="text-sm text-muted-foreground ml-3">
+                      {drill.children.length} {LEVEL_PLURAL[drill.childLevel].toLowerCase()} in {scopeName === 'National' ? 'Zambia' : drill.scope.name} · click one to see its results
+                    </p>
                   </div>
-                  {pcProvinces.length > 0 && (
-                    <select value={pcProvince} onChange={e => setPcProvince(e.target.value)}
-                      className="px-3 py-2 rounded-lg border border-border bg-background text-foreground text-sm">
-                      <option value="ALL">All provinces</option>
-                      {pcProvinces.map(p => <option key={p} value={p}>{p}</option>)}
-                    </select>
+                  {drill.children.length > 8 && (
+                    <div className="relative sm:w-72">
+                      <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
+                      <input value={childSearch} onChange={e => setChildSearch(e.target.value)} placeholder={`Search ${LEVEL_PLURAL[drill.childLevel].toLowerCase()} or candidate…`}
+                        className="w-full pl-9 pr-3 py-2 rounded-lg border border-border bg-background text-foreground text-sm" />
+                    </div>
                   )}
                 </div>
 
-                {pcWins.length > 0 && (
+                {childWins.length > 0 && (
                   <div className="flex flex-wrap gap-x-5 gap-y-2 mb-4 text-sm">
-                    {pcWins.map(w => (
+                    {childWins.map(w => (
                       <span key={w.candidate + w.party} className="flex items-center gap-1.5 text-foreground">
                         <span className="w-3 h-3 rounded-sm" style={{ background: partyColor(w.party, partyOrder) }} />
-                        {w.candidate} won <strong>{w.won}</strong>
+                        {w.candidate} led in <strong>{w.won}</strong>
                       </span>
                     ))}
                   </div>
@@ -245,72 +297,54 @@ export default function PastElectionPage() {
                 <div className="overflow-x-auto">
                   <table className="w-full text-sm">
                     <thead><tr className="text-left text-muted-foreground border-b border-border">
-                      <th className="py-2 pr-4">Constituency</th>
-                      <th className="py-2 pr-4 hidden md:table-cell">Province</th>
-                      <th className="py-2 pr-4">Winner</th>
+                      <th className="py-2 pr-4">{LEVEL_LABEL[drill.childLevel]}</th>
+                      <th className="py-2 pr-4">Leading candidate</th>
                       <th className="py-2 pr-4 text-right">Share</th>
                       <th className="py-2 pr-4 text-right hidden sm:table-cell">Margin</th>
-                      {pcHasTurnout && <th className="py-2 pr-2 text-right hidden sm:table-cell">Turnout</th>}
+                      <th className="py-2 pr-4 text-right hidden md:table-cell">Votes cast</th>
+                      <th className="py-2 pr-2 text-right hidden sm:table-cell">Turnout</th>
                       <th className="w-6" />
                     </tr></thead>
                     <tbody>
-                      {presConstituencies.map(c => {
-                        const k = `${c.province}|${c.constituency}`;
-                        const isOpen = pcOpen === k;
-                        const w = c.results[0];
-                        return (
-                          <Fragment key={k}>
-                            <tr onClick={() => setPcOpen(isOpen ? null : k)} className="border-b border-border/60 cursor-pointer hover:bg-muted/50">
-                              <td className="py-2 pr-4 text-foreground font-medium">{c.constituency}</td>
-                              <td className="py-2 pr-4 text-muted-foreground hidden md:table-cell">{c.province}</td>
-                              <td className="py-2 pr-4 text-foreground">
-                                <span className="inline-block w-2 h-2 rounded-full mr-1.5" style={{ background: partyColor(w?.party || '', partyOrder) }} />
-                                {w?.candidate} <span className="text-muted-foreground">· {w?.party}</span>
-                              </td>
-                              <td className="py-2 pr-4 text-right text-foreground">{(w?.pct ?? 0).toFixed(1)}%</td>
-                              <td className="py-2 pr-4 text-right text-foreground hidden sm:table-cell">{c.margin != null ? fmt(c.margin) : '—'}</td>
-                              {pcHasTurnout && <td className="py-2 pr-2 text-right text-foreground hidden sm:table-cell">{c.turnoutPct != null ? `${c.turnoutPct.toFixed(1)}%` : '—'}</td>}
-                              <td className="text-muted-foreground">{isOpen ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}</td>
-                            </tr>
-                            {isOpen && (
-                              <tr className="bg-muted/30">
-                                <td colSpan={pcHasTurnout ? 7 : 6} className="px-4 py-4">
-                                  <div className="flex flex-wrap gap-x-6 gap-y-1 text-xs text-muted-foreground mb-4">
-                                    <span>Valid votes: <strong className="text-foreground">{fmt(c.validVotes)}</strong></span>
-                                    {c.rejected != null && <span>Rejected: <strong className="text-foreground">{fmt(c.rejected)}</strong></span>}
-                                    {c.registered != null && <span>Registered voters: <strong className="text-foreground">{fmt(c.registered)}</strong></span>}
-                                    {c.turnoutPct != null && <span>Turnout: <strong className="text-foreground">{c.turnoutPct.toFixed(2)}%</strong></span>}
-                                  </div>
-                                  <ResultBars results={c.results} order={partyOrder} />
-                                </td>
-                              </tr>
-                            )}
-                          </Fragment>
-                        );
-                      })}
+                      {children.map(c => (
+                        <tr key={c.name} onClick={() => c.name !== '(unspecified)' && changeLevel(drill.childLevel!, c.name)}
+                          className="border-b border-border/60 cursor-pointer hover:bg-muted/50">
+                          <td className="py-2 pr-4 text-foreground font-medium">{c.name}</td>
+                          <td className="py-2 pr-4 text-foreground">
+                            {c.winner && <>
+                              <span className="inline-block w-2 h-2 rounded-full mr-1.5" style={{ background: partyColor(c.winner.party, partyOrder) }} />
+                              {c.winner.candidate} <span className="text-muted-foreground">· {c.winner.party}</span>
+                            </>}
+                          </td>
+                          <td className="py-2 pr-4 text-right text-foreground">{(c.winner?.pct ?? 0).toFixed(2)}%</td>
+                          <td className="py-2 pr-4 text-right text-foreground hidden sm:table-cell">{c.margin != null ? fmt(c.margin) : '—'}</td>
+                          <td className="py-2 pr-4 text-right text-foreground hidden md:table-cell">{fmt(c.totalCast)}</td>
+                          <td className="py-2 pr-2 text-right text-foreground hidden sm:table-cell">{c.turnoutPct != null ? `${c.turnoutPct.toFixed(2)}%` : '—'}</td>
+                          <td className="text-muted-foreground"><ChevronRight className="w-4 h-4" /></td>
+                        </tr>
+                      ))}
                     </tbody>
                   </table>
-                  {presConstituencies.length === 0 && <p className="text-center text-muted-foreground py-6">No constituencies match your search.</p>}
+                  {children.length === 0 && <p className="text-center text-muted-foreground py-6">Nothing matches your search.</p>}
                 </div>
               </div>
             )}
 
-            {/* Parliamentary */}
-            {data.constituencies.length > 0 && (
+            {/* Parliamentary — follows the same location filter */}
+            {filteredConstituencies.length > 0 && (
               <div className="bg-gradient-to-br from-card via-card to-card/80 border-2 border-border rounded-2xl p-6 md:p-8 mb-8 shadow-xl">
                 <h2 className="text-2xl font-bold text-foreground flex items-center gap-2 mb-6">
                   <div className="w-1 h-8 bg-gradient-to-b from-[#DC2626] to-[#F59E0B] rounded-full" />
-                  National Assembly — {totalSeats} constituencies
+                  National Assembly — {totalSeats} {totalSeats === 1 ? 'constituency' : 'constituencies'}{crumbs.length ? ` in ${sel[crumbs[crumbs.length - 1]]}` : ''}
                 </h2>
 
-                {/* Seats bar */}
                 <div className="flex h-6 rounded-lg overflow-hidden mb-3">
-                  {data.partySeats.map(p => (
+                  {filteredSeats.map(p => (
                     <div key={p.party} title={`${p.party}: ${p.seats}`} style={{ width: `${(p.seats / totalSeats) * 100}%`, background: partyColor(p.party, partyOrder) }} />
                   ))}
                 </div>
                 <div className="flex flex-wrap gap-x-5 gap-y-2 mb-8 text-sm">
-                  {data.partySeats.map(p => (
+                  {filteredSeats.map(p => (
                     <span key={p.party} className="flex items-center gap-1.5 text-foreground">
                       <span className="w-3 h-3 rounded-sm" style={{ background: partyColor(p.party, partyOrder) }} />
                       {p.party} <strong>{p.seats}</strong>
@@ -318,20 +352,10 @@ export default function PastElectionPage() {
                   ))}
                 </div>
 
-                {/* Constituency table */}
-                <div className="flex flex-col sm:flex-row gap-3 mb-4">
-                  <div className="relative flex-1">
-                    <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
-                    <input value={search} onChange={e => setSearch(e.target.value)} placeholder="Search constituency, district, candidate or party…"
-                      className="w-full pl-9 pr-3 py-2 rounded-lg border border-border bg-background text-foreground text-sm" />
-                  </div>
-                  {provinces.length > 0 && (
-                    <select value={seatProvince} onChange={e => setSeatProvince(e.target.value)}
-                      className="px-3 py-2 rounded-lg border border-border bg-background text-foreground text-sm">
-                      <option value="ALL">All provinces</option>
-                      {provinces.map(p => <option key={p} value={p}>{p}</option>)}
-                    </select>
-                  )}
+                <div className="relative mb-4">
+                  <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
+                  <input value={search} onChange={e => setSearch(e.target.value)} placeholder="Search constituency, district, candidate or party…"
+                    className="w-full pl-9 pr-3 py-2 rounded-lg border border-border bg-background text-foreground text-sm" />
                 </div>
 
                 <div className="overflow-x-auto">
@@ -356,9 +380,7 @@ export default function PastElectionPage() {
                             </tr>
                             {isOpen && (
                               <tr className="bg-muted/30">
-                                <td colSpan={6} className="px-4 py-4">
-                                  <ResultBars results={c.candidates} order={partyOrder} />
-                                </td>
+                                <td colSpan={6} className="px-4 py-4"><ResultBars results={c.candidates} order={partyOrder} /></td>
                               </tr>
                             )}
                           </Fragment>

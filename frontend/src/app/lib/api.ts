@@ -2198,6 +2198,8 @@ export interface PastElectionSummary {
   turnoutPct: number | null;
   hasPresidential: boolean;
   hasParliamentary: boolean;
+  presidentialRows?: number;
+  parliamentaryRows?: number;
 }
 
 export interface PastCandidateResult { candidate: string; party: string; votes: number; pct?: number }
@@ -2225,25 +2227,29 @@ export interface PastElectionDetail {
   published: boolean;
   updatedAt: string;
   presidential: PastCandidateResult[];
-  presidentialByProvince: { province: string; results: PastCandidateResult[] }[];
-  presidentialByConstituency: PastPresidentialConstituency[];
+  levels: Record<PastLevel, boolean>;
   constituencies: PastConstituency[];
   partySeats: { party: string; seats: number }[];
 }
 
-export interface PastPresidentialRow { candidate: string; party: string; votes: number; province?: string; district?: string; constituency?: string; registered?: number; rejected?: number }
+export type PastLevel = 'province' | 'district' | 'constituency' | 'ward' | 'station';
 
-export interface PastPresidentialConstituency {
-  province: string;
-  district: string;
-  constituency: string;
-  validVotes: number;
-  rejected: number | null;
-  registered: number | null;
-  turnoutPct: number | null;
-  margin: number | null;
+export interface PastPresidentialRow { candidate: string; party: string; votes: number; province?: string; district?: string; constituency?: string; ward?: string; station?: string; registered?: number; rejected?: number }
+
+export interface PastFigures { validVotes: number; rejected: number | null; registered: number | null; totalCast: number; turnoutPct: number | null }
+
+export interface PastDrillDown {
+  id: string;
+  levels: Record<PastLevel, boolean>;
+  selection: Partial<Record<PastLevel, string>>;
+  options: Record<PastLevel, string[]>;
+  scope: { level: PastLevel | 'national'; name: string };
+  figures: PastFigures;
   results: PastCandidateResult[];
+  childLevel: PastLevel | null;
+  children: (PastFigures & { name: string; winner: PastCandidateResult | null; margin: number | null })[];
 }
+
 export interface PastParliamentaryRow { province: string; district: string; constituency: string; candidate: string; party: string; votes: number; winner?: string }
 
 export interface PastElectionRaw {
@@ -2265,12 +2271,19 @@ export interface PastElectionInput {
   summary?: { registeredVoters?: number | string; totalVotesCast?: number | string; rejectedBallots?: number | string; turnoutPct?: number | string };
   presidential?: PastPresidentialRow[];
   parliamentary?: PastParliamentaryRow[];
+  /** 'merge' replaces only the provinces present in the upload; default replaces everything. */
+  presidentialMode?: 'replace' | 'merge';
+  parliamentaryMode?: 'replace' | 'merge';
   published?: boolean;
 }
 
 export const pastElectionsApi = {
   list: () => request<{ elections: PastElectionSummary[] }>('GET', '/results/history'),
   get: (id: string) => request<{ election: PastElectionDetail }>('GET', `/results/history/${encodeURIComponent(id)}`),
+  drill: (id: string, sel: Partial<Record<PastLevel, string>>) => {
+    const q = new URLSearchParams(Object.entries(sel).filter(([, v]) => v) as [string, string][]).toString();
+    return request<PastDrillDown>('GET', `/results/history/${encodeURIComponent(id)}/presidential${q ? `?${q}` : ''}`);
+  },
   // Admin
   listAll: () => request<{ elections: PastElectionSummary[] }>('GET', '/results/history/admin/all', undefined, true),
   getRaw: (id: string) => request<{ election: PastElectionRaw }>('GET', `/results/history/admin/raw/${encodeURIComponent(id)}`, undefined, true),

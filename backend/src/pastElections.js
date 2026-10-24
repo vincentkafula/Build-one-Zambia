@@ -17,7 +17,10 @@ const INDEX = 'boz:history:index';
 const key = id => `boz:history:election:${id}`;
 
 const TYPES = ['general', 'presidential-by-election', 'parliamentary-by-election', 'referendum', 'local-government'];
-const MAX_ROWS = 10000;
+const MAX_ROWS = 60000;
+
+// Location levels, top to bottom. An upload may fill any subset of these.
+export const LEVELS = ['province', 'district', 'constituency', 'ward', 'station'];
 
 const str = (v, max = 200) => String(v ?? '').trim().slice(0, max);
 const num = v => {
@@ -44,7 +47,9 @@ function cleanPresidential(rows) {
     province: str(r.province, 80),
     district: str(r.district, 80),
     constituency: str(r.constituency, 120),
-    // Optional per-constituency figures (repeated on each candidate row).
+    ward: str(r.ward, 120),
+    station: str(r.station, 160),
+    // Figures for the row's lowest location unit (repeated on each candidate row).
     registered: num(r.registered),
     rejected: num(r.rejected),
   })).filter(r => r.candidate && r.votes >= 0);
@@ -83,17 +88,6 @@ function nationalPresidential(rows, totalCast = 0) {
   return list.map(r => ({ ...r, pct: total ? Math.round((r.votes / total) * 10000) / 100 : 0 }));
 }
 
-/** Rejected ballots per constituency (stored on each candidate row), summed once per constituency. */
-function rejectedSum(rows) {
-  const seen = new Map();
-  for (const r of rows) {
-    if (!r.constituency || !r.rejected) continue;
-    const k = `${r.province}|${r.constituency}`;
-    if (!seen.has(k)) seen.set(k, r.rejected);
-  }
-  return [...seen.values()].reduce((s, n) => s + n, 0);
-}
-
 function validSum(rows) { return rows.reduce((s, r) => s + r.votes, 0); }
 
 /** One entry per constituency with its winner and margin. */
@@ -130,7 +124,7 @@ function partySeats(constituencies) {
 }
 
 function nationalCast(rec) {
-  return rec.summary?.totalVotesCast || (validSum(rec.presidential) + rejectedSum(rec.presidential));
+  return rec.summary?.totalVotesCast || (validSum(rec.presidential) + unitSums(rec.presidential).rejected);
 }
 
 function summaryFor(rec) {
@@ -149,6 +143,8 @@ function summaryFor(rec) {
     turnoutPct: rec.summary?.turnoutPct ?? null,
     hasPresidential: rec.presidential.length > 0,
     hasParliamentary: rec.parliamentary.length > 0,
+    presidentialRows: rec.presidential.length,
+    parliamentaryRows: rec.parliamentary.length,
   };
 }
 
@@ -167,46 +163,7 @@ export function getElection(id, { includeDrafts = false } = {}) {
   const rec = kv.get(key(id));
   if (!rec || (!rec.published && !includeDrafts)) return null;
 
-  const presidentialNational = nationalPresidential(rec.presidential, nationalCast(rec));
-  const hasRegional = rec.presidential.some(r => r.province);
-  const presidentialByProvince = hasRegional
-    ? [...new Set(rec.presidential.map(r => r.province).filter(Boolean))].sort().map(province => ({
-        province,
-        results: (() => {
-          const rows = rec.presidential.filter(r => r.province === province);
-          return nationalPresidential(rows, validSum(rows) + rejectedSum(rows));
-        })(),
-      }))
-    : [];
   const constituencies = constituencyWinners(rec.parliamentary);
-
-  // Presidential results per constituency (when the upload has a constituency column).
-  const byConst = new Map();
-  for (const r of rec.presidential) {
-    if (!r.constituency) continue;
-    const k = `${r.province}|${r.constituency}`;
-    if (!byConst.has(k)) byConst.set(k, { province: r.province, district: r.district, constituency: r.constituency, rows: [], registered: 0, rejected: 0 });
-    const c = byConst.get(k);
-    c.rows.push(r);
-    if (!c.registered && r.registered) c.registered = r.registered;
-    if (!c.rejected && r.rejected) c.rejected = r.rejected;
-  }
-  const presidentialByConstituency = [...byConst.values()].map(c => {
-    const validVotes = validSum(c.rows);
-    const cast = validVotes + c.rejected;
-    const results = nationalPresidential(c.rows, cast);
-    return {
-      province: c.province,
-      district: c.district,
-      constituency: c.constituency,
-      validVotes,
-      rejected: c.rejected || null,
-      registered: c.registered || null,
-      turnoutPct: c.registered ? Math.round((cast / c.registered) * 10000) / 100 : null,
-      margin: results.length > 1 ? results[0].votes - results[1].votes : null,
-      results,
-    };
-  }).sort((a, b) => (a.province + a.constituency).localeCompare(b.province + b.constituency));
 
   return {
     id: rec.id,
@@ -219,12 +176,119 @@ export function getElection(id, { includeDrafts = false } = {}) {
     summary: rec.summary,
     published: rec.published,
     updatedAt: rec.updatedAt,
-    presidential: presidentialNational,
-    presidentialByProvince,
-    presidentialByConstituency,
+    presidential: nationalPresidential(rec.presidential, nationalCast(rec)),
+    // Which location levels this election's presidential upload has data for.
+    levels: Object.fromEntries(LEVELS.map(l => [l, rec.presidential.some(r => r[l])])),
     constituencies,
     partySeats: partySeats(constituencies),
   };
+}
+
+// ─── Presidential drill-down (province → district → constituency → ward → station) ──
+
+const unitKey = r => LEVELS.map(l => r[l]).join('|');
+
+/** registered / rejected are stored once per lowest-level unit — count each unit once. */
+function unitSums(rows) {
+  const seen = new Map();
+  for (const r of rows) {
+    const k = unitKey(r);
+    const cur = seen.get(k) || { registered: 0, rejected: 0 };
+    if (!cur.registered && r.registered) cur.registered = r.registered;
+    if (!cur.rejected && r.rejected) cur.rejected = r.rejected;
+    seen.set(k, cur);
+  }
+  let registered = 0, rejected = 0;
+  for (const v of seen.values()) { registered += v.registered; rejected += v.rejected; }
+  return { registered, rejected };
+}
+
+function scopeFigures(rows, nationalSummary) {
+  const valid = validSum(rows);
+  let { registered, rejected } = unitSums(rows);
+  // At national level prefer the official summary figures when they were entered.
+  if (nationalSummary?.registeredVoters) registered = nationalSummary.registeredVoters;
+  if (nationalSummary?.rejectedBallots) rejected = nationalSummary.rejectedBallots;
+  const cast = nationalSummary?.totalVotesCast || (valid + rejected);
+  return {
+    validVotes: valid,
+    rejected: rejected || null,
+    registered: registered || null,
+    totalCast: cast,
+    turnoutPct: registered ? Math.round((cast / registered) * 10000) / 100 : null,
+  };
+}
+
+/**
+ * sel: { province, district, constituency, ward, station } (top-down).
+ * Returns results for that scope, drop-down options for every level, and a
+ * breakdown by the next level down. Levels the upload has no data for are
+ * skipped, so e.g. Province → Constituency works when districts are absent.
+ */
+export function drillDown(id, sel = {}, { includeDrafts = false } = {}) {
+  const rec = kv.get(key(id));
+  if (!rec || (!rec.published && !includeDrafts)) return null;
+  const all = rec.presidential;
+  const levels = Object.fromEntries(LEVELS.map(l => [l, all.some(r => r[l])]));
+
+  const chosen = {};
+  const options = Object.fromEntries(LEVELS.map(l => [l, []]));
+  let rows = all;
+  for (const l of LEVELS) {
+    if (!levels[l]) continue;
+    options[l] = [...new Set(rows.map(r => r[l]).filter(Boolean))].sort((a, b) => a.localeCompare(b));
+    const v = str(sel[l], 160);
+    if (v && options[l].includes(v)) {
+      chosen[l] = v;
+      rows = rows.filter(r => r[l] === v);
+    } else {
+      break; // nothing (valid) chosen here → deeper levels stay empty
+    }
+  }
+
+  const deepest = [...LEVELS].reverse().find(l => chosen[l]) || null;
+  const figures = scopeFigures(rows, deepest ? null : rec.summary);
+  const results = nationalPresidential(rows, figures.totalCast);
+
+  const startIdx = deepest ? LEVELS.indexOf(deepest) + 1 : 0;
+  const childLevel = LEVELS.slice(startIdx).find(l => rows.some(r => r[l])) || null;
+  let children = [];
+  if (childLevel) {
+    const groups = new Map();
+    for (const r of rows) {
+      const name = r[childLevel] || '(unspecified)';
+      if (!groups.has(name)) groups.set(name, []);
+      groups.get(name).push(r);
+    }
+    children = [...groups.entries()].map(([name, grp]) => {
+      const f = scopeFigures(grp, null);
+      const res = nationalPresidential(grp, f.totalCast);
+      return { name, ...f, winner: res[0] || null, margin: res.length > 1 ? res[0].votes - res[1].votes : null };
+    }).sort((a, b) => a.name.localeCompare(b.name));
+  }
+
+  return {
+    id: rec.id,
+    levels,
+    selection: chosen,
+    options,
+    scope: { level: deepest || 'national', name: deepest ? chosen[deepest] : 'National' },
+    figures,
+    results,
+    childLevel,
+    children,
+  };
+}
+
+/**
+ * 'replace' (default): the upload replaces everything.
+ * 'merge': only provinces present in the upload are replaced, others kept —
+ * so large polling-station data can be uploaded one province at a time.
+ */
+function mergeRows(existing, incoming, mode) {
+  if (mode !== 'merge') return incoming;
+  const provinces = new Set(incoming.map(r => r.province));
+  return [...existing.filter(r => !provinces.has(r.province)), ...incoming];
 }
 
 // ─── Admin write ─────────────────────────────────────────────────────────────
@@ -259,8 +323,12 @@ export function upsertElection(input, username) {
     notes: str(input.notes, 3000),
     summary,
     // Only replace an uploaded table when a new one was sent.
-    presidential: input.presidential !== undefined ? cleanPresidential(input.presidential) : (existing?.presidential || []),
-    parliamentary: input.parliamentary !== undefined ? cleanParliamentary(input.parliamentary) : (existing?.parliamentary || []),
+    presidential: input.presidential !== undefined
+      ? mergeRows(existing?.presidential || [], cleanPresidential(input.presidential), input.presidentialMode)
+      : (existing?.presidential || []),
+    parliamentary: input.parliamentary !== undefined
+      ? mergeRows(existing?.parliamentary || [], cleanParliamentary(input.parliamentary), input.parliamentaryMode)
+      : (existing?.parliamentary || []),
     published: input.published !== undefined ? !!input.published : (existing?.published || false),
     createdAt: existing?.createdAt || new Date().toISOString(),
     updatedAt: new Date().toISOString(),

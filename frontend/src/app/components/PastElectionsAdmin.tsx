@@ -22,6 +22,8 @@ const ALIASES: Record<string, string[]> = {
   province: ['province'],
   district: ['district'],
   constituency: ['constituency', 'constituency name'],
+  ward: ['ward', 'ward name'],
+  station: ['polling station', 'station', 'polling_station', 'polling station name', 'pollingstation'],
   winner: ['winner', 'elected', 'status', 'result'],
   registered: ['registered', 'registered voters', 'total registered voters'],
   rejected: ['rejected', 'rejected ballots', 'rejected ballot papers'],
@@ -49,7 +51,7 @@ const toNum = (v: string) => Number(String(v || '').replace(/[,\s]/g, '')) || 0;
 
 function downloadTemplate(kind: 'presidential' | 'parliamentary') {
   const header = kind === 'presidential'
-    ? 'candidate,party,votes,province,district,constituency,registered,rejected'
+    ? 'candidate,party,votes,province,district,constituency,ward,polling station,registered,rejected'
     : 'province,district,constituency,candidate,party,votes,winner';
   const blob = new Blob([header + '\n'], { type: 'text/csv' });
   const a = document.createElement('a');
@@ -78,6 +80,8 @@ interface Draft {
   savedPresCount: number;
   savedParlCount: number;
   published: boolean;
+  presMerge?: boolean;
+  parlMerge?: boolean;
 }
 
 const emptyDraft = (year = '', type: PastElectionType = 'general', title = ''): Draft => ({
@@ -104,6 +108,7 @@ function Editor({ initial, onBack }: { initial: Draft; onBack: () => void }) {
         const parsed = rows.filter(r => r.candidate).map(r => ({
           candidate: r.candidate, party: r.party || '', votes: toNum(r.votes),
           province: r.province || '', district: r.district || '', constituency: r.constituency || '',
+          ward: r.ward || '', station: r.station || '',
           registered: toNum(r.registered), rejected: toNum(r.rejected),
         }));
         set({ presidential: parsed });
@@ -142,14 +147,15 @@ function Editor({ initial, onBack }: { initial: Draft; onBack: () => void }) {
       const { election } = await pastElectionsApi.save({
         id: d.id, year: Number(d.year), type: d.type, title: d.title, date: d.date, sourceUrl: d.sourceUrl, notes: d.notes,
         summary: { registeredVoters: d.registeredVoters, totalVotesCast: d.totalVotesCast, rejectedBallots: d.rejectedBallots, turnoutPct: d.turnoutPct },
-        ...(d.presidential ? { presidential: d.presidential } : {}),
-        ...(d.parliamentary ? { parliamentary: d.parliamentary } : {}),
+        ...(d.presidential ? { presidential: d.presidential, presidentialMode: d.presMerge ? 'merge' as const : 'replace' as const } : {}),
+        ...(d.parliamentary ? { parliamentary: d.parliamentary, parliamentaryMode: d.parlMerge ? 'merge' as const : 'replace' as const } : {}),
         ...(publish !== undefined ? { published: publish } : {}),
       });
       set({
         id: election.id, published: election.published,
-        savedPresCount: d.presidential ? d.presidential.length : d.savedPresCount,
-        savedParlCount: d.parliamentary ? d.parliamentary.length : d.savedParlCount,
+        savedPresCount: election.presidentialRows ?? (d.presidential ? d.presidential.length : d.savedPresCount),
+        savedParlCount: election.parliamentaryRows ?? (d.parliamentary ? d.parliamentary.length : d.savedParlCount),
+        presMerge: false, parlMerge: false,
         presidential: undefined, parliamentary: undefined,
       });
       setMsg({ ok: true, text: election.published ? 'Saved and published — it now shows on the results home page.' : 'Saved as draft (not visible to the public yet).' });
@@ -225,7 +231,7 @@ function Editor({ initial, onBack }: { initial: Draft; onBack: () => void }) {
               <p style={{ ...H, fontSize: '0.85rem', opacity: 0.7 }}>{kind === 'presidential' ? 'PRESIDENTIAL RESULTS' : 'PARLIAMENTARY (MP) RESULTS'}</p>
               <p className="mt-2 mb-3" style={{ color: 'rgba(255,255,255,0.5)', fontSize: '0.75rem', lineHeight: 1.5 }}>
                 {kind === 'presidential'
-                  ? 'CSV or Excel. Columns: candidate, party, votes. Add province and constituency columns to show results per province and per constituency (national totals are added up automatically). Optional registered / rejected columns show each constituency\'s turnout.'
+                  ? 'CSV or Excel, one row per candidate per area. Columns: candidate, party, votes, then location columns — province, district, constituency, ward, polling station. Fill as many levels as you have; the public page shows a drop-down for each one. Optional registered / rejected columns (for that area) give turnout. National totals are added up automatically.'
                   : 'CSV or Excel, one row per candidate. Columns: province, district, constituency, candidate, party, votes. Winners are worked out from the votes; use the optional "winner" column (yes) for unopposed seats.'}
               </p>
               <p className="mb-3 text-xs" style={{ color: pending != null ? '#FCD34D' : 'rgba(255,255,255,0.75)' }}>
@@ -241,6 +247,14 @@ function Editor({ initial, onBack }: { initial: Draft; onBack: () => void }) {
                   <Download size={15} /> Template
                 </button>
               </div>
+              {saved > 0 && (
+                <label className="flex items-start gap-2 mt-3 text-xs cursor-pointer" style={{ color: 'rgba(255,255,255,0.75)' }}>
+                  <input type="checkbox" className="mt-0.5"
+                    checked={!!(kind === 'presidential' ? d.presMerge : d.parlMerge)}
+                    onChange={e => set(kind === 'presidential' ? { presMerge: e.target.checked } : { parlMerge: e.target.checked })} />
+                  Add to what's already uploaded — only replace the provinces in this file (for uploading polling-station results one province at a time)
+                </label>
+              )}
               <input ref={kind === 'presidential' ? presRef : parlRef} type="file" accept=".csv,.xlsx,.xls" hidden
                 onChange={e => { const f = e.target.files?.[0]; if (f) handleFile(f, kind); e.target.value = ''; }} />
 
