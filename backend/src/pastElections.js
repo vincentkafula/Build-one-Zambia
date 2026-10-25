@@ -269,7 +269,7 @@ export function drillDown(id, sel = {}, { includeDrafts = false } = {}) {
     children = [...groups.entries()].map(([name, grp]) => {
       const f = scopeFigures(grp, null);
       const res = nationalPresidential(grp, f.totalCast);
-      return { name, ...f, winner: res[0] || null, margin: res.length > 1 ? res[0].votes - res[1].votes : null };
+      return { name, ...f, winner: res[0] || null, margin: res.length > 1 ? res[0].votes - res[1].votes : null, ...(childLevel === 'station' ? { results: res } : {}) };
     }).sort((a, b) => a.name.localeCompare(b.name));
   }
 
@@ -281,6 +281,7 @@ export function drillDown(id, sel = {}, { includeDrafts = false } = {}) {
     scope: { level: deepest || 'national', name: deepest ? chosen[deepest] : 'National' },
     figures,
     results,
+    resultsTotalCast: figures.totalCast,
     childLevel,
     children,
   };
@@ -392,7 +393,11 @@ function geoDrill(rec, geo, sel) {
     }
     const f = geoFigures(cRows, c, null);
     const res = nationalPresidential(cRows, f.totalCast);
-    return { name: c.name, note: c.pd || undefined, ...f, winner: res[0] || null, margin: res.length > 1 ? res[0].votes - res[1].votes : null, hasResults: true };
+    return {
+      name: c.name, note: c.pd || undefined, ...f, winner: res[0] || null,
+      margin: res.length > 1 ? res[0].votes - res[1].votes : null, hasResults: true,
+      ...(childLevel === 'station' ? { results: res } : {}),
+    };
   }) : [];
 
   return {
@@ -405,6 +410,7 @@ function geoDrill(rec, geo, sel) {
     scope: { level: path.length ? scopeNode.level : 'national', name: path.length ? scopeNode.name : 'National' },
     figures: scopeFig,
     results,
+    resultsTotalCast: resultsFig.totalCast,
     resultsFrom: resultsNode && resultsNode !== scopeNode && resultsNode !== geo.root
       ? { level: resultsNode.level, name: resultsNode.name }
       : (resultsNode === geo.root && scopeNode !== geo.root ? { level: 'national', name: 'National' } : null),

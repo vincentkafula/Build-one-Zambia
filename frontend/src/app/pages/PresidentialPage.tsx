@@ -1,4 +1,6 @@
 import { useState, useMemo, useEffect } from 'react';
+import { useSearchParams } from 'react-router';
+import { PastPresidentialBoard } from '../components/PastPresidentialBoard';
 import { LiveResultsPanel } from '../components/LiveResultsPanel';
 import { DeclaredConstituenciesList } from '../components/DeclaredConstituenciesList';
 import { DrillDownFilters } from '../components/DrillDownFilters';
@@ -14,11 +16,11 @@ import {
   calculateTurnout,
   PollingStation, resolveCandidate } from '../data/mockData';
 import { useElectionResults } from '../hooks/useElectionResults';
-import { presidentialElectionApi, electionArchiveApi, type PresidentialElectionConfig, type ArchiveEntrySummary, type ArchiveEntryDetail } from '../lib/api';
+import { presidentialElectionApi, electionArchiveApi, pastElectionsApi, type PresidentialElectionConfig, type ArchiveEntrySummary, type ArchiveEntryDetail, type PastElectionSummary } from '../lib/api';
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip } from 'recharts';
 import { MapPin, Clock, AlertTriangle, Archive, ChevronDown } from 'lucide-react';
 
-export function PresidentialPage() {
+function LivePresidentialBoard() {
   const [selectedProvince, setSelectedProvince] = useState('');
   const [selectedDistrict, setSelectedDistrict] = useState('');
   const [selectedConstituency, setSelectedConstituency] = useState('');
@@ -692,4 +694,77 @@ export function PresidentialPage() {
   );
 }
 
-export { PresidentialPage as default };
+/**
+ * Election selector shown above the results board: "2026 — Live" plus every
+ * previous election with published presidential results. A previous year
+ * opens in the same board layout (?election=2021-general keeps it linkable).
+ */
+function ElectionSelector({ value, onChange, elections }: { value: string; onChange: (id: string) => void; elections: PastElectionSummary[] }) {
+  return (
+    <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border bg-card px-5 py-3">
+      <div className="flex items-center gap-2 text-sm">
+        <Archive className="w-4 h-4 text-[#198754]" />
+        <span className="font-semibold text-foreground">Presidential results</span>
+        <span className="text-muted-foreground hidden sm:inline">· choose an election</span>
+      </div>
+      <div className="flex flex-wrap gap-1.5">
+        <button
+          onClick={() => onChange('')}
+          className={`px-3 py-1.5 rounded-full text-xs font-bold tracking-wide border transition-colors ${!value ? 'bg-[#198754] text-white border-[#198754]' : 'border-border text-foreground hover:bg-muted'}`}
+        >
+          2026 · LIVE
+        </button>
+        {elections.map(e => (
+          <button
+            key={e.id}
+            onClick={() => onChange(e.id)}
+            title={e.title}
+            className={`px-3 py-1.5 rounded-full text-xs font-bold tracking-wide border transition-colors ${value === e.id ? 'bg-[#198754] text-white border-[#198754]' : 'border-border text-foreground hover:bg-muted'}`}
+          >
+            {e.year}{e.type !== 'general' ? ' BY-ELECTION' : ''}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+export default function PresidentialPage() {
+  const [params, setParams] = useSearchParams();
+  const electionParam = params.get('election') || '';
+  const [elections, setElections] = useState<PastElectionSummary[]>([]);
+
+  useEffect(() => {
+    pastElectionsApi.list()
+      .then(({ elections }) => setElections(elections.filter(e => e.hasPresidential)))
+      .catch(() => setElections([]));
+  }, []);
+
+  const choose = (id: string) => {
+    const next = new URLSearchParams(params);
+    if (id) next.set('election', id); else next.delete('election');
+    setParams(next, { replace: false });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  return (
+    <>
+      {elections.length > 0 && (
+        <div className="max-w-7xl mx-auto px-4 pt-8 -mb-4">
+          <ElectionSelector value={electionParam} onChange={choose} elections={elections} />
+        </div>
+      )}
+      {electionParam ? (
+        <div className="min-h-screen bg-background">
+          <div className="max-w-7xl mx-auto px-4 py-8">
+            <PastPresidentialBoard key={electionParam} electionId={electionParam} />
+          </div>
+        </div>
+      ) : (
+        <LivePresidentialBoard />
+      )}
+    </>
+  );
+}
+
+export { PresidentialPage };

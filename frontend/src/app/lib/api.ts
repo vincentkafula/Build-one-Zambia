@@ -2248,7 +2248,9 @@ export interface PastDrillDown {
   figures: PastFigures;
   results: PastCandidateResult[];
   childLevel: PastLevel | null;
-  children: (PastFigures & { name: string; note?: string; winner: PastCandidateResult | null; margin: number | null; hasResults?: boolean })[];
+  children: (PastFigures & { name: string; note?: string; winner: PastCandidateResult | null; margin: number | null; hasResults?: boolean; results?: PastCandidateResult[] })[];
+  /** Total votes cast in the area whose results are shown — the base for the percentages. */
+  resultsTotalCast?: number;
   /** Set when the election uses official ECZ boundaries for its drop-downs. */
   geography?: { id: string; label: string };
   /** Lowest level the uploaded results go down to. */
