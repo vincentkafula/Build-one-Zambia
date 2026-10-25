@@ -2228,13 +2228,14 @@ export interface PastElectionDetail {
   updatedAt: string;
   presidential: PastCandidateResult[];
   levels: Record<PastLevel, boolean>;
+  geography?: string | null;
   constituencies: PastConstituency[];
   partySeats: { party: string; seats: number }[];
 }
 
 export type PastLevel = 'province' | 'district' | 'constituency' | 'ward' | 'station';
 
-export interface PastPresidentialRow { candidate: string; party: string; votes: number; province?: string; district?: string; constituency?: string; ward?: string; station?: string; registered?: number; rejected?: number }
+export interface PastPresidentialRow { candidate: string; party: string; votes: number; province?: string; district?: string; constituency?: string; ward?: string; station?: string; stationCode?: string; registered?: number; rejected?: number }
 
 export interface PastFigures { validVotes: number; rejected: number | null; registered: number | null; totalCast: number; turnoutPct: number | null }
 
@@ -2247,8 +2248,17 @@ export interface PastDrillDown {
   figures: PastFigures;
   results: PastCandidateResult[];
   childLevel: PastLevel | null;
-  children: (PastFigures & { name: string; winner: PastCandidateResult | null; margin: number | null })[];
+  children: (PastFigures & { name: string; note?: string; winner: PastCandidateResult | null; margin: number | null; hasResults?: boolean })[];
+  /** Set when the election uses official ECZ boundaries for its drop-downs. */
+  geography?: { id: string; label: string };
+  /** Lowest level the uploaded results go down to. */
+  dataLevel?: PastLevel | null;
+  /** When the selected area is below the published level: the area whose results are shown instead. */
+  resultsFrom?: { level: PastLevel | 'national'; name: string } | null;
+  unmatchedRows?: number;
 }
+
+export interface PastPlacementReport { geography: string | null; unmatched: number; samples: string[]; dataLevel: PastLevel | null }
 
 export interface PastParliamentaryRow { province: string; district: string; constituency: string; candidate: string; party: string; votes: number; winner?: string }
 
@@ -2258,6 +2268,7 @@ export interface PastElectionRaw {
   presidential: PastPresidentialRow[];
   parliamentary: (PastParliamentaryRow & { winner?: boolean | string })[];
   published: boolean;
+  geography?: string | null;
 }
 
 export interface PastElectionInput {
@@ -2273,6 +2284,8 @@ export interface PastElectionInput {
   parliamentary?: PastParliamentaryRow[];
   /** 'merge' replaces only the provinces present in the upload; default replaces everything. */
   presidentialMode?: 'replace' | 'merge';
+  /** Official boundary set for the drop-downs, e.g. 'zambia-2021'; '' = use the locations in the uploaded files. */
+  geography?: string;
   parliamentaryMode?: 'replace' | 'merge';
   published?: boolean;
 }
@@ -2288,7 +2301,8 @@ export const pastElectionsApi = {
   listAll: () => request<{ elections: PastElectionSummary[] }>('GET', '/results/history/admin/all', undefined, true),
   getRaw: (id: string) => request<{ election: PastElectionRaw }>('GET', `/results/history/admin/raw/${encodeURIComponent(id)}`, undefined, true),
   preview: (id: string) => request<{ election: PastElectionDetail }>('GET', `/results/history/${encodeURIComponent(id)}/preview`, undefined, true),
-  save: (data: PastElectionInput) => request<{ success: boolean; election: PastElectionSummary }>('PUT', '/results/history', data, true),
+  save: (data: PastElectionInput) => request<{ success: boolean; election: PastElectionSummary; placement: PastPlacementReport | null }>('PUT', '/results/history', data, true),
+  geographies: () => request<{ geographies: { id: string; label: string }[] }>('GET', '/results/history/admin/geographies', undefined, true),
   publish: (id: string, published: boolean) => request<{ success: boolean; election: PastElectionSummary }>('POST', `/results/history/${encodeURIComponent(id)}/publish`, { published }, true),
   remove: (id: string) => request<{ success: boolean }>('DELETE', `/results/history/${encodeURIComponent(id)}`, undefined, true),
 };

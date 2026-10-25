@@ -23,6 +23,7 @@ import * as results from './results.js';
 import * as shop from './shop.js';
 import * as cj from './cj.js';
 import * as pastElections from './pastElections.js';
+import { listGeographies } from './geography.js';
 import * as streams from './streams.js';
 import * as voterRoll from './voterRoll.js';
 import * as voterRegister from './voterRegister.js';
@@ -1443,7 +1444,8 @@ app.get(`${BASE}/results/history/admin/raw/:id`, ...historyAdmin, (req, res) => 
 app.get(`${BASE}/results/history/:id/presidential`, (req, res) => { const d = pastElections.drillDown(req.params.id, req.query); if (!d) return res.status(404).json({ error: 'Not found' }); res.json(d); });
 app.get(`${BASE}/results/history/:id`, (req, res) => { const e = pastElections.getElection(req.params.id); if (!e) return res.status(404).json({ error: 'Results for this election have not been published yet' }); res.json({ election: e }); });
 app.get(`${BASE}/results/history/:id/preview`, ...historyAdmin, (req, res) => { const e = pastElections.getElection(req.params.id, { includeDrafts: true }); if (!e) return res.status(404).json({ error: 'Not found' }); res.json({ election: e }); });
-app.put(`${BASE}/results/history`, ...historyAdmin, (req, res) => { try { res.json({ success: true, election: pastElections.upsertElection(req.body, req.user?.username) }); } catch (err) { res.status(400).json({ error: err.message }); } });
+app.put(`${BASE}/results/history`, ...historyAdmin, (req, res) => { try { const election = pastElections.upsertElection(req.body, req.user?.username); res.json({ success: true, election, placement: pastElections.placementReport(election.id) }); } catch (err) { res.status(400).json({ error: err.message }); } });
+app.get(`${BASE}/results/history/admin/geographies`, ...historyAdmin, (req, res) => res.json({ geographies: listGeographies() }));
 app.post(`${BASE}/results/history/:id/publish`, ...historyAdmin, (req, res) => { const e = pastElections.setPublished(req.params.id, req.body?.published !== false); if (!e) return res.status(404).json({ error: 'Not found' }); res.json({ success: true, election: e }); });
 app.delete(`${BASE}/results/history/:id`, ...historyAdmin, (req, res) => { if (!pastElections.deleteElection(req.params.id)) return res.status(404).json({ error: 'Not found' }); res.json({ success: true }); });
 

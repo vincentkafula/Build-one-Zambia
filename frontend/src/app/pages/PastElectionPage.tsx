@@ -143,7 +143,7 @@ export default function PastElectionPage() {
   const childWins = useMemo(() => {
     const m = new Map<string, { candidate: string; party: string; won: number }>();
     for (const c of drill?.children || []) {
-      if (!c.winner) continue;
+      if (!c.winner || c.hasResults === false) continue;
       const k = `${c.winner.candidate}|${c.winner.party}`;
       const cur = m.get(k) || { candidate: c.winner.candidate, party: c.winner.party, won: 0 };
       cur.won += 1; m.set(k, cur);
@@ -155,7 +155,8 @@ export default function PastElectionPage() {
   const filteredConstituencies = useMemo(() => {
     if (!data) return [];
     const q = search.trim().toLowerCase();
-    const eq = (a: string, b?: string) => !b || a.toLowerCase() === b.toLowerCase();
+    const nm = (x: string) => x.toLowerCase().replace(/[^a-z0-9]/g, '');
+    const eq = (a: string, b?: string) => !b || nm(a) === nm(b);
     return data.constituencies.filter(c =>
       eq(c.province, sel.province) && (!c.district || eq(c.district, sel.district)) && eq(c.constituency, sel.constituency) &&
       (!q || [c.constituency, c.district, c.province, c.winner.candidate, c.winner.party].some(x => x.toLowerCase().includes(q)))
@@ -230,11 +231,24 @@ export default function PastElectionPage() {
               </div>
             )}
 
+            {/* Below the level results were published at: say whose results are shown */}
+            {drill?.resultsFrom && (
+              <div className="flex items-start gap-3 bg-[#F59E0B]/10 border border-[#F59E0B]/40 rounded-xl p-4 mb-6 text-sm text-foreground">
+                <MapPin className="w-5 h-5 text-[#F59E0B] shrink-0 mt-0.5" />
+                <p>
+                  ECZ published the {data.year} results per <strong>{drill.dataLevel ? LEVEL_LABEL[drill.dataLevel].toLowerCase() : 'area'}</strong>, so there are no separate results for{' '}
+                  <strong>{drill.scope.name}</strong>. Showing the results for{' '}
+                  <strong>{drill.resultsFrom.level === 'national' ? 'the whole country' : `${drill.resultsFrom.name} ${LEVEL_LABEL[drill.resultsFrom.level as PastLevel]}`}</strong>, which includes it.
+                  {f?.registered ? <> Registered voters here: <strong>{fmt(f.registered)}</strong>.</> : null}
+                </p>
+              </div>
+            )}
+
             {/* Figures for the selected area */}
             {f && (f.registered || f.validVotes) ? (
               <div className={`grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8 transition-opacity ${drillLoading ? 'opacity-60' : ''}`}>
                 <StatCard title="Registered Voters" value={f.registered ? fmt(f.registered) : '—'} subtitle={scopeName} icon={Users} color="primary" />
-                <StatCard title="Votes Cast" value={fmt(f.totalCast)} subtitle={scopeName} icon={Vote} color="success" />
+                <StatCard title="Votes Cast" value={f.totalCast ? fmt(f.totalCast) : '—'} subtitle={scopeName} icon={Vote} color="success" />
                 <StatCard title="Voter Turnout" value={f.turnoutPct != null ? `${f.turnoutPct.toFixed(2)}%` : '—'} subtitle={scopeName} icon={TrendingUp} color="warning" />
                 <StatCard title="Rejected Ballots" value={f.rejected != null ? fmt(f.rejected) : '—'} subtitle={scopeName} icon={FileX} color="danger" />
               </div>
@@ -252,7 +266,7 @@ export default function PastElectionPage() {
               <div className={`bg-gradient-to-br from-card via-card to-card/80 border-2 border-border rounded-2xl p-6 md:p-8 mb-8 shadow-xl transition-opacity ${drillLoading ? 'opacity-60' : ''}`}>
                 <h2 className="text-2xl font-bold text-foreground flex items-center gap-2 mb-6">
                   <div className="w-1 h-8 bg-gradient-to-b from-[#198754] to-[#DC2626] rounded-full" />
-                  Presidential Results — {scopeName}
+                  Presidential Results — {drill?.resultsFrom ? (drill.resultsFrom.level === 'national' ? 'National' : `${drill.resultsFrom.name} ${LEVEL_LABEL[drill.resultsFrom.level as PastLevel]}`) : scopeName}
                 </h2>
                 <ResultBars results={drill?.results || data.presidential} order={partyOrder} />
                 <p className="text-xs text-muted-foreground mt-4">
@@ -268,10 +282,10 @@ export default function PastElectionPage() {
                   <div>
                     <h2 className="text-2xl font-bold text-foreground flex items-center gap-2 mb-1">
                       <div className="w-1 h-8 bg-gradient-to-b from-[#198754] to-[#F59E0B] rounded-full" />
-                      Results by {LEVEL_LABEL[drill.childLevel]}
+                      {drill.children.some(c => c.hasResults !== false) ? `Results by ${LEVEL_LABEL[drill.childLevel]}` : LEVEL_PLURAL[drill.childLevel]}
                     </h2>
                     <p className="text-sm text-muted-foreground ml-3">
-                      {drill.children.length} {LEVEL_PLURAL[drill.childLevel].toLowerCase()} in {scopeName === 'National' ? 'Zambia' : drill.scope.name} · click one to see its results
+                      {drill.children.length} {LEVEL_PLURAL[drill.childLevel].toLowerCase()} in {scopeName === 'National' ? 'Zambia' : drill.scope.name} · click one to select it
                     </p>
                   </div>
                   {drill.children.length > 8 && (
@@ -301,6 +315,7 @@ export default function PastElectionPage() {
                       <th className="py-2 pr-4">Leading candidate</th>
                       <th className="py-2 pr-4 text-right">Share</th>
                       <th className="py-2 pr-4 text-right hidden sm:table-cell">Margin</th>
+                      <th className="py-2 pr-4 text-right hidden md:table-cell">Registered</th>
                       <th className="py-2 pr-4 text-right hidden md:table-cell">Votes cast</th>
                       <th className="py-2 pr-2 text-right hidden sm:table-cell">Turnout</th>
                       <th className="w-6" />
@@ -309,16 +324,21 @@ export default function PastElectionPage() {
                       {children.map(c => (
                         <tr key={c.name} onClick={() => c.name !== '(unspecified)' && changeLevel(drill.childLevel!, c.name)}
                           className="border-b border-border/60 cursor-pointer hover:bg-muted/50">
-                          <td className="py-2 pr-4 text-foreground font-medium">{c.name}</td>
+                          <td className="py-2 pr-4 text-foreground font-medium">
+                            {c.name}
+                            {c.note && <span className="block text-xs font-normal text-muted-foreground">Polling district: {c.note}</span>}
+                          </td>
                           <td className="py-2 pr-4 text-foreground">
-                            {c.winner && <>
+                            {c.hasResults === false && <span className="text-muted-foreground text-xs">No separate results</span>}
+                            {c.winner && c.hasResults !== false && <>
                               <span className="inline-block w-2 h-2 rounded-full mr-1.5" style={{ background: partyColor(c.winner.party, partyOrder) }} />
                               {c.winner.candidate} <span className="text-muted-foreground">· {c.winner.party}</span>
                             </>}
                           </td>
-                          <td className="py-2 pr-4 text-right text-foreground">{(c.winner?.pct ?? 0).toFixed(2)}%</td>
+                          <td className="py-2 pr-4 text-right text-foreground">{c.winner && c.hasResults !== false ? `${(c.winner.pct ?? 0).toFixed(2)}%` : '—'}</td>
                           <td className="py-2 pr-4 text-right text-foreground hidden sm:table-cell">{c.margin != null ? fmt(c.margin) : '—'}</td>
-                          <td className="py-2 pr-4 text-right text-foreground hidden md:table-cell">{fmt(c.totalCast)}</td>
+                          <td className="py-2 pr-4 text-right text-foreground hidden md:table-cell">{c.registered ? fmt(c.registered) : '—'}</td>
+                          <td className="py-2 pr-4 text-right text-foreground hidden md:table-cell">{c.totalCast ? fmt(c.totalCast) : '—'}</td>
                           <td className="py-2 pr-2 text-right text-foreground hidden sm:table-cell">{c.turnoutPct != null ? `${c.turnoutPct.toFixed(2)}%` : '—'}</td>
                           <td className="text-muted-foreground"><ChevronRight className="w-4 h-4" /></td>
                         </tr>

@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import * as XLSX from 'xlsx';
 import { History, Upload, Download, Save, Eye, EyeOff, Trash2, ArrowLeft, Plus, CheckCircle, AlertCircle, ExternalLink } from 'lucide-react';
 import {
-  pastElectionsApi, type PastElectionSummary, type PastElectionType,
+  pastElectionsApi, type PastElectionSummary, type PastElectionType, type PastPlacementReport,
   type PastPresidentialRow, type PastParliamentaryRow,
 } from '../lib/api';
 import { KNOWN_ZAMBIAN_ELECTIONS, TYPE_LABELS, electionId } from '../data/pastElections';
@@ -24,6 +24,7 @@ const ALIASES: Record<string, string[]> = {
   constituency: ['constituency', 'constituency name'],
   ward: ['ward', 'ward name'],
   station: ['polling station', 'station', 'polling_station', 'polling station name', 'pollingstation'],
+  stationCode: ['station code', 'polling station code', 'ps code', 'code'],
   winner: ['winner', 'elected', 'status', 'result'],
   registered: ['registered', 'registered voters', 'total registered voters'],
   rejected: ['rejected', 'rejected ballots', 'rejected ballot papers'],
@@ -82,18 +83,24 @@ interface Draft {
   published: boolean;
   presMerge?: boolean;
   parlMerge?: boolean;
+  /** 'zambia-2021' etc., or '' to use the locations in the uploaded files. */
+  geography: string;
 }
 
 const emptyDraft = (year = '', type: PastElectionType = 'general', title = ''): Draft => ({
   year, type, title, date: '', sourceUrl: '', notes: '',
   registeredVoters: '', totalVotesCast: '', rejectedBallots: '', turnoutPct: '',
   savedPresCount: 0, savedParlCount: 0, published: false,
+  geography: Number(year) && Number(year) <= 2021 ? 'zambia-2021' : '',
 });
 
 function Editor({ initial, onBack }: { initial: Draft; onBack: () => void }) {
   const [d, setD] = useState<Draft>(initial);
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
   const [busy, setBusy] = useState(false);
+  const [geos, setGeos] = useState<{ id: string; label: string }[]>([]);
+  const [placement, setPlacement] = useState<PastPlacementReport | null>(null);
+  useEffect(() => { pastElectionsApi.geographies().then(r => setGeos(r.geographies)).catch(() => setGeos([])); }, []);
   const presRef = useRef<HTMLInputElement>(null);
   const parlRef = useRef<HTMLInputElement>(null);
   const set = (patch: Partial<Draft>) => setD(prev => ({ ...prev, ...patch }));
@@ -108,7 +115,7 @@ function Editor({ initial, onBack }: { initial: Draft; onBack: () => void }) {
         const parsed = rows.filter(r => r.candidate).map(r => ({
           candidate: r.candidate, party: r.party || '', votes: toNum(r.votes),
           province: r.province || '', district: r.district || '', constituency: r.constituency || '',
-          ward: r.ward || '', station: r.station || '',
+          ward: r.ward || '', station: r.station || '', stationCode: (r.stationCode || '').replace(/\D/g, ''),
           registered: toNum(r.registered), rejected: toNum(r.rejected),
         }));
         set({ presidential: parsed });
@@ -144,8 +151,8 @@ function Editor({ initial, onBack }: { initial: Draft; onBack: () => void }) {
     if (!d.year || Number(d.year) < 1960) { setMsg({ ok: false, text: 'Enter a valid year.' }); return; }
     setBusy(true); setMsg(null);
     try {
-      const { election } = await pastElectionsApi.save({
-        id: d.id, year: Number(d.year), type: d.type, title: d.title, date: d.date, sourceUrl: d.sourceUrl, notes: d.notes,
+      const { election, placement: pl } = await pastElectionsApi.save({
+        id: d.id, year: Number(d.year), type: d.type, title: d.title, date: d.date, sourceUrl: d.sourceUrl, notes: d.notes, geography: d.geography,
         summary: { registeredVoters: d.registeredVoters, totalVotesCast: d.totalVotesCast, rejectedBallots: d.rejectedBallots, turnoutPct: d.turnoutPct },
         ...(d.presidential ? { presidential: d.presidential, presidentialMode: d.presMerge ? 'merge' as const : 'replace' as const } : {}),
         ...(d.parliamentary ? { parliamentary: d.parliamentary, parliamentaryMode: d.parlMerge ? 'merge' as const : 'replace' as const } : {}),
@@ -158,6 +165,7 @@ function Editor({ initial, onBack }: { initial: Draft; onBack: () => void }) {
         presMerge: false, parlMerge: false,
         presidential: undefined, parliamentary: undefined,
       });
+      setPlacement(pl);
       setMsg({ ok: true, text: election.published ? 'Saved and published — it now shows on the results home page.' : 'Saved as draft (not visible to the public yet).' });
     } catch (e) {
       setMsg({ ok: false, text: e instanceof Error ? e.message : 'Save failed' });
@@ -193,6 +201,17 @@ function Editor({ initial, onBack }: { initial: Draft; onBack: () => void }) {
         </div>
       )}
 
+      {placement?.geography && (
+        <div className="p-3 rounded-xl mb-4 text-sm" style={{ background: placement.unmatched ? 'rgba(245,158,11,0.25)' : 'rgba(255,255,255,0.08)', color: '#fff' }}>
+          {placement.unmatched === 0
+            ? <>All uploaded results matched the official boundaries{placement.dataLevel ? <> (results go down to <strong>{placement.dataLevel === 'station' ? 'polling station' : placement.dataLevel}</strong> level)</> : null}.</>
+            : <>
+                <strong>{placement.unmatched.toLocaleString()} rows</strong> did not match a place on the official boundaries and won't show. Check the spelling of these names:
+                <ul className="mt-2 ml-4 list-disc text-xs" style={{ opacity: 0.85 }}>{placement.samples.map(x => <li key={x}>{x}</li>)}</ul>
+              </>}
+        </div>
+      )}
+
       {/* Details */}
       <div style={card} className="p-5 mb-4">
         <p style={{ ...H, fontSize: '0.85rem', marginBottom: 12, opacity: 0.7 }}>ELECTION DETAILS</p>
@@ -205,6 +224,12 @@ function Editor({ initial, onBack }: { initial: Draft; onBack: () => void }) {
           </div>
           <div><span style={label}>POLLING DATE</span><input style={input} type="date" value={d.date} onChange={e => set({ date: e.target.value })} /></div>
           <div><span style={label}>TITLE</span><input style={input} value={d.title} placeholder="e.g. 2021 General Election" onChange={e => set({ title: e.target.value })} /></div>
+          <div className="md:col-span-4"><span style={label}>DROP-DOWN LOCATIONS (Province › District › Constituency › Ward › Polling Station)</span>
+            <select style={input} value={d.geography} onChange={e => set({ geography: e.target.value })}>
+              {geos.map(g => <option key={g.id} value={g.id} style={{ color: '#000' }}>{g.label}</option>)}
+              <option value="" style={{ color: '#000' }}>Use only the locations in the uploaded files</option>
+            </select>
+          </div>
           <div className="md:col-span-2"><span style={label}>SOURCE LINK (ECZ document, gazette…)</span><input style={input} value={d.sourceUrl} placeholder="https://" onChange={e => set({ sourceUrl: e.target.value })} /></div>
           <div className="md:col-span-2"><span style={label}>NOTES (shown at the bottom of the page)</span><input style={input} value={d.notes} onChange={e => set({ notes: e.target.value })} /></div>
         </div>
@@ -328,6 +353,7 @@ export function PastElectionsAdmin() {
         rejectedBallots: r.summary?.rejectedBallots ? String(r.summary.rejectedBallots) : '',
         turnoutPct: r.summary?.turnoutPct != null ? String(r.summary.turnoutPct) : '',
         savedPresCount: r.presidential.length, savedParlCount: r.parliamentary.length, published: r.published,
+        geography: r.geography !== undefined ? (r.geography || '') : (r.year <= 2021 ? 'zambia-2021' : ''),
       });
     } catch (e) { setError(e instanceof Error ? e.message : 'Could not open'); }
   };

@@ -12,6 +12,7 @@
  */
 
 import { kv } from './db.js';
+import { loadGeography, resolveSelection, placeRow, nodePath, GEOGRAPHIES, DEFAULT_GEOGRAPHY_UP_TO_YEAR } from './geography.js';
 
 const INDEX = 'boz:history:index';
 const key = id => `boz:history:election:${id}`;
@@ -49,6 +50,7 @@ function cleanPresidential(rows) {
     constituency: str(r.constituency, 120),
     ward: str(r.ward, 120),
     station: str(r.station, 160),
+    stationCode: str(r.stationCode, 20),
     // Figures for the row's lowest location unit (repeated on each candidate row).
     registered: num(r.registered),
     rejected: num(r.rejected),
@@ -178,7 +180,8 @@ export function getElection(id, { includeDrafts = false } = {}) {
     updatedAt: rec.updatedAt,
     presidential: nationalPresidential(rec.presidential, nationalCast(rec)),
     // Which location levels this election's presidential upload has data for.
-    levels: Object.fromEntries(LEVELS.map(l => [l, rec.presidential.some(r => r[l])])),
+    levels: Object.fromEntries(LEVELS.map(l => [l, !!geographyFor(rec) || rec.presidential.some(r => r[l])])),
+    geography: geographyFor(rec),
     constituencies,
     partySeats: partySeats(constituencies),
   };
@@ -228,6 +231,9 @@ function scopeFigures(rows, nationalSummary) {
 export function drillDown(id, sel = {}, { includeDrafts = false } = {}) {
   const rec = kv.get(key(id));
   if (!rec || (!rec.published && !includeDrafts)) return null;
+  const gid = geographyFor(rec);
+  const geo = gid ? loadGeography(gid) : null;
+  if (geo) return geoDrill(rec, geo, sel);
   const all = rec.presidential;
   const levels = Object.fromEntries(LEVELS.map(l => [l, all.some(r => r[l])]));
 
@@ -291,6 +297,140 @@ function mergeRows(existing, incoming, mode) {
   return [...existing.filter(r => !provinces.has(r.province)), ...incoming];
 }
 
+// ─── Drill-down on official boundaries (2021 and earlier) ───────────────────
+// Drop-downs list the full ECZ geography (like the 2026 page). Results are
+// shown wherever they exist; below the level results were published at, the
+// page shows the nearest area that has results.
+
+const placementCache = new Map(); // `${id}@${updatedAt}` → placement
+
+export function geographyFor(rec) {
+  if (rec.geography !== undefined) return rec.geography;
+  return rec.year <= DEFAULT_GEOGRAPHY_UP_TO_YEAR ? 'zambia-2021' : null;
+}
+
+function placeAll(rec, geo) {
+  const ck = `${rec.id}@${rec.updatedAt}`;
+  if (placementCache.has(ck)) return placementCache.get(ck);
+  const buckets = new Map(); // node.key → rows under that node
+  const unmatched = [];
+  let dataDepth = 0;
+  for (const r of rec.presidential) {
+    const hit = placeRow(geo, r);
+    if (!hit) { unmatched.push(r); continue; }
+    const path = nodePath(hit.node);
+    dataDepth = Math.max(dataDepth, path.length);
+    const tagged = { ...r, _key: hit.node.key, _voters: hit.node.voters };
+    for (const n of path) {
+      if (!buckets.has(n.key)) buckets.set(n.key, []);
+      buckets.get(n.key).push(tagged);
+    }
+    if (!buckets.has('')) buckets.set('', []);
+    buckets.get('').push(tagged);
+  }
+  const out = { buckets, unmatched, dataLevel: dataDepth ? LEVELS[dataDepth - 1] : null };
+  placementCache.clear(); // keep only the latest election placement in memory
+  placementCache.set(ck, out);
+  return out;
+}
+
+/** Figures for rows placed in the geography: registered comes from the uploaded unit figures, else the official register. */
+function geoFigures(rows, node, nationalSummary) {
+  const valid = validSum(rows);
+  const units = new Map();
+  for (const r of rows) {
+    const u = units.get(r._key) || { registered: 0, rejected: 0, voters: r._voters };
+    if (!u.registered && r.registered) u.registered = r.registered;
+    if (!u.rejected && r.rejected) u.rejected = r.rejected;
+    units.set(r._key, u);
+  }
+  let rejected = 0;
+  for (const u of units.values()) rejected += u.rejected;
+  let registered = node.voters;
+  if (nationalSummary?.registeredVoters) registered = nationalSummary.registeredVoters;
+  if (nationalSummary?.rejectedBallots) rejected = nationalSummary.rejectedBallots;
+  const cast = nationalSummary?.totalVotesCast || (valid + rejected);
+  return {
+    validVotes: valid,
+    rejected: rejected || null,
+    registered: registered || null,
+    totalCast: cast,
+    turnoutPct: registered ? Math.round((cast / registered) * 10000) / 100 : null,
+  };
+}
+
+function geoDrill(rec, geo, sel) {
+  const { buckets, unmatched, dataLevel } = placeAll(rec, geo);
+  const path = resolveSelection(geo, sel);
+  const scopeNode = path.length ? path[path.length - 1] : geo.root;
+
+  const selection = {};
+  path.forEach(n => { selection[n.level] = n.name; });
+
+  // Options: the full list of children at every level down the selected path.
+  const options = Object.fromEntries(LEVELS.map(l => [l, []]));
+  options.province = geo.root.children.map(n => n.name);
+  path.forEach((n, i) => { if (LEVELS[i + 1]) options[LEVELS[i + 1]] = n.children.map(c => c.name); });
+
+  // Results for the scope, or — below the published level — the nearest area with results.
+  let resultsNode = scopeNode;
+  while (resultsNode && !(buckets.get(resultsNode.key) || []).length) resultsNode = resultsNode.parent;
+  const ownRows = buckets.get(scopeNode.key) || [];
+  const rows = resultsNode ? buckets.get(resultsNode.key) || [] : [];
+  const isNational = scopeNode === geo.root;
+  const scopeFig = ownRows.length
+    ? geoFigures(ownRows, scopeNode, isNational ? rec.summary : null)
+    : { validVotes: 0, rejected: null, registered: scopeNode.voters, totalCast: 0, turnoutPct: null };
+  const resultsFig = resultsNode && resultsNode !== scopeNode ? geoFigures(rows, resultsNode, resultsNode === geo.root ? rec.summary : null) : scopeFig;
+  const results = rows.length ? nationalPresidential(rows, resultsFig.totalCast) : [];
+
+  const childLevel = LEVELS[path.length] || null;
+  const children = childLevel ? scopeNode.children.map(c => {
+    const cRows = buckets.get(c.key) || [];
+    if (!cRows.length) {
+      return { name: c.name, note: c.pd || undefined, validVotes: 0, rejected: null, registered: c.voters, totalCast: 0, turnoutPct: null, winner: null, margin: null, hasResults: false };
+    }
+    const f = geoFigures(cRows, c, null);
+    const res = nationalPresidential(cRows, f.totalCast);
+    return { name: c.name, note: c.pd || undefined, ...f, winner: res[0] || null, margin: res.length > 1 ? res[0].votes - res[1].votes : null, hasResults: true };
+  }) : [];
+
+  return {
+    id: rec.id,
+    geography: { id: geo.id, label: geo.label },
+    levels: Object.fromEntries(LEVELS.map(l => [l, true])),
+    dataLevel,
+    selection,
+    options,
+    scope: { level: path.length ? scopeNode.level : 'national', name: path.length ? scopeNode.name : 'National' },
+    figures: scopeFig,
+    results,
+    resultsFrom: resultsNode && resultsNode !== scopeNode && resultsNode !== geo.root
+      ? { level: resultsNode.level, name: resultsNode.name }
+      : (resultsNode === geo.root && scopeNode !== geo.root ? { level: 'national', name: 'National' } : null),
+    childLevel,
+    children,
+    unmatchedRows: unmatched.length,
+  };
+}
+
+/** For the admin: how many uploaded rows could not be placed on the boundaries (with examples). */
+export function placementReport(id) {
+  const rec = kv.get(key(id));
+  if (!rec) return null;
+  const gid = geographyFor(rec);
+  const geo = gid ? loadGeography(gid) : null;
+  if (!geo) return { geography: null, unmatched: 0, samples: [], dataLevel: null };
+  const { unmatched, dataLevel } = placeAll(rec, geo);
+  const seen = new Set(); const samples = [];
+  for (const r of unmatched) {
+    const label = [r.province, r.district, r.constituency, r.ward, r.station].filter(Boolean).join(' › ');
+    if (!seen.has(label)) { seen.add(label); samples.push(label); }
+    if (samples.length >= 15) break;
+  }
+  return { geography: gid, unmatched: unmatched.length, samples, dataLevel };
+}
+
 // ─── Admin write ─────────────────────────────────────────────────────────────
 
 export function upsertElection(input, username) {
@@ -329,6 +469,9 @@ export function upsertElection(input, username) {
     parliamentary: input.parliamentary !== undefined
       ? mergeRows(existing?.parliamentary || [], cleanParliamentary(input.parliamentary), input.parliamentaryMode)
       : (existing?.parliamentary || []),
+    geography: input.geography !== undefined
+      ? (GEOGRAPHIES[input.geography] ? input.geography : null)
+      : (existing && existing.geography !== undefined ? existing.geography : (year <= DEFAULT_GEOGRAPHY_UP_TO_YEAR ? 'zambia-2021' : null)),
     published: input.published !== undefined ? !!input.published : (existing?.published || false),
     createdAt: existing?.createdAt || new Date().toISOString(),
     updatedAt: new Date().toISOString(),
