@@ -49,10 +49,12 @@ export function useCandidateMapper() {
 }
 
 /** Same look as the 2026 "Filter by Location" panel; options come from the election's own boundaries. */
-export function PastDrillDownFilters({ drill, sel, onChange }: {
-  drill: PastDrillDown | null;
+export function PastDrillDownFilters({ drill, sel, onChange, unavailableLabel = 'Not available for this election' }: {
+  drill: { levels: Record<PastLevel, boolean>; options: Record<PastLevel, string[]> } | null;
   sel: Partial<Record<PastLevel, string>>;
   onChange: (level: PastLevel, value: string) => void;
+  /** Text for levels this view doesn't use (e.g. polling stations on the Mayoral page). */
+  unavailableLabel?: string;
 }) {
   return (
     <div className="bg-gradient-to-br from-card to-card/80 border border-border rounded-xl p-6 shadow-md">
@@ -73,7 +75,7 @@ export function PastDrillDownFilters({ drill, sel, onChange }: {
                 disabled={!hasLevel || opts.length === 0}
                 className="w-full px-3 py-2 bg-input-background border border-border rounded-lg text-foreground focus:outline-none focus:ring-2 focus:ring-ring disabled:opacity-50 disabled:cursor-not-allowed"
               >
-                <option value="">{hasLevel ? `All ${LEVEL_PLURAL[level]}` : 'Not available for this election'}</option>
+                <option value="">{hasLevel ? `All ${LEVEL_PLURAL[level]}` : unavailableLabel}</option>
                 {opts.map(o => <option key={o} value={o}>{o}</option>)}
               </select>
             </div>

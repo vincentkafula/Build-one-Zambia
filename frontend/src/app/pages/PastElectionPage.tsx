@@ -1,6 +1,6 @@
 import { Fragment, useEffect, useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router';
-import { ArrowLeft, Search, ChevronDown, ChevronUp, ExternalLink } from 'lucide-react';
+import { ArrowLeft, Search, ChevronDown, ChevronUp, ExternalLink, Landmark, Building2, Users, Vote } from 'lucide-react';
 import { PastPresidentialBoard, useCandidateMapper } from '../components/PastPresidentialBoard';
 import { pastElectionsApi, type PastElectionDetail, type PastCandidateResult } from '../lib/api';
 import { KNOWN_ZAMBIAN_ELECTIONS, electionId } from '../data/pastElections';
@@ -57,6 +57,20 @@ export default function PastElectionPage() {
 
         {data && (
           <>
+            {/* Every race uploaded for this election — each opens in its 2026-style results page */}
+            <div className="mb-6 flex flex-wrap gap-2">
+              {[
+                { show: data.presidential.length > 0, to: `/results/presidential?election=${id}`, label: 'Presidential', icon: Vote, color: '#198754' },
+                { show: data.constituencies.length > 0, to: `/results/parliament?election=${id}`, label: 'Members of Parliament', icon: Landmark, color: '#DC2626' },
+                { show: !!data.hasMayoral, to: `/results/mayoral?election=${id}`, label: 'Mayors & Council Chairpersons', icon: Building2, color: '#0ea5e9' },
+                { show: !!data.hasCouncillor, to: `/results/councillor?election=${id}`, label: 'Ward Councillors', icon: Users, color: '#F59E0B' },
+              ].filter(x => x.show).map(x => (
+                <Link key={x.label} to={x.to} className="flex items-center gap-2 px-4 py-2 rounded-full border-2 text-sm font-semibold hover:bg-muted transition-colors" style={{ borderColor: x.color, color: x.color }}>
+                  <x.icon className="w-4 h-4" /> {data.year} {x.label}
+                </Link>
+              ))}
+            </div>
+
             {data.presidential.length > 0 && <PastPresidentialBoard electionId={id} />}
 
             {data.constituencies.length > 0 && (

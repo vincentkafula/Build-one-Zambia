@@ -1,4 +1,6 @@
 import { useState } from 'react';
+import { WithPastElections } from '../components/PastElectionSelector';
+import { PastSeatBoard } from '../components/PastSeatBoard';
 import { provinces, PollingStation, calculateTurnout, resolveCandidate } from '../data/mockData';
 import { CandidateCard } from '../components/CandidateCard';
 import { CandidateCardCompact } from '../components/CandidateCardCompact';
@@ -8,7 +10,7 @@ import { useElectionResults } from '../hooks/useElectionResults';
 import { Users, MapPin, Clock, Wifi, WifiOff, Award } from 'lucide-react';
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip } from 'recharts';
 
-export function ParliamentPage() {
+function LiveParliamentPage() {
   const [selectedProvince, setSelectedProvince] = useState('');
   const [selectedDistrict, setSelectedDistrict] = useState('');
   const [selectedConstituency, setSelectedConstituency] = useState('');
@@ -402,6 +404,19 @@ export function ParliamentPage() {
         )}
       </div>
     </div>
+  );
+}
+
+/** The 2026 page, with buttons to open previous elections' parliamentary results in the same style. */
+export function ParliamentPage() {
+  return (
+    <WithPastElections
+      race="parliamentary"
+      label="Parliamentary results"
+      accent="#198754"
+      live={<LiveParliamentPage />}
+      renderPast={id => <PastSeatBoard key={id} electionId={id} race="parliamentary" />}
+    />
   );
 }
 

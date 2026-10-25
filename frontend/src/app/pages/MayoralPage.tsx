@@ -1,4 +1,6 @@
 import { useState } from 'react';
+import { WithPastElections } from '../components/PastElectionSelector';
+import { PastSeatBoard } from '../components/PastSeatBoard';
 import { provinces, PollingStation, calculateTurnout, resolveCandidate } from '../data/mockData';
 import { CandidateCard } from '../components/CandidateCard';
 import { CandidateCardCompact } from '../components/CandidateCardCompact';
@@ -8,7 +10,7 @@ import { useElectionResults } from '../hooks/useElectionResults';
 import { Building2, MapPin, Clock, Wifi, WifiOff, Award } from 'lucide-react';
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip } from 'recharts';
 
-export function MayoralPage() {
+function LiveMayoralPage() {
   const [selectedProvince, setSelectedProvince] = useState('');
   const [selectedDistrict, setSelectedDistrict] = useState('');
   const [selectedConstituency, setSelectedConstituency] = useState('');
@@ -403,6 +405,19 @@ export function MayoralPage() {
         )}
       </div>
     </div>
+  );
+}
+
+/** The 2026 page, with buttons to open previous elections' mayoral results in the same style. */
+export function MayoralPage() {
+  return (
+    <WithPastElections
+      race="mayoral"
+      label="Mayoral results"
+      accent="#0ea5e9"
+      live={<LiveMayoralPage />}
+      renderPast={id => <PastSeatBoard key={id} electionId={id} race="mayoral" />}
+    />
   );
 }
 

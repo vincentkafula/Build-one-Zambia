@@ -67,7 +67,7 @@ export function PreviousElections() {
         {visible.map(c => c.data ? (
           <Link
             key={c.id}
-            to={c.data.hasPresidential ? `/results/presidential?election=${c.id}` : `/results/history/${c.id}`}
+            to={`/results/history/${c.id}`}
             className="group relative overflow-hidden rounded-xl p-5 text-white bg-gradient-to-br from-[#198754] to-[#0f5132] hover:shadow-2xl transition-all duration-300 hover:scale-[1.02]"
           >
             <div className="absolute top-0 right-0 w-24 h-24 bg-white/10 rounded-full -mr-10 -mt-10 group-hover:scale-150 transition-transform duration-500" />

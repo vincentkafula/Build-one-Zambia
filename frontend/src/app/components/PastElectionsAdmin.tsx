@@ -3,7 +3,7 @@ import * as XLSX from 'xlsx';
 import { History, Upload, Download, Save, Eye, EyeOff, Trash2, ArrowLeft, Plus, CheckCircle, AlertCircle, ExternalLink } from 'lucide-react';
 import {
   pastElectionsApi, type PastElectionSummary, type PastElectionType, type PastPlacementReport,
-  type PastPresidentialRow, type PastParliamentaryRow,
+  type PastPresidentialRow, type PastElectionInput,
 } from '../lib/api';
 import { KNOWN_ZAMBIAN_ELECTIONS, TYPE_LABELS, electionId } from '../data/pastElections';
 
@@ -50,10 +50,41 @@ async function readSheet(file: File): Promise<Record<string, string>[]> {
 
 const toNum = (v: string) => Number(String(v || '').replace(/[,\s]/g, '')) || 0;
 
-function downloadTemplate(kind: 'presidential' | 'parliamentary') {
-  const header = kind === 'presidential'
-    ? 'candidate,party,votes,province,district,constituency,ward,polling station,registered,rejected'
-    : 'province,district,constituency,candidate,party,votes,winner';
+// ─── Races ───────────────────────────────────────────────────────────────────
+
+type Kind = 'presidential' | 'parliamentary' | 'mayoral' | 'councillor';
+type UploadRow = PastPresidentialRow & { winner?: string };
+
+const KINDS: { key: Kind; title: string; required: string[]; template: string; help: string }[] = [
+  {
+    key: 'presidential', title: 'PRESIDENTIAL RESULTS',
+    required: ['candidate', 'votes'],
+    template: 'candidate,party,votes,province,district,constituency,ward,polling station,station code,registered,rejected',
+    help: 'One row per candidate per area. Fill as many location levels as you have (province → polling station); the results page drills down to the lowest one. Optional registered / rejected columns give turnout.',
+  },
+  {
+    key: 'parliamentary', title: 'NATIONAL ASSEMBLY (MP) RESULTS',
+    required: ['constituency', 'candidate', 'votes'],
+    template: 'province,district,constituency,candidate,party,votes,winner,registered,rejected',
+    help: 'One row per candidate per constituency. The winner is worked out from the votes; put "yes" in the winner column for seats won unopposed.',
+  },
+  {
+    key: 'mayoral', title: 'MAYOR / COUNCIL CHAIRPERSON RESULTS',
+    required: ['district', 'candidate', 'votes'],
+    template: 'province,district,candidate,party,votes,winner,registered,rejected',
+    help: 'One row per candidate per district council (city/municipal mayor or council chairperson). Use "yes" in the winner column for unopposed seats.',
+  },
+  {
+    key: 'councillor', title: 'WARD COUNCILLOR RESULTS',
+    required: ['ward', 'candidate', 'votes'],
+    template: 'province,district,constituency,ward,candidate,party,votes,winner,registered,rejected',
+    help: 'One row per candidate per ward. Include the constituency (or district) so wards with the same name in different areas are told apart. Use "yes" in the winner column for unopposed wards.',
+  },
+];
+const KIND_LABEL: Record<Kind, string> = { presidential: 'Presidential', parliamentary: 'MP', mayoral: 'Mayoral', councillor: 'Councillor' };
+
+function downloadTemplate(kind: Kind) {
+  const header = KINDS.find(k => k.key === kind)!.template;
   const blob = new Blob([header + '\n'], { type: 'text/csv' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
@@ -76,21 +107,23 @@ interface Draft {
   totalVotesCast: string;
   rejectedBallots: string;
   turnoutPct: string;
-  presidential?: PastPresidentialRow[];
-  parliamentary?: PastParliamentaryRow[];
-  savedPresCount: number;
-  savedParlCount: number;
+  /** Rows loaded from a file but not yet saved, per race. */
+  rows: Partial<Record<Kind, UploadRow[]>>;
+  /** Rows already saved on the server, per race. */
+  saved: Record<Kind, number>;
+  /** "Add to existing — replace only the provinces in this file", per race. */
+  merge: Partial<Record<Kind, boolean>>;
   published: boolean;
-  presMerge?: boolean;
-  parlMerge?: boolean;
   /** 'zambia-2021' etc., or '' to use the locations in the uploaded files. */
   geography: string;
 }
 
+const noCounts = (): Record<Kind, number> => ({ presidential: 0, parliamentary: 0, mayoral: 0, councillor: 0 });
+
 const emptyDraft = (year = '', type: PastElectionType = 'general', title = ''): Draft => ({
   year, type, title, date: '', sourceUrl: '', notes: '',
   registeredVoters: '', totalVotesCast: '', rejectedBallots: '', turnoutPct: '',
-  savedPresCount: 0, savedParlCount: 0, published: false,
+  rows: {}, saved: noCounts(), merge: {}, published: false,
   geography: Number(year) && Number(year) <= 2021 ? 'zambia-2021' : '',
 });
 
@@ -100,73 +133,70 @@ function Editor({ initial, onBack }: { initial: Draft; onBack: () => void }) {
   const [busy, setBusy] = useState(false);
   const [geos, setGeos] = useState<{ id: string; label: string }[]>([]);
   const [placement, setPlacement] = useState<PastPlacementReport | null>(null);
+  const fileRefs = useRef<Partial<Record<Kind, HTMLInputElement | null>>>({});
   useEffect(() => { pastElectionsApi.geographies().then(r => setGeos(r.geographies)).catch(() => setGeos([])); }, []);
-  const presRef = useRef<HTMLInputElement>(null);
-  const parlRef = useRef<HTMLInputElement>(null);
   const set = (patch: Partial<Draft>) => setD(prev => ({ ...prev, ...patch }));
 
-  const handleFile = async (file: File, kind: 'presidential' | 'parliamentary') => {
+  const handleFile = async (file: File, kind: Kind) => {
     setMsg(null);
+    const cfg = KINDS.find(k => k.key === kind)!;
     try {
-      const rows = await readSheet(file);
-      if (kind === 'presidential') {
-        const bad = rows.length === 0 || !('candidate' in rows[0]) || !('votes' in rows[0]);
-        if (bad) throw new Error('Presidential file needs at least "candidate" and "votes" columns (plus "party").');
-        const parsed = rows.filter(r => r.candidate).map(r => ({
-          candidate: r.candidate, party: r.party || '', votes: toNum(r.votes),
-          province: r.province || '', district: r.district || '', constituency: r.constituency || '',
-          ward: r.ward || '', station: r.station || '', stationCode: (r.stationCode || '').replace(/\D/g, ''),
-          registered: toNum(r.registered), rejected: toNum(r.rejected),
-        }));
-        set({ presidential: parsed });
-        setMsg({ ok: true, text: `Loaded ${parsed.length} presidential rows from ${file.name}. Click Save to keep them.` });
-      } else {
-        const bad = rows.length === 0 || !('constituency' in rows[0]) || !('candidate' in rows[0]) || !('votes' in rows[0]);
-        if (bad) throw new Error('Parliamentary file needs "constituency", "candidate" and "votes" columns (plus "party", "province", "district").');
-        const parsed = rows.filter(r => r.candidate && r.constituency).map(r => ({
-          province: r.province || '', district: r.district || '', constituency: r.constituency,
-          candidate: r.candidate, party: r.party || '', votes: toNum(r.votes), winner: r.winner || '',
-        }));
-        set({ parliamentary: parsed });
-        const seats = new Set(parsed.map(r => `${r.province}|${r.constituency}`)).size;
-        setMsg({ ok: true, text: `Loaded ${parsed.length} candidate rows across ${seats} constituencies from ${file.name}. Click Save to keep them.` });
-      }
+      const raw = await readSheet(file);
+      const missing = cfg.required.filter(f => !raw.length || !(f in raw[0]));
+      if (missing.length) throw new Error(`${cfg.title.toLowerCase()} file needs these columns: ${cfg.required.join(', ')} (missing: ${missing.join(', ')}). Download the template to see the layout.`);
+      const parsed: UploadRow[] = raw.filter(r => cfg.required.every(f => f === 'votes' || r[f])).map(r => ({
+        candidate: r.candidate, party: r.party || '', votes: toNum(r.votes),
+        province: r.province || '', district: r.district || '', constituency: r.constituency || '',
+        ward: r.ward || '', station: r.station || '', stationCode: (r.stationCode || '').replace(/\D/g, ''),
+        registered: toNum(r.registered), rejected: toNum(r.rejected), winner: r.winner || '',
+      }));
+      setD(prev => ({ ...prev, rows: { ...prev.rows, [kind]: parsed } }));
+      const seatField = kind === 'mayoral' ? 'district' : kind === 'councillor' ? 'ward' : kind === 'parliamentary' ? 'constituency' : null;
+      const seats = seatField ? new Set(parsed.map(r => `${r.province}|${r.district}|${r.constituency}|${r[seatField as keyof UploadRow]}`)).size : null;
+      setMsg({ ok: true, text: `Loaded ${parsed.length} ${KIND_LABEL[kind].toLowerCase()} rows${seats ? ` across ${seats} ${seatField === 'district' ? 'councils' : seatField + 's'}` : ''} from ${file.name}. Click Save to keep them.` });
     } catch (e) {
       setMsg({ ok: false, text: e instanceof Error ? e.message : 'Could not read that file' });
     }
   };
 
   const presPreview = useMemo(() => {
-    if (!d.presidential) return [];
+    const rows = d.rows.presidential;
+    if (!rows) return [];
     const m = new Map<string, { candidate: string; party: string; votes: number }>();
-    d.presidential.forEach(r => {
+    rows.forEach(r => {
       const k = `${r.candidate}|${r.party}`;
       const cur = m.get(k) || { candidate: r.candidate, party: r.party, votes: 0 };
       cur.votes += r.votes; m.set(k, cur);
     });
     return [...m.values()].sort((a, b) => b.votes - a.votes);
-  }, [d.presidential]);
+  }, [d.rows.presidential]);
 
   const save = async (publish?: boolean) => {
     if (!d.year || Number(d.year) < 1960) { setMsg({ ok: false, text: 'Enter a valid year.' }); return; }
     setBusy(true); setMsg(null);
     try {
+      const uploads: Record<string, unknown> = {};
+      for (const k of KINDS) {
+        const rows = d.rows[k.key];
+        if (rows) { uploads[k.key] = rows; uploads[`${k.key}Mode`] = d.merge[k.key] ? 'merge' : 'replace'; }
+      }
       const { election, placement: pl } = await pastElectionsApi.save({
         id: d.id, year: Number(d.year), type: d.type, title: d.title, date: d.date, sourceUrl: d.sourceUrl, notes: d.notes, geography: d.geography,
         summary: { registeredVoters: d.registeredVoters, totalVotesCast: d.totalVotesCast, rejectedBallots: d.rejectedBallots, turnoutPct: d.turnoutPct },
-        ...(d.presidential ? { presidential: d.presidential, presidentialMode: d.presMerge ? 'merge' as const : 'replace' as const } : {}),
-        ...(d.parliamentary ? { parliamentary: d.parliamentary, parliamentaryMode: d.parlMerge ? 'merge' as const : 'replace' as const } : {}),
+        ...uploads,
         ...(publish !== undefined ? { published: publish } : {}),
-      });
+      } as PastElectionInput);
       set({
-        id: election.id, published: election.published,
-        savedPresCount: election.presidentialRows ?? (d.presidential ? d.presidential.length : d.savedPresCount),
-        savedParlCount: election.parliamentaryRows ?? (d.parliamentary ? d.parliamentary.length : d.savedParlCount),
-        presMerge: false, parlMerge: false,
-        presidential: undefined, parliamentary: undefined,
+        id: election.id, published: election.published, rows: {}, merge: {},
+        saved: {
+          presidential: election.presidentialRows ?? d.saved.presidential,
+          parliamentary: election.parliamentaryRows ?? d.saved.parliamentary,
+          mayoral: election.mayoralRows ?? d.saved.mayoral,
+          councillor: election.councillorRows ?? d.saved.councillor,
+        },
       });
       setPlacement(pl);
-      setMsg({ ok: true, text: election.published ? 'Saved and published — it now shows on the results home page.' : 'Saved as draft (not visible to the public yet).' });
+      setMsg({ ok: true, text: election.published ? 'Saved and published — it now shows on the results pages.' : 'Saved as draft (not visible to the public yet).' });
     } catch (e) {
       setMsg({ ok: false, text: e instanceof Error ? e.message : 'Save failed' });
     } finally { setBusy(false); }
@@ -179,8 +209,7 @@ function Editor({ initial, onBack }: { initial: Draft; onBack: () => void }) {
     catch (e) { setMsg({ ok: false, text: e instanceof Error ? e.message : 'Delete failed' }); setBusy(false); }
   };
 
-  const pendingPres = d.presidential?.length;
-  const pendingParl = d.parliamentary?.length;
+  const raceReports = placement?.races ? Object.entries(placement.races) as [Kind, { unmatched: number; samples: string[]; seatsWithResults: number }][] : [];
 
   return (
     <div>
@@ -201,14 +230,23 @@ function Editor({ initial, onBack }: { initial: Draft; onBack: () => void }) {
         </div>
       )}
 
-      {placement?.geography && (
-        <div className="p-3 rounded-xl mb-4 text-sm" style={{ background: placement.unmatched ? 'rgba(245,158,11,0.25)' : 'rgba(255,255,255,0.08)', color: '#fff' }}>
-          {placement.unmatched === 0
-            ? <>All uploaded results matched the official boundaries{placement.dataLevel ? <> (results go down to <strong>{placement.dataLevel === 'station' ? 'polling station' : placement.dataLevel}</strong> level)</> : null}.</>
-            : <>
-                <strong>{placement.unmatched.toLocaleString()} rows</strong> did not match a place on the official boundaries and won't show. Check the spelling of these names:
-                <ul className="mt-2 ml-4 list-disc text-xs" style={{ opacity: 0.85 }}>{placement.samples.map(x => <li key={x}>{x}</li>)}</ul>
-              </>}
+      {/* What matched the boundaries, per race */}
+      {placement && (placement.geography || raceReports.length > 0) && (
+        <div className="p-3 rounded-xl mb-4 text-sm space-y-2" style={{ background: (placement.unmatched || raceReports.some(([, r]) => r.unmatched)) ? 'rgba(245,158,11,0.25)' : 'rgba(255,255,255,0.08)', color: '#fff' }}>
+          {placement.geography && d.saved.presidential > 0 && (
+            <div>
+              <strong>Presidential:</strong>{' '}
+              {placement.unmatched === 0
+                ? <>all rows matched the official boundaries{placement.dataLevel ? <> (down to <strong>{placement.dataLevel === 'station' ? 'polling station' : placement.dataLevel}</strong> level)</> : null}.</>
+                : <><strong>{placement.unmatched.toLocaleString()} rows</strong> did not match a place and won't show — check: {placement.samples.join('; ')}</>}
+            </div>
+          )}
+          {raceReports.map(([race, r]) => (
+            <div key={race}>
+              <strong>{KIND_LABEL[race]}:</strong> results for <strong>{r.seatsWithResults}</strong> {race === 'mayoral' ? 'councils' : race === 'councillor' ? 'wards' : 'constituencies'}
+              {r.unmatched === 0 ? ', all rows matched.' : <> — <strong>{r.unmatched.toLocaleString()} rows</strong> did not match a place and won't show. Check: {r.samples.join('; ')}</>}
+            </div>
+          ))}
         </div>
       )}
 
@@ -237,7 +275,7 @@ function Editor({ initial, onBack }: { initial: Draft; onBack: () => void }) {
 
       {/* Summary */}
       <div style={card} className="p-5 mb-4">
-        <p style={{ ...H, fontSize: '0.85rem', marginBottom: 12, opacity: 0.7 }}>NATIONAL SUMMARY</p>
+        <p style={{ ...H, fontSize: '0.85rem', marginBottom: 12, opacity: 0.7 }}>NATIONAL SUMMARY (PRESIDENTIAL)</p>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
           <div><span style={label}>REGISTERED VOTERS</span><input style={input} inputMode="numeric" value={d.registeredVoters} onChange={e => set({ registeredVoters: e.target.value })} /></div>
           <div><span style={label}>TOTAL VOTES CAST</span><input style={input} inputMode="numeric" value={d.totalVotesCast} onChange={e => set({ totalVotesCast: e.target.value })} /></div>
@@ -246,44 +284,40 @@ function Editor({ initial, onBack }: { initial: Draft; onBack: () => void }) {
         </div>
       </div>
 
-      {/* Uploads */}
+      {/* Uploads — one card per race */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-5">
-        {(['presidential', 'parliamentary'] as const).map(kind => {
-          const pending = kind === 'presidential' ? pendingPres : pendingParl;
-          const saved = kind === 'presidential' ? d.savedPresCount : d.savedParlCount;
+        {KINDS.map(k => {
+          const pending = d.rows[k.key]?.length;
+          const saved = d.saved[k.key];
           return (
-            <div key={kind} style={card} className="p-5">
-              <p style={{ ...H, fontSize: '0.85rem', opacity: 0.7 }}>{kind === 'presidential' ? 'PRESIDENTIAL RESULTS' : 'PARLIAMENTARY (MP) RESULTS'}</p>
-              <p className="mt-2 mb-3" style={{ color: 'rgba(255,255,255,0.5)', fontSize: '0.75rem', lineHeight: 1.5 }}>
-                {kind === 'presidential'
-                  ? 'CSV or Excel, one row per candidate per area. Columns: candidate, party, votes, then location columns — province, district, constituency, ward, polling station. Fill as many levels as you have; the public page shows a drop-down for each one. Optional registered / rejected columns (for that area) give turnout. National totals are added up automatically.'
-                  : 'CSV or Excel, one row per candidate. Columns: province, district, constituency, candidate, party, votes. Winners are worked out from the votes; use the optional "winner" column (yes) for unopposed seats.'}
-              </p>
+            <div key={k.key} style={card} className="p-5">
+              <p style={{ ...H, fontSize: '0.85rem', opacity: 0.7 }}>{k.title}</p>
+              <p className="mt-2 mb-2" style={{ color: 'rgba(255,255,255,0.5)', fontSize: '0.75rem', lineHeight: 1.5 }}>{k.help}</p>
+              <p className="mb-3" style={{ color: 'rgba(255,255,255,0.4)', fontSize: '0.7rem' }}>Columns: {k.template.replace(/,/g, ', ')}</p>
               <p className="mb-3 text-xs" style={{ color: pending != null ? '#FCD34D' : 'rgba(255,255,255,0.75)' }}>
-                {pending != null ? `${pending} rows loaded — not saved yet` : saved ? `${saved} rows saved` : 'Nothing uploaded yet'}
+                {pending != null ? `${pending.toLocaleString()} rows loaded — not saved yet` : saved ? `${saved.toLocaleString()} rows saved` : 'Nothing uploaded yet'}
               </p>
               <div className="flex flex-wrap gap-2">
-                <button onClick={() => (kind === 'presidential' ? presRef : parlRef).current?.click()}
+                <button onClick={() => fileRefs.current[k.key]?.click()}
                   className="flex items-center gap-2 px-4 py-2 rounded-xl text-sm" style={{ background: '#fff', color: A, fontWeight: 600 }}>
                   <Upload size={15} /> Upload file
                 </button>
-                <button onClick={() => downloadTemplate(kind)} className="flex items-center gap-2 px-4 py-2 rounded-xl text-sm"
+                <button onClick={() => downloadTemplate(k.key)} className="flex items-center gap-2 px-4 py-2 rounded-xl text-sm"
                   style={{ border: '1px solid rgba(255,255,255,0.3)', color: '#fff' }}>
                   <Download size={15} /> Template
                 </button>
               </div>
               {saved > 0 && (
                 <label className="flex items-start gap-2 mt-3 text-xs cursor-pointer" style={{ color: 'rgba(255,255,255,0.75)' }}>
-                  <input type="checkbox" className="mt-0.5"
-                    checked={!!(kind === 'presidential' ? d.presMerge : d.parlMerge)}
-                    onChange={e => set(kind === 'presidential' ? { presMerge: e.target.checked } : { parlMerge: e.target.checked })} />
-                  Add to what's already uploaded — only replace the provinces in this file (for uploading polling-station results one province at a time)
+                  <input type="checkbox" className="mt-0.5" checked={!!d.merge[k.key]}
+                    onChange={e => setD(prev => ({ ...prev, merge: { ...prev.merge, [k.key]: e.target.checked } }))} />
+                  Add to what's already uploaded — only replace the provinces in this file (for uploading one province at a time)
                 </label>
               )}
-              <input ref={kind === 'presidential' ? presRef : parlRef} type="file" accept=".csv,.xlsx,.xls" hidden
-                onChange={e => { const f = e.target.files?.[0]; if (f) handleFile(f, kind); e.target.value = ''; }} />
+              <input ref={el => { fileRefs.current[k.key] = el; }} type="file" accept=".csv,.xlsx,.xls" hidden
+                onChange={e => { const f = e.target.files?.[0]; if (f) handleFile(f, k.key); e.target.value = ''; }} />
 
-              {kind === 'presidential' && presPreview.length > 0 && (
+              {k.key === 'presidential' && presPreview.length > 0 && (
                 <div className="mt-4 space-y-1">
                   {presPreview.slice(0, 8).map(r => (
                     <div key={r.candidate + r.party} className="flex justify-between text-xs" style={{ color: '#fff' }}>
@@ -352,7 +386,8 @@ export function PastElectionsAdmin() {
         totalVotesCast: r.summary?.totalVotesCast ? String(r.summary.totalVotesCast) : '',
         rejectedBallots: r.summary?.rejectedBallots ? String(r.summary.rejectedBallots) : '',
         turnoutPct: r.summary?.turnoutPct != null ? String(r.summary.turnoutPct) : '',
-        savedPresCount: r.presidential.length, savedParlCount: r.parliamentary.length, published: r.published,
+        rows: {}, merge: {}, published: r.published,
+        saved: { presidential: r.presidential.length, parliamentary: r.parliamentary.length, mayoral: r.mayoral?.length || 0, councillor: r.councillor?.length || 0 },
         geography: r.geography !== undefined ? (r.geography || '') : (r.year <= 2021 ? 'zambia-2021' : ''),
       });
     } catch (e) { setError(e instanceof Error ? e.message : 'Could not open'); }
@@ -394,7 +429,7 @@ export function PastElectionsAdmin() {
               <span style={{ color: '#fff', fontSize: '0.88rem' }}>{r.title}</span>
               <span className="block" style={{ color: 'rgba(255,255,255,0.45)', fontSize: '0.72rem' }}>
                 {r.s
-                  ? [r.s.hasPresidential && 'Presidential', r.s.hasParliamentary && 'Parliamentary'].filter(Boolean).join(' + ') || 'Details only'
+                  ? [r.s.hasPresidential && 'Presidential', r.s.hasParliamentary && 'MPs', r.s.hasMayoral && 'Mayors', r.s.hasCouncillor && 'Councillors'].filter(Boolean).join(' · ') || 'Details only'
                   : 'No results uploaded'}
               </span>
             </span>

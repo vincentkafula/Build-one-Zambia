@@ -12,6 +12,7 @@
  */
 
 import { kv } from './db.js';
+import { cleanSeatRows, seatDrill, seatPlacementReport, RACES } from './seatRaces.js';
 import { loadGeography, resolveSelection, placeRow, nodePath, GEOGRAPHIES, DEFAULT_GEOGRAPHY_UP_TO_YEAR } from './geography.js';
 
 const INDEX = 'boz:history:index';
@@ -55,20 +56,6 @@ function cleanPresidential(rows) {
     registered: num(r.registered),
     rejected: num(r.rejected),
   })).filter(r => r.candidate && r.votes >= 0);
-}
-
-function cleanParliamentary(rows) {
-  if (!Array.isArray(rows)) return [];
-  return rows.slice(0, MAX_ROWS).map(r => ({
-    province: str(r.province, 80),
-    district: str(r.district, 80),
-    constituency: str(r.constituency, 120),
-    candidate: str(r.candidate),
-    party: str(r.party, 120),
-    votes: num(r.votes),
-    // "winner" column is optional; also used for unopposed seats (0 votes).
-    winner: /^(y|yes|true|1|winner|elected|unopposed)$/i.test(str(r.winner, 20)),
-  })).filter(r => r.constituency && r.candidate);
 }
 
 /**
@@ -147,6 +134,10 @@ function summaryFor(rec) {
     hasParliamentary: rec.parliamentary.length > 0,
     presidentialRows: rec.presidential.length,
     parliamentaryRows: rec.parliamentary.length,
+    hasMayoral: (rec.mayoral || []).length > 0,
+    hasCouncillor: (rec.councillor || []).length > 0,
+    mayoralRows: (rec.mayoral || []).length,
+    councillorRows: (rec.councillor || []).length,
   };
 }
 
@@ -182,6 +173,8 @@ export function getElection(id, { includeDrafts = false } = {}) {
     // Which location levels this election's presidential upload has data for.
     levels: Object.fromEntries(LEVELS.map(l => [l, !!geographyFor(rec) || rec.presidential.some(r => r[l])])),
     geography: geographyFor(rec),
+    hasMayoral: (rec.mayoral || []).length > 0,
+    hasCouncillor: (rec.councillor || []).length > 0,
     constituencies,
     partySeats: partySeats(constituencies),
   };
@@ -426,7 +419,8 @@ export function placementReport(id) {
   if (!rec) return null;
   const gid = geographyFor(rec);
   const geo = gid ? loadGeography(gid) : null;
-  if (!geo) return { geography: null, unmatched: 0, samples: [], dataLevel: null };
+  const races = Object.fromEntries(Object.keys(RACES).filter(r => (rec[r] || []).length).map(r => [r, seatPlacementReport(rec, r, gid)]));
+  if (!geo) return { geography: null, unmatched: 0, samples: [], dataLevel: null, races };
   const { unmatched, dataLevel } = placeAll(rec, geo);
   const seen = new Set(); const samples = [];
   for (const r of unmatched) {
@@ -434,7 +428,15 @@ export function placementReport(id) {
     if (!seen.has(label)) { seen.add(label); samples.push(label); }
     if (samples.length >= 15) break;
   }
-  return { geography: gid, unmatched: unmatched.length, samples, dataLevel };
+  return { geography: gid, unmatched: unmatched.length, samples, dataLevel, races };
+}
+
+/** Drill-down for a seat race (parliamentary / mayoral / councillor). */
+export function raceDrill(id, race, sel = {}, { includeDrafts = false } = {}) {
+  if (!RACES[race]) return null;
+  const rec = kv.get(key(id));
+  if (!rec || (!rec.published && !includeDrafts)) return null;
+  return { id: rec.id, year: rec.year, title: rec.title, date: rec.date, ...seatDrill(rec, race, sel, geographyFor(rec)) };
 }
 
 // ─── Admin write ─────────────────────────────────────────────────────────────
@@ -473,8 +475,14 @@ export function upsertElection(input, username) {
       ? mergeRows(existing?.presidential || [], cleanPresidential(input.presidential), input.presidentialMode)
       : (existing?.presidential || []),
     parliamentary: input.parliamentary !== undefined
-      ? mergeRows(existing?.parliamentary || [], cleanParliamentary(input.parliamentary), input.parliamentaryMode)
+      ? mergeRows(existing?.parliamentary || [], cleanSeatRows('parliamentary', input.parliamentary, MAX_ROWS), input.parliamentaryMode)
       : (existing?.parliamentary || []),
+    mayoral: input.mayoral !== undefined
+      ? mergeRows(existing?.mayoral || [], cleanSeatRows('mayoral', input.mayoral, MAX_ROWS), input.mayoralMode)
+      : (existing?.mayoral || []),
+    councillor: input.councillor !== undefined
+      ? mergeRows(existing?.councillor || [], cleanSeatRows('councillor', input.councillor, MAX_ROWS), input.councillorMode)
+      : (existing?.councillor || []),
     geography: input.geography !== undefined
       ? (GEOGRAPHIES[input.geography] ? input.geography : null)
       : (existing && existing.geography !== undefined ? existing.geography : (year <= DEFAULT_GEOGRAPHY_UP_TO_YEAR ? 'zambia-2021' : null)),

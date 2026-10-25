@@ -1,4 +1,6 @@
 import { useState } from 'react';
+import { WithPastElections } from '../components/PastElectionSelector';
+import { PastSeatBoard } from '../components/PastSeatBoard';
 import { provinces, PollingStation, calculateTurnout, resolveCandidate } from '../data/mockData';
 import { DrillDownFilters } from '../components/DrillDownFilters';
 import { CandidateCard } from '../components/CandidateCard';
@@ -8,7 +10,7 @@ import { useElectionResults } from '../hooks/useElectionResults';
 import { MapPin, Clock, Wifi, WifiOff } from 'lucide-react';
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip } from 'recharts';
 
-export function CouncillorPage() {
+function LiveCouncillorPage() {
   const [selectedProvince, setSelectedProvince] = useState('');
   const [selectedDistrict, setSelectedDistrict] = useState('');
   const [selectedConstituency, setSelectedConstituency] = useState('');
@@ -375,6 +377,19 @@ export function CouncillorPage() {
         )}
       </div>
     </div>
+  );
+}
+
+/** The 2026 page, with buttons to open previous elections' councillor results in the same style. */
+export function CouncillorPage() {
+  return (
+    <WithPastElections
+      race="councillor"
+      label="Councillor results"
+      accent="#F59E0B"
+      live={<LiveCouncillorPage />}
+      renderPast={id => <PastSeatBoard key={id} electionId={id} race="councillor" />}
+    />
   );
 }
 

@@ -1441,6 +1441,7 @@ const historyAdmin = [auth.requireAuth, auth.requireRole('admin', 'super_admin')
 app.get(`${BASE}/results/history`, (req, res) => res.json({ elections: pastElections.listElections() }));
 app.get(`${BASE}/results/history/admin/all`, ...historyAdmin, (req, res) => res.json({ elections: pastElections.listElections({ includeDrafts: true }) }));
 app.get(`${BASE}/results/history/admin/raw/:id`, ...historyAdmin, (req, res) => { const r = pastElections.getRaw(req.params.id); if (!r) return res.status(404).json({ error: 'Not found' }); res.json({ election: r }); });
+app.get(`${BASE}/results/history/:id/race/:race`, (req, res) => { const d = pastElections.raceDrill(req.params.id, req.params.race, req.query); if (!d) return res.status(404).json({ error: 'Not found' }); res.json(d); });
 app.get(`${BASE}/results/history/:id/presidential`, (req, res) => { const d = pastElections.drillDown(req.params.id, req.query); if (!d) return res.status(404).json({ error: 'Not found' }); res.json(d); });
 app.get(`${BASE}/results/history/:id`, (req, res) => { const e = pastElections.getElection(req.params.id); if (!e) return res.status(404).json({ error: 'Results for this election have not been published yet' }); res.json({ election: e }); });
 app.get(`${BASE}/results/history/:id/preview`, ...historyAdmin, (req, res) => { const e = pastElections.getElection(req.params.id, { includeDrafts: true }); if (!e) return res.status(404).json({ error: 'Not found' }); res.json({ election: e }); });

@@ -2200,6 +2200,10 @@ export interface PastElectionSummary {
   hasParliamentary: boolean;
   presidentialRows?: number;
   parliamentaryRows?: number;
+  hasMayoral?: boolean;
+  hasCouncillor?: boolean;
+  mayoralRows?: number;
+  councillorRows?: number;
 }
 
 export interface PastCandidateResult { candidate: string; party: string; votes: number; pct?: number }
@@ -2229,6 +2233,8 @@ export interface PastElectionDetail {
   presidential: PastCandidateResult[];
   levels: Record<PastLevel, boolean>;
   geography?: string | null;
+  hasMayoral?: boolean;
+  hasCouncillor?: boolean;
   constituencies: PastConstituency[];
   partySeats: { party: string; seats: number }[];
 }
@@ -2260,7 +2266,43 @@ export interface PastDrillDown {
   unmatchedRows?: number;
 }
 
-export interface PastPlacementReport { geography: string | null; unmatched: number; samples: string[]; dataLevel: PastLevel | null }
+export interface PastPlacementReport {
+  geography: string | null; unmatched: number; samples: string[]; dataLevel: PastLevel | null;
+  races?: Partial<Record<PastRace, { unmatched: number; samples: string[]; seatsWithResults: number }>>;
+}
+
+export type PastRace = 'parliamentary' | 'mayoral' | 'councillor';
+
+export interface PastSeatResult {
+  candidates: PastCandidateResult[];
+  winner: PastCandidateResult | null;
+  unopposed: boolean;
+  margin: number | null;
+  validVotes: number;
+  rejected: number | null;
+  registered: number | null;
+  totalCast: number;
+  turnoutPct: number | null;
+}
+
+export interface PastRaceDrill {
+  id: string; year: number; title: string; date: string;
+  race: PastRace;
+  seatLevel: PastLevel;
+  levels: Record<PastLevel, boolean>;
+  options: Record<PastLevel, string[]>;
+  selection: Partial<Record<PastLevel, string>>;
+  scope: { level: PastLevel | 'national'; name: string };
+  unmatchedRows: number;
+  /** When a seat (constituency / district / ward) is selected. */
+  seat?: { name: string; voters: number | null; hasResults: boolean; result: PastSeatResult | null };
+  /** Above the seat level. */
+  childLevel?: PastLevel | null;
+  totals?: { seats: number; declared: number };
+  tally?: { party: string; seats: number }[];
+  breakdown?: { name: string; seats: number; declared: number; leading: { party: string; seats: number } | null; tally: { party: string; seats: number }[] }[];
+  seats?: { name: string; path: string[]; sel: Partial<Record<PastLevel, string>>; winner: PastCandidateResult | null; unopposed: boolean; margin: number | null; turnoutPct: number | null; hasResults: boolean }[] | null;
+}
 
 export interface PastParliamentaryRow { province: string; district: string; constituency: string; candidate: string; party: string; votes: number; winner?: string }
 
@@ -2271,6 +2313,8 @@ export interface PastElectionRaw {
   parliamentary: (PastParliamentaryRow & { winner?: boolean | string })[];
   published: boolean;
   geography?: string | null;
+  mayoral?: PastParliamentaryRow[];
+  councillor?: PastParliamentaryRow[];
 }
 
 export interface PastElectionInput {
@@ -2286,6 +2330,10 @@ export interface PastElectionInput {
   parliamentary?: PastParliamentaryRow[];
   /** 'merge' replaces only the provinces present in the upload; default replaces everything. */
   presidentialMode?: 'replace' | 'merge';
+  mayoral?: PastPresidentialRow[];
+  councillor?: PastPresidentialRow[];
+  mayoralMode?: 'replace' | 'merge';
+  councillorMode?: 'replace' | 'merge';
   /** Official boundary set for the drop-downs, e.g. 'zambia-2021'; '' = use the locations in the uploaded files. */
   geography?: string;
   parliamentaryMode?: 'replace' | 'merge';
@@ -2295,6 +2343,10 @@ export interface PastElectionInput {
 export const pastElectionsApi = {
   list: () => request<{ elections: PastElectionSummary[] }>('GET', '/results/history'),
   get: (id: string) => request<{ election: PastElectionDetail }>('GET', `/results/history/${encodeURIComponent(id)}`),
+  race: (id: string, race: PastRace, sel: Partial<Record<PastLevel, string>>) => {
+    const q = new URLSearchParams(Object.entries(sel).filter(([, v]) => v) as [string, string][]).toString();
+    return request<PastRaceDrill>('GET', `/results/history/${encodeURIComponent(id)}/race/${race}${q ? `?${q}` : ''}`);
+  },
   drill: (id: string, sel: Partial<Record<PastLevel, string>>) => {
     const q = new URLSearchParams(Object.entries(sel).filter(([, v]) => v) as [string, string][]).toString();
     return request<PastDrillDown>('GET', `/results/history/${encodeURIComponent(id)}/presidential${q ? `?${q}` : ''}`);
