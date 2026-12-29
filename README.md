@@ -100,6 +100,12 @@ Each of these powers one feature; the app runs without them, but that feature wo
 # Payments (Flutterwave) — without these, checkout card/mobile-money payment fails
 FLUTTERWAVE_PUBLIC_KEY=
 FLUTTERWAVE_SECRET_KEY=
+# Lets Flutterwave confirm payments directly, even if the customer closes the page.
+# Any long random text; enter the same value in Flutterwave > Settings > Webhooks
+# (Secret hash) with this URL, and turn on webhook retries:
+#   https://<backend address>/make-server-8fca9621/gateway/webhook
+# Open that URL in a browser to check: it shows {"ready":true} once both keys are set.
+FLUTTERWAVE_SECRET_HASH=
 
 # SMS OTP verification (Twilio Verify) — without these, phone verification during
 # registration fails

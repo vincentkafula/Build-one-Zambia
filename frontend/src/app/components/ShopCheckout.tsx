@@ -299,7 +299,9 @@ export function ShopCheckout({ cart, onClose, onUpdateQty, onRemove, buyer }: Pr
       return;
     }
 
-    const ref = `BOZ-${Date.now().toString(36).toUpperCase()}-${oId.slice(-6).toUpperCase()}`;
+    // The server reads the order id from this reference when Flutterwave
+    // notifies it, so keep the format (backend/src/flutterwaveWebhook.js).
+    const ref = `boz-${oId}-${Date.now()}`;
     setTxRef(ref);
 
     paidInWidget.current = false;
