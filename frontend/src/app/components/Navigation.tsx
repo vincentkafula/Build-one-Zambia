@@ -1,7 +1,7 @@
 import { Link, useLocation } from 'react-router';
 import { useState, useEffect } from 'react';
 import { BarChart3, Home, Users, Building2, MapPin, Radio, WifiOff } from 'lucide-react';
-import buildOneZambiaLogo from '../../assets/photos/One_Zambia_Logo.webp';
+import buildOneZambiaLogo from '../../assets/photos/One_Zambia_Logo.png';
 
 const navItems = [
   {

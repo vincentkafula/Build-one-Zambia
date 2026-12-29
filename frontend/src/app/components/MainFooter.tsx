@@ -1,6 +1,6 @@
 import { Link } from 'react-router';
 import { Facebook, Twitter, Youtube, Instagram, Mail, Phone, MapPin, ArrowRight } from 'lucide-react';
-import bozLogo from '../../assets/photos/One_Zambia_Logo.webp';
+import bozLogo from '../../assets/photos/One_Zambia_Logo.png';
 
 const SOCIALS = [
   { icon: Facebook, label: 'Facebook', href: 'https://www.facebook.com/www.bozplans.org/' },

@@ -11,13 +11,13 @@ const RALLY_IMG     = rallyImg;
 // after another. Add more image paths here as they come in; nothing else
 // needs to change for a new one to start appearing in the rotation.
 const COMMUNITY_IMAGES = [
-  '/images/tower-crane-v2.webp',
-  '/images/tractor-harvester.webp',
-  '/images/road-grader.webp',
-  '/images/tractor-prow.webp',
-  '/images/jaw-crusher.webp',
-  '/images/processing-plant.webp',
-  '/images/power-plant.webp',
+  '/images/web/tower-crane-v2.png',
+  '/images/web/tractor-harvester.png',
+  '/images/web/road-grader.png',
+  '/images/web/tractor-prow.png',
+  '/images/web/jaw-crusher.png',
+  '/images/web/processing-plant.png',
+  '/images/web/power-plant.png',
 ];
 
 const PROMISES = [
@@ -218,14 +218,13 @@ export default function MainHomePage() {
                     key={src}
                     src={src}
                     alt="Build One Zambia — building a better tomorrow"
-                    className="w-full h-full object-cover absolute inset-0"
+                    className="w-full h-full object-contain p-[9%] absolute inset-0"
                     loading="lazy"
                     aria-hidden={i !== communityIndex}
                     style={{ opacity: i === communityIndex ? 1 : 0, transform: i === communityIndex ? 'none' : 'translateX(28px)', transition: 'opacity 1s ease, transform 1.2s var(--ease-out)' }}
                   />
                 ))}
                 </div>
-                <div className="absolute inset-0" style={{ background: 'linear-gradient(135deg, rgba(220,38,38,0.25) 0%, transparent 60%)' }} />
                 {COMMUNITY_IMAGES.length > 1 && (
                   <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex rounded-full px-2" style={{ backgroundColor: 'rgba(0,60,22,0.55)' }}>
                     {COMMUNITY_IMAGES.map((_, i) => (

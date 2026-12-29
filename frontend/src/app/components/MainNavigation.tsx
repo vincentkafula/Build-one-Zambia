@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { Link, useLocation } from 'react-router';
 import { Menu, X, Search, ChevronDown } from 'lucide-react';
-import bozLogo from '../../assets/photos/One_Zambia_Logo.webp';
+import bozLogo from '../../assets/photos/One_Zambia_Logo.png';
 import { SiteSearch } from './SiteSearch';
 
 const ABOUT_DROPDOWN = [

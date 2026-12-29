@@ -3,7 +3,7 @@ import { Link, useLocation } from 'react-router';
 import { ArrowRight, ChevronDown } from 'lucide-react';
 import { ImageWithFallback } from '../../components/figma/ImageWithFallback';
 import { mukubesaMundia, mulazaKaira, scartChansa, garyNkombo, willahMudolo, christopherKangombe, josephKalimbwe } from '../../data/leaderPhotos';
-import vincentKafulaLeaderPhoto from '../../../assets/photos/vincent_kafula_leadership.webp';
+import vincentKafulaLeaderPhoto from '../../../assets/photos/vincent_kafula_leadership.png';
 import { leadershipApi, Leader } from '../../lib/api';
 import { WaveBackground } from '../../components/WaveBackground';
 import {
