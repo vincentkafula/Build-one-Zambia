@@ -375,7 +375,9 @@ export function HomePage() {
           <p className="text-sm text-muted-foreground mb-4">
             Build One Zambia's independent election observation platform provides real-time,
             station-by-station results from trained polling agents across every polling station in Zambia.
-            All results are verified directly from Electoral Commission of Zambia (ECZ) officials.
+            Provisional results are shown as they are submitted and are not yet verified. Official results
+            have been approved by our ward, constituency, district, provincial and national managers, or
+            entered from figures announced by the Electoral Commission of Zambia (ECZ).
           </p>
           <div className="flex flex-wrap gap-4 text-xs text-muted-foreground">
             <div className="flex items-center gap-2"><div className="w-2 h-2 bg-[#198754] rounded-full" />Independent Verification</div>
