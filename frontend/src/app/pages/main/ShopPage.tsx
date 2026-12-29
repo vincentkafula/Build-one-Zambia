@@ -15,6 +15,11 @@ import { ShopItem, useCjProducts } from '../../lib/shopCatalog';
 // apply a colour tint over the single existing photo instead of swapping
 // to a (non-existent) separate photo. Buyers still must pick one before
 // checkout either way.
+// Pictures drawn to show the design until the real item is photographed.
+// They are labelled as previews in the shop: replace the file and drop the
+// "-preview" ending once there is a photo.
+const isDesignPreview = (img: string) => img.endsWith('-preview.png');
+
 export const SHOP_COLORS = [
   { name: 'Black',  swatch: '#111111' },
   { name: 'Green',  swatch: '#00712B' },
@@ -58,7 +63,7 @@ export const PRODUCTS: ShopItem[] = [
       { name: 'Black',  swatch: '#111111', img: '/products/web/sticker-black.png' },
       { name: 'Yellow', swatch: '#F0B429', img: '/products/web/sticker-yellow.png' },
     ] },
-  { id: 7,  name: 'BOZ Yard Sign',                price: 'K90',   priceNum: 90,   tag: 'SIGNAGE',     desc: 'Durable corrugated plastic lawn sign for displaying party support at your home.',                img: 'https://images.unsplash.com/photo-1531844251246-9a1bfaae09fc?w=500&h=500&fit=crop&auto=format&fm=png', colors: SHOP_COLORS },
+  { id: 7,  name: 'BOZ Yard Sign',                price: 'K90',   priceNum: 90,   tag: 'SIGNAGE',     desc: 'Durable corrugated plastic lawn sign for displaying party support at your home.',                img: '/products/web/yard-sign-preview.png', colors: SHOP_COLORS },
   { id: 8,  name: 'Campaign Mug',                 price: 'K80',   priceNum: 80,   tag: 'HOMEWARE',    desc: 'Ceramic coffee mug printed with the Build One Zambia logo and 2031 election branding.',          img: '/products/web/mug-green.png', colors: [
       { name: 'Green',  swatch: '#00712B', img: '/products/web/mug-green.png' },
       { name: 'Orange', swatch: '#EA580C', img: '/products/web/mug-orange.png' },
@@ -75,7 +80,7 @@ export const PRODUCTS: ShopItem[] = [
       { name: 'Black',  swatch: '#111111', img: '/products/web/tumbler-black.png' },
       { name: 'Yellow', swatch: '#F0B429', img: '/products/web/tumbler-yellow.png' },
     ] },
-  { id: 10, name: 'Campaign Tote Bag',            price: 'K80',   priceNum: 80,   tag: 'BAGS',        desc: 'Heavy-duty reusable cotton shopping bag with BOZ logo and slogan. Eco-friendly.',                img: 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=500&h=500&fit=crop&auto=format&fm=png', colors: SHOP_COLORS },
+  { id: 10, name: 'Campaign Tote Bag',            price: 'K80',   priceNum: 80,   tag: 'BAGS',        desc: 'Heavy-duty reusable cotton shopping bag with BOZ logo and slogan. Eco-friendly.',                img: '/products/web/tote-bag-preview.png', colors: SHOP_COLORS },
   { id: 11, name: 'Campaign Art Print (A2)',       price: 'K110',  priceNum: 110,  tag: 'PRINT',       desc: 'Framing-quality campaign art print. Bold patriotic design. Signed edition available.',           img: '/products/web/art-green.png', colors: [
       { name: 'Green',  swatch: '#00712B', img: '/products/web/art-green.png' },
       { name: 'Orange', swatch: '#EA580C', img: '/products/web/art-orange.png' },
@@ -101,9 +106,9 @@ export const PRODUCTS: ShopItem[] = [
       { name: 'Black',  swatch: '#111111', img: '/products/web/notepad-black.png' },
       { name: 'Yellow', swatch: '#F0B429', img: '/products/web/notepad-yellow.png' },
     ] },
-  { id: 15, name: 'Custom Phone Case',            price: 'K120',  priceNum: 120,  tag: 'TECH',        desc: 'Printed phone case for popular models with Build One Zambia artwork. Specify your model.',        img: 'https://images.unsplash.com/photo-1601784551446-20c9e07cdbdb?w=500&h=500&fit=crop&auto=format&fm=png', colors: SHOP_COLORS },
-  { id: 16, name: 'BOZ Mini Desk Flag',           price: 'K60',   priceNum: 60,   tag: 'SIGNAGE',     desc: 'Small desk-sized party flag on a stand. Perfect for offices and event tables.',                   img: 'https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?w=500&h=500&fit=crop&auto=format&fm=png', colors: SHOP_COLORS },
-  { id: 17, name: 'BOZ Outdoor Banner',           price: 'K350',  priceNum: 350,  tag: 'SIGNAGE',     desc: 'Full-sized durable outdoor banner with party logo and candidate name. Weather-resistant.',        img: 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=500&h=500&fit=crop&auto=format&fm=png', colors: SHOP_COLORS },
+  { id: 15, name: 'Custom Phone Case',            price: 'K120',  priceNum: 120,  tag: 'TECH',        desc: 'Printed phone case for popular models with Build One Zambia artwork. Specify your model.',        img: '/products/web/phone-case-preview.png', colors: SHOP_COLORS },
+  { id: 16, name: 'BOZ Mini Desk Flag',           price: 'K60',   priceNum: 60,   tag: 'SIGNAGE',     desc: 'Small desk-sized party flag on a stand. Perfect for offices and event tables.',                   img: '/products/web/desk-flag-preview.png', colors: SHOP_COLORS },
+  { id: 17, name: 'BOZ Outdoor Banner',           price: 'K350',  priceNum: 350,  tag: 'SIGNAGE',     desc: 'Full-sized durable outdoor banner with party logo and candidate name. Weather-resistant.',        img: '/products/web/outdoor-banner-preview.png', colors: SHOP_COLORS },
   { id: 18, name: 'BOZ Keychain',                 price: 'K35',   priceNum: 35,   tag: 'ACCESSORIES', desc: 'Metal or acrylic keyring laser-engraved with the Build One Zambia logo.',                        img: '/products/web/keychain-color.png', colors: SHOP_COLORS },
   { id: 19, name: 'Wristbands (Pack of 5)',       price: 'K50',   priceNum: 50,   tag: 'ACCESSORIES', desc: 'Silicone wristbands debossed with campaign slogans in party colours.',                            img: '/products/web/wristbands5-color.png', colors: SHOP_COLORS },
   { id: 20, name: 'BOZ 2031 Calendar',            price: 'K95',   priceNum: 95,   tag: 'PRINT',       desc: 'Annual wall calendar featuring party imagery, key election dates, and campaign milestones.',      img: '/products/web/calendar-green.png', colors: [
@@ -174,8 +179,8 @@ export const PRODUCTS: ShopItem[] = [
       { name: 'Gray',   swatch: '#4b5563', img: '/products/web/polo-gray.png' },
     ],
   },
-  { id: 28, name: 'Campaign Backpack',            price: 'K450',  priceNum: 450,  tag: 'BAGS',        desc: 'Durable 25L backpack with the BOZ logo and slogan. Multiple compartments, padded laptop sleeve, and water-resistant fabric. Perfect for agents and volunteers.', img: 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=500&h=500&fit=crop&auto=format&fm=png', colors: SHOP_COLORS },
-  { id: 29, name: 'Hand-Held Rally Flag',         price: 'K45',   priceNum: 45,   tag: 'SIGNAGE',     desc: 'Small hand-held party flag on a stick, perfect for waving at rallies and motorcades.',            img: 'https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?w=500&h=500&fit=crop&auto=format&fm=png', colors: SHOP_COLORS },
+  { id: 28, name: 'Campaign Backpack',            price: 'K450',  priceNum: 450,  tag: 'BAGS',        desc: 'Durable 25L backpack with the BOZ logo and slogan. Multiple compartments, padded laptop sleeve, and water-resistant fabric. Perfect for agents and volunteers.', img: '/products/web/backpack-preview.png', colors: SHOP_COLORS },
+  { id: 29, name: 'Hand-Held Rally Flag',         price: 'K45',   priceNum: 45,   tag: 'SIGNAGE',     desc: 'Small hand-held party flag on a stick, perfect for waving at rallies and motorcades.',            img: '/products/web/rally-flag-preview.png', colors: SHOP_COLORS },
   { id: 30, name: 'BOZ Chitenge Wrap',            price: 'K85',   priceNum: 85,   tag: 'APPAREL',     desc: 'Traditional chitenge fabric printed with the Build One Zambia pattern and colours.',              img: '/products/web/chitenge-green.png',
     colors: [
       { name: 'Green',        swatch: '#00712B', img: '/products/web/chitenge-green.png' },
@@ -188,7 +193,7 @@ export const PRODUCTS: ShopItem[] = [
   },
   { id: 31, name: 'BOZ Enamel Pin (Single)',      price: 'K25',   priceNum: 25,   tag: 'ACCESSORIES', desc: 'Single hard-enamel lapel pin featuring the party crest.',                                        img: '/products/web/enamelpin-color.png', colors: SHOP_COLORS },
   { id: 32, name: 'Rally Wristband',              price: 'K25',   priceNum: 25,   tag: 'ACCESSORIES', desc: 'Single silicone wristband debossed with a campaign slogan.',                                     img: '/products/web/wristband-color.png', colors: SHOP_COLORS },
-  { id: 33, name: 'BOZ Car Window Flag',          price: 'K55',   priceNum: 55,   tag: 'SIGNAGE',     desc: 'Clip-on window flag for cars and trucks, visible from both sides.',                              img: 'https://images.unsplash.com/photo-1531844251246-9a1bfaae09fc?w=500&h=500&fit=crop&auto=format&fm=png', colors: SHOP_COLORS },
+  { id: 33, name: 'BOZ Car Window Flag',          price: 'K55',   priceNum: 55,   tag: 'SIGNAGE',     desc: 'Clip-on window flag for cars and trucks, visible from both sides.',                              img: '/products/web/car-flag-preview.png', colors: SHOP_COLORS },
   { id: 34, name: 'Campaign Canvas Print (A3)',   price: 'K140',  priceNum: 140,  tag: 'PRINT',       desc: 'Larger framing-quality canvas print of official campaign artwork.',                             img: '/products/web/canvas-green.png', colors: [
       { name: 'Green',  swatch: '#00712B', img: '/products/web/canvas-green.png' },
       { name: 'Orange', swatch: '#EA580C', img: '/products/web/canvas-orange.png' },
@@ -245,9 +250,9 @@ export const PRODUCTS: ShopItem[] = [
       { name: 'Black',  swatch: '#111111', img: '/products/web/diary-black.png' },
       { name: 'Yellow', swatch: '#F0B429', img: '/products/web/diary-yellow.png' },
     ] },
-  { id: 41, name: 'BOZ Phone Grip',               price: 'K35',   priceNum: 35,   tag: 'TECH',        desc: 'Collapsible phone grip and stand with the party logo.',                                          img: 'https://images.unsplash.com/photo-1601784551446-20c9e07cdbdb?w=500&h=500&fit=crop&auto=format&fm=png', colors: SHOP_COLORS },
-  { id: 42, name: 'BOZ Laptop Sleeve',            price: 'K165',  priceNum: 165,  tag: 'BAGS',        desc: 'Padded 13–15" laptop sleeve with embroidered BOZ logo.',                                         img: 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=500&h=500&fit=crop&auto=format&fm=png', colors: SHOP_COLORS },
-  { id: 43, name: 'Campaign Duffel Bag',          price: 'K420',  priceNum: 420,  tag: 'BAGS',        desc: 'Large duffel bag for agents and volunteers travelling between wards.',                          img: 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=500&h=500&fit=crop&auto=format&fm=png', colors: SHOP_COLORS },
+  { id: 41, name: 'BOZ Phone Grip',               price: 'K35',   priceNum: 35,   tag: 'TECH',        desc: 'Collapsible phone grip and stand with the party logo.',                                          img: '/products/web/phone-grip-preview.png', colors: SHOP_COLORS },
+  { id: 42, name: 'BOZ Laptop Sleeve',            price: 'K165',  priceNum: 165,  tag: 'BAGS',        desc: 'Padded 13–15" laptop sleeve with embroidered BOZ logo.',                                         img: '/products/web/laptop-sleeve-preview.png', colors: SHOP_COLORS },
+  { id: 43, name: 'Campaign Duffel Bag',          price: 'K420',  priceNum: 420,  tag: 'BAGS',        desc: 'Large duffel bag for agents and volunteers travelling between wards.',                          img: '/products/web/duffel-bag-preview.png', colors: SHOP_COLORS },
   { id: 44, name: 'BOZ Windbreaker',              price: 'K380',  priceNum: 380,  tag: 'APPAREL',     desc: 'Lightweight windbreaker in party colours, ideal for outdoor canvassing.',                       img: '/products/web/windbreaker-green.png',
     sizes: ['S', 'M', 'L', 'XL', 'XXL'],
     colors: [
@@ -383,9 +388,9 @@ function ProductCard({ product, cart, addedId, onAdd, onBuyNow }: { product: Pro
             background: activeColor!.swatch, mixBlendMode: 'color',
           }} />
         )}
-        {showTint && (
-          <div style={{ position: 'absolute', bottom: '4px', right: '5px', fontSize: '8px', color: '#8a8a8a', fontFamily: 'Open Sans, sans-serif', background: 'rgba(255,255,255,0.85)', padding: '1px 4px', borderRadius: '3px' }}>
-            colour preview
+        {(showTint || isDesignPreview(displayImg)) && (
+          <div style={{ position: 'absolute', bottom: '4px', right: '5px', fontSize: '10px', color: '#4b5563', fontFamily: 'Open Sans, sans-serif', background: 'rgba(255,255,255,0.9)', padding: '1px 5px', borderRadius: '3px' }}>
+            {isDesignPreview(displayImg) ? 'Design preview' : 'Colour preview'}
           </div>
         )}
       </div>
@@ -894,9 +899,8 @@ export function ShopPage() {
   ];
   const heroPrev = () => setHeroIndex(i => (i - 1 + HERO_SLIDES.length) % HERO_SLIDES.length);
   const heroNext = () => setHeroIndex(i => (i + 1) % HERO_SLIDES.length);
-  // Only products with a real photo (not a generic stock placeholder) —
-  // filtering out anything still pointing at images.unsplash.com.
-  const REAL_PHOTO_PRODUCTS = PRODUCTS.filter(p => !p.img.includes('unsplash.com'));
+  // Only products with a real photo, not a drawn design preview.
+  const REAL_PHOTO_PRODUCTS = PRODUCTS.filter(p => !isDesignPreview(p.img));
   const [heroProductIndex, setHeroProductIndex] = useState(0);
   const heroProduct = REAL_PHOTO_PRODUCTS[heroProductIndex % REAL_PHOTO_PRODUCTS.length];
 
@@ -929,7 +933,7 @@ export function ShopPage() {
 
   const updateQty = (id: number, qty: number) => setCart(prev => prev.map(i => i.id === id ? { ...i, qty } : i));
   const removeItem = (id: number) => setCart(prev => prev.filter(i => i.id !== id));
-  const closeCheckout = () => { setCheckoutOpen(false); setCart([]); };
+  const closeCheckout = (ordered: boolean) => { setCheckoutOpen(false); if (ordered) setCart([]); };
 
   // Non-members must sign in or register a lightweight buyer account before
   // proceeding to checkout — but they stay on the shop page the whole time,

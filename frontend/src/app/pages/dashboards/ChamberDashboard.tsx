@@ -1,3 +1,4 @@
+import { useLoadedList } from '../../hooks/useLoadedList';
 import { useState, useEffect } from 'react';
 
 import {
@@ -9,7 +10,7 @@ import { chambersApi, ChamberAmendment, AmendmentField, registrationApi, orgReso
 import { DashboardShell, DashCard } from '../../components/DashboardShell';
 
 const A = '#00712B';
-const NAVY = '#1e2d4a';
+const NAVY = '#ffffff'; // heading/value text on the dark green theme
 
 type SectionKey = 'overview' | 'investors' | 'cooperatives' | 'intern-coordinator' | 'amendments' | 'personal-details' | 'security' | 'address-book';
 
@@ -89,12 +90,12 @@ function ChamberInvestorsSection() {
     <div>
       <h2 className="text-xl mb-6" style={{ color: NAVY }}>Companies Willing to Invest</h2>
       {loading ? (
-        <p className="text-sm py-10 text-center text-white/40">Loading…</p>
+        <p className="text-sm py-10 text-center text-white/80">Loading…</p>
       ) : error ? (
         <p className="text-sm py-6 text-center" style={{ color: '#f87171' }}>{error}</p>
       ) : items.length === 0 ? (
         <div className="rounded-2xl p-8 text-center" style={{ backgroundColor: '#007A30', border: '1px solid rgba(255,255,255,0.07)' }}>
-          <p className="text-sm text-white/50">No investors have been connected to your chamber yet. BOZ's investor-relations team links real investor contacts here as they express interest in your ward.</p>
+          <p className="text-sm text-white/80">No investors have been connected to your chamber yet. BOZ's investor-relations team links real investor contacts here as they express interest in your ward.</p>
         </div>
       ) : (
         <div className="space-y-4">
@@ -103,7 +104,7 @@ function ChamberInvestorsSection() {
               <div className="flex items-start justify-between mb-3">
                 <div>
                   <h4 className="text-white mb-0.5">{inv.name}</h4>
-                  <p className="text-xs text-white/40">{inv.country} · {inv.sector}</p>
+                  <p className="text-xs text-white/80">{inv.country} · {inv.sector}</p>
                 </div>
                 <StatusBadge status={inv.status} />
               </div>
@@ -112,10 +113,10 @@ function ChamberInvestorsSection() {
                   <span className="text-amber-600 mr-1">Investment Interest:</span>{inv.investmentInterest}
                 </div>
               )}
-              <div className="space-y-1.5 text-sm text-white/55">
-                <div className="flex items-center gap-2"><Users size={13} className="text-white/40" /> {inv.contactPerson || '—'}</div>
-                <div className="flex items-center gap-2"><Phone size={13} className="text-white/40" /> {inv.phone || '—'}</div>
-                <div className="flex items-center gap-2"><Mail size={13} className="text-white/40" /> {inv.email || '—'}</div>
+              <div className="space-y-1.5 text-sm text-white/80">
+                <div className="flex items-center gap-2"><Users size={13} className="text-white/80" /> {inv.contactPerson || '—'}</div>
+                <div className="flex items-center gap-2"><Phone size={13} className="text-white/80" /> {inv.phone || '—'}</div>
+                <div className="flex items-center gap-2"><Mail size={13} className="text-white/80" /> {inv.email || '—'}</div>
               </div>
             </div>
           ))}
@@ -142,12 +143,12 @@ function ChamberCooperativesSection() {
     <div>
       <h2 className="text-xl mb-6" style={{ color: NAVY }}>Zambian Cooperatives in Ward{ward ? ` (${ward})` : ''}</h2>
       {loading ? (
-        <p className="text-sm py-10 text-center text-white/40">Loading…</p>
+        <p className="text-sm py-10 text-center text-white/80">Loading…</p>
       ) : error ? (
         <p className="text-sm py-6 text-center" style={{ color: '#f87171' }}>{error}</p>
       ) : items.length === 0 ? (
         <div className="rounded-2xl p-8 text-center" style={{ backgroundColor: '#007A30', border: '1px solid rgba(255,255,255,0.07)' }}>
-          <p className="text-sm text-white/50">No approved cooperatives registered in your ward yet.</p>
+          <p className="text-sm text-white/80">No approved cooperatives registered in your ward yet.</p>
         </div>
       ) : (
         <div className="space-y-4">
@@ -156,13 +157,13 @@ function ChamberCooperativesSection() {
               <div className="flex items-start justify-between mb-3">
                 <div>
                   <h4 className="text-white mb-0.5">{String(coop.cooperativeName || 'Cooperative')}</h4>
-                  <p className="text-xs text-white/40">{coop.membershipNumbers ? `${(coop.membershipNumbers as unknown[]).length} Members` : ''}</p>
+                  <p className="text-xs text-white/80">{coop.membershipNumbers ? `${(coop.membershipNumbers as unknown[]).length} Members` : ''}</p>
                 </div>
                 <StatusBadge status="Active" />
               </div>
-              <div className="space-y-1.5 text-sm text-white/55">
-                <div className="flex items-center gap-2"><Users size={13} className="text-white/40" /> {String(coop.contactPerson || '—')}</div>
-                <div className="flex items-center gap-2"><Phone size={13} className="text-white/40" /> {String(coop.contactPhone || '—')}</div>
+              <div className="space-y-1.5 text-sm text-white/80">
+                <div className="flex items-center gap-2"><Users size={13} className="text-white/80" /> {String(coop.contactPerson || '—')}</div>
+                <div className="flex items-center gap-2"><Phone size={13} className="text-white/80" /> {String(coop.contactPhone || '—')}</div>
               </div>
             </div>
           ))}
@@ -189,9 +190,9 @@ function ChamberCoordinatorSection() {
       <h2 className="text-xl mb-6" style={{ color: NAVY }}>Intern Coordinator Contact</h2>
       <DashCard title="Ward Intern Coordinator">
         {loading ? (
-          <p className="text-sm py-6 text-center text-white/40">Loading…</p>
+          <p className="text-sm py-6 text-center text-white/80">Loading…</p>
         ) : error || !coordinator ? (
-          <p className="text-sm text-white/50">{error || 'No intern coordinator has been assigned to your ward yet.'}</p>
+          <p className="text-sm text-white/80">{error || 'No intern coordinator has been assigned to your ward yet.'}</p>
         ) : (
           <>
             {coordinator.note && (
@@ -203,13 +204,13 @@ function ChamberCoordinatorSection() {
               </div>
               <div>
                 <p className="text-white">{coordinator.name}</p>
-                <p className="text-xs text-white/40">{coordinator.title}</p>
+                <p className="text-xs text-white/80">{coordinator.title}</p>
               </div>
             </div>
             <div className="space-y-2">
               {coordinator.availableHours && <Field label="Available Hours" value={coordinator.availableHours} />}
-              <div className="flex items-center gap-2 text-sm text-white/55"><Phone size={13} className="text-white/40" />{coordinator.phone || '—'}</div>
-              <div className="flex items-center gap-2 text-sm text-white/55"><Mail size={13} className="text-white/40" />{coordinator.email || '—'}</div>
+              <div className="flex items-center gap-2 text-sm text-white/80"><Phone size={13} className="text-white/80" />{coordinator.phone || '—'}</div>
+              <div className="flex items-center gap-2 text-sm text-white/80"><Mail size={13} className="text-white/80" />{coordinator.email || '—'}</div>
             </div>
           </>
         )}
@@ -219,6 +220,8 @@ function ChamberCoordinatorSection() {
 }
 
 export default function ChamberDashboard() {
+  const investors = useLoadedList(() => orgResourcesApi.chamberInvestors().then(r => r.investors));
+  const cooperatives = useLoadedList(() => orgResourcesApi.chamberCooperatives().then(r => r.cooperatives));
   const [active, setActive] = useState<SectionKey>('overview');
   const [pwCurrent, setPwCurrent] = useState('');
   const [pwNew, setPwNew] = useState('');
@@ -373,18 +376,18 @@ export default function ChamberDashboard() {
         return (
           <div>
             <h2 className="text-xl mb-2" style={{ color: NAVY }}>Chamber of Commerce Dashboard</h2>
-            <p className="text-sm text-white/38 mb-6">Ward: {admin.ward} — US-Zambia Chamber of Commerce</p>
+            <p className="text-sm text-white/80 mb-6">Ward: {admin.ward} — US-Zambia Chamber of Commerce</p>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
               {[
-                { label: 'Companies to Invest', value: INVESTORS.length, icon: <Globe size={20} />, color: A },
-                { label: 'Zambian Cooperatives', value: COOPERATIVES.length, icon: <Users size={20} />, color: '#00712B' },
+                { label: 'Companies to Invest', value: investors.count(), icon: <Globe size={20} />, color: A },
+                { label: 'Zambian Cooperatives', value: cooperatives.count(), icon: <Users size={20} />, color: '#00712B' },
                 { label: 'Intern Coordinator', value: '1 Assigned', icon: <GraduationCap size={20} />, color: '#00712B' },
                 { label: 'Pending Amendments', value: pendingCount, icon: <FilePenLine size={20} />, color: '#00712B' },
               ].map(s => (
                 <div key={s.label} className="rounded-xl p-4 flex items-center gap-3" style={{backgroundColor: "#007A30", border: "1px solid rgba(255,255,255,0.07)"}}>
                   <div className="w-10 h-10 rounded-lg flex items-center justify-center text-white" style={{ background: s.color }}>{s.icon}</div>
                   <div>
-                    <p className="text-xs text-white/40">{s.label}</p>
+                    <p className="text-xs text-white/80">{s.label}</p>
                     <p className="text-sm" style={{ color: NAVY }}>{s.value}</p>
                   </div>
                 </div>
@@ -392,11 +395,16 @@ export default function ChamberDashboard() {
             </div>
             <DashCard title="Ward Investment Summary">
               <div className="space-y-3">
-                {INVESTORS.map(inv => (
+                {investors.items.length === 0 && (
+                  <p className="text-sm text-white/80">
+                    {investors.state === 'loading' ? 'Loading…' : investors.state === 'failed' ? 'Investors could not be loaded. Please try again later.' : 'No investors have been linked to your ward yet.'}
+                  </p>
+                )}
+                {investors.items.map(inv => (
                   <div key={inv.id} className="flex items-center justify-between py-2 border-b border-gray-100 last:border-0">
                     <div>
-                      <p className="text-sm text-white/85">{inv.company}</p>
-                      <p className="text-xs text-white/40">{inv.sector} · {inv.investmentType}</p>
+                      <p className="text-sm text-white/85">{inv.name}</p>
+                      <p className="text-xs text-white/80">{[inv.sector, inv.investmentInterest].filter(Boolean).join(' · ')}</p>
                     </div>
                     <StatusBadge status={inv.status} />
                   </div>
@@ -421,7 +429,7 @@ export default function ChamberDashboard() {
             <div className="flex items-center justify-between mb-6">
               <div>
                 <h2 className="text-xl" style={{ color: NAVY }}>Amendment Requests</h2>
-                <p className="text-sm text-white/38 mt-1">Submit changes to your chamber's details for admin review and approval.</p>
+                <p className="text-sm text-white/80 mt-1">Submit changes to your chamber's details for admin review and approval.</p>
               </div>
               <button
                 onClick={() => { setShowAmendForm(true); setAmendMsg(''); }}
@@ -443,7 +451,7 @@ export default function ChamberDashboard() {
                 <h3 className="mb-4 text-sm font-semibold" style={{ color: NAVY }}>Submit Amendment Request</h3>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
                   <div>
-                    <label className="block text-xs text-white/38 mb-1">Field to Change</label>
+                    <label className="block text-xs text-white/80 mb-1">Field to Change</label>
                     <select
                       value={amendField}
                       onChange={e => setAmendField(e.target.value as AmendmentField)}
@@ -455,7 +463,7 @@ export default function ChamberDashboard() {
                     </select>
                   </div>
                   <div>
-                    <label className="block text-xs text-white/38 mb-1">Current Value</label>
+                    <label className="block text-xs text-white/80 mb-1">Current Value</label>
                     <input
                       className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm"
                       placeholder="What it currently says…"
@@ -465,7 +473,7 @@ export default function ChamberDashboard() {
                   </div>
                 </div>
                 <div className="mb-4">
-                  <label className="block text-xs text-white/38 mb-1">Proposed New Value</label>
+                  <label className="block text-xs text-white/80 mb-1">Proposed New Value</label>
                   <input
                     className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm"
                     placeholder="What it should be changed to…"
@@ -474,7 +482,7 @@ export default function ChamberDashboard() {
                   />
                 </div>
                 <div className="mb-4">
-                  <label className="block text-xs text-white/38 mb-1">Reason for Change</label>
+                  <label className="block text-xs text-white/80 mb-1">Reason for Change</label>
                   <textarea
                     rows={3}
                     className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm resize-none"
@@ -498,11 +506,11 @@ export default function ChamberDashboard() {
             )}
 
             {amendLoading ? (
-              <p className="text-sm text-white/40">Loading amendments…</p>
+              <p className="text-sm text-white/80">Loading amendments…</p>
             ) : amendments.length === 0 ? (
               <div className="rounded-xl p-8 text-center" style={{backgroundColor:"#007A30",border:"1px solid rgba(255,255,255,0.07)"}}>
                 <FilePenLine className="w-10 h-10 mx-auto mb-3 text-gray-300" />
-                <p className="text-sm text-white/38">No amendment requests yet.</p>
+                <p className="text-sm text-white/80">No amendment requests yet.</p>
               </div>
             ) : (
               <div className="space-y-3">
@@ -524,20 +532,20 @@ export default function ChamberDashboard() {
                             {statusConfig.icon} {a.status.toUpperCase()}
                           </span>
                           <span className="text-sm text-white/85">{a.fieldLabel}</span>
-                          <span className="text-xs text-white/40 hidden sm:inline">→ {a.proposedValue}</span>
+                          <span className="text-xs text-white/80 hidden sm:inline">→ {a.proposedValue}</span>
                         </div>
-                        <div className="flex items-center gap-2 text-white/40">
+                        <div className="flex items-center gap-2 text-white/80">
                           <span className="text-xs">{new Date(a.submittedAt).toLocaleDateString()}</span>
                           {isOpen ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
                         </div>
                       </button>
                       {isOpen && (
                         <div className="border-t border-gray-100 px-5 pb-5 pt-3 bg-white/5 grid grid-cols-1 md:grid-cols-2 gap-3 text-sm">
-                          <div><span className="text-xs text-white/40 block">Current Value</span><span className="text-white/70">{a.currentValue || '—'}</span></div>
-                          <div><span className="text-xs text-white/40 block">Proposed Value</span><span className="text-white/70">{a.proposedValue}</span></div>
-                          <div className="md:col-span-2"><span className="text-xs text-white/40 block">Reason</span><span className="text-white/70">{a.reason}</span></div>
+                          <div><span className="text-xs text-white/80 block">Current Value</span><span className="text-white/80">{a.currentValue || '—'}</span></div>
+                          <div><span className="text-xs text-white/80 block">Proposed Value</span><span className="text-white/80">{a.proposedValue}</span></div>
+                          <div className="md:col-span-2"><span className="text-xs text-white/80 block">Reason</span><span className="text-white/80">{a.reason}</span></div>
                           {a.adminNote && <div className="md:col-span-2 p-3 rounded-lg text-xs" style={{backgroundColor:"#0a1525",color:"#93c5fd"}}><strong>Admin Note:</strong> {a.adminNote}</div>}
-                          {a.reviewedAt && <div className="text-xs text-white/40">Reviewed: {new Date(a.reviewedAt).toLocaleString()} {a.reviewedBy ? `by ${a.reviewedBy}` : ''}</div>}
+                          {a.reviewedAt && <div className="text-xs text-white/80">Reviewed: {new Date(a.reviewedAt).toLocaleString()} {a.reviewedBy ? `by ${a.reviewedBy}` : ''}</div>}
                         </div>
                       )}
                     </div>
@@ -566,7 +574,7 @@ export default function ChamberDashboard() {
                   };
                   return editing ? (
                     <div key={k}>
-                      <label className="text-xs text-white/40 mb-1 block">{labels[k]}</label>
+                      <label className="text-xs text-white/80 mb-1 block">{labels[k]}</label>
                       <input className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none" value={admin[k]} onChange={e => setAdmin(p => ({ ...p, [k]: e.target.value }))} />
                     </div>
                   ) : (
@@ -590,7 +598,7 @@ export default function ChamberDashboard() {
                   { label: 'Confirm New Password', value: pwConfirm, onChange: setPwConfirm },
                 ].map(({ label, value, onChange }) => (
                   <div key={label}>
-                    <label className="text-xs text-white/40 mb-1 block">{label}</label>
+                    <label className="text-xs text-white/80 mb-1 block">{label}</label>
                     <input type="password" className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none" placeholder="••••••••"
                       value={value} onChange={e => onChange(e.target.value)} />
                   </div>

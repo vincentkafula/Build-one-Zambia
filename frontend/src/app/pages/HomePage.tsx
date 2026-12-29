@@ -5,6 +5,7 @@ import { StatCard } from '../components/StatCard';
 import { CandidateCard } from '../components/CandidateCard';
 import { CandidateCardCompact } from '../components/CandidateCardCompact';
 import { ResultsStatusBar, ResultStage } from '../components/ResultsStatusBar';
+import { ResultsSkeleton, ResultsUnavailable } from '../components/ResultsPending';
 import { PreviousElections } from '../components/PreviousElections';
 import {
   presidentialCandidates,
@@ -117,9 +118,11 @@ export function HomePage() {
   const [showAllCandidates, setShowAllCandidates] = useState(false);
   const [resultStage, setResultStage] = useState<ResultStage>('provisional');
 
-  const live = useElectionResults('presidential');
+  const live = useElectionResults('presidential', 'national', '', resultStage);
 
-  // Decide which data to show
+  // The candidate list below is only a roster for "no votes in yet". While
+  // figures load, or if the server can't be reached, no candidates are shown.
+  const unavailable = !live.loading && live.usingMockData;
   const mock = getMockStats();
   const usingLive = live.backendConnected;
   const hasResults = live.liveResults.length > 0;
@@ -129,11 +132,13 @@ export function HomePage() {
   const totalVotes       = usingLive ? live.totalVotes       : mock.totalVotes;
   const totalRejected    = usingLive ? live.rejectedBallots  : mock.totalRejected;
   const turnout          = usingLive ? live.turnoutPercent   : mock.turnout;
-  const stationsLabel    = usingLive && hasResults
+  const stationsLabel    = live.loading ? 'Loading…' : unavailable ? 'Unavailable' : usingLive && hasResults
     ? `${live.stationsReporting.toLocaleString()} stations reporting`
     : usingLive
     ? 'Connected — awaiting first results'
     : `${mock.stationsReporting.toLocaleString()} polling stations`;
+  const showCandidates   = !live.loading && !unavailable && (hasResults || resultStage === 'provisional');
+  const figure = (n: number) => (live.loading ? '…' : unavailable ? '—' : n.toLocaleString());
   const totalValidVotes  = displayResults.reduce((s, r) => s + r.votes, 0);
 
   const PIE_COLORS = [
@@ -162,14 +167,14 @@ export function HomePage() {
           <div className="mb-4 flex flex-col items-center gap-2">
             <div className="inline-flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-[#198754] to-[#146644] text-white rounded-full text-sm font-semibold shadow-lg">
               <div className="w-2 h-2 bg-white rounded-full animate-pulse" />
-              {live.loading ? 'Connecting to live feed…' : usingLive ? (hasResults ? 'Live Results Updating' : 'Connected — No Results Yet') : 'Showing Preview Data'}
+              {live.loading ? 'Connecting to live feed…' : usingLive ? (hasResults ? 'Live Results Updating' : 'Connected — No Results Yet') : 'Results Unavailable'}
             </div>
             {!live.loading && (
               <div className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium ${usingLive ? 'bg-green-50 text-green-700 border border-green-200' : 'bg-amber-50 text-amber-700 border border-amber-200'}`}>
                 {usingLive ? <Wifi className="w-3 h-3" /> : <WifiOff className="w-3 h-3" />}
                 {usingLive
                   ? (hasResults ? `Live · ${live.stationsReporting} stations reporting` : 'Live · Awaiting results')
-                  : 'Preview mode — backend unreachable'}
+                  : 'Could not reach the results server'}
               </div>
             )}
           </div>
@@ -186,16 +191,16 @@ export function HomePage() {
 
         {/* Stats Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
-          <StatCard title="Registered Voters" value={totalRegistered.toLocaleString()} icon={Users} color="primary" />
-          <StatCard title="Votes Cast" value={totalVotes.toLocaleString()} icon={Vote} color="success" />
+          <StatCard title="Registered Voters" value={figure(totalRegistered)} icon={Users} color="primary" />
+          <StatCard title="Votes Cast" value={figure(totalVotes)} icon={Vote} color="success" />
           <StatCard
             title="Voter Turnout"
-            value={`${typeof turnout === 'number' ? turnout.toFixed(1) : '0.0'}%`}
+            value={live.loading ? '…' : unavailable ? '—' : `${typeof turnout === 'number' ? turnout.toFixed(1) : '0.0'}%`}
             subtitle={stationsLabel}
             icon={TrendingUp}
             color="warning"
           />
-          <StatCard title="Rejected Ballots" value={totalRejected.toLocaleString()} icon={FileX} color="danger" />
+          <StatCard title="Rejected Ballots" value={figure(totalRejected)} icon={FileX} color="danger" />
         </div>
         </>
         )}
@@ -227,7 +232,7 @@ export function HomePage() {
                 <h3 className="text-sm font-semibold text-foreground">
                   {showAllCandidates ? 'All Candidates' : 'Top 4 Candidates'}
                 </h3>
-                {displayResults.length > 4 && (
+                {showCandidates && displayResults.length > 4 && (
                   <button
                     onClick={() => setShowAllCandidates(v => !v)}
                     className="text-xs px-3 py-1 rounded-full border transition-colors"
@@ -237,7 +242,16 @@ export function HomePage() {
                   </button>
                 )}
               </div>
-              {showAllCandidates ? (
+              {live.loading ? (
+                <ResultsSkeleton />
+              ) : unavailable ? (
+                <ResultsUnavailable />
+              ) : resultStage === 'official' && !hasResults ? (
+                <div className="text-center py-12 px-6 rounded-xl border border-dashed border-border bg-muted/30">
+                  <p className="text-foreground font-semibold mb-1">No official results yet</p>
+                  <p className="text-sm text-muted-foreground">Figures appear here once they have cleared every verification step.</p>
+                </div>
+              ) : showAllCandidates ? (
                 <div className="space-y-3">
                   {displayResults.map((result, index) => (
                     <CandidateCard
@@ -263,7 +277,7 @@ export function HomePage() {
                   ))}
                 </div>
               )}
-              {!showAllCandidates && displayResults.length > 4 && (
+              {showCandidates && !showAllCandidates && displayResults.length > 4 && (
                 <button
                   onClick={() => setShowAllCandidates(true)}
                   className="w-full py-3 rounded-xl border-2 border-dashed text-sm font-semibold transition-colors"
@@ -276,18 +290,18 @@ export function HomePage() {
                 <div className="grid grid-cols-2 gap-2 pt-3 border-t border-border">
                   <div className="bg-muted/50 rounded-lg p-3 border border-border">
                     <div className="text-xs text-muted-foreground mb-1">Total Valid Votes</div>
-                    <div className="font-bold text-lg">{totalValidVotes.toLocaleString()}</div>
+                    <div className="font-bold text-lg">{figure(totalValidVotes)}</div>
                   </div>
                   <div className="bg-muted/50 rounded-lg p-3 border border-border">
                     <div className="text-xs text-muted-foreground mb-1">Rejected Ballots</div>
-                    <div className="font-bold text-lg">{totalRejected.toLocaleString()}</div>
+                    <div className="font-bold text-lg">{figure(totalRejected)}</div>
                   </div>
                 </div>
               )}
             </div>
 
             {/* Pie chart — only shown in the full 'All Candidates' view, matching the Presidential page */}
-            {showAllCandidates && (
+            {showAllCandidates && showCandidates && totalValidVotes > 0 && (
             <div className="flex flex-col items-center justify-center">
               <ResponsiveContainer width="100%" height={320}>
                 <PieChart>

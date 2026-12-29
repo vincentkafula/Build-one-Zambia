@@ -12,6 +12,7 @@ import {
   Database, FileLock, Terminal, AlertOctagon
 } from 'lucide-react';
 import { getToken } from '../lib/api';
+import { API_BASE } from '../lib/apiBase';
 
 // Safe fetch wrapper — handles non-JSON responses (e.g. rate limit plain text)
 async function safeFetch(url: string, options?: RequestInit) {

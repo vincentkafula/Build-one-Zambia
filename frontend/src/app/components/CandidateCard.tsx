@@ -11,7 +11,9 @@ interface CandidateCardProps {
   isLeading?: boolean;
 }
 
-export function CandidateCard({ candidate, votes, totalVotes, rank, isLeading }: CandidateCardProps) {
+export function CandidateCard({ candidate, votes, totalVotes, rank, isLeading: ranksFirst }: CandidateCardProps) {
+  // Being listed first is not leading: that takes at least one vote.
+  const isLeading = ranksFirst && votes > 0;
   const ratio = totalVotes > 0 && isFinite(votes / totalVotes) ? (votes / totalVotes) * 100 : 0;
   const percentage = ratio.toFixed(2);
   const pct = ratio;
@@ -21,7 +23,7 @@ export function CandidateCard({ candidate, votes, totalVotes, rank, isLeading }:
     2: { bg: 'linear-gradient(135deg,#94a3b8,#64748b)', text: '#fff', shadow: '0 4px 16px #94a3b855' },
     3: { bg: 'linear-gradient(135deg,#CD7F32,#A0522D)', text: '#fff', shadow: '0 4px 16px #CD7F3255' },
   };
-  const rc = rank && rankColors[rank];
+  const rc = rank && votes > 0 && rankColors[rank];
 
   return (
     <div
@@ -68,7 +70,7 @@ export function CandidateCard({ candidate, votes, totalVotes, rank, isLeading }:
                 boxShadow: rc ? rc.shadow : undefined,
               }}
             >
-              {rank === 1
+              {rank === 1 && votes > 0
                 ? <Star size={16} fill="white" color="white" />
                 : <span style={{ fontFamily: 'Oswald, sans-serif', fontSize: '15px' }}>{rank}</span>
               }

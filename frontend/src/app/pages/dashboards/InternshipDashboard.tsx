@@ -1,3 +1,4 @@
+import { useLoadedList } from '../../hooks/useLoadedList';
 import { useState, useMemo, useEffect } from 'react';
 
 import {
@@ -10,7 +11,7 @@ import { suggestUSPartners, USChamber } from '../../data/usChambers';
 import { ChamberInfo, registrationApi, orgResourcesApi, securityApi } from '../../lib/api';
 
 const A = '#00712B';
-const NAVY = '#1e2d4a';
+const NAVY = '#ffffff'; // heading/value text on the dark green theme
 
 type SectionKey = 'overview' | 'chamber' | 'us-chambers' | 'internships' | 'cooperatives' | 'personal-details' | 'security' | 'address-book';
 
@@ -30,7 +31,7 @@ const NAV: { group: string; items: { key: SectionKey; label: string; icon: React
     items: [
       { key: 'chamber', label: 'Ward Chamber', icon: <Building2 size={16} /> },
       { key: 'us-chambers', label: 'U.S. Partner Chambers', icon: <Flag size={16} /> },
-      { key: 'cooperatives', label: 'Cooperatives in Ward', icon: <Users size={16} /> },
+      { key: 'cooperatives', label: 'Cooperatives in District', icon: <Users size={16} /> },
     ],
   },
   {
@@ -71,15 +72,15 @@ function InternshipCooperativesSection() {
     <div>
       <h2 className="text-xl mb-6" style={{ color: NAVY }}>Cooperatives in Your District</h2>
       {loading ? (
-        <p className="text-sm py-10 text-center text-white/40">Loading…</p>
+        <p className="text-sm py-10 text-center text-white/80">Loading…</p>
       ) : error ? (
         <p className="text-sm py-6 text-center" style={{ color: '#f87171' }}>{error}</p>
       ) : (
         <>
-          <p className="text-sm text-white/38 mb-4">{district || 'Your district'} — {items.length} registered cooperative{items.length === 1 ? '' : 's'}</p>
+          <p className="text-sm text-white/80 mb-4">{district || 'Your district'} — {items.length} registered cooperative{items.length === 1 ? '' : 's'}</p>
           {items.length === 0 ? (
             <div className="rounded-2xl p-8 text-center" style={{ backgroundColor: '#007A30', border: '1px solid rgba(255,255,255,0.07)' }}>
-              <p className="text-sm text-white/50">No approved cooperatives registered in your district yet.</p>
+              <p className="text-sm text-white/80">No approved cooperatives registered in your district yet.</p>
             </div>
           ) : (
             <div className="space-y-4">
@@ -88,13 +89,13 @@ function InternshipCooperativesSection() {
                   <div className="flex items-start justify-between mb-3">
                     <div>
                       <h4 className="text-white mb-0.5">{String(coop.cooperativeName || 'Cooperative')}</h4>
-                      <p className="text-xs text-white/40">{coop.membershipNumbers ? `${(coop.membershipNumbers as unknown[]).length} Members` : ''}</p>
+                      <p className="text-xs text-white/80">{coop.membershipNumbers ? `${(coop.membershipNumbers as unknown[]).length} Members` : ''}</p>
                     </div>
                     <span className="text-xs px-2 py-0.5 rounded-full bg-green-100 text-green-700">Active</span>
                   </div>
                   <div className="border-t border-gray-100 pt-3 space-y-1.5">
-                    <p className="text-xs text-white/40 mb-1">Contact Person: <strong className="text-white/70">{String(coop.contactPerson || '—')}</strong></p>
-                    <div className="flex items-center gap-2 text-sm text-white/55"><Phone size={13} className="text-white/40" />{String(coop.contactPhone || '—')}</div>
+                    <p className="text-xs text-white/80 mb-1">Contact Person: <strong className="text-white/80">{String(coop.contactPerson || '—')}</strong></p>
+                    <div className="flex items-center gap-2 text-sm text-white/80"><Phone size={13} className="text-white/80" />{String(coop.contactPhone || '—')}</div>
                   </div>
                 </div>
               ))}
@@ -107,6 +108,7 @@ function InternshipCooperativesSection() {
 }
 
 export default function InternshipDashboard() {
+  const cooperatives = useLoadedList(() => orgResourcesApi.internshipCooperatives().then(r => r.cooperatives));
   const [active, setActive] = useState<SectionKey>('overview');
   const [pwCurrent, setPwCurrent] = useState('');
   const [pwNew, setPwNew] = useState('');
@@ -248,11 +250,11 @@ export default function InternshipDashboard() {
         return (
           <div>
             <h2 className="text-xl mb-2" style={{ color: NAVY }}>Internship Dashboard</h2>
-            <p className="text-sm text-white/38 mb-6">Welcome, {intern.firstName}. Here is your ward assignment overview.</p>
+            <p className="text-sm text-white/80 mb-6">Welcome, {intern.firstName}. Here is your ward assignment overview.</p>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
               {[
                 { label: 'Ward Assigned', value: intern.ward, icon: <MapPin size={20} />, color: A },
-                { label: 'Cooperatives in Ward', value: COOPERATIVES.length, icon: <Users size={20} />, color: '#00712B' },
+                { label: 'Cooperatives in District', value: cooperatives.count(), icon: <Users size={20} />, color: '#00712B' },
                 { label: 'Chamber Contact', value: 'Available', icon: <Building2 size={20} />, color: '#00712B' },
               ].map(s => (
                 <div key={s.label} className="rounded-xl p-4 flex items-center gap-3" style={{backgroundColor: "#007A30", border: "1px solid rgba(255,255,255,0.07)"}}>
@@ -260,7 +262,7 @@ export default function InternshipDashboard() {
                     {s.icon}
                   </div>
                   <div>
-                    <p className="text-xs text-white/40">{s.label}</p>
+                    <p className="text-xs text-white/80">{s.label}</p>
                     <p className="text-sm" style={{ color: NAVY }}>{s.value}</p>
                   </div>
                 </div>
@@ -273,15 +275,15 @@ export default function InternshipDashboard() {
                     <Building2 size={16} className="mt-0.5" style={{ color: A }} />
                     <div>
                       <p className="text-sm text-white/85">Your Ward Chamber: <strong>{wardChamber.name}</strong></p>
-                      <p className="text-xs text-white/38">{wardChamber.contactPhone} · {wardChamber.contactEmail}</p>
+                      <p className="text-xs text-white/80">{wardChamber.contactPhone} · {wardChamber.contactEmail}</p>
                     </div>
                   </div>
                 )}
                 <div className="flex items-start gap-3 p-3 rounded-lg" style={{backgroundColor:"#007A30"}}>
                   <Users size={16} className="mt-0.5 text-green-600" />
                   <div>
-                    <p className="text-sm text-white/85">{COOPERATIVES.length} cooperatives registered in {intern.ward}</p>
-                    <p className="text-xs text-white/38">All are successful BOZ programme applicants</p>
+                    <p className="text-sm text-white/85">{cooperatives.count()} cooperatives registered in {intern.district}</p>
+                    <p className="text-xs text-white/80">All are successful BOZ programme applicants</p>
                   </div>
                 </div>
               </div>
@@ -306,7 +308,7 @@ export default function InternshipDashboard() {
             </div>
             {chamberError && <p className="mb-3 text-xs rounded p-2" style={{color:"#fbbf24",backgroundColor:"#2a1a00",border:"1px solid #f59e0b30"}}>{chamberError}</p>}
             {backendChamber === undefined && (
-              <p className="text-sm text-white/40 mb-4">Loading chamber from server…</p>
+              <p className="text-sm text-white/80 mb-4">Loading chamber from server…</p>
             )}
             {backendChamber !== undefined && (
               <div className="mb-3 text-xs px-3 py-1.5 rounded-lg inline-flex items-center gap-1.5" style={{ background: '#f0fdf4', color: '#005D23', border: '1px solid #E0EEE6' }}>
@@ -315,7 +317,7 @@ export default function InternshipDashboard() {
             )}
             {!wardChamber ? (
               <DashCard title="No Chamber Assigned">
-                <p className="text-sm text-white/38">No chamber has been assigned to your ward yet. Contact your ward administrator.</p>
+                <p className="text-sm text-white/80">No chamber has been assigned to your ward yet. Contact your ward administrator.</p>
               </DashCard>
             ) : (
               <>
@@ -329,18 +331,18 @@ export default function InternshipDashboard() {
                     <Field label="Member Businesses" value={String(wardChamber.memberBusinesses)} />
                     <Field label="Province" value={wardChamber.provinceName || ''} />
                   </div>
-                  <h4 className="text-sm text-white/38 mb-3">Chamber Contact Information</h4>
+                  <h4 className="text-sm text-white/80 mb-3">Chamber Contact Information</h4>
                   <div className="rounded-2xl p-5" style={{backgroundColor: "#007A30", border: "1px solid rgba(255,255,255,0.07)"}}>
                     <div className="space-y-2">
-                      <div className="flex items-center gap-2 text-sm text-white/55">
-                        <Phone size={14} className="text-white/40" />{wardChamber.contactPhone}
+                      <div className="flex items-center gap-2 text-sm text-white/80">
+                        <Phone size={14} className="text-white/80" />{wardChamber.contactPhone}
                       </div>
-                      <div className="flex items-center gap-2 text-sm text-white/55">
-                        <Mail size={14} className="text-white/40" />{wardChamber.contactEmail}
+                      <div className="flex items-center gap-2 text-sm text-white/80">
+                        <Mail size={14} className="text-white/80" />{wardChamber.contactEmail}
                       </div>
                       {wardChamber.website && (
-                        <div className="flex items-center gap-2 text-sm text-white/55">
-                          <Globe size={14} className="text-white/40" />{wardChamber.website}
+                        <div className="flex items-center gap-2 text-sm text-white/80">
+                          <Globe size={14} className="text-white/80" />{wardChamber.website}
                         </div>
                       )}
                     </div>
@@ -350,11 +352,11 @@ export default function InternshipDashboard() {
                   <DashCard title="Available Internship Programs">
                     <ul className="space-y-2">
                       {chamberInternships.map(prog => (
-                        <li key={prog.id} className="flex items-start gap-2 text-sm text-white/70 p-2 rounded-lg bg-white/5">
+                        <li key={prog.id} className="flex items-start gap-2 text-sm text-white/80 p-2 rounded-lg bg-white/5">
                           <Award size={14} style={{ color: A }} className="mt-0.5" />
                           <div>
                             <p className="font-medium">{prog.title}</p>
-                            <p className="text-xs text-white/38">{prog.duration} · {prog.positions} positions · {prog.status}</p>
+                            <p className="text-xs text-white/80">{prog.duration} · {prog.positions} positions · {prog.status}</p>
                           </div>
                         </li>
                       ))}
@@ -376,7 +378,7 @@ export default function InternshipDashboard() {
                 <Flag size={20} style={{ color: A }} className="mt-0.5" />
                 <div>
                   <h3 className="text-sm font-semibold mb-1" style={{ color: NAVY }}>International Partnership Program</h3>
-                  <p className="text-sm text-white/55">
+                  <p className="text-sm text-white/80">
                     As a Build One Zambia intern, you have access to partnership opportunities with U.S. Chambers of Commerce. 
                     These chambers can provide mentorship, business connections, and export market guidance to support your ward's economic development.
                   </p>
@@ -385,7 +387,7 @@ export default function InternshipDashboard() {
             </div>
 
             <DashCard title="Suggested Partner Chambers">
-              <p className="text-sm text-white/38 mb-4">
+              <p className="text-sm text-white/80 mb-4">
                 Based on your ward's sector focus ({wardChamber?.sector || 'General Business'}), here are recommended U.S. partner chambers:
               </p>
               <div className="space-y-4">
@@ -394,7 +396,7 @@ export default function InternshipDashboard() {
                     <div className="flex items-start justify-between mb-2">
                       <div className="flex-1">
                         <h4 className="text-sm font-semibold text-white mb-1">{chamber.name}</h4>
-                        <div className="flex items-center gap-2 text-xs text-white/38">
+                        <div className="flex items-center gap-2 text-xs text-white/80">
                           <MapPin size={12} />
                           {chamber.city}, {chamber.state}
                         </div>
@@ -436,7 +438,7 @@ export default function InternshipDashboard() {
                     </div>
                     <div>
                       <p className="text-sm font-semibold text-white">{item.title}</p>
-                      <p className="text-xs text-white/55">{item.desc}</p>
+                      <p className="text-xs text-white/80">{item.desc}</p>
                     </div>
                   </div>
                 ))}
@@ -449,7 +451,7 @@ export default function InternshipDashboard() {
         return (
           <div>
             <h2 className="text-xl mb-6" style={{ color: NAVY }}>Browse Internship Opportunities</h2>
-            <p className="text-sm text-white/38 mb-6">Explore {allInternships.length} open internship programs from chambers across Zambia</p>
+            <p className="text-sm text-white/80 mb-6">Explore {allInternships.length} open internship programs from chambers across Zambia</p>
             <div className="space-y-4">
               {allInternships.map(internship => {
                 const chamber = getAllChambers().find(c => c.id === internship.chamberId);
@@ -458,17 +460,17 @@ export default function InternshipDashboard() {
                     <div className="flex items-start justify-between mb-3">
                       <div>
                         <h4 className="text-white mb-0.5">{internship.title}</h4>
-                        <p className="text-xs text-white/40">{chamber?.location} · {chamber?.provinceName}</p>
+                        <p className="text-xs text-white/80">{chamber?.location} · {chamber?.provinceName}</p>
                       </div>
                       <span className="text-xs px-2 py-0.5 rounded-full bg-green-100 text-green-700">{internship.status.toUpperCase()}</span>
                     </div>
-                    <p className="text-sm text-white/55 mb-3">{internship.description}</p>
-                    <div className="grid grid-cols-2 md:grid-cols-4 gap-2 mb-3 text-sm text-white/55">
-                      <div className="flex items-center gap-2"><Clock size={13} className="text-white/40" /> {internship.duration}</div>
-                      <div className="flex items-center gap-2"><Users size={13} className="text-white/40" /> {internship.positions} positions</div>
-                      <div className="flex items-center gap-2"><Award size={13} className="text-white/40" /> {internship.sector}</div>
+                    <p className="text-sm text-white/80 mb-3">{internship.description}</p>
+                    <div className="grid grid-cols-2 md:grid-cols-4 gap-2 mb-3 text-sm text-white/80">
+                      <div className="flex items-center gap-2"><Clock size={13} className="text-white/80" /> {internship.duration}</div>
+                      <div className="flex items-center gap-2"><Users size={13} className="text-white/80" /> {internship.positions} positions</div>
+                      <div className="flex items-center gap-2"><Award size={13} className="text-white/80" /> {internship.sector}</div>
                       {internship.applicationDeadline && (
-                        <div className="flex items-center gap-2"><Calendar size={13} className="text-white/40" /> {new Date(internship.applicationDeadline).toLocaleDateString()}</div>
+                        <div className="flex items-center gap-2"><Calendar size={13} className="text-white/80" /> {new Date(internship.applicationDeadline).toLocaleDateString()}</div>
                       )}
                     </div>
                     <div className="border-t border-gray-100 pt-3">
@@ -476,16 +478,16 @@ export default function InternshipDashboard() {
                         <summary className="cursor-pointer text-purple-600 hover:text-purple-700">View Details</summary>
                         <div className="mt-3 space-y-3">
                           <div>
-                            <p className="text-xs text-white/40 mb-1">Requirements:</p>
-                            <ul className="text-xs text-white/55 space-y-0.5 ml-4">
+                            <p className="text-xs text-white/80 mb-1">Requirements:</p>
+                            <ul className="text-xs text-white/80 space-y-0.5 ml-4">
                               {internship.requirements.map((req, idx) => (
                                 <li key={idx} className="list-disc">{req}</li>
                               ))}
                             </ul>
                           </div>
                           <div>
-                            <p className="text-xs text-white/40 mb-1">Benefits:</p>
-                            <ul className="text-xs text-white/55 space-y-0.5 ml-4">
+                            <p className="text-xs text-white/80 mb-1">Benefits:</p>
+                            <ul className="text-xs text-white/80 space-y-0.5 ml-4">
                               {internship.benefits.map((ben, idx) => (
                                 <li key={idx} className="list-disc">{ben}</li>
                               ))}
@@ -493,8 +495,8 @@ export default function InternshipDashboard() {
                           </div>
                           {chamber && (
                             <div>
-                              <p className="text-xs text-white/40 mb-1">Chamber Contact:</p>
-                              <p className="text-xs text-white/55">{chamber.contactEmail} · {chamber.contactPhone}</p>
+                              <p className="text-xs text-white/80 mb-1">Chamber Contact:</p>
+                              <p className="text-xs text-white/80">{chamber.contactEmail} · {chamber.contactPhone}</p>
                             </div>
                           )}
                         </div>
@@ -529,7 +531,7 @@ export default function InternshipDashboard() {
                   };
                   return editing ? (
                     <div key={k}>
-                      <label className="text-xs text-white/40 mb-1 block">{labels[k]}</label>
+                      <label className="text-xs text-white/80 mb-1 block">{labels[k]}</label>
                       <input className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none" value={intern[k]} onChange={e => setIntern(p => ({ ...p, [k]: e.target.value }))} />
                     </div>
                   ) : (
@@ -553,7 +555,7 @@ export default function InternshipDashboard() {
                   { label: 'Confirm New Password', value: pwConfirm, onChange: setPwConfirm },
                 ].map(({ label, value, onChange }) => (
                   <div key={label}>
-                    <label className="text-xs text-white/40 mb-1 block">{label}</label>
+                    <label className="text-xs text-white/80 mb-1 block">{label}</label>
                     <input type="password" className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none" placeholder="••••••••"
                       value={value} onChange={e => onChange(e.target.value)} />
                   </div>
