@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router';
 import { ArrowRight, Truck, Tractor, Home, Gem, Building, ChevronDown, ChevronUp } from 'lucide-react';
+import nationalAssemblyImg from '../../../assets/hero/national-assembly.webp';
 import { ImageWithFallback } from '../../components/figma/ImageWithFallback';
 import { EquipmentParade } from '../../components/EquipmentParade';
 
@@ -8,7 +9,7 @@ const ROADS_IMG    = 'https://images.unsplash.com/photo-1545558014-8692077e9b5c?
 const FARM_IMG     = 'https://images.unsplash.com/photo-1500937386664-56d1dfef3854?w=700&h=450&fit=crop&auto=format';
 const HOUSING_IMG  = 'https://images.unsplash.com/photo-1486325212027-8081e485255e?w=700&h=450&fit=crop&auto=format';
 const MINING_IMG   = 'https://images.unsplash.com/photo-1659174280011-0b9ec848c2d7?w=700&h=450&fit=crop&auto=format';
-const GOV_IMG      = 'https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?w=700&h=450&fit=crop&auto=format';
+const GOV_IMG      = nationalAssemblyImg;
 
 const TABS = [
   { id: 'transport',    label: 'TRANSPORT',    icon: Truck    },
@@ -321,7 +322,7 @@ function HousingPanel() {
         <BodyText className="mt-4">Zambians will lead every phase of construction. This is our work, our pride. Foreign engineers and architects will be engaged solely to support and train our teams — never to replace them.</BodyText>
       </div>
 
-      <h3 className="mb-6 text-white" style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.3rem', letterSpacing: '0.06em' }}>The Machinery That Will Build the New Zambia</h3>
+      <h3 className="mb-6 text-[#111111]" style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.3rem', letterSpacing: '0.06em' }}>The Machinery That Will Build the New Zambia</h3>
       <div className="grid md:grid-cols-2 gap-4 mb-8">
         {[
           { title: 'Tower Cranes — Lifting Zambia to New Heights', desc: 'Deployed in every major municipality, they will enable us to replace low, unsafe structures in unplanned settlements with strong, multi-storey buildings — offering current residents priority ownership of floors while opening homeownership to thousands more Zambian families.' },
@@ -331,7 +332,7 @@ function HousingPanel() {
           { title: "Stone Crushers — Turning Zambia's Resources into Homes", desc: 'Stone crushers process raw rock and recycled materials into the sand, gravel, and crushed stone required for concrete, foundations, and roads. Locally positioned crushers cut import costs and create community employment.' },
         ].map(m => (
           <div key={m.title} className="p-6" style={{ backgroundColor: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '8px' }}>
-            <h4 className="mb-2 text-white" style={{ fontFamily: 'Oswald, sans-serif', fontSize: '0.95rem', letterSpacing: '0.04em' }}>{m.title}</h4>
+            <h4 className="mb-2 text-[#111111]" style={{ fontFamily: 'Oswald, sans-serif', fontSize: '0.95rem', letterSpacing: '0.04em' }}>{m.title}</h4>
             <p style={{ color: '#4b5563', fontSize: '14px', lineHeight: 1.75 }}>{m.desc}</p>
           </div>
         ))}
@@ -417,7 +418,7 @@ function GovernancePanel() {
           </BodyText>
         </div>
         <div className="overflow-hidden" style={{ height: '320px' }}>
-          <ImageWithFallback src={GOV_IMG} alt="Community gathering" className="w-full h-full object-cover" />
+          <ImageWithFallback src={GOV_IMG} alt="National Assembly of Zambia, Lusaka" className="w-full h-full object-cover" />
         </div>
       </div>
 
@@ -428,7 +429,7 @@ function GovernancePanel() {
           { sphere: 'Local Council Chambers', desc: 'Strengthened at the municipal level, these councils will focus on the day-to-day services that matter most to citizens: water supply, sanitation, community facilities, and local economic development.' },
         ].map(s => (
           <div key={s.sphere} className="p-7" style={{ backgroundColor: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '8px', borderTop: '3px solid #dc2626' }}>
-            <h3 className="mb-3 text-white" style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1rem', letterSpacing: '0.06em' }}>{s.sphere}</h3>
+            <h3 className="mb-3 text-[#111111]" style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1rem', letterSpacing: '0.06em' }}>{s.sphere}</h3>
             <p style={{ color: '#4b5563', fontSize: '14px', lineHeight: 1.8 }}>{s.desc}</p>
           </div>
         ))}
@@ -448,7 +449,7 @@ function GovernancePanel() {
       </div>
 
       {/* Housing & Community Infrastructure Projects */}
-      <h3 className="mb-6 text-white" style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.3rem', letterSpacing: '0.06em' }}>Projects We Commit to Delivering</h3>
+      <h3 className="mb-6 text-[#111111]" style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.3rem', letterSpacing: '0.06em' }}>Projects We Commit to Delivering</h3>
       <div className="grid md:grid-cols-2 gap-4">
         {[
           { title: 'Modern Schools in Every Ward', desc: 'We will construct and fully equip modern primary and secondary schools across every ward in the country — complete with laboratories, libraries, ICT labs, clean water, sanitation facilities, and solar power.' },
@@ -459,7 +460,7 @@ function GovernancePanel() {
           { title: 'Recreation Parks, Libraries & Cultural Museums', desc: 'Beautiful public parks in every urban centre, well-stocked public libraries in every constituency, and dedicated cultural museums honouring all 73 of Zambia\'s tribes — preserving our heritage while embracing progress.' },
         ].map(p => (
           <div key={p.title} className="p-6" style={{ backgroundColor: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '8px' }}>
-            <h4 className="mb-2 text-white" style={{ fontFamily: 'Oswald, sans-serif', fontSize: '0.95rem', letterSpacing: '0.04em' }}>{p.title}</h4>
+            <h4 className="mb-2 text-[#111111]" style={{ fontFamily: 'Oswald, sans-serif', fontSize: '0.95rem', letterSpacing: '0.04em' }}>{p.title}</h4>
             <p style={{ color: '#4b5563', fontSize: '14px', lineHeight: 1.75 }}>{p.desc}</p>
           </div>
         ))}

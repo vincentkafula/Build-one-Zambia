@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { Link, useLocation } from 'react-router';
 import { ArrowRight, ChevronDown } from 'lucide-react';
+import nationalAssemblyImg from '../../../assets/hero/national-assembly.webp';
 import { ImageWithFallback } from '../../components/figma/ImageWithFallback';
 import { mukubesaMundia, mulazaKaira, scartChansa, garyNkombo, willahMudolo, christopherKangombe, josephKalimbwe } from '../../data/leaderPhotos';
 import vincentKafulaLeaderPhoto from '../../../assets/photos/vincent_kafula_leadership.png';
@@ -14,7 +15,7 @@ import {
   getBranchLeaders,
 } from '../../data/zambiaWards';
 
-const COMMUNITY_IMG = 'https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?w=800&h=600&fit=crop&auto=format';
+const COMMUNITY_IMG = nationalAssemblyImg;
 const YOUTH_IMG     = 'https://images.unsplash.com/photo-1509062522246-3755977927d7?w=700&h=500&fit=crop&auto=format';
 
 /** onLight: used inside the white leadership panel; everywhere else sits on green. */
@@ -786,13 +787,12 @@ export function AboutPage() {
               True progress demands genuine collaboration between youth and seasoned leaders. That partnership is the key to unlocking Zambia's enormous potential and securing a brighter, more prosperous future for every citizen.
             </BodyText>
           </div>
-          <div className="relative overflow-hidden" style={{ height: '480px' }}>
+          <div className="relative overflow-hidden h-[250px] sm:h-[400px] lg:h-[480px]">
             <ImageWithFallback
               src={COMMUNITY_IMG}
-              alt="Zambian community gathering"
+              alt="National Assembly of Zambia, Lusaka"
               className="w-full h-full object-cover"
             />
-            <div className="absolute inset-0" style={{ background: 'linear-gradient(135deg, rgba(220,38,38,0.2) 0%, transparent 60%)' }} />
             <div className="absolute -bottom-4 -left-4 w-40 h-40 -z-10" style={{ backgroundColor: 'rgba(220,38,38,0.1)', border: '1px solid rgba(220,38,38,0.25)' }} />
           </div>
         </div>
