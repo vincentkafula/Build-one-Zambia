@@ -13,7 +13,7 @@ import { ShopCheckout, CartItem } from '../../components/ShopCheckout';
 import { PRODUCTS as SHOP_PRODUCTS } from '../main/ShopPage';
 import { membershipApi, shopApi, securityApi, ShopOrder, ShopPayment, ShopProduct } from '../../lib/api';
 
-const A = '#007A30';
+const A = '#007F3D';
 const NAVY = '#14402A';
 
 const memberData = {
@@ -114,8 +114,8 @@ const NAV: NavGroup[] = [
 
 function StatusBadge({ status }: { status: string }) {
   const colors: Record<string, string> = {
-    Active: '#007A30', Delivered: '#007A30', Processing: '#A84708',
-    Pending: '#A84708', Paid: '#007A30', Unpaid: '#ef4444', Gold: '#A84708',
+    Active: '#007F3D', Delivered: '#007F3D', Processing: '#A84708',
+    Pending: '#A84708', Paid: '#007F3D', Unpaid: '#ef4444', Gold: '#A84708',
   };
   const c = colors[status] || A;
   return (
@@ -143,7 +143,7 @@ function ElectionSection({ title, icon: Icon, candidate, runningMate, party, slo
       <DashCard title={`${title} — BOZ Candidate`}>
         <div className="flex items-start gap-6 flex-wrap">
           <div className="w-20 h-20 rounded-full flex items-center justify-center text-3xl shrink-0" style={{ backgroundColor: `${A}15`, border: '2px solid #CBE6D4' }}>
-            <Icon className="w-10 h-10" style={{ color: '#007A30' }} />
+            <Icon className="w-10 h-10" style={{ color: '#007F3D' }} />
           </div>
           <div className="flex-1 grid grid-cols-1 md:grid-cols-2 gap-4">
             <Field label="CANDIDATE" value={candidate} />
@@ -156,10 +156,10 @@ function ElectionSection({ title, icon: Icon, candidate, runningMate, party, slo
           </div>
         </div>
         <div className="mt-6 flex gap-3 flex-wrap">
-          <button className="flex items-center gap-2 px-4 py-2 rounded-lg text-sm" style={{ backgroundColor: '#007A30', color: '#fff', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.06em' }}>
+          <button className="flex items-center gap-2 px-4 py-2 rounded-lg text-sm" style={{ backgroundColor: '#007F3D', color: '#fff', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.06em' }}>
             <Download className="w-4 h-4" /> Download Profile
           </button>
-          <button className="flex items-center gap-2 px-4 py-2 rounded-lg text-sm" style={{ border: '1px solid #CBE6D4', color: '#007A30', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.06em' }}>
+          <button className="flex items-center gap-2 px-4 py-2 rounded-lg text-sm" style={{ border: '1px solid #CBE6D4', color: '#007F3D', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.06em' }}>
             View Campaign
           </button>
         </div>
@@ -252,14 +252,14 @@ function MemberShopCard({
           <span style={{ color: accent, fontFamily: 'Oswald, sans-serif', fontSize: '1.1rem' }}>{product.price}</span>
           <span className="text-xs px-2 py-0.5 rounded-full" style={{
             backgroundColor: outOfStock ? '#fee2e2' : (product.stockQty != null && product.stockQty <= 5) ? '#fef3c7' : '#E0EEE6',
-            color: outOfStock ? '#991b1b' : (product.stockQty != null && product.stockQty <= 5) ? '#A84708' : '#007A30',
+            color: outOfStock ? '#991b1b' : (product.stockQty != null && product.stockQty <= 5) ? '#A84708' : '#007F3D',
           }}>
             {outOfStock ? 'Out of Stock' : product.stockQty != null ? `${product.stockQty} left` : 'In Stock'}
           </span>
         </div>
       </div>
       <button onClick={handleAdd} disabled={outOfStock}
-        className="w-full py-2 rounded-lg text-sm mt-auto" style={{ backgroundColor: outOfStock ? '#007A30' : accent, color: '#fff', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.06em', cursor: outOfStock ? 'not-allowed' : 'pointer' }}>
+        className="w-full py-2 rounded-lg text-sm mt-auto" style={{ backgroundColor: outOfStock ? '#007F3D' : accent, color: '#fff', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.06em', cursor: outOfStock ? 'not-allowed' : 'pointer' }}>
         {inCartQty > 0 ? `IN CART (${inCartQty}) · ADD ANOTHER` : 'ADD TO CART'}
       </button>
     </div>
@@ -489,7 +489,7 @@ export default function MemberDashboard() {
         return (
           <div className="space-y-5">
             {profileLoading && (
-              <div style={{ padding: '10px 16px', borderRadius: '8px', background: '#E3F4E9', color: '#007A30', fontSize: '0.85rem' }}>
+              <div style={{ padding: '10px 16px', borderRadius: '8px', background: '#E3F4E9', color: '#007F3D', fontSize: '0.85rem' }}>
                 Loading your membership profile…
               </div>
             )}
@@ -502,7 +502,7 @@ export default function MemberDashboard() {
             <div
               className="rounded-2xl p-7"
               style={{
-                background: `linear-gradient(135deg, ${A}30 0%, #007A3020 100%)`,
+                background: `linear-gradient(135deg, ${A}30 0%, #007F3D20 100%)`,
                 border: `1px solid ${A}25`,
               }}
             >
@@ -514,7 +514,7 @@ export default function MemberDashboard() {
                 </div>
                 <div className="text-center">
                   <div className="w-16 h-16 rounded-full flex items-center justify-center mb-2" style={{ backgroundColor: `${A}20`, border: `2px solid ${A}40` }}>
-                    <Award className="w-8 h-8" style={{ color: '#007A30' }} />
+                    <Award className="w-8 h-8" style={{ color: '#007F3D' }} />
                   </div>
                   <StatusBadge status={profile.tier} />
                 </div>
@@ -553,7 +553,7 @@ export default function MemberDashboard() {
                   <button key={a.key} onClick={() => navTo(a.key)}
                     className="flex flex-col items-center gap-2 p-4 rounded-xl transition-all text-center"
                     style={{ border: '1px solid #CBE6D4', color: '#45604F' }}
-                    onMouseEnter={e => { (e.currentTarget as HTMLElement).style.backgroundColor = '#E3F4E9'; (e.currentTarget as HTMLElement).style.color = '#007A30'; (e.currentTarget as HTMLElement).style.borderColor = '#007A3030'; }}
+                    onMouseEnter={e => { (e.currentTarget as HTMLElement).style.backgroundColor = '#E3F4E9'; (e.currentTarget as HTMLElement).style.color = '#007F3D'; (e.currentTarget as HTMLElement).style.borderColor = '#007F3D30'; }}
                     onMouseLeave={e => { (e.currentTarget as HTMLElement).style.backgroundColor = 'transparent'; (e.currentTarget as HTMLElement).style.color = '#45604F'; (e.currentTarget as HTMLElement).style.borderColor = '#7CC596'; }}
                   >
                     <a.icon className="w-5 h-5" />
@@ -574,7 +574,7 @@ export default function MemberDashboard() {
                   {cartCount} item{cartCount > 1 ? 's' : ''} in cart · K{cart.reduce((s, i) => s + i.priceNum * i.qty, 0).toLocaleString()}
                 </span>
                 <button onClick={() => setShowCheckout(true)}
-                  className="px-5 py-2 rounded-lg text-sm" style={{ backgroundColor: '#007A30', color: '#fff', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.06em' }}>
+                  className="px-5 py-2 rounded-lg text-sm" style={{ backgroundColor: '#007F3D', color: '#fff', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.06em' }}>
                   VIEW CART & CHECKOUT
                 </button>
               </div>
@@ -584,7 +584,7 @@ export default function MemberDashboard() {
             ) : products.length === 0 ? (
               <div className="text-center py-12">
                 <ShoppingBag className="w-16 h-16 mx-auto mb-4" style={{ color: '#45604F' }} />
-                <p style={{ color: '#007A30' }}>Nothing in the shop right now — check back soon.</p>
+                <p style={{ color: '#007F3D' }}>Nothing in the shop right now — check back soon.</p>
               </div>
             ) : (
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -621,8 +621,8 @@ export default function MemberDashboard() {
         return (
           <DashCard title="MEMBERSHIP STATUS">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div className="rounded-xl p-6 text-center" style={{ background: `linear-gradient(135deg, ${A}15, #007A3015)`, border: `1px solid ${A}30` }}>
-                <Award className="w-16 h-16 mx-auto mb-3" style={{ color: '#007A30' }} />
+              <div className="rounded-xl p-6 text-center" style={{ background: `linear-gradient(135deg, ${A}15, #007F3D15)`, border: `1px solid ${A}30` }}>
+                <Award className="w-16 h-16 mx-auto mb-3" style={{ color: '#007F3D' }} />
                 <h4 style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.5rem', color: '#14402A', letterSpacing: '0.04em' }}>{profile.tier} MEMBER</h4>
                 <p className="mt-2 text-sm" style={{ color: '#45604F' }}>Member since {new Date(profile.joinDate).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}</p>
                 <div className="mt-4"><StatusBadge status={profile.status} /></div>
@@ -692,7 +692,7 @@ export default function MemberDashboard() {
             ) : displayOrders.length === 0 ? (
               <div className="text-center py-12">
                 <Package className="w-16 h-16 mx-auto mb-4" style={{ color: '#45604F' }} />
-                <p style={{ color: '#007A30' }}>No orders yet</p>
+                <p style={{ color: '#007F3D' }}>No orders yet</p>
               </div>
             ) : (
               <div className="overflow-x-auto">
@@ -707,7 +707,7 @@ export default function MemberDashboard() {
                   <tbody>
                     {displayOrders.map(o => (
                       <tr key={o.id} style={{ borderBottom: '1px solid #CBE6D4' }}>
-                        <td className="py-3 px-4" style={{ color: '#007A30', fontFamily: 'Oswald, sans-serif' }}>{o.id}</td>
+                        <td className="py-3 px-4" style={{ color: '#007F3D', fontFamily: 'Oswald, sans-serif' }}>{o.id}</td>
                         <td className="py-3 px-4" style={{ color: '#45604F' }}>{o.item}</td>
                         <td className="py-3 px-4" style={{ color: '#45604F' }}>{o.date}</td>
                         <td className="py-3 px-4"><StatusBadge status={o.status} /></td>
@@ -727,14 +727,14 @@ export default function MemberDashboard() {
             {displayInvoices.length === 0 ? (
               <div className="text-center py-12">
                 <Receipt className="w-16 h-16 mx-auto mb-4" style={{ color: '#45604F' }} />
-                <p style={{ color: '#007A30' }}>No invoices yet</p>
+                <p style={{ color: '#007F3D' }}>No invoices yet</p>
               </div>
             ) : (
             <div className="space-y-3">
               {displayInvoices.map(inv => (
                 <div key={inv.id} className="flex items-center justify-between p-4 rounded-xl" style={{ border: '1px solid #CBE6D4' }}>
                   <div className="flex items-center gap-4">
-                    <Receipt className="w-8 h-8" style={{ color: '#007A30' }} />
+                    <Receipt className="w-8 h-8" style={{ color: '#007F3D' }} />
                     <div>
                       <p style={{ color: '#14402A', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.04em', fontSize: '0.9rem' }}>{inv.id}</p>
                       <p className="text-xs" style={{ color: '#45604F' }}>{inv.desc} · {inv.date}</p>
@@ -743,7 +743,7 @@ export default function MemberDashboard() {
                   <div className="flex items-center gap-4">
                     <span style={{ color: '#14402A', fontFamily: 'Oswald, sans-serif' }}>{inv.amount}</span>
                     <StatusBadge status={inv.paid ? 'Paid' : 'Unpaid'} />
-                    <button className="p-1 rounded" style={{ color: '#007A30' }}><Download className="w-4 h-4" /></button>
+                    <button className="p-1 rounded" style={{ color: '#007F3D' }}><Download className="w-4 h-4" /></button>
                   </div>
                 </div>
               ))}
@@ -762,8 +762,8 @@ export default function MemberDashboard() {
             ) : eligible.length === 0 && requested.length === 0 ? (
               <div className="text-center py-12">
                 <RotateCcw className="w-16 h-16 mx-auto mb-4" style={{ color: '#45604F' }} />
-                <p style={{ color: '#007A30' }}>No returns on record</p>
-                <p className="text-sm mt-2" style={{ color: '#007A30' }}>Delivered items can be returned within 7 days of delivery</p>
+                <p style={{ color: '#007F3D' }}>No returns on record</p>
+                <p className="text-sm mt-2" style={{ color: '#007F3D' }}>Delivered items can be returned within 7 days of delivery</p>
               </div>
             ) : (
               <div className="space-y-6">
@@ -786,7 +786,7 @@ export default function MemberDashboard() {
                           />
                           {returnError[o.id] && <p className="text-xs mb-2" style={{ color: '#dc2626' }}>{returnError[o.id]}</p>}
                           <button onClick={() => submitReturn(o.id)} disabled={returnSubmitting === o.id}
-                            className="px-5 py-2 rounded-lg text-sm" style={{ border: '1px solid #CBE6D4', color: '#007A30', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.06em', opacity: returnSubmitting === o.id ? 0.6 : 1 }}>
+                            className="px-5 py-2 rounded-lg text-sm" style={{ border: '1px solid #CBE6D4', color: '#007F3D', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.06em', opacity: returnSubmitting === o.id ? 0.6 : 1 }}>
                             {returnSubmitting === o.id ? 'SUBMITTING…' : 'REQUEST A RETURN'}
                           </button>
                         </div>
@@ -821,7 +821,7 @@ export default function MemberDashboard() {
             {displayOrders.filter(o => o.status === 'Delivered').length === 0 ? (
               <div className="text-center py-12">
                 <Star className="w-16 h-16 mx-auto mb-4" style={{ color: '#45604F' }} />
-                <p style={{ color: '#007A30' }}>No delivered orders to review yet</p>
+                <p style={{ color: '#007F3D' }}>No delivered orders to review yet</p>
               </div>
             ) : (
             <div className="space-y-4">
@@ -834,7 +834,7 @@ export default function MemberDashboard() {
                     </div>
                   </div>
                   <textarea className="w-full p-3 rounded-lg text-sm resize-none" rows={2} placeholder="Write your review..." style={{ border: '1px solid #e5e7eb', color: '#4b5563' }} />
-                  <button className="mt-2 px-4 py-2 rounded-lg text-sm" style={{ backgroundColor: '#007A30', color: '#fff', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.06em' }}>SUBMIT REVIEW</button>
+                  <button className="mt-2 px-4 py-2 rounded-lg text-sm" style={{ backgroundColor: '#007F3D', color: '#fff', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.06em' }}>SUBMIT REVIEW</button>
                 </div>
               ))}
             </div>
@@ -847,8 +847,8 @@ export default function MemberDashboard() {
           <DashCard title="COUPONS & OFFERS">
             <div className="text-center py-12">
               <Tag className="w-16 h-16 mx-auto mb-4" style={{ color: '#45604F' }} />
-              <p style={{ color: '#007A30' }}>Coupons aren't available yet</p>
-              <p className="text-sm mt-2" style={{ color: '#007A30' }}>Check back soon for member discounts and offers.</p>
+              <p style={{ color: '#007F3D' }}>Coupons aren't available yet</p>
+              <p className="text-sm mt-2" style={{ color: '#007F3D' }}>Check back soon for member discounts and offers.</p>
             </div>
           </DashCard>
         );
@@ -856,11 +856,11 @@ export default function MemberDashboard() {
       case 'credit':
         return (
           <DashCard title="CREDIT & REFUNDS">
-            <div className="rounded-xl p-6 mb-6 text-center" style={{ background: `linear-gradient(135deg, ${A}10, #007A3010)`, border: `1px solid ${A}30` }}>
+            <div className="rounded-xl p-6 mb-6 text-center" style={{ background: `linear-gradient(135deg, ${A}10, #007F3D10)`, border: `1px solid ${A}30` }}>
               <p className="text-sm mb-1" style={{ color: '#6b7280', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.06em' }}>AVAILABLE CREDIT</p>
-              <p style={{ fontFamily: 'Oswald, sans-serif', fontSize: '2.5rem', color: '#007A30' }}>K 0.00</p>
+              <p style={{ fontFamily: 'Oswald, sans-serif', fontSize: '2.5rem', color: '#007F3D' }}>K 0.00</p>
             </div>
-            <p className="text-sm text-center" style={{ color: '#007A30' }}>No pending refunds. Contact support if you believe a refund is owed.</p>
+            <p className="text-sm text-center" style={{ color: '#007F3D' }}>No pending refunds. Contact support if you believe a refund is owed.</p>
           </DashCard>
         );
 
@@ -869,8 +869,8 @@ export default function MemberDashboard() {
           <DashCard title="REDEEM GIFT VOUCHER">
             <div className="max-w-md mx-auto text-center py-8">
               <Gift className="w-16 h-16 mx-auto mb-4" style={{ color: '#45604F' }} />
-              <p style={{ color: '#007A30' }}>Gift vouchers aren't available yet</p>
-              <p className="text-sm mt-2" style={{ color: '#007A30' }}>Check back soon.</p>
+              <p style={{ color: '#007F3D' }}>Gift vouchers aren't available yet</p>
+              <p className="text-sm mt-2" style={{ color: '#007F3D' }}>Check back soon.</p>
             </div>
           </DashCard>
         );
@@ -888,17 +888,17 @@ export default function MemberDashboard() {
                 const isCurrent = plan.name.toLowerCase() === profile.tier.toLowerCase();
                 return (
                   <div key={plan.name} className="rounded-xl p-5" style={{ border: `2px solid ${isCurrent ? A : '#e5e7eb'}`, backgroundColor: isCurrent ? `${A}05` : '#fff' }}>
-                    {isCurrent && <span className="text-xs px-2 py-0.5 rounded-full mb-3 inline-block" style={{ backgroundColor: '#007A30', color: '#fff', fontFamily: 'Oswald, sans-serif' }}>YOUR PLAN</span>}
+                    {isCurrent && <span className="text-xs px-2 py-0.5 rounded-full mb-3 inline-block" style={{ backgroundColor: '#007F3D', color: '#fff', fontFamily: 'Oswald, sans-serif' }}>YOUR PLAN</span>}
                     <h4 style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.1rem', color: '#14402A', letterSpacing: '0.04em' }}>{plan.name}</h4>
-                    <p style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.8rem', color: isCurrent ? '#007A30' : '#14402A' }}>{plan.price}<span className="text-xs" style={{ color: '#007A30' }}>{plan.period}</span></p>
+                    <p style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.8rem', color: isCurrent ? '#007F3D' : '#14402A' }}>{plan.price}<span className="text-xs" style={{ color: '#007F3D' }}>{plan.period}</span></p>
                     <div className="mt-3 space-y-2">
-                      {plan.features.map(f => <div key={f} className="flex items-center gap-2 text-xs" style={{ color: '#4b5563' }}><CheckCircle className="w-3.5 h-3.5 shrink-0" style={{ color: '#007A30' }} />{f}</div>)}
+                      {plan.features.map(f => <div key={f} className="flex items-center gap-2 text-xs" style={{ color: '#4b5563' }}><CheckCircle className="w-3.5 h-3.5 shrink-0" style={{ color: '#007F3D' }} />{f}</div>)}
                     </div>
                   </div>
                 );
               })}
             </div>
-            <p className="text-sm text-center" style={{ color: '#007A30' }}>To change your membership tier, contact a BOZ administrator.</p>
+            <p className="text-sm text-center" style={{ color: '#007F3D' }}>To change your membership tier, contact a BOZ administrator.</p>
           </DashCard>
         );
 
@@ -908,7 +908,7 @@ export default function MemberDashboard() {
             {displayPayments.length === 0 ? (
               <div className="text-center py-12">
                 <Wallet className="w-16 h-16 mx-auto mb-4" style={{ color: '#45604F' }} />
-                <p style={{ color: '#007A30' }}>No payments on record yet</p>
+                <p style={{ color: '#007F3D' }}>No payments on record yet</p>
               </div>
             ) : (
             <div className="overflow-x-auto">
@@ -941,7 +941,7 @@ export default function MemberDashboard() {
           <DashCard title="PERSONAL DETAILS">
             <div className="flex items-center justify-between mb-6">
               <p className="text-sm" style={{ color: '#45604F' }}>Manage your personal information</p>
-              <button onClick={() => setEditMode(!editMode)} className="px-4 py-2 rounded-lg text-sm" style={{ backgroundColor: editMode ? '#f0f0f0' : '#007A30', color: editMode ? '#14402A' : '#ffffff', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.06em' }}>
+              <button onClick={() => setEditMode(!editMode)} className="px-4 py-2 rounded-lg text-sm" style={{ backgroundColor: editMode ? '#f0f0f0' : '#007F3D', color: editMode ? '#14402A' : '#ffffff', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.06em' }}>
                 {editMode ? 'CANCEL' : 'EDIT PROFILE'}
               </button>
             </div>
@@ -961,7 +961,7 @@ export default function MemberDashboard() {
                 { label: 'POLLING STATION', key: 'pollingStation' },
               ].map(f => (
                 <div key={f.key}>
-                  <label className="block text-xs mb-1" style={{ color: '#007A30', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.08em' }}>{f.label}</label>
+                  <label className="block text-xs mb-1" style={{ color: '#007F3D', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.08em' }}>{f.label}</label>
                   {editMode
                     ? <input className="w-full p-3 rounded-lg text-sm" style={{ border: `1px solid ${A}40`, color: '#14402A' }} value={(profile as Record<string, string>)[f.key]} onChange={e => setProfile(p => ({ ...p, [f.key]: e.target.value }))} />
                     : <p style={{ color: '#14402A', fontSize: '0.95rem', padding: '4px 0' }}>{(profile as Record<string, string>)[f.key]}</p>
@@ -974,7 +974,7 @@ export default function MemberDashboard() {
             )}
             {editMode && (
               <div className="mt-6 flex gap-3">
-                <button onClick={submitProfileChanges} disabled={profileSaving} className="px-6 py-3 rounded-lg" style={{ backgroundColor: '#007A30', color: '#fff', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.06em', opacity: profileSaving ? 0.6 : 1 }}>
+                <button onClick={submitProfileChanges} disabled={profileSaving} className="px-6 py-3 rounded-lg" style={{ backgroundColor: '#007F3D', color: '#fff', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.06em', opacity: profileSaving ? 0.6 : 1 }}>
                   {profileSaving ? 'SAVING…' : 'SAVE CHANGES'}
                 </button>
                 <button onClick={() => { setEditMode(false); setProfileSaveMsg(null); }} className="px-6 py-3 rounded-lg" style={{ border: '1px solid #e5e7eb', color: '#6b7280' }}>CANCEL</button>
@@ -988,21 +988,21 @@ export default function MemberDashboard() {
           <DashCard title="SECURITY SETTINGS">
             <div className="max-w-lg space-y-5">
               <div>
-                <label className="block text-xs mb-1" style={{ color: '#007A30', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.08em' }}>CURRENT PASSWORD</label>
+                <label className="block text-xs mb-1" style={{ color: '#007F3D', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.08em' }}>CURRENT PASSWORD</label>
                 <input type="password" className="w-full p-3 rounded-lg text-sm" style={{ border: `1px solid #e5e7eb`, color: '#14402A' }} placeholder="••••••••" value={pwCurrent} onChange={e => setPwCurrent(e.target.value)} />
               </div>
               <div>
-                <label className="block text-xs mb-1" style={{ color: '#007A30', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.08em' }}>NEW PASSWORD</label>
+                <label className="block text-xs mb-1" style={{ color: '#007F3D', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.08em' }}>NEW PASSWORD</label>
                 <input type="password" className="w-full p-3 rounded-lg text-sm" style={{ border: `1px solid #e5e7eb`, color: '#14402A' }} placeholder="••••••••" value={pwNew} onChange={e => setPwNew(e.target.value)} />
               </div>
               <div>
-                <label className="block text-xs mb-1" style={{ color: '#007A30', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.08em' }}>CONFIRM NEW PASSWORD</label>
+                <label className="block text-xs mb-1" style={{ color: '#007F3D', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.08em' }}>CONFIRM NEW PASSWORD</label>
                 <input type="password" className="w-full p-3 rounded-lg text-sm" style={{ border: `1px solid #e5e7eb`, color: '#14402A' }} placeholder="••••••••" value={pwConfirm} onChange={e => setPwConfirm(e.target.value)} />
               </div>
               {pwMessage && (
                 <p className="text-sm" style={{ color: pwMessage.type === 'success' ? '#005D23' : '#dc2626' }}>{pwMessage.text}</p>
               )}
-              <button onClick={submitPasswordChange} disabled={pwSaving} className="px-6 py-3 rounded-lg" style={{ backgroundColor: '#007A30', color: '#fff', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.06em', opacity: pwSaving ? 0.6 : 1 }}>
+              <button onClick={submitPasswordChange} disabled={pwSaving} className="px-6 py-3 rounded-lg" style={{ backgroundColor: '#007F3D', color: '#fff', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.06em', opacity: pwSaving ? 0.6 : 1 }}>
                 {pwSaving ? 'UPDATING…' : 'UPDATE PASSWORD'}
               </button>
 
@@ -1010,7 +1010,7 @@ export default function MemberDashboard() {
                 <h4 className="mb-3" style={{ fontFamily: 'Oswald, sans-serif', color: '#14402A', letterSpacing: '0.04em' }}>TWO-FACTOR AUTHENTICATION</h4>
                 <div className="flex items-center justify-between p-4 rounded-xl" style={{ border: '1px solid #CBE6D4' }}>
                   <div className="flex items-center gap-3">
-                    <Shield className="w-6 h-6" style={{ color: '#007A30' }} />
+                    <Shield className="w-6 h-6" style={{ color: '#007F3D' }} />
                     <div>
                       <p className="text-sm" style={{ color: '#45604F' }}>SMS Authentication</p>
                       <p className="text-xs" style={{ color: '#45604F' }}>Not available yet</p>
@@ -1029,8 +1029,8 @@ export default function MemberDashboard() {
             <div className="space-y-4">
               <div className="p-4 rounded-xl" style={{ border: '2px solid #CBE6D4', backgroundColor: `${A}05` }}>
                 <div className="flex items-center justify-between mb-2">
-                  <span className="text-xs px-2 py-0.5 rounded-full" style={{ backgroundColor: '#007A30', color: '#fff', fontFamily: 'Oswald, sans-serif' }}>DEFAULT</span>
-                  <button className="text-xs" style={{ color: '#007A30' }}>Edit</button>
+                  <span className="text-xs px-2 py-0.5 rounded-full" style={{ backgroundColor: '#007F3D', color: '#fff', fontFamily: 'Oswald, sans-serif' }}>DEFAULT</span>
+                  <button className="text-xs" style={{ color: '#007F3D' }}>Edit</button>
                 </div>
                 <p style={{ color: '#14402A', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.04em' }}>{profile.firstName} {profile.lastName}</p>
                 <p className="text-sm" style={{ color: '#45604F' }}>{profile.address}</p>
@@ -1038,7 +1038,7 @@ export default function MemberDashboard() {
                 <p className="text-sm" style={{ color: '#45604F' }}>{profile.province}, Zambia</p>
                 <p className="text-sm" style={{ color: '#45604F' }}>{profile.phone}</p>
               </div>
-              <button className="flex items-center gap-2 px-4 py-3 rounded-xl text-sm" style={{ border: '1px dashed #CBE6D4', color: '#007A30', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.06em' }}>
+              <button className="flex items-center gap-2 px-4 py-3 rounded-xl text-sm" style={{ border: '1px dashed #CBE6D4', color: '#007F3D', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.06em' }}>
                 + ADD NEW ADDRESS
               </button>
             </div>

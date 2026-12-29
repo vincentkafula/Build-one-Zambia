@@ -30,7 +30,7 @@ export function NationalConstituencyEntryPage() {
     <div className="space-y-5">
       <div className="rounded-2xl p-6" style={{ backgroundColor: '#ffffff', border: '1px solid #CBE6D4' }}>
         <h2 className="mb-1 flex items-center gap-2" style={{ color: '#14402A', fontFamily: 'Oswald, sans-serif', fontSize: '1.05rem' }}>
-          <MapPin size={18} style={{ color: '#007A30' }} /> Pick a Constituency
+          <MapPin size={18} style={{ color: '#007F3D' }} /> Pick a Constituency
         </h2>
         <p className="mb-4" style={{ color: '#45604F', fontSize: '0.8rem', lineHeight: 1.5 }}>
           Choose any province, district, and constituency in the country to enter its ECZ-announced figures — for

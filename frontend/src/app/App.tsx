@@ -116,7 +116,7 @@ function DashboardProtectedRoute({ allowedRoles, children }: { allowedRoles?: st
 
 const MainLayout = memo(function MainLayout() {
   return (
-    <div className="min-h-screen flex flex-col" style={{ backgroundColor: '#007A30' }}>
+    <div className="min-h-screen flex flex-col" style={{ backgroundColor: '#007F3D' }}>
       <MainNavigation />
       <main className="flex-1">
         <ErrorBoundary>
@@ -257,7 +257,7 @@ export default function App() {
               toastOptions={{
                 duration: 4500,
                 style: {
-                  background: '#1f2937',
+                  background: '#007F3D',
                   border: '1px solid #374151',
                   color: '#f9fafb',
                 },

@@ -9,7 +9,7 @@ import {
 import { DashboardShell, DashCard } from '../../components/DashboardShell';
 import { registrationApi, CoopCertificate, orgResourcesApi, EquipmentRecord, ExportRecord, InvestorRecord, securityApi } from '../../lib/api';
 
-const A = '#007A30';
+const A = '#007F3D';
 const NAVY = '#ffffff'; // heading/value text on the dark green theme
 
 type SectionKey = 'overview' | 'equip-approved' | 'equip-applied' | 'exports' | 'investors' | 'documents' | 'personal-details' | 'security' | 'address-book';
@@ -48,7 +48,7 @@ const NAV: { group: string; items: { key: SectionKey; label: string; icon: React
 
 function StatusBadge({ status }: { status: string }) {
   const colors: Record<string, string> = {
-    Approved: '#007A30', Active: '#007A30', Delivered: '#007A30',
+    Approved: '#007F3D', Active: '#007F3D', Delivered: '#007F3D',
     Pending: '#A84708', 'Under Review': A, Negotiating: A,
     'In Transit': '#C2570C', Processing: '#C2570C', Interested: '#A84708',
   };
@@ -191,7 +191,7 @@ function EquipmentSection({ view }: { view: 'approved' | 'applied' }) {
       <div className="flex items-center justify-between mb-6">
         <h2 className="text-xl" style={{ color: '#14402A' }}>{view === 'approved' ? 'Equipment Approved' : 'Equipment Applied'}</h2>
         {view === 'applied' && (
-          <button onClick={() => { setShowForm(s => !s); setSubmitMsg(''); }} className="flex items-center gap-2 px-4 py-2 rounded-lg text-white text-sm" style={{ background: '#007A30' }}>
+          <button onClick={() => { setShowForm(s => !s); setSubmitMsg(''); }} className="flex items-center gap-2 px-4 py-2 rounded-lg text-white text-sm" style={{ background: '#007F3D' }}>
             <PackagePlus size={16} /> Apply for Equipment
           </button>
         )}
@@ -204,8 +204,8 @@ function EquipmentSection({ view }: { view: 'approved' | 'applied' }) {
             <input placeholder="Category (e.g. Irrigation, Processing)" value={form.category} onChange={e => setForm(f => ({ ...f, category: e.target.value }))} className="px-3 py-2 rounded-lg text-sm" style={{ backgroundColor: '#fff', border: '1px solid #d1d5db', color: '#111' }} />
             <textarea placeholder="Why does your cooperative need this?" value={form.justification} onChange={e => setForm(f => ({ ...f, justification: e.target.value }))} className="px-3 py-2 rounded-lg text-sm md:col-span-2" style={{ backgroundColor: '#fff', border: '1px solid #d1d5db', color: '#111', minHeight: 70 }} />
           </div>
-          {submitMsg && <p className="text-sm mb-3" style={{ color: submitMsg.includes('success') ? '#007A30' : '#dc2626' }}>{submitMsg}</p>}
-          <button onClick={submit} disabled={submitting} className="px-4 py-2 rounded-lg text-white text-sm" style={{ background: '#007A30' }}>
+          {submitMsg && <p className="text-sm mb-3" style={{ color: submitMsg.includes('success') ? '#007F3D' : '#dc2626' }}>{submitMsg}</p>}
+          <button onClick={submit} disabled={submitting} className="px-4 py-2 rounded-lg text-white text-sm" style={{ background: '#007F3D' }}>
             {submitting ? 'Submitting…' : 'Submit Application'}
           </button>
         </DashCard>
@@ -300,7 +300,7 @@ function ExportsSection() {
     <div>
       <div className="flex items-center justify-between mb-6">
         <h2 className="text-xl" style={{ color: '#14402A' }}>Products Exported</h2>
-        <button onClick={() => { setShowForm(s => !s); setSubmitMsg(''); }} className="flex items-center gap-2 px-4 py-2 rounded-lg text-white text-sm" style={{ background: '#007A30' }}>
+        <button onClick={() => { setShowForm(s => !s); setSubmitMsg(''); }} className="flex items-center gap-2 px-4 py-2 rounded-lg text-white text-sm" style={{ background: '#007F3D' }}>
           <Globe size={16} /> Log Export
         </button>
       </div>
@@ -313,8 +313,8 @@ function ExportsSection() {
             <input placeholder="Quantity (e.g. 500 kg)" value={form.quantity} onChange={e => setForm(f => ({ ...f, quantity: e.target.value }))} className="px-3 py-2 rounded-lg text-sm" style={{ backgroundColor: '#fff', border: '1px solid #d1d5db', color: '#111' }} />
             <input placeholder="Value (e.g. ZMW 45,000)" value={form.value} onChange={e => setForm(f => ({ ...f, value: e.target.value }))} className="px-3 py-2 rounded-lg text-sm" style={{ backgroundColor: '#fff', border: '1px solid #d1d5db', color: '#111' }} />
           </div>
-          {submitMsg && <p className="text-sm mb-3" style={{ color: submitMsg.includes('added') ? '#007A30' : '#dc2626' }}>{submitMsg}</p>}
-          <button onClick={submit} disabled={submitting} className="px-4 py-2 rounded-lg text-white text-sm" style={{ background: '#007A30' }}>
+          {submitMsg && <p className="text-sm mb-3" style={{ color: submitMsg.includes('added') ? '#007F3D' : '#dc2626' }}>{submitMsg}</p>}
+          <button onClick={submit} disabled={submitting} className="px-4 py-2 rounded-lg text-white text-sm" style={{ background: '#007F3D' }}>
             {submitting ? 'Saving…' : 'Save Export Record'}
           </button>
         </DashCard>
@@ -327,7 +327,7 @@ function ExportsSection() {
           { label: 'Delivered', value: delivered },
         ].map(s => (
           <div key={s.label} className="rounded-xl p-4 text-center" style={{ backgroundColor: '#ffffff', border: '1px solid #CBE6D4' }}>
-            <p className="text-2xl" style={{ color: '#007A30' }}>{s.value}</p>
+            <p className="text-2xl" style={{ color: '#007F3D' }}>{s.value}</p>
             <p className="text-xs text-[#45604F] mt-1">{s.label}</p>
           </div>
         ))}
@@ -408,7 +408,7 @@ function InvestorsSection({ source }: { source: 'coop' | 'chamber' }) {
                 <div className="flex items-center gap-2 text-sm text-[#45604F] col-span-2"><Mail size={14} className="text-[#45604F]" />{inv.email || '—'}</div>
               </div>
               {inv.investmentInterest && (
-                <div className="rounded-lg px-3 py-2 text-sm" style={{ backgroundColor: '#ffffff', color: '#007A30' }}>
+                <div className="rounded-lg px-3 py-2 text-sm" style={{ backgroundColor: '#ffffff', color: '#007F3D' }}>
                   <span className="text-green-600 mr-1">Interest:</span>{inv.investmentInterest}
                 </div>
               )}
@@ -464,8 +464,8 @@ function CertificateSection() {
               </div>
             ) : (
               <div className="flex items-start gap-3 mb-5 rounded-lg px-4 py-3" style={{ backgroundColor: '#ffffff', border: '1px solid rgba(0,113,43,0.3)' }}>
-                <ShieldCheck size={18} style={{ color: '#007A30', flexShrink: 0, marginTop: 2 }} />
-                <p className="text-sm" style={{ color: '#007A30' }}>
+                <ShieldCheck size={18} style={{ color: '#007F3D', flexShrink: 0, marginTop: 2 }} />
+                <p className="text-sm" style={{ color: '#007F3D' }}>
                   Populated automatically from your online cooperative application — {cert.memberCount} registered members.
                 </p>
               </div>
@@ -474,7 +474,7 @@ function CertificateSection() {
               <CertificateVisual cert={cert} />
             </div>
             <div className="flex flex-wrap gap-3">
-              <button onClick={printCertificate} className="flex items-center gap-2 px-4 py-2 rounded-lg text-white text-sm" style={{ background: '#007A30' }}>
+              <button onClick={printCertificate} className="flex items-center gap-2 px-4 py-2 rounded-lg text-white text-sm" style={{ background: '#007F3D' }}>
                 <Download size={15} /> Download / Print Certificate
               </button>
             </div>
@@ -499,7 +499,7 @@ export default function CooperativeDashboard() {
     ...exportsList.items.map(x => ({
       text: `${x.product} export to ${x.destination}: ${x.status}`,
       time: x.date || '',
-      icon: <TrendingUp size={14} style={{ color: '#007A30' }} />,
+      icon: <TrendingUp size={14} style={{ color: '#007F3D' }} />,
     })),
   ].sort((a, b) => (Date.parse(b.time) || 0) - (Date.parse(a.time) || 0)).slice(0, 5);
   const [active, setActive] = useState<SectionKey>('overview');
@@ -596,9 +596,9 @@ export default function CooperativeDashboard() {
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
               {[
                 { label: 'Equipment Approved', value: equipment.count(approvedCount), icon: <Package size={20} />, color: A },
-                { label: 'Equipment Applied', value: equipment.count(equipment.items.length - approvedCount), icon: <PackagePlus size={20} />, color: '#007A30' },
-                { label: 'Products Exported', value: exportsList.count(), icon: <Globe size={20} />, color: '#007A30' },
-                { label: 'Investors', value: investors.count(), icon: <Users size={20} />, color: '#007A30' },
+                { label: 'Equipment Applied', value: equipment.count(equipment.items.length - approvedCount), icon: <PackagePlus size={20} />, color: '#007F3D' },
+                { label: 'Products Exported', value: exportsList.count(), icon: <Globe size={20} />, color: '#007F3D' },
+                { label: 'Investors', value: investors.count(), icon: <Users size={20} />, color: '#007F3D' },
               ].map(s => (
                 <div key={s.label} className="rounded-xl p-4 flex items-center gap-3" style={{backgroundColor: '#ffffff', border: '1px solid #CBE6D4'}}>
                   <div className="w-10 h-10 rounded-lg flex items-center justify-center text-white" style={{ background: s.color }}>
@@ -656,7 +656,7 @@ export default function CooperativeDashboard() {
                 onClick={() => (editing ? saveOrgDetails() : setEditing(true))}
                 disabled={savingOrg}
                 className="flex items-center gap-2 px-4 py-2 rounded-lg text-white text-sm"
-                style={{ background: '#007A30', opacity: savingOrg ? 0.6 : 1 }}
+                style={{ background: '#007F3D', opacity: savingOrg ? 0.6 : 1 }}
               >
                 {editing ? <><Save size={14} /> {savingOrg ? 'Saving…' : 'Save'}</> : <><Edit2 size={14} /> Edit</>}
               </button>
@@ -705,8 +705,8 @@ export default function CooperativeDashboard() {
                       value={value} onChange={e => onChange(e.target.value)} />
                   </div>
                 ))}
-                {pwMsg && <p className="text-sm" style={{ color: pwMsg.type === 'success' ? '#007A30' : '#dc2626' }}>{pwMsg.text}</p>}
-                <button onClick={submitPasswordChange} disabled={pwSaving} className="px-5 py-2 rounded-lg text-white text-sm" style={{ background: '#007A30', opacity: pwSaving ? 0.6 : 1 }}>
+                {pwMsg && <p className="text-sm" style={{ color: pwMsg.type === 'success' ? '#007F3D' : '#dc2626' }}>{pwMsg.text}</p>}
+                <button onClick={submitPasswordChange} disabled={pwSaving} className="px-5 py-2 rounded-lg text-white text-sm" style={{ background: '#007F3D', opacity: pwSaving ? 0.6 : 1 }}>
                   {pwSaving ? 'Updating…' : 'Update Password'}
                 </button>
               </div>
@@ -742,7 +742,7 @@ export default function CooperativeDashboard() {
                   <Field key={label} label={label} value={val} />
                 ))}
               </div>
-              <button className="mt-4 text-sm flex items-center gap-1" style={{ color: '#007A30' }}>
+              <button className="mt-4 text-sm flex items-center gap-1" style={{ color: '#007F3D' }}>
                 <Edit2 size={13} /> Edit Address
               </button>
             </DashCard>

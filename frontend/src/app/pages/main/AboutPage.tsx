@@ -21,7 +21,7 @@ const YOUTH_IMG     = 'https://images.unsplash.com/photo-1509062522246-375597792
 function SectionLabel({ text, onLight }: { text: string; onLight?: boolean }) {
   return (
     <div className="flex items-center gap-3 mb-4">
-      <span className="block w-8 h-0.5" style={{ backgroundColor: '#DC2626' }} />
+      <span className="block w-8 h-0.5" style={{ backgroundColor: '#dc2626' }} />
       <span className="text-xs tracking-widest uppercase" style={{ color: onLight ? '#dc2626' : 'var(--boz-cream)', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.2em', fontWeight: 600 }}>
         {text}
       </span>
@@ -31,7 +31,7 @@ function SectionLabel({ text, onLight }: { text: string; onLight?: boolean }) {
 
 function H2({ children, onLight }: { children: React.ReactNode; onLight?: boolean }) {
   return (
-    <h2 className="mb-6" style={{ fontFamily: 'Oswald, sans-serif', fontSize: 'clamp(1.8rem, 3.5vw, 2.6rem)', fontWeight: 700, color: onLight ? '#111111' : '#14402A', lineHeight: 1.1 }}>
+    <h2 className="mb-6" style={{ fontFamily: 'Oswald, sans-serif', fontSize: 'clamp(1.8rem, 3.5vw, 2.6rem)', fontWeight: 700, color: onLight ? '#111111' : '#ffffff', lineHeight: 1.1 }}>
       {children}
     </h2>
   );
@@ -39,7 +39,7 @@ function H2({ children, onLight }: { children: React.ReactNode; onLight?: boolea
 
 function BodyText({ children, className = '', onLight }: { children: React.ReactNode; className?: string; onLight?: boolean }) {
   return (
-    <p className={`leading-relaxed ${className}`} style={{ color: onLight ? '#4b5563' : '#45604F', fontSize: '15px', lineHeight: 1.85 }}>
+    <p className={`leading-relaxed ${className}`} style={{ color: onLight ? '#4b5563' : 'rgba(255,255,255,0.9)', fontSize: '15px', lineHeight: 1.85 }}>
       {children}
     </p>
   );
@@ -51,7 +51,7 @@ function BulletList({ items }: { items: string[] }) {
       {items.map(item => (
         <li key={item} className="flex items-start gap-3">
           <span className="w-2 h-2 rounded-full mt-2 shrink-0" style={{ backgroundColor: 'var(--boz-gold)' }} />
-          <span style={{ color: '#45604F', fontSize: '15px', lineHeight: 1.7 }}>{item}</span>
+          <span style={{ color: 'rgba(255,255,255,0.92)', fontSize: '15px', lineHeight: 1.7 }}>{item}</span>
         </li>
       ))}
     </ul>
@@ -60,7 +60,7 @@ function BulletList({ items }: { items: string[] }) {
 
 function Blockquote({ children }: { children: React.ReactNode }) {
   return (
-    <blockquote className="my-6 pl-5 italic" style={{ borderLeft: '3px solid var(--boz-gold)', color: '#45604F', fontSize: '15px', lineHeight: 1.8 }}>
+    <blockquote className="my-6 pl-5 italic" style={{ borderLeft: '3px solid var(--boz-gold)', color: 'rgba(255,255,255,0.92)', fontSize: '15px', lineHeight: 1.8 }}>
       {children}
     </blockquote>
   );
@@ -94,7 +94,7 @@ function LeaderCard({ leader }: { leader: Leader }) {
                 <circle cx="40" cy="28" r="18" fill="#d1d5db" />
                 <ellipse cx="40" cy="72" rx="30" ry="18" fill="#d1d5db" />
               </svg>
-              <span style={{ fontFamily: 'Oswald, sans-serif', fontSize: '9.5px', letterSpacing: '0.12em', color: '#45604F' }}>IDENTITY PENDING</span>
+              <span style={{ fontFamily: 'Oswald, sans-serif', fontSize: '9.5px', letterSpacing: '0.12em', color: '#5f6673' }}>IDENTITY PENDING</span>
             </div>
           ) : (
             <ImageWithFallback
@@ -117,7 +117,7 @@ function LeaderCard({ leader }: { leader: Leader }) {
             fontSize: '1.05rem',
             letterSpacing: '0.03em',
             fontWeight: 600,
-            color: '#14402A',
+            color: '#14210f',
           }}
         >
           {leader.redacted ? (
@@ -133,7 +133,7 @@ function LeaderCard({ leader }: { leader: Leader }) {
             fontFamily: 'Oswald, sans-serif',
             fontSize: '0.7rem',
             letterSpacing: '0.08em',
-            color: '#007A30',
+            color: '#007F3D',
             textTransform: 'uppercase',
             backgroundColor: 'rgba(0,113,43,0.08)',
             padding: '3px 9px',
@@ -436,26 +436,26 @@ function LeadershipAccordion() {
               className="w-full mb-6 px-6 py-5 flex items-center justify-between text-left transition-all rounded-xl"
               style={{
                 backgroundColor: '#ffffff',
-                border: `1px solid ${isOpen ? '#007A3033' : '#e7e9e1'}`,
-                borderLeft: `4px solid ${isOpen ? '#007A30' : '#e7e9e1'}`,
+                border: `1px solid ${isOpen ? '#00712B33' : '#e7e9e1'}`,
+                borderLeft: `4px solid ${isOpen ? '#007F3D' : '#e7e9e1'}`,
                 boxShadow: isOpen ? '0 8px 20px -8px rgba(0,113,43,0.25)' : '0 2px 8px rgba(15,23,42,0.06)',
               }}
             >
               <div>
                 <h3
-                  className="text-[#14402A] mb-1"
+                  className="text-[#14210f] mb-1"
                   style={{
                     fontFamily: 'Oswald, sans-serif',
                     fontSize: '1.5rem',
                     letterSpacing: '0.06em',
-                    color: isOpen ? '#007A30' : '#14402A',
+                    color: isOpen ? '#007F3D' : '#14210f',
                   }}
                 >
                   {level.title}
                 </h3>
                 <p
                   style={{
-                    color: '#14402A',
+                    color: '#1a1a1a',
                     fontSize: '14px',
                     lineHeight: 1.6,
                   }}
@@ -467,7 +467,7 @@ function LeadershipAccordion() {
                 className={`w-6 h-6 transition-transform duration-300 shrink-0 ml-4 ${
                   isOpen ? 'rotate-180' : ''
                 }`}
-                style={{ color: '#007A30' }}
+                style={{ color: '#007F3D' }}
               />
             </button>
 
@@ -482,37 +482,37 @@ function LeadershipAccordion() {
               {/* Province selector — only shown for the provincial section */}
               {level.id === 'provincial' && (
                 <div className="mb-8">
-                  <p className="mb-3 text-xs uppercase tracking-widest" style={{ color: '#007A30', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.2em' }}>
+                  <p className="mb-3 text-xs uppercase tracking-widest" style={{ color: '#007F3D', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.2em' }}>
                     Select Province
                   </p>
                   <div className="relative inline-block w-full max-w-sm">
                     <select
                       value={selectedProvince}
                       onChange={(e) => setSelectedProvince(e.target.value as ZambiaProvince)}
-                      className="w-full appearance-none px-5 py-3 pr-12 text-[#14402A] cursor-pointer outline-none rounded-lg"
+                      className="w-full appearance-none px-5 py-3 pr-12 text-[#14210f] cursor-pointer outline-none rounded-lg"
                       style={{
                         backgroundColor: '#ffffff',
-                        border: '1px solid #CBE6D4',
+                        border: '1px solid #d9dccf',
                         fontFamily: 'Oswald, sans-serif',
                         fontSize: '1rem',
                         letterSpacing: '0.06em',
-                        color: '#14402A',
+                        color: '#14210f',
                       }}
                     >
                       {ZAMBIA_PROVINCES.map((prov) => (
-                        <option key={prov} value={prov} style={{ backgroundColor: '#ffffff', color: '#14402A' }}>
+                        <option key={prov} value={prov} style={{ backgroundColor: '#ffffff', color: '#14210f' }}>
                           {prov}
                         </option>
                       ))}
                     </select>
                     {/* Custom dropdown arrow */}
-                    <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 rounded-r-lg" style={{ backgroundColor: '#ffffff' }}>
-                      <ChevronDown className="w-5 h-5 text-[#14402A]" />
+                    <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 rounded-r-lg" style={{ backgroundColor: '#007F3D' }}>
+                      <ChevronDown className="w-5 h-5 text-white" />
                     </div>
                   </div>
                   <div className="mt-4 mb-6 h-px" style={{ backgroundColor: '#e5e7eb' }} />
-                  <p className="text-sm" style={{ color: '#14402A', fontStyle: 'italic' }}>
-                    Showing leadership for <span style={{ color: '#14402A' }}>{selectedProvince}</span>
+                  <p className="text-sm" style={{ color: '#1a1a1a', fontStyle: 'italic' }}>
+                    Showing leadership for <span style={{ color: '#14210f' }}>{selectedProvince}</span>
                   </p>
                 </div>
               )}
@@ -520,7 +520,7 @@ function LeadershipAccordion() {
               {/* District selector */}
               {level.id === 'district' && (
                 <div className="mb-8">
-                  <p className="mb-3 text-xs uppercase tracking-widest" style={{ color: '#007A30', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.2em' }}>
+                  <p className="mb-3 text-xs uppercase tracking-widest" style={{ color: '#007F3D', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.2em' }}>
                     Select District
                   </p>
                   <div className="relative inline-block w-full max-w-sm">
@@ -530,30 +530,30 @@ function LeadershipAccordion() {
                       className="w-full appearance-none px-5 py-3 pr-12 cursor-pointer outline-none rounded-lg"
                       style={{
                         backgroundColor: '#ffffff',
-                        border: '1px solid #CBE6D4',
+                        border: '1px solid #d9dccf',
                         fontFamily: 'Oswald, sans-serif',
                         fontSize: '1rem',
                         letterSpacing: '0.06em',
-                        color: '#14402A',
+                        color: '#14210f',
                       }}
                     >
                       {ZAMBIA_PROVINCES.map((prov) => (
-                        <optgroup key={prov} label={prov} style={{ backgroundColor: '#ffffff', color: '#007A30', fontFamily: 'Oswald, sans-serif' }}>
+                        <optgroup key={prov} label={prov} style={{ backgroundColor: '#ffffff', color: '#007F3D', fontFamily: 'Oswald, sans-serif' }}>
                           {ZAMBIA_DISTRICTS[prov].map((dist) => (
-                            <option key={dist} value={dist} style={{ backgroundColor: '#ffffff', color: '#14402A' }}>
+                            <option key={dist} value={dist} style={{ backgroundColor: '#ffffff', color: '#14210f' }}>
                               {dist}
                             </option>
                           ))}
                         </optgroup>
                       ))}
                     </select>
-                    <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 rounded-r-lg" style={{ backgroundColor: '#ffffff' }}>
-                      <ChevronDown className="w-5 h-5 text-[#14402A]" />
+                    <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 rounded-r-lg" style={{ backgroundColor: '#007F3D' }}>
+                      <ChevronDown className="w-5 h-5 text-white" />
                     </div>
                   </div>
                   <div className="mt-4 mb-6 h-px" style={{ backgroundColor: '#e5e7eb' }} />
-                  <p className="text-sm" style={{ color: '#14402A', fontStyle: 'italic' }}>
-                    Showing leadership for <span style={{ color: '#14402A' }}>{selectedDistrict} District</span>
+                  <p className="text-sm" style={{ color: '#1a1a1a', fontStyle: 'italic' }}>
+                    Showing leadership for <span style={{ color: '#14210f' }}>{selectedDistrict} District</span>
                   </p>
                 </div>
               )}
@@ -561,14 +561,14 @@ function LeadershipAccordion() {
               {/* Branch cascading selectors */}
               {level.id === 'branch' && (
                 <div className="mb-8">
-                  <p className="mb-4 text-xs uppercase tracking-widest" style={{ color: '#007A30', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.2em' }}>
+                  <p className="mb-4 text-xs uppercase tracking-widest" style={{ color: '#007F3D', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.2em' }}>
                     Select Your Ward
                   </p>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
                     {/* Province */}
                     <div>
-                      <label className="block mb-2 text-xs uppercase tracking-wider" style={{ color: '#14402A', fontFamily: 'Oswald, sans-serif' }}>
+                      <label className="block mb-2 text-xs uppercase tracking-wider" style={{ color: '#1a1a1a', fontFamily: 'Oswald, sans-serif' }}>
                         1. Province
                       </label>
                       <div className="relative">
@@ -581,21 +581,21 @@ function LeadershipAccordion() {
                             setBranchWard('');
                           }}
                           className="w-full appearance-none px-4 py-3 pr-10 cursor-pointer outline-none rounded-lg"
-                          style={{ backgroundColor: '#ffffff', border: '1px solid #CBE6D4', fontFamily: 'Oswald, sans-serif', fontSize: '0.9rem', color: '#14402A' }}
+                          style={{ backgroundColor: '#ffffff', border: '1px solid #d9dccf', fontFamily: 'Oswald, sans-serif', fontSize: '0.9rem', color: '#14210f' }}
                         >
                           {ZAMBIA_HIERARCHY.map(p => (
                             <option key={p.name} value={p.name} style={{ backgroundColor: '#ffffff' }}>{p.name}</option>
                           ))}
                         </select>
-                        <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 rounded-r-lg" style={{ backgroundColor: '#ffffff' }}>
-                          <ChevronDown className="w-4 h-4 text-[#14402A]" />
+                        <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 rounded-r-lg" style={{ backgroundColor: '#007F3D' }}>
+                          <ChevronDown className="w-4 h-4 text-white" />
                         </div>
                       </div>
                     </div>
 
                     {/* District */}
                     <div>
-                      <label className="block mb-2 text-xs uppercase tracking-wider" style={{ color: '#14402A', fontFamily: 'Oswald, sans-serif' }}>
+                      <label className="block mb-2 text-xs uppercase tracking-wider" style={{ color: '#1a1a1a', fontFamily: 'Oswald, sans-serif' }}>
                         2. District
                       </label>
                       <div className="relative">
@@ -608,22 +608,22 @@ function LeadershipAccordion() {
                           }}
                           disabled={!branchProvince}
                           className="w-full appearance-none px-4 py-3 pr-10 cursor-pointer outline-none rounded-lg disabled:opacity-40"
-                          style={{ backgroundColor: '#ffffff', border: `1px solid ${branchDistrict ? '#007A30' : '#CBE6D4'}`, fontFamily: 'Oswald, sans-serif', fontSize: '0.9rem', color: '#14402A' }}
+                          style={{ backgroundColor: '#ffffff', border: `1px solid ${branchDistrict ? '#007F3D' : '#d9dccf'}`, fontFamily: 'Oswald, sans-serif', fontSize: '0.9rem', color: '#14210f' }}
                         >
                           <option value="" style={{ backgroundColor: '#ffffff' }}>— Select District —</option>
                           {branchDistricts.map(d => (
                             <option key={d.name} value={d.name} style={{ backgroundColor: '#ffffff' }}>{d.name}</option>
                           ))}
                         </select>
-                        <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 rounded-r-lg" style={{ backgroundColor: branchDistrict ? '#ffffff' : '#f3f4ef' }}>
-                          <ChevronDown className="w-4 h-4" style={{ color: branchDistrict ? '#14402A' : '#6b7280' }} />
+                        <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 rounded-r-lg" style={{ backgroundColor: branchDistrict ? '#007F3D' : '#f3f4ef' }}>
+                          <ChevronDown className="w-4 h-4" style={{ color: branchDistrict ? '#ffffff' : '#6b7280' }} />
                         </div>
                       </div>
                     </div>
 
                     {/* Constituency */}
                     <div>
-                      <label className="block mb-2 text-xs uppercase tracking-wider" style={{ color: '#14402A', fontFamily: 'Oswald, sans-serif' }}>
+                      <label className="block mb-2 text-xs uppercase tracking-wider" style={{ color: '#1a1a1a', fontFamily: 'Oswald, sans-serif' }}>
                         3. Constituency
                       </label>
                       <div className="relative">
@@ -635,22 +635,22 @@ function LeadershipAccordion() {
                           }}
                           disabled={!branchDistrict}
                           className="w-full appearance-none px-4 py-3 pr-10 cursor-pointer outline-none rounded-lg disabled:opacity-40"
-                          style={{ backgroundColor: '#ffffff', border: `1px solid ${branchConstituency ? '#007A30' : '#CBE6D4'}`, fontFamily: 'Oswald, sans-serif', fontSize: '0.9rem', color: '#14402A' }}
+                          style={{ backgroundColor: '#ffffff', border: `1px solid ${branchConstituency ? '#007F3D' : '#d9dccf'}`, fontFamily: 'Oswald, sans-serif', fontSize: '0.9rem', color: '#14210f' }}
                         >
                           <option value="" style={{ backgroundColor: '#ffffff' }}>— Select Constituency —</option>
                           {branchConstituencies.map(c => (
                             <option key={c.id} value={c.id} style={{ backgroundColor: '#ffffff' }}>{c.name}</option>
                           ))}
                         </select>
-                        <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 rounded-r-lg" style={{ backgroundColor: branchConstituency ? '#ffffff' : '#f3f4ef' }}>
-                          <ChevronDown className="w-4 h-4" style={{ color: branchConstituency ? '#14402A' : '#6b7280' }} />
+                        <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 rounded-r-lg" style={{ backgroundColor: branchConstituency ? '#007F3D' : '#f3f4ef' }}>
+                          <ChevronDown className="w-4 h-4" style={{ color: branchConstituency ? '#ffffff' : '#6b7280' }} />
                         </div>
                       </div>
                     </div>
 
                     {/* Ward */}
                     <div>
-                      <label className="block mb-2 text-xs uppercase tracking-wider" style={{ color: '#14402A', fontFamily: 'Oswald, sans-serif' }}>
+                      <label className="block mb-2 text-xs uppercase tracking-wider" style={{ color: '#1a1a1a', fontFamily: 'Oswald, sans-serif' }}>
                         4. Ward
                       </label>
                       <div className="relative">
@@ -659,15 +659,15 @@ function LeadershipAccordion() {
                           onChange={(e) => setBranchWard(e.target.value)}
                           disabled={!branchConstituency}
                           className="w-full appearance-none px-4 py-3 pr-10 cursor-pointer outline-none rounded-lg disabled:opacity-40"
-                          style={{ backgroundColor: '#ffffff', border: `1px solid ${branchWard ? '#007A30' : '#CBE6D4'}`, fontFamily: 'Oswald, sans-serif', fontSize: '0.9rem', color: '#14402A' }}
+                          style={{ backgroundColor: '#ffffff', border: `1px solid ${branchWard ? '#007F3D' : '#d9dccf'}`, fontFamily: 'Oswald, sans-serif', fontSize: '0.9rem', color: '#14210f' }}
                         >
                           <option value="" style={{ backgroundColor: '#ffffff' }}>— Select Ward —</option>
                           {branchWards.map(w => (
                             <option key={w.id} value={w.id} style={{ backgroundColor: '#ffffff' }}>{w.name}</option>
                           ))}
                         </select>
-                        <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 rounded-r-lg" style={{ backgroundColor: branchWard ? '#ffffff' : '#f3f4ef' }}>
-                          <ChevronDown className="w-4 h-4" style={{ color: branchWard ? '#14402A' : '#6b7280' }} />
+                        <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 rounded-r-lg" style={{ backgroundColor: branchWard ? '#007F3D' : '#f3f4ef' }}>
+                          <ChevronDown className="w-4 h-4" style={{ color: branchWard ? '#ffffff' : '#6b7280' }} />
                         </div>
                       </div>
                     </div>
@@ -676,14 +676,14 @@ function LeadershipAccordion() {
                   <div className="mb-6 h-px" style={{ backgroundColor: '#e5e7eb' }} />
 
                   {branchWard && selectedWardObj ? (
-                    <p className="text-sm" style={{ color: '#14402A', fontStyle: 'italic' }}>
+                    <p className="text-sm" style={{ color: '#1a1a1a', fontStyle: 'italic' }}>
                       Showing Branch Leadership for{' '}
-                      <span style={{ color: '#14402A' }}>{selectedWardObj.name}</span>
+                      <span style={{ color: '#14210f' }}>{selectedWardObj.name}</span>
                       {' '}—{' '}
-                      <span style={{ color: '#14402A' }}>{selectedWardObj.constituencyName} Constituency, {selectedWardObj.districtName} District, {selectedWardObj.provinceName}</span>
+                      <span style={{ color: '#1a1a1a' }}>{selectedWardObj.constituencyName} Constituency, {selectedWardObj.districtName} District, {selectedWardObj.provinceName}</span>
                     </p>
                   ) : (
-                    <p className="text-sm" style={{ color: '#14402A', fontStyle: 'italic' }}>
+                    <p className="text-sm" style={{ color: '#1a1a1a', fontStyle: 'italic' }}>
                       Select a province, district, constituency, and ward to view that branch's elected leadership.
                     </p>
                   )}
@@ -693,13 +693,13 @@ function LeadershipAccordion() {
               {level.id === 'branch' ? (
                 !branchWard ? (
                   <div className="flex flex-col items-center justify-center py-16 pb-8">
-                    <div className="w-16 h-16 rounded-full flex items-center justify-center mb-4" style={{ backgroundColor: '#ffffff', border: '1px solid #CBE6D4' }}>
-                      <ChevronDown className="w-8 h-8" style={{ color: '#007A30' }} />
+                    <div className="w-16 h-16 rounded-full flex items-center justify-center mb-4" style={{ backgroundColor: '#ffffff', border: '1px solid #d9dccf' }}>
+                      <ChevronDown className="w-8 h-8" style={{ color: '#007F3D' }} />
                     </div>
-                    <p style={{ color: '#14402A', fontFamily: 'Oswald, sans-serif', fontSize: '1rem', letterSpacing: '0.06em' }}>
+                    <p style={{ color: '#1a1a1a', fontFamily: 'Oswald, sans-serif', fontSize: '1rem', letterSpacing: '0.06em' }}>
                       Select a ward to view its branch leadership
                     </p>
-                    <p className="mt-2 text-sm" style={{ color: '#14402A' }}>
+                    <p className="mt-2 text-sm" style={{ color: '#1a1a1a' }}>
                       10 Provinces · 116 Districts · 226 Constituencies · 1,858 Wards
                     </p>
                   </div>
@@ -754,17 +754,17 @@ export function AboutPage() {
   }, [location?.hash]);
 
   return (
-    <div style={{ backgroundColor: '#F3FBF5', fontFamily: 'Open Sans, sans-serif', color: '#14402A' }}>
+    <div style={{ backgroundColor: '#007F3D', fontFamily: 'Open Sans, sans-serif', color: '#fff' }}>
 
       {/* Hero */}
-      <section className="relative py-28 px-4 text-center overflow-hidden" style={{ background: 'linear-gradient(135deg, #F3FBF5 0%, #DFF4E6 60%, #FFF1E0 100%)' }}>
+      <section className="relative py-28 px-4 text-center overflow-hidden" style={{ background: 'linear-gradient(135deg, #007F3D 0%, #007F3D 40%, #007F3D 100%)' }}>
         <div className="absolute inset-0 opacity-10" style={{ backgroundImage: 'radial-gradient(circle at 50% 40%, #dc2626 0%, transparent 60%)' }} />
         <div className="relative max-w-4xl mx-auto">
           <SectionLabel text="WHO WE ARE" />
-          <h1 className="mb-6" style={{ fontFamily: 'Oswald, sans-serif', fontSize: 'clamp(2.5rem, 6vw, 4.5rem)', lineHeight: 1.1, letterSpacing: '0.03em', color: '#14402A' }}>
-            ABOUT <span style={{ color: '#A84708' }}>BUILD ONE ZAMBIA</span>
+          <h1 className="mb-6" style={{ fontFamily: 'Oswald, sans-serif', fontSize: 'clamp(2.5rem, 6vw, 4.5rem)', lineHeight: 1.1, letterSpacing: '0.03em', color: '#ffffff' }}>
+            ABOUT <span style={{ color: 'var(--boz-gold)' }}>BUILD ONE ZAMBIA</span>
           </h1>
-          <p className="max-w-2xl mx-auto" style={{ color: '#45604F', fontSize: '1.1rem', lineHeight: 1.8 }}>
+          <p className="max-w-2xl mx-auto" style={{ color: 'rgba(255,255,255,0.92)', fontSize: '1.1rem', lineHeight: 1.8 }}>
             A national movement rooted in the belief that Zambians have everything it takes to transform this country.
           </p>
         </div>
@@ -853,7 +853,7 @@ export function AboutPage() {
       <section id="leadership" className="py-24 px-4" style={{ position: 'relative', overflow: 'hidden' }}>
         <WaveBackground />
         <div className="max-w-4xl mx-auto" style={{ position: 'relative', zIndex: 1 }}>
-          <div className="rounded-2xl p-8 sm:p-12" style={{ backgroundColor: '#ffffff', boxShadow: '0 20px 50px -12px rgba(0,80,32,0.16)' }}>
+          <div className="rounded-2xl p-8 sm:p-12" style={{ backgroundColor: '#ffffff', boxShadow: '0 20px 50px -12px rgba(0,0,0,0.4)' }}>
             <SectionLabel text="OUR LEADERSHIP" onLight />
             <H2 onLight>Leadership</H2>
             <BodyText className="mb-10" onLight>
@@ -889,9 +889,9 @@ export function AboutPage() {
                 content: 'The Constitution of Zambia remains the foundational policy document of Build One Zambia.',
               },
             ].map(item => (
-              <div key={item.heading} className="p-7" style={{ backgroundColor: '#E3F4E9', border: '1px solid #CBE6D4', borderRadius: '8px' }}>
-                <h3 className="mb-3 text-[#14402A]" style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.1rem', letterSpacing: '0.06em', color: '#007A30' }}>{item.heading}</h3>
-                <p style={{ color: '#45604F', fontSize: '14px', lineHeight: 1.8 }}>{item.content}</p>
+              <div key={item.heading} className="p-7" style={{ backgroundColor: 'rgba(0,0,0,0.16)', border: '1px solid rgba(255,255,255,0.18)', borderRadius: '8px' }}>
+                <h3 className="mb-3 text-white" style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.1rem', letterSpacing: '0.06em', color: 'var(--boz-cream)' }}>{item.heading}</h3>
+                <p style={{ color: 'rgba(255,255,255,0.95)', fontSize: '14px', lineHeight: 1.8 }}>{item.content}</p>
               </div>
             ))}
           </div>
@@ -913,23 +913,23 @@ export function AboutPage() {
             The flag of BOZ features three equal horizontal bands: black, green, and gold.
           </BodyText>
 
-          <h3 className="mb-8 text-[#14402A]" style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.3rem', letterSpacing: '0.06em' }}>What the Colours Stand For</h3>
+          <h3 className="mb-8 text-white" style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.3rem', letterSpacing: '0.06em' }}>What the Colours Stand For</h3>
 
           <div className="grid md:grid-cols-3 gap-6 mb-10">
             {[
-              { colour: '#14402A', name: 'Black', border: '#333', desc: 'Honours the resilient people of Zambia — the everyday citizens, workers, farmers, and young people who have faced hardship and fought tirelessly across generations for dignity, justice, and genuine freedom.' },
-              { colour: '#007A30', name: 'Green', border: '#007A30', desc: "Celebrates Zambia's rich land and natural fertility — the life-giving soil that has sustained our families for centuries, yet has too often been underutilised or exploited under past systems." },
-              { colour: '#854d0e', name: 'Gold', border: '#A84708', desc: "Represents our country's vast mineral wealth — copper, emeralds, and other resources — as well as the broader natural riches of our nation. This wealth belongs to all Zambians, not to a privileged elite." },
+              { colour: '#1a1a1a', name: 'Black', border: '#333', desc: 'Honours the resilient people of Zambia — the everyday citizens, workers, farmers, and young people who have faced hardship and fought tirelessly across generations for dignity, justice, and genuine freedom.' },
+              { colour: '#007F3D', name: 'Green', border: '#007F3D', desc: "Celebrates Zambia's rich land and natural fertility — the life-giving soil that has sustained our families for centuries, yet has too often been underutilised or exploited under past systems." },
+              { colour: '#854d0e', name: 'Gold', border: '#92400e', desc: "Represents our country's vast mineral wealth — copper, emeralds, and other resources — as well as the broader natural riches of our nation. This wealth belongs to all Zambians, not to a privileged elite." },
             ].map(c => (
-              <div key={c.name} className="p-6" style={{ backgroundColor: '#E3F4E9', border: '1px solid #CBE6D4', borderRadius: '8px' }}>
+              <div key={c.name} className="p-6" style={{ backgroundColor: 'rgba(0,0,0,0.16)', border: '1px solid rgba(255,255,255,0.18)', borderRadius: '8px' }}>
                 <div className="w-10 h-10 rounded-full mb-4" style={{ backgroundColor: c.colour, border: `2px solid ${c.border}` }} />
-                <h4 className="mb-2 text-[#14402A] font-bold" style={{ fontFamily: 'Oswald, sans-serif', letterSpacing: '0.06em' }}>{c.name}</h4>
-                <p style={{ color: '#45604F', fontSize: '14px', lineHeight: 1.8 }}>{c.desc}</p>
+                <h4 className="mb-2 text-white font-bold" style={{ fontFamily: 'Oswald, sans-serif', letterSpacing: '0.06em' }}>{c.name}</h4>
+                <p style={{ color: 'rgba(255,255,255,0.95)', fontSize: '14px', lineHeight: 1.8 }}>{c.desc}</p>
               </div>
             ))}
           </div>
 
-          <h3 className="mb-4 text-[#14402A]" style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.3rem', letterSpacing: '0.06em' }}>The Meaning of Unity</h3>
+          <h3 className="mb-4 text-white" style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.3rem', letterSpacing: '0.06em' }}>The Meaning of Unity</h3>
           <BodyText className="mb-4">
             The interlocking halves of the emblem represent the coming together of Zambia's diverse communities — regardless of tribe, region, language, or background — in a shared pursuit of freedom, fairness, and national renewal. This design echoes historic movements for inclusive progress and reflects BOZ's unwavering commitment to non-tribal, people-centred politics.
           </BodyText>
@@ -940,16 +940,16 @@ export function AboutPage() {
       </section>
 
       {/* CTA */}
-      <section className="py-20 px-4" style={{ background: 'linear-gradient(135deg, #F3FBF5 0%, #DFF4E6 60%, #FFF1E0 100%)' }}>
+      <section className="py-20 px-4" style={{ backgroundColor: '#dc2626' }}>
         <div className="max-w-3xl mx-auto text-center">
-          <h2 className="mb-4 text-[#14402A]" style={{ fontFamily: 'Oswald, sans-serif', fontSize: 'clamp(2rem, 4vw, 3rem)', letterSpacing: '0.03em' }}>
+          <h2 className="mb-4 text-white" style={{ fontFamily: 'Oswald, sans-serif', fontSize: 'clamp(2rem, 4vw, 3rem)', letterSpacing: '0.03em' }}>
             Join us. The future of Zambia starts now.
           </h2>
-          <p className="text-[#45604F] mb-8" style={{ fontSize: '15px' }}>Vote Build One Zambia — 14 August 2031</p>
+          <p className="text-white mb-8" style={{ fontSize: '15px' }}>Vote Build One Zambia — 14 August 2031</p>
           <Link
             to="/contact"
-            className="boz-cta inline-flex items-center gap-2 px-8 py-4 font-bold bg-[#DC2626]"
-            style={{ fontFamily: 'Oswald, sans-serif', fontSize: '14px', letterSpacing: '0.1em', color: '#ffffff' }}
+            className="boz-cta inline-flex items-center gap-2 px-8 py-4 font-bold bg-white"
+            style={{ fontFamily: 'Oswald, sans-serif', fontSize: '14px', letterSpacing: '0.1em', color: '#dc2626' }}
           >
             GET INVOLVED <ArrowRight className="w-4 h-4" />
           </Link>

@@ -236,9 +236,9 @@ export function PollingStationECZEntryPage() {
             className="px-3 py-2 rounded-xl text-sm transition-all"
             style={{
               fontFamily: 'Oswald, sans-serif', letterSpacing: '0.03em',
-              background: electionType === opt.value ? '#007A30' : '#E3F4E9',
+              background: electionType === opt.value ? '#007F3D' : '#E3F4E9',
               color: electionType === opt.value ? '#fff' : '#45604F',
-              border: `1px solid ${electionType === opt.value ? '#007A30' : 'rgba(255,255,255,0.1)'}`,
+              border: `1px solid ${electionType === opt.value ? '#007F3D' : 'rgba(255,255,255,0.1)'}`,
             }}
           >
             {opt.label}
@@ -247,8 +247,8 @@ export function PollingStationECZEntryPage() {
       </div>
 
       <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full" style={{ backgroundColor: 'rgba(22,163,74,0.1)', border: '1px solid rgba(22,163,74,0.3)' }}>
-        <Lock size={13} style={{ color: '#007A30' }} />
-        <span style={{ color: '#007A30', fontSize: '0.75rem', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.08em' }}>
+        <Lock size={13} style={{ color: '#007F3D' }} />
+        <span style={{ color: '#007F3D', fontSize: '0.75rem', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.08em' }}>
           {resolvedStationName?.toUpperCase() || 'YOUR POLLING STATION'} — LOCKED TO YOUR ASSIGNED STATION
         </span>
       </div>
@@ -266,7 +266,7 @@ export function PollingStationECZEntryPage() {
 
       {canEnterFigures && (
         <div className="flex items-start gap-3 px-4 py-3 rounded-xl" style={{ backgroundColor: 'rgba(22,163,74,0.08)', border: '1px solid rgba(22,163,74,0.2)' }}>
-          <CheckCircle2 size={16} style={{ color: '#007A30', marginTop: 2, flexShrink: 0 }} />
+          <CheckCircle2 size={16} style={{ color: '#007F3D', marginTop: 2, flexShrink: 0 }} />
           <p style={{ color: '#45604F', fontSize: '0.8rem', lineHeight: 1.5 }}>
             Your Data Entry submission for this station is on file. Enter the figures ECZ announced below — they
             must equal your own submitted totals for this exact station.
@@ -277,7 +277,7 @@ export function PollingStationECZEntryPage() {
       <form onSubmit={handleSave} className="space-y-5">
         <div className="rounded-2xl p-6" style={{ backgroundColor: '#ffffff', border: '1px solid #CBE6D4' }}>
           <h2 className="mb-4" style={{ color: '#14402A', fontFamily: 'Oswald, sans-serif', fontSize: '1.05rem' }}>
-            <Scale className="inline w-5 h-5 mr-2" style={{ color: '#007A30' }} />
+            <Scale className="inline w-5 h-5 mr-2" style={{ color: '#007F3D' }} />
             ECZ Announced Votes per Candidate
           </h2>
 
@@ -322,17 +322,17 @@ export function PollingStationECZEntryPage() {
             <div>
               <label className="block text-xs mb-1.5 flex items-center gap-1.5" style={{ color: '#45604F', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.06em' }}>
                 REGISTERED VOTERS
-                <span className="text-[10px] px-1 rounded" style={{ background: 'rgba(22,163,74,0.2)', color: '#007A30' }}>ECZ register</span>
+                <span className="text-[10px] px-1 rounded" style={{ background: 'rgba(22,163,74,0.2)', color: '#007F3D' }}>ECZ register</span>
               </label>
               <div className="w-full px-3 py-2.5 rounded-lg font-mono text-sm relative" style={{ backgroundColor: '#ffffff', border: '1px solid #CBE6D4', color: '#14402A' }}>
                 {registeredInt > 0 ? registeredInt.toLocaleString() : '—'}
-                {registeredInt > 0 && <span className="absolute right-3 top-1/2 -translate-y-1/2 text-xs" style={{ color: '#007A30' }}>✓</span>}
+                {registeredInt > 0 && <span className="absolute right-3 top-1/2 -translate-y-1/2 text-xs" style={{ color: '#007F3D' }}>✓</span>}
               </div>
             </div>
             <div>
               <label className="block text-xs mb-1.5 flex items-center gap-1.5" style={{ color: '#45604F', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.06em' }}>
                 TOTAL VOTES CAST
-                <span className="text-[10px] px-1 rounded" style={{ background: 'rgba(22,163,74,0.2)', color: '#007A30' }}>Auto-calculated</span>
+                <span className="text-[10px] px-1 rounded" style={{ background: 'rgba(22,163,74,0.2)', color: '#007F3D' }}>Auto-calculated</span>
               </label>
               <div className="w-full px-3 py-2.5 rounded-lg font-mono text-sm" style={{
                 backgroundColor: '#ffffff',
@@ -386,7 +386,7 @@ export function PollingStationECZEntryPage() {
           </div>
         )}
         {saved && (
-          <div className="flex items-center gap-2 px-4 py-3 rounded-xl text-sm" style={{ backgroundColor: 'rgba(22,163,74,0.1)', border: '1px solid rgba(22,163,74,0.3)', color: '#007A30' }}>
+          <div className="flex items-center gap-2 px-4 py-3 rounded-xl text-sm" style={{ backgroundColor: 'rgba(22,163,74,0.1)', border: '1px solid rgba(22,163,74,0.3)', color: '#007F3D' }}>
             <CheckCircle2 size={16} />
             ECZ figures saved for {resolvedStationName}. They match your Data Entry submission.
           </div>
@@ -396,7 +396,7 @@ export function PollingStationECZEntryPage() {
           type="submit"
           disabled={!canEnterFigures || saving || loadingSubmission}
           className="flex items-center gap-2 px-6 py-3 rounded-xl text-sm disabled:opacity-40 disabled:cursor-not-allowed"
-          style={{ background: '#007A30', color: '#fff', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.04em' }}
+          style={{ background: '#007F3D', color: '#fff', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.04em' }}
         >
           {saving ? <Loader2 size={16} className="animate-spin" /> : <Save size={16} />}
           {saving ? 'Saving…' : 'Save ECZ Announced Figures'}

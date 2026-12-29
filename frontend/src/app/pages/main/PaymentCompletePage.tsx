@@ -55,24 +55,24 @@ export default function PaymentCompletePage() {
   }, []);
 
   return (
-    <div className="min-h-screen flex items-center justify-center px-4" style={{ backgroundColor: '#F3FBF5' }}>
+    <div className="min-h-screen flex items-center justify-center px-4" style={{ backgroundColor: '#007F3D' }}>
       <div className="w-full max-w-md rounded-2xl bg-white p-8 text-center shadow-2xl">
         {state === 'checking' && (
           <>
-            <Loader2 className="w-14 h-14 mx-auto mb-4 animate-spin" style={{ color: '#007A30' }} />
+            <Loader2 className="w-14 h-14 mx-auto mb-4 animate-spin" style={{ color: '#007F3D' }} />
             <h1 className="text-xl font-bold text-gray-900 mb-2">Verifying your payment…</h1>
             <p className="text-sm text-gray-500">This will only take a moment.</p>
           </>
         )}
         {state === 'success' && (
           <>
-            <CheckCircle2 className="w-14 h-14 mx-auto mb-4" style={{ color: '#007A30' }} />
+            <CheckCircle2 className="w-14 h-14 mx-auto mb-4" style={{ color: '#007F3D' }} />
             <h1 className="text-xl font-bold text-gray-900 mb-2">Payment Successful</h1>
             <p className="text-sm text-gray-600 mb-6">{message}</p>
             <Link
               to={type === 'donation' ? '/donate' : '/shop'}
               className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-white text-sm font-semibold"
-              style={{ backgroundColor: '#007A30' }}
+              style={{ backgroundColor: '#007F3D' }}
             >
               {type === 'donation' ? <Heart size={16} /> : <ShoppingBag size={16} />}
               {type === 'donation' ? 'Back to Donate' : 'Back to Shop'}
@@ -86,7 +86,7 @@ export default function PaymentCompletePage() {
             <p className="text-sm text-gray-600 mb-6">{message}</p>
             <Link
               to={type === 'donation' ? '/donate' : '/shop'}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-white text-sm font-semibold bg-gray-700"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-white text-sm font-semibold bg-[#007036]"
             >
               Try Again
             </Link>

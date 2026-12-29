@@ -27,7 +27,7 @@ const ELECTION_LINKS = [
 
 function AppleIcon() {
   return (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="#007A30">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="#fff">
       <path d="M16.365 1.43c0 1.14-.493 2.27-1.177 3.08-.744.9-1.99 1.57-2.987 1.57-.12 0-.23-.02-.3-.03-.01-.06-.04-.22-.04-.39 0-1.15.572-2.27 1.206-2.98.804-.94 2.142-1.64 3.248-1.68.03.13.05.28.05.43zm4.565 15.71c-.03.07-.463 1.58-1.518 3.12-.945 1.34-1.94 2.71-3.43 2.71-1.517 0-1.9-.88-3.63-.88-1.698 0-2.302.91-3.67.91-1.377 0-2.332-1.26-3.428-2.8-1.287-1.82-2.323-4.63-2.323-7.28 0-4.28 2.797-6.55 5.552-6.55 1.448 0 2.652.95 3.559.95.865 0 2.21-1.01 3.85-1.01.622 0 2.86.06 4.335 2.2-.115.07-2.582 1.51-2.582 4.63 0 3.7 3.279 4.99 3.315 5.01z" />
     </svg>
   );
@@ -38,16 +38,16 @@ function PlayIcon() {
     <svg width="18" height="18" viewBox="0 0 24 24">
       <defs>
         <linearGradient id="playBlue" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#1D4ED8" /><stop offset="100%" stopColor="#1D4ED8" />
+          <stop offset="0%" stopColor="#00c6ff" /><stop offset="100%" stopColor="#0072ff" />
         </linearGradient>
         <linearGradient id="playGreen" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#007A30" /><stop offset="100%" stopColor="#007A30" />
+          <stop offset="0%" stopColor="#66e37a" /><stop offset="100%" stopColor="#00c46a" />
         </linearGradient>
         <linearGradient id="playYellow" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#A84708" /><stop offset="100%" stopColor="#A84708" />
+          <stop offset="0%" stopColor="#ffe95e" /><stop offset="100%" stopColor="#ffbf00" />
         </linearGradient>
         <linearGradient id="playRed" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#B91C1C" /><stop offset="100%" stopColor="#B91C1C" />
+          <stop offset="0%" stopColor="#ff6a5c" /><stop offset="100%" stopColor="#e8203a" />
         </linearGradient>
       </defs>
       <path d="M3.6 2.3c-.4.3-.6.8-.6 1.4v16.6c0 .6.2 1.1.6 1.4l.1.1L13 12.4v-.2L3.7 2.2l-.1.1z" fill="url(#playBlue)" />
@@ -63,24 +63,24 @@ function StoreBadge({ icon, topLine, bottomLine }: { icon: React.ReactNode; topL
     <div
       className="group relative flex items-center gap-2 pl-2.5 pr-3 py-2 rounded-xl w-fit cursor-not-allowed select-none transition-all duration-200"
       style={{
-        background: '#ffffff',
-        border: '1px solid #CBE6D4',
-        boxShadow: '0 6px 16px rgba(0,80,32,0.16), inset 0 1px 0 rgba(255,255,255,0.06)',
+        background: 'linear-gradient(155deg, #007F3D 0%, #007F3D 65%)',
+        border: '1px solid rgba(255,255,255,0.12)',
+        boxShadow: '0 6px 16px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.06)',
       }}
       title="Coming soon"
-      onMouseEnter={e => { (e.currentTarget as HTMLElement).style.transform = 'translateY(-2px)'; (e.currentTarget as HTMLElement).style.borderColor = '#7CC596'; }}
-      onMouseLeave={e => { (e.currentTarget as HTMLElement).style.transform = 'translateY(0)'; (e.currentTarget as HTMLElement).style.borderColor = '#7CC596'; }}
+      onMouseEnter={e => { (e.currentTarget as HTMLElement).style.transform = 'translateY(-2px)'; (e.currentTarget as HTMLElement).style.borderColor = 'rgba(255,255,255,0.25)'; }}
+      onMouseLeave={e => { (e.currentTarget as HTMLElement).style.transform = 'translateY(0)'; (e.currentTarget as HTMLElement).style.borderColor = 'rgba(255,255,255,0.12)'; }}
     >
-      <div className="w-7 h-7 rounded-lg flex items-center justify-center shrink-0" style={{ backgroundColor: '#E3F4E9' }}>
+      <div className="w-7 h-7 rounded-lg flex items-center justify-center shrink-0" style={{ backgroundColor: 'rgba(255,255,255,0.08)' }}>
         {icon}
       </div>
       <div className="leading-none">
-        <p className="text-[9px] tracking-wide" style={{ color: '#45604F' }}>{topLine}</p>
-        <p className="text-[#14402A] font-semibold mt-0.5" style={{ fontSize: '12.5px', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.01em' }}>{bottomLine}</p>
+        <p className="text-[9px] tracking-wide" style={{ color: 'rgba(255,255,255,0.95)' }}>{topLine}</p>
+        <p className="text-white font-semibold mt-0.5" style={{ fontSize: '12.5px', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.01em' }}>{bottomLine}</p>
       </div>
       <span
         className="absolute -top-2.5 -right-2 flex items-center gap-1 text-[8px] font-bold pl-1.5 pr-2 py-1 rounded-full"
-        style={{ background: '#A84708', color: '#fff', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.05em', boxShadow: '0 2px 6px rgba(220,38,38,0.5)' }}
+        style={{ background: 'linear-gradient(135deg, #c2410c, #b91c1c)', color: '#fff', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.05em', boxShadow: '0 2px 6px rgba(220,38,38,0.5)' }}
       >
         <span className="w-1.5 h-1.5 rounded-full animate-pulse" style={{ backgroundColor: '#fff' }} />
         SOON
@@ -91,9 +91,9 @@ function StoreBadge({ icon, topLine, bottomLine }: { icon: React.ReactNode; topL
 
 export function MainFooter() {
   return (
-    <footer style={{ backgroundColor: '#F3FBF5', fontFamily: 'Open Sans, sans-serif' }}>
+    <footer style={{ backgroundColor: '#007F3D', fontFamily: 'Open Sans, sans-serif' }}>
       {/* CTA Band */}
-      <div style={{ background: '#DC2626' }}>
+      <div style={{ background: 'linear-gradient(135deg, #b91c1c 0%, #dc2626 50%, #ef4444 100%)' }}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="text-white text-center sm:text-left">
             <p className="font-bold text-xl" style={{ fontFamily: 'Oswald, sans-serif', letterSpacing: '0.04em' }}>
@@ -120,10 +120,10 @@ export function MainFooter() {
             <div className="flex items-center gap-3 mb-5">
               <img src={bozLogo} alt="Build One Zambia" className="w-12 h-12 object-contain" />
               <div>
-                <div className="text-[#14402A] font-bold" style={{ fontFamily: 'Oswald, sans-serif', letterSpacing: '0.06em' }}>BUILD ONE ZAMBIA</div>
+                <div className="text-white font-bold" style={{ fontFamily: 'Oswald, sans-serif', letterSpacing: '0.06em' }}>BUILD ONE ZAMBIA</div>
               </div>
             </div>
-            <p className="text-sm leading-relaxed mb-6" style={{ color: '#45604F' }}>
+            <p className="text-sm leading-relaxed mb-6" style={{ color: 'rgba(255,255,255,0.95)' }}>
               Committed to transparency, accountability, and building a better Zambia for every citizen through democratic participation.
             </p>
             <div className="flex gap-3 mb-6">
@@ -133,9 +133,9 @@ export function MainFooter() {
                   href={href}
                   aria-label={label}
                   className="w-9 h-9 rounded flex items-center justify-center transition-colors"
-                  style={{ backgroundColor: '#E3F4E9', color: '#14402A' }}
-                  onMouseEnter={e => { (e.currentTarget as HTMLElement).style.backgroundColor = '#dc2626'; (e.currentTarget as HTMLElement).style.color = '#14402A'; }}
-                  onMouseLeave={e => { (e.currentTarget as HTMLElement).style.backgroundColor = '#E3F4E9'; (e.currentTarget as HTMLElement).style.color = '#14402A'; }}
+                  style={{ backgroundColor: 'rgba(0,0,0,0.18)', color: '#ffffff' }}
+                  onMouseEnter={e => { (e.currentTarget as HTMLElement).style.backgroundColor = '#dc2626'; (e.currentTarget as HTMLElement).style.color = '#fff'; }}
+                  onMouseLeave={e => { (e.currentTarget as HTMLElement).style.backgroundColor = 'rgba(0,0,0,0.18)'; (e.currentTarget as HTMLElement).style.color = '#ffffff'; }}
                 >
                   <Icon className="w-4 h-4" />
                 </a>
@@ -145,7 +145,7 @@ export function MainFooter() {
 
           {/* Quick Links */}
           <div>
-            <h4 className="text-[#14402A] font-semibold mb-5 pb-2 border-b" style={{ fontFamily: 'Oswald, sans-serif', letterSpacing: '0.08em', borderColor: '#CBE6D4' }}>
+            <h4 className="text-white font-semibold mb-5 pb-2 border-b" style={{ fontFamily: 'Oswald, sans-serif', letterSpacing: '0.08em', borderColor: '#33996A' }}>
               QUICK LINKS
             </h4>
             <ul className="space-y-3">
@@ -154,9 +154,9 @@ export function MainFooter() {
                   <Link
                     to={link.path}
                     className="flex items-center gap-2 text-sm transition-[color,translate] duration-300 hover:translate-x-1"
-                    style={{ color: '#45604F' }}
-                    onMouseEnter={e => (e.currentTarget as HTMLElement).style.color = '#A84708'}
-                    onMouseLeave={e => (e.currentTarget as HTMLElement).style.color = '#45604F'}
+                    style={{ color: 'rgba(255,255,255,0.95)' }}
+                    onMouseEnter={e => (e.currentTarget as HTMLElement).style.color = 'var(--boz-gold)'}
+                    onMouseLeave={e => (e.currentTarget as HTMLElement).style.color = 'rgba(255,255,255,0.9)'}
                   >
                     <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{ backgroundColor: 'var(--boz-gold)' }} />
                     {link.label}
@@ -168,7 +168,7 @@ export function MainFooter() {
 
           {/* Election Portal */}
           <div>
-            <h4 className="text-[#14402A] font-semibold mb-5 pb-2 border-b" style={{ fontFamily: 'Oswald, sans-serif', letterSpacing: '0.08em', borderColor: '#CBE6D4' }}>
+            <h4 className="text-white font-semibold mb-5 pb-2 border-b" style={{ fontFamily: 'Oswald, sans-serif', letterSpacing: '0.08em', borderColor: '#33996A' }}>
               ELECTION RESULTS
             </h4>
             <ul className="space-y-3">
@@ -177,9 +177,9 @@ export function MainFooter() {
                   <Link
                     to={link.path}
                     className="flex items-center gap-2 text-sm transition-[color,translate] duration-300 hover:translate-x-1"
-                    style={{ color: '#45604F' }}
-                    onMouseEnter={e => (e.currentTarget as HTMLElement).style.color = '#A84708'}
-                    onMouseLeave={e => (e.currentTarget as HTMLElement).style.color = '#45604F'}
+                    style={{ color: 'rgba(255,255,255,0.95)' }}
+                    onMouseEnter={e => (e.currentTarget as HTMLElement).style.color = 'var(--boz-gold)'}
+                    onMouseLeave={e => (e.currentTarget as HTMLElement).style.color = 'rgba(255,255,255,0.9)'}
                   >
                     <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{ backgroundColor: 'var(--boz-gold)' }} />
                     {link.label}
@@ -191,7 +191,7 @@ export function MainFooter() {
 
           {/* Contact */}
           <div>
-            <h4 className="text-[#14402A] font-semibold mb-5 pb-2 border-b" style={{ fontFamily: 'Oswald, sans-serif', letterSpacing: '0.08em', borderColor: '#CBE6D4' }}>
+            <h4 className="text-white font-semibold mb-5 pb-2 border-b" style={{ fontFamily: 'Oswald, sans-serif', letterSpacing: '0.08em', borderColor: '#33996A' }}>
               CONTACT US
             </h4>
             <ul className="space-y-4">
@@ -200,8 +200,8 @@ export function MainFooter() {
                 { icon: Phone, text: '+260 571 224 074' },
                 { icon: Mail, text: 'info@bozplans.org' },
               ].map(({ icon: Icon, text }) => (
-                <li key={text} className="flex gap-3 text-sm" style={{ color: '#45604F' }}>
-                  <Icon className="w-4 h-4 shrink-0 mt-0.5" style={{ color: '#A84708' }} />
+                <li key={text} className="flex gap-3 text-sm" style={{ color: 'rgba(255,255,255,0.95)' }}>
+                  <Icon className="w-4 h-4 shrink-0 mt-0.5" style={{ color: 'var(--boz-gold)' }} />
                   <span>{text}</span>
                 </li>
               ))}
@@ -209,9 +209,9 @@ export function MainFooter() {
                 <Link
                   to="/pages#transparency"
                   className="flex items-center gap-2 text-sm transition-[color,translate] duration-300 hover:translate-x-1"
-                  style={{ color: '#45604F' }}
-                  onMouseEnter={e => (e.currentTarget as HTMLElement).style.color = '#A84708'}
-                  onMouseLeave={e => (e.currentTarget as HTMLElement).style.color = '#45604F'}
+                  style={{ color: 'rgba(255,255,255,0.95)' }}
+                  onMouseEnter={e => (e.currentTarget as HTMLElement).style.color = 'var(--boz-gold)'}
+                  onMouseLeave={e => (e.currentTarget as HTMLElement).style.color = 'rgba(255,255,255,0.9)'}
                 >
                   <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{ backgroundColor: 'var(--boz-gold)' }} />
                   Transparency Principles
@@ -222,7 +222,7 @@ export function MainFooter() {
             {/* App download badges — mobile app isn't published yet, so these
                 are intentionally non-clickable and marked "Coming Soon"
                 rather than linking to store pages that don't exist. */}
-            <p className="text-xs font-semibold mt-6 mb-3" style={{ color: '#45604F', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.06em' }}>
+            <p className="text-xs font-semibold mt-6 mb-3" style={{ color: 'rgba(255,255,255,0.95)', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.06em' }}>
               GET THE APP
             </p>
             <div className="flex flex-row flex-nowrap gap-2.5">
@@ -242,19 +242,19 @@ export function MainFooter() {
       </div>
 
       {/* Bottom bar */}
-      <div className="border-t" style={{ borderColor: '#CBE6D4' }}>
+      <div className="border-t" style={{ borderColor: '#007F3D' }}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-2">
-          <p className="text-xs" style={{ color: '#45604F' }}>
+          <p className="text-xs" style={{ color: 'rgba(255,255,255,0.95)' }}>
             © 2026 Build One Zambia. All rights reserved.
           </p>
-          <div className="flex items-center gap-4 text-xs" style={{ color: '#45604F' }}>
+          <div className="flex items-center gap-4 text-xs" style={{ color: 'rgba(255,255,255,0.95)' }}>
             <span>Transparency · Accountability · Democracy</span>
             <span style={{ color: '#1a5c30' }}>·</span>
             <Link
               to="/terms"
-              style={{ color: '#45604F', textDecoration: 'none' }}
-              onMouseEnter={e => (e.currentTarget as HTMLElement).style.color = '#A84708'}
-              onMouseLeave={e => (e.currentTarget as HTMLElement).style.color = '#45604F'}
+              style={{ color: 'rgba(255,255,255,0.95)', textDecoration: 'none' }}
+              onMouseEnter={e => (e.currentTarget as HTMLElement).style.color = 'var(--boz-gold)'}
+              onMouseLeave={e => (e.currentTarget as HTMLElement).style.color = 'rgba(255,255,255,0.88)'}
             >
               Terms of Service
             </Link>

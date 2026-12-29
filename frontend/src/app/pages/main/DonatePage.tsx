@@ -32,16 +32,16 @@ const BANKS = [
   { label: 'Zanaco Bank', account: '3900-1234-5678', branch: 'Head Office, Lusaka', swift: 'ZNCOZMLU' },
 ];
 
-const CREAM = '#F3FBF5';
-const GREEN_DARK = '#007A30';
-const GOLD = '#C2570C';
+const CREAM = '#F5F0E3';
+const GREEN_DARK = '#007F3D';
+const GOLD = '#CC9F3D';
 const SERIF = "'Playfair Display', serif";
 const MONO = "'IBM Plex Mono', monospace";
 
 const inputStyle: React.CSSProperties = {
   width: '100%', padding: '13px 16px', borderRadius: '10px',
-  border: '1px solid #CBE6D4', backgroundColor: '#fff', fontSize: '14px',
-  fontFamily: 'Open Sans, sans-serif', color: '#14402A', outline: 'none',
+  border: '1px solid #ddd5c2', backgroundColor: '#fff', fontSize: '14px',
+  fontFamily: 'Open Sans, sans-serif', color: '#1a1a1a', outline: 'none',
 };
 
 let flwLoadPromise: Promise<boolean> | null = null;
@@ -193,16 +193,16 @@ export function DonatePage() {
     return (
       <div style={{ minHeight: '100vh', backgroundColor: CREAM, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '24px' }}>
         <div style={{ maxWidth: '440px', textAlign: 'center' }}>
-          <div style={{ width: 64, height: 64, borderRadius: '50%', backgroundColor: '#007A30', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 20px' }}>
+          <div style={{ width: 64, height: 64, borderRadius: '50%', backgroundColor: GREEN_DARK, display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 20px' }}>
             <CheckCircle2 color={GOLD} size={30} />
           </div>
-          <h1 style={{ fontFamily: SERIF, fontSize: '1.8rem', fontWeight: 700, color: '#14402A', marginBottom: '10px' }}>Thank you for your support.</h1>
-          <p style={{ color: '#45604F', fontSize: '15px', lineHeight: 1.7 }}>
+          <h1 style={{ fontFamily: SERIF, fontSize: '1.8rem', fontWeight: 700, color: '#1a1a1a', marginBottom: '10px' }}>Thank you for your support.</h1>
+          <p style={{ color: '#5a5648', fontSize: '15px', lineHeight: 1.7 }}>
             Your K{finalAmount?.toLocaleString()} donation has been received. A receipt has been sent to {email}.
           </p>
           <button
             onClick={() => { setDone(false); setName(''); setEmail(''); setPhone(''); setNrc(''); setDeclared(false); setAmount(100); setCustomAmount(''); }}
-            style={{ marginTop: '24px', padding: '12px 28px', borderRadius: '10px', border: 'none', backgroundColor: '#007A30', color: '#fff', fontFamily: MONO, fontSize: '13px', cursor: 'pointer' }}
+            style={{ marginTop: '24px', padding: '12px 28px', borderRadius: '10px', border: 'none', backgroundColor: GREEN_DARK, color: '#fff', fontFamily: MONO, fontSize: '13px', cursor: 'pointer' }}
           >
             DONATE AGAIN
           </button>
@@ -215,20 +215,20 @@ export function DonatePage() {
     <div style={{ backgroundColor: CREAM, minHeight: '100vh', fontFamily: 'Open Sans, sans-serif' }}>
 
       {/* ── Hero ── */}
-      <section style={{ position: 'relative', overflow: 'hidden', backgroundColor: '#ffffff', padding: '72px 20px 56px' }}>
+      <section style={{ position: 'relative', overflow: 'hidden', backgroundColor: GREEN_DARK, padding: '72px 20px 56px' }}>
         <div style={{
           position: 'absolute', inset: 0, opacity: 0.5, pointerEvents: 'none',
           backgroundImage: 'repeating-radial-gradient(circle at 82% 30%, transparent 0, transparent 40px, rgba(255,255,255,0.025) 41px)',
         }} />
         <div style={{ position: 'relative', maxWidth: '900px', margin: '0 auto', textAlign: 'center' }}>
-          <h1 style={{ fontFamily: SERIF, fontSize: 'clamp(2.2rem, 6vw, 3.4rem)', lineHeight: 1.15, color: '#14402A', marginBottom: '4px' }}>
+          <h1 style={{ fontFamily: SERIF, fontSize: 'clamp(2.2rem, 6vw, 3.4rem)', lineHeight: 1.15, color: '#fff', marginBottom: '4px' }}>
             Fund the watch.
           </h1>
-          <h1 style={{ fontFamily: SERIF, fontSize: 'clamp(2.2rem, 6vw, 3.4rem)', lineHeight: 1.15, fontStyle: 'italic', fontWeight: 500, color: '#A84708', marginBottom: '24px' }}>
+          <h1 style={{ fontFamily: SERIF, fontSize: 'clamp(2.2rem, 6vw, 3.4rem)', lineHeight: 1.15, fontStyle: 'italic', fontWeight: 500, color: 'var(--boz-gold)', marginBottom: '24px' }}>
             Protect the vote.
           </h1>
 
-          <p style={{ color: '#45604F', fontSize: '15px', lineHeight: 1.8, maxWidth: '620px', margin: '0 auto' }}>
+          <p style={{ color: 'rgba(255,255,255,0.95)', fontSize: '15px', lineHeight: 1.8, maxWidth: '620px', margin: '0 auto' }}>
             Every donation puts a trained, independent monitor at a polling station.
             Help us keep Zambia's elections transparent, counted, and accountable
             — from now through 2026 and every election after it.
@@ -242,51 +242,51 @@ export function DonatePage() {
 
           {/* Form card */}
           <div style={{ backgroundColor: '#fff', borderRadius: '0 0 16px 16px', padding: '40px 32px', boxShadow: '0 20px 50px rgba(14,42,27,0.12)' }}>
-            <p style={{ fontFamily: MONO, fontSize: '11px', letterSpacing: '0.2em', color: '#A84708', marginBottom: '8px' }}>MAKE A DONATION</p>
-            <h2 style={{ fontFamily: SERIF, fontSize: '1.6rem', fontWeight: 700, color: '#14402A', marginBottom: '8px' }}>Donate now</h2>
-            <p style={{ color: '#45604F', fontSize: '13px', marginBottom: '24px' }}>Your contribution funds election monitoring agents on the ground.</p>
+            <p style={{ fontFamily: MONO, fontSize: '11px', letterSpacing: '0.2em', color: '#84610f', marginBottom: '8px' }}>MAKE A DONATION</p>
+            <h2 style={{ fontFamily: SERIF, fontSize: '1.6rem', fontWeight: 700, color: '#1a1a1a', marginBottom: '8px' }}>Donate now</h2>
+            <p style={{ color: '#7a7566', fontSize: '13px', marginBottom: '24px' }}>Your contribution funds election monitoring agents on the ground.</p>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', marginBottom: '20px' }}>
               <div>
-                <label style={{ display: 'block', fontFamily: MONO, fontSize: '10.5px', letterSpacing: '0.08em', color: '#45604F', marginBottom: '6px' }}>YOUR NAME*</label>
+                <label style={{ display: 'block', fontFamily: MONO, fontSize: '10.5px', letterSpacing: '0.08em', color: '#655f4a', marginBottom: '6px' }}>YOUR NAME*</label>
                 <input style={inputStyle} value={name} onChange={e => setName(e.target.value)} placeholder="e.g. Vincent Kafula" />
               </div>
               <div>
-                <label style={{ display: 'block', fontFamily: MONO, fontSize: '10.5px', letterSpacing: '0.08em', color: '#45604F', marginBottom: '6px' }}>YOUR EMAIL ADDRESS*</label>
+                <label style={{ display: 'block', fontFamily: MONO, fontSize: '10.5px', letterSpacing: '0.08em', color: '#655f4a', marginBottom: '6px' }}>YOUR EMAIL ADDRESS*</label>
                 <input type="email" style={inputStyle} value={email} onChange={e => setEmail(e.target.value)} placeholder="you@example.com" />
               </div>
               <div>
-                <label style={{ display: 'block', fontFamily: MONO, fontSize: '10.5px', letterSpacing: '0.08em', color: '#45604F', marginBottom: '6px' }}>YOUR CELLPHONE*</label>
+                <label style={{ display: 'block', fontFamily: MONO, fontSize: '10.5px', letterSpacing: '0.08em', color: '#655f4a', marginBottom: '6px' }}>YOUR CELLPHONE*</label>
                 <input style={inputStyle} value={phone} onChange={e => setPhone(e.target.value)} placeholder="+260 9XX XXX XXX" />
               </div>
               <div>
-                <label style={{ display: 'block', fontFamily: MONO, fontSize: '10.5px', letterSpacing: '0.08em', color: '#45604F', marginBottom: '6px' }}>YOUR NRC NUMBER</label>
+                <label style={{ display: 'block', fontFamily: MONO, fontSize: '10.5px', letterSpacing: '0.08em', color: '#655f4a', marginBottom: '6px' }}>YOUR NRC NUMBER</label>
                 <input style={inputStyle} value={nrc} onChange={e => setNrc(e.target.value)} placeholder="XXXXXX/XX/X" />
               </div>
 
               <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', marginTop: '4px' }}>
                 {(['yes', 'no'] as const).map(v => (
-                  <label key={v} style={{ display: 'flex', alignItems: 'flex-start', gap: '10px', cursor: 'pointer', fontFamily: MONO, fontSize: '11.5px', letterSpacing: '0.03em', color: '#45604F' }}>
+                  <label key={v} style={{ display: 'flex', alignItems: 'flex-start', gap: '10px', cursor: 'pointer', fontFamily: MONO, fontSize: '11.5px', letterSpacing: '0.03em', color: '#3a3628' }}>
                     <input type="radio" checked={citizen === v} onChange={() => setCitizen(v)} style={{ marginTop: '3px', accentColor: GREEN_DARK }} />
                     {v === 'yes' ? 'I AM A ZAMBIAN CITIZEN OR PERMANENT RESIDENT' : 'I AM NOT A ZAMBIAN CITIZEN OR PERMANENT RESIDENT'}
                   </label>
                 ))}
               </div>
 
-              <div style={{ backgroundColor: '#F3FBF5', border: '1px solid #CBE6D4', borderRadius: '10px', padding: '16px', fontSize: '12.5px', color: '#45604F', lineHeight: 1.7 }}>
+              <div style={{ backgroundColor: '#F5F0E3', border: '1px solid #e6dfc9', borderRadius: '10px', padding: '16px', fontSize: '12.5px', color: '#5a5648', lineHeight: 1.7 }}>
                 By ticking this box I declare that the information I have provided is true and correct, that I am
                 making this donation in support of Build One Zambia's election monitoring mission, and that these
                 funds are not the proceeds of a crime.
               </div>
-              <label style={{ display: 'flex', alignItems: 'center', gap: '10px', cursor: 'pointer', fontFamily: MONO, fontSize: '11.5px', letterSpacing: '0.03em', color: '#45604F' }}>
+              <label style={{ display: 'flex', alignItems: 'center', gap: '10px', cursor: 'pointer', fontFamily: MONO, fontSize: '11.5px', letterSpacing: '0.03em', color: '#3a3628' }}>
                 <input type="checkbox" checked={declared} onChange={e => setDeclared(e.target.checked)} style={{ accentColor: GREEN_DARK }} />
                 I CONFIRM THE ABOVE DECLARATION
               </label>
             </div>
 
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '10px' }}>
-              <label style={{ fontFamily: MONO, fontSize: '10.5px', letterSpacing: '0.08em', color: '#45604F' }}>SELECT AMOUNT (ZMW)</label>
-              <span style={{ fontSize: '11px', color: '#45604F' }}>tap to choose</span>
+              <label style={{ fontFamily: MONO, fontSize: '10.5px', letterSpacing: '0.08em', color: '#655f4a' }}>SELECT AMOUNT (ZMW)</label>
+              <span style={{ fontSize: '11px', color: '#736c54' }}>tap to choose</span>
             </div>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '10px', marginBottom: '14px' }}>
               {TIERS.map(t => {
@@ -298,12 +298,12 @@ export function DonatePage() {
                     onClick={() => { setAmount(t.amount); setCustomAmount(''); }}
                     style={{
                       padding: '12px 8px', borderRadius: '10px', textAlign: 'left', cursor: 'pointer',
-                      border: `1.5px solid ${selected ? GREEN_DARK : '#CBE6D4'}`,
-                      backgroundColor: selected ? '#E3F4E9' : '#fff',
+                      border: `1.5px solid ${selected ? GREEN_DARK : '#e6dfc9'}`,
+                      backgroundColor: selected ? '#eef2ec' : '#fff',
                     }}
                   >
-                    <p style={{ fontFamily: SERIF, fontWeight: 700, fontSize: '0.95rem', color: '#14402A', margin: 0 }}>K{t.amount.toLocaleString()}</p>
-                    <p style={{ fontFamily: MONO, fontSize: '9.5px', letterSpacing: '0.05em', color: '#45604F', margin: '3px 0 0' }}>{t.name.toUpperCase()}</p>
+                    <p style={{ fontFamily: SERIF, fontWeight: 700, fontSize: '0.95rem', color: '#1a1a1a', margin: 0 }}>K{t.amount.toLocaleString()}</p>
+                    <p style={{ fontFamily: MONO, fontSize: '9.5px', letterSpacing: '0.05em', color: '#655f4a', margin: '3px 0 0' }}>{t.name.toUpperCase()}</p>
                   </button>
                 );
               })}
@@ -312,13 +312,13 @@ export function DonatePage() {
             <button
               type="button"
               onClick={() => setCustomAmount(c => (c ? '' : ' '))}
-              style={{ width: '100%', padding: '13px', borderRadius: '10px', border: 'none', backgroundColor: '#007A30', color: '#fff', fontFamily: MONO, fontSize: '12.5px', letterSpacing: '0.06em', cursor: 'pointer', marginBottom: customAmount ? '10px' : '18px' }}
+              style={{ width: '100%', padding: '13px', borderRadius: '10px', border: 'none', backgroundColor: GREEN_DARK, color: '#fff', fontFamily: MONO, fontSize: '12.5px', letterSpacing: '0.06em', cursor: 'pointer', marginBottom: customAmount ? '10px' : '18px' }}
             >
               OTHER AMOUNT
             </button>
             {customAmount && (
-              <div style={{ display: 'flex', alignItems: 'center', border: '1.5px solid #CBE6D4', borderRadius: '10px', overflow: 'hidden', marginBottom: '18px' }}>
-                <span style={{ backgroundColor: '#007A30', color: '#fff', padding: '13px 16px', fontFamily: MONO, fontSize: '13px' }}>K</span>
+              <div style={{ display: 'flex', alignItems: 'center', border: '1.5px solid #e6dfc9', borderRadius: '10px', overflow: 'hidden', marginBottom: '18px' }}>
+                <span style={{ backgroundColor: GREEN_DARK, color: '#fff', padding: '13px 16px', fontFamily: MONO, fontSize: '13px' }}>K</span>
                 <input
                   value={customAmount.trim()}
                   onChange={e => setCustomAmount(e.target.value.replace(/\D/g, ''))}
@@ -328,7 +328,7 @@ export function DonatePage() {
               </div>
             )}
 
-            <label style={{ display: 'flex', alignItems: 'center', gap: '10px', cursor: 'pointer', fontFamily: MONO, fontSize: '11.5px', letterSpacing: '0.03em', color: '#45604F', marginBottom: '20px' }}>
+            <label style={{ display: 'flex', alignItems: 'center', gap: '10px', cursor: 'pointer', fontFamily: MONO, fontSize: '11.5px', letterSpacing: '0.03em', color: '#3a3628', marginBottom: '20px' }}>
               <input type="checkbox" checked={recurring} onChange={e => setRecurring(e.target.checked)} style={{ accentColor: GREEN_DARK }} />
               MAKE THIS A MONTHLY RECURRING DONATION
             </label>
@@ -354,7 +354,7 @@ export function DonatePage() {
               disabled={processing}
               style={{
                 width: '100%', padding: '16px', borderRadius: '10px', border: 'none',
-                backgroundColor: '#DC2626', color: '#ffffff', fontFamily: MONO, fontWeight: 600,
+                backgroundColor: GOLD, color: '#1a1200', fontFamily: MONO, fontWeight: 600,
                 fontSize: '13.5px', letterSpacing: '0.08em', cursor: 'pointer',
                 display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px',
                 opacity: processing ? 0.75 : 1,
@@ -366,57 +366,57 @@ export function DonatePage() {
             <p style={{ textAlign: 'center', fontSize: '11.5px', color: '#6b654f', marginTop: '12px' }}>
               Processed securely by Flutterwave. Build One Zambia does not store your card details.
             </p>
-            <p style={{ textAlign: 'center', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px', fontSize: '11px', color: '#45604F', marginTop: '6px' }}>
+            <p style={{ textAlign: 'center', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px', fontSize: '11px', color: '#736c54', marginTop: '6px' }}>
               <Lock size={11} /> 256-BIT ENCRYPTED CHECKOUT
             </p>
           </div>
 
           {/* Sidebar */}
           <div style={{ paddingTop: '40px' }}>
-            <h3 style={{ fontFamily: SERIF, fontSize: '1.4rem', fontWeight: 700, color: '#14402A', marginBottom: '16px' }}>Why your donation matters</h3>
-            <p style={{ color: '#45604F', fontSize: '14px', lineHeight: 1.85, marginBottom: '16px' }}>
+            <h3 style={{ fontFamily: SERIF, fontSize: '1.4rem', fontWeight: 700, color: '#1a1a1a', marginBottom: '16px' }}>Why your donation matters</h3>
+            <p style={{ color: '#5a5648', fontSize: '14px', lineHeight: 1.85, marginBottom: '16px' }}>
               Build One Zambia trains and deploys independent monitoring agents to polling stations across the
               country. We are currently in the process of formation as a political party, and are not affiliated
               with any other political party — our monitoring work stands on its own, focused on a transparent,
               verifiable count that every Zambian can trust.
             </p>
-            <p style={{ color: '#45604F', fontSize: '14px', lineHeight: 1.85, marginBottom: '32px' }}>
+            <p style={{ color: '#5a5648', fontSize: '14px', lineHeight: 1.85, marginBottom: '32px' }}>
               Election periods are short but decisive. Your donation, however small, puts real people at real
               polling stations, watching, recording, and reporting — so that results reflect the will of the
               people, not the convenience of the powerful.
             </p>
 
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '16px' }}>
-              <span style={{ width: '16px', height: '2px', backgroundColor: '#DC2626' }} />
-              <h4 style={{ fontFamily: SERIF, fontSize: '1.05rem', fontWeight: 700, color: '#14402A', margin: 0 }}>Donation tiers &amp; recognition</h4>
+              <span style={{ width: '16px', height: '2px', backgroundColor: GOLD }} />
+              <h4 style={{ fontFamily: SERIF, fontSize: '1.05rem', fontWeight: 700, color: '#1a1a1a', margin: 0 }}>Donation tiers &amp; recognition</h4>
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', marginBottom: '36px' }}>
               {TIERS.map((t, i) => (
                 <div key={t.name} style={{ display: 'flex', borderRadius: '10px', overflow: 'hidden', boxShadow: '0 2px 8px rgba(14,42,27,0.06)' }}>
                   <div style={{
                     flexShrink: 0, width: '92px', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '14px 8px',
-                    backgroundColor: i < 2 ? '#ffffff' : GOLD, color: i < 2 ? '#14402A' : '#ffffff',
+                    backgroundColor: i < 2 ? GREEN_DARK : GOLD, color: i < 2 ? '#fff' : '#1a1200',
                   }}>
                     <span style={{ fontFamily: MONO, fontSize: '9px', letterSpacing: '0.1em', opacity: 0.75 }}>TIER</span>
                     <span style={{ fontFamily: MONO, fontSize: '13px', fontWeight: 600 }}>K{t.amount.toLocaleString()}</span>
                   </div>
                   <div style={{ flex: 1, backgroundColor: '#fff', padding: '14px 16px' }}>
-                    <p style={{ fontFamily: SERIF, fontWeight: 700, fontSize: '0.95rem', color: '#14402A', margin: '0 0 4px' }}>{t.name}</p>
-                    <p style={{ fontSize: '12.5px', color: '#45604F', lineHeight: 1.6, margin: 0 }}>{t.desc}</p>
+                    <p style={{ fontFamily: SERIF, fontWeight: 700, fontSize: '0.95rem', color: '#1a1a1a', margin: '0 0 4px' }}>{t.name}</p>
+                    <p style={{ fontSize: '12.5px', color: '#7a7566', lineHeight: 1.6, margin: 0 }}>{t.desc}</p>
                   </div>
                 </div>
               ))}
             </div>
 
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '16px' }}>
-              <span style={{ width: '16px', height: '2px', backgroundColor: '#DC2626' }} />
-              <h4 style={{ fontFamily: SERIF, fontSize: '1.05rem', fontWeight: 700, color: '#14402A', margin: 0 }}>What your donation funds</h4>
+              <span style={{ width: '16px', height: '2px', backgroundColor: GOLD }} />
+              <h4 style={{ fontFamily: SERIF, fontSize: '1.05rem', fontWeight: 700, color: '#1a1a1a', margin: 0 }}>What your donation funds</h4>
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', marginBottom: '28px' }}>
               {FUNDS_LIST.map((item, i) => (
-                <div key={item} style={{ display: 'flex', gap: '10px', alignItems: 'flex-start', padding: '11px 0', borderBottom: i < FUNDS_LIST.length - 1 ? '1px solid #CBE6D4' : 'none' }}>
+                <div key={item} style={{ display: 'flex', gap: '10px', alignItems: 'flex-start', padding: '11px 0', borderBottom: i < FUNDS_LIST.length - 1 ? '1px solid #e6dfc9' : 'none' }}>
                   <CheckCircle2 size={15} color={GREEN_DARK} style={{ flexShrink: 0, marginTop: '2px' }} />
-                  <span style={{ fontSize: '13.5px', color: '#45604F' }}>{item}</span>
+                  <span style={{ fontSize: '13.5px', color: '#3a3628' }}>{item}</span>
                 </div>
               ))}
             </div>
@@ -431,13 +431,13 @@ export function DonatePage() {
             {showBank && (
               <div style={{ marginTop: '18px', display: 'flex', flexDirection: 'column', gap: '10px' }}>
                 {BANKS.map(b => (
-                  <div key={b.label} style={{ backgroundColor: '#fff', borderRadius: '10px', padding: '14px 16px', fontSize: '12.5px', color: '#45604F', boxShadow: '0 2px 8px rgba(14,42,27,0.06)' }}>
+                  <div key={b.label} style={{ backgroundColor: '#fff', borderRadius: '10px', padding: '14px 16px', fontSize: '12.5px', color: '#3a3628', boxShadow: '0 2px 8px rgba(14,42,27,0.06)' }}>
                     <p style={{ fontWeight: 700, marginBottom: '4px' }}>{b.label}</p>
-                    <p style={{ margin: '2px 0', color: '#45604F' }}>Account: {b.account}</p>
-                    <p style={{ margin: '2px 0', color: '#45604F' }}>Branch: {b.branch} · SWIFT: {b.swift}</p>
+                    <p style={{ margin: '2px 0', color: '#7a7566' }}>Account: {b.account}</p>
+                    <p style={{ margin: '2px 0', color: '#7a7566' }}>Branch: {b.branch} · SWIFT: {b.swift}</p>
                   </div>
                 ))}
-                <p style={{ fontSize: '12px', color: '#45604F', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                <p style={{ fontSize: '12px', color: '#655f4a', display: 'flex', alignItems: 'center', gap: '6px' }}>
                   <ShieldCheck size={13} /> Please email your deposit slip to info@bozplans.org for a receipt.
                 </p>
               </div>

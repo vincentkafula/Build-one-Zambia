@@ -8,7 +8,7 @@ const navItems = [
     path: '/results',
     label: 'Dashboard',
     icon: Home,
-    color: '#A84708',
+    color: '#92400E',
     bg: '#FEF3C7',
     border: '#F59E0B',
   },
@@ -24,8 +24,8 @@ const navItems = [
     path: '/results/parliament',
     label: 'Parliament',
     icon: Users,
-    color: '#007A30',
-    bg: '#E3F4E9',
+    color: '#007F3D',
+    bg: '#DCFCE7',
     border: '#22C55E',
   },
   {
@@ -34,7 +34,7 @@ const navItems = [
     icon: Building2,
     color: '#7C2D12',
     bg: '#FFEDD5',
-    border: '#C2570C',
+    border: '#F97316',
   },
   {
     path: '/results/councillor',
@@ -59,7 +59,7 @@ export function Navigation() {
   }, []);
 
   return (
-    <nav className="sticky top-0 z-50 border-b" style={{ backgroundColor: '#ffffff', borderColor: '#E3F4E9', boxShadow: '0 1px 6px rgba(5,40,20,0.1)' }}>
+    <nav className="sticky top-0 z-50 border-b" style={{ backgroundColor: '#ffffff', borderColor: '#d1fae5', boxShadow: '0 1px 6px rgba(5,40,20,0.1)' }}>
       {/* Offline banner */}
       {!isOnline && (
         <div className="bg-amber-500 text-white text-center text-xs py-1.5 px-4 flex items-center justify-center gap-2 font-medium">

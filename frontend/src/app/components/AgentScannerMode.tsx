@@ -118,7 +118,7 @@ function VoteBar({ name, party, votes, totalValid, color }: {
         </div>
         <div style={{ display: 'flex', alignItems: 'baseline', gap: 6 }}>
           <span style={{ fontFamily: 'Oswald, sans-serif', fontSize: 16, color: '#14402A' }}>{votes.toLocaleString()}</span>
-          <span style={{ fontSize: 11, color: '#007A30' }}>{pct.toFixed(1)}%</span>
+          <span style={{ fontSize: 11, color: '#007F3D' }}>{pct.toFixed(1)}%</span>
         </div>
       </div>
       <div style={{ height: 10, backgroundColor: '#f3f4f6', borderRadius: 6, overflow: 'hidden' }}>
@@ -246,27 +246,27 @@ export function AgentScannerMode({ stationId = '', stationName = '', agentName =
           <div style={{ position: 'absolute', bottom: -30, right: 40, width: 80, height: 80, borderRadius: '50%', backgroundColor: 'rgba(14,165,233,0.05)' }} />
           <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 14, position: 'relative' }}>
             <div style={{ width: 44, height: 44, borderRadius: 12, backgroundColor: 'rgba(14,165,233,0.2)', border: '1px solid rgba(14,165,233,0.4)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-              <ScanLine size={22} color="#007A30" />
+              <ScanLine size={22} color="#007F3D" />
             </div>
             <div>
               <h3 style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.15rem', letterSpacing: '0.08em', margin: 0 }}>SCANNER MODE</h3>
               <p style={{ fontSize: 11, color: '#45604F', margin: '2px 0 0', letterSpacing: '0.04em' }}>DS300 BALLOT SCANNER INTEGRATION</p>
             </div>
             <div style={{ marginLeft: 'auto', display: 'flex', alignItems: 'center', gap: 6 }}>
-              <WifiOff size={14} color="#007A30" />
+              <WifiOff size={14} color="#007F3D" />
               <span style={{ fontSize: 11, color: '#45604F', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.06em' }}>DISCONNECTED</span>
             </div>
           </div>
           <p style={{ fontSize: 12, color: '#45604F', lineHeight: 1.65, margin: 0, position: 'relative' }}>
-            When the DS300 optical scanner is active at your polling station, connect here and vote counts will update <strong style={{ color: '#007A30' }}>automatically in real time</strong> as each ballot is scanned — no manual entry required.
+            When the DS300 optical scanner is active at your polling station, connect here and vote counts will update <strong style={{ color: '#007F3D' }}>automatically in real time</strong> as each ballot is scanned — no manual entry required.
           </p>
         </div>
 
         {/* How it works strip */}
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 10, marginBottom: 20 }}>
           {[
-            { icon: <Radio size={16} color="#007A30" />, label: 'Scanner Active', desc: 'DS300 feeds ballot data' },
-            { icon: <Activity size={16} color="#007A30" />, label: 'Live Updates', desc: 'Results every 3 seconds' },
+            { icon: <Radio size={16} color="#007F3D" />, label: 'Scanner Active', desc: 'DS300 feeds ballot data' },
+            { icon: <Activity size={16} color="#007F3D" />, label: 'Live Updates', desc: 'Results every 3 seconds' },
             { icon: <Send size={16} color="#A84708" />, label: 'Auto-Submit', desc: 'Push to results at poll close' },
           ].map(s => (
             <div key={s.label} style={{ padding: '12px 14px', backgroundColor: '#f8fafc', border: '1px solid #e5e7eb', borderRadius: 10, textAlign: 'center' }}>
@@ -318,7 +318,7 @@ export function AgentScannerMode({ stationId = '', stationName = '', agentName =
           <button
             onClick={handleConnect}
             disabled={step === 'connecting'}
-            style={{ width: '100%', padding: '12px 0', backgroundColor: step === 'connecting' ? '#007A30' : '#007A30', color: '#fff', border: 'none', borderRadius: 10, fontFamily: 'Oswald, sans-serif', letterSpacing: '0.1em', fontSize: 14, cursor: step === 'connecting' ? 'not-allowed' : 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8 }}
+            style={{ width: '100%', padding: '12px 0', backgroundColor: step === 'connecting' ? '#007F3D' : '#007F3D', color: '#fff', border: 'none', borderRadius: 10, fontFamily: 'Oswald, sans-serif', letterSpacing: '0.1em', fontSize: 14, cursor: step === 'connecting' ? 'not-allowed' : 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8 }}
           >
             {step === 'connecting'
               ? <><Loader2 size={17} style={{ animation: 'spin 1s linear infinite' }} /> CONNECTING…</>
@@ -343,12 +343,12 @@ export function AgentScannerMode({ stationId = '', stationName = '', agentName =
     return (
       <div style={{ maxWidth: 580, margin: '0 auto', textAlign: 'center' }}>
         <div style={{ padding: '40px 32px', backgroundColor: '#F3FBF5', border: '2px solid #CBE6D4', borderRadius: 16, marginBottom: 20 }}>
-          <CheckCircle2 size={52} color="#007A30" style={{ marginBottom: 16 }} />
+          <CheckCircle2 size={52} color="#007F3D" style={{ marginBottom: 16 }} />
           <h3 style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.3rem', letterSpacing: '0.08em', color: '#14402A', margin: '0 0 8px' }}>RESULTS SUBMITTED</h3>
           <p style={{ fontSize: 13, color: '#4b5563', lineHeight: 1.6, margin: '0 0 20px' }}>
             {totalVotes.toLocaleString()} ballots from the DS300 scanner have been automatically submitted to the election results system.
           </p>
-          {submitMsg && <p style={{ fontSize: 12, color: '#007A30', margin: 0 }}>{submitMsg}</p>}
+          {submitMsg && <p style={{ fontSize: 12, color: '#007F3D', margin: 0 }}>{submitMsg}</p>}
         </div>
         {live && (
           <div style={{ backgroundColor: '#fff', border: '1px solid #e5e7eb', borderRadius: 14, padding: '20px 24px', textAlign: 'left' }}>
@@ -370,7 +370,7 @@ export function AgentScannerMode({ stationId = '', stationName = '', agentName =
         <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
           {isClosed
             ? <AlertTriangle size={18} color="#A84708" />
-            : <PulsingDot color="#007A30" />}
+            : <PulsingDot color="#007F3D" />}
           <div>
             <p style={{ fontFamily: 'Oswald, sans-serif', fontSize: 13, letterSpacing: '0.08em', color: isClosed ? '#A84708' : '#14402A', margin: 0 }}>
               {isClosed ? 'POLL CLOSED — SCANNER STOPPED' : 'SCANNER LIVE'}
@@ -385,8 +385,8 @@ export function AgentScannerMode({ stationId = '', stationName = '', agentName =
         <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
           {!isClosed && (
             <div style={{ display: 'flex', alignItems: 'center', gap: 5, padding: '4px 10px', backgroundColor: 'rgba(14,165,233,0.15)', border: '1px solid rgba(14,165,233,0.3)', borderRadius: 20 }}>
-              <Radio size={12} color="#007A30" />
-              <span style={{ fontFamily: 'Oswald, sans-serif', fontSize: 10, color: '#007A30', letterSpacing: '0.08em' }}>POLLING 3s</span>
+              <Radio size={12} color="#007F3D" />
+              <span style={{ fontFamily: 'Oswald, sans-serif', fontSize: 10, color: '#007F3D', letterSpacing: '0.08em' }}>POLLING 3s</span>
             </div>
           )}
           <button onClick={handleDisconnect} style={{ padding: '5px 12px', backgroundColor: isClosed ? '#fef3c7' : '#E3F4E9', border: `1px solid ${isClosed ? '#fde68a' : '#CBE6D4'}`, borderRadius: 7, fontSize: 11, color: isClosed ? '#A84708' : 'rgba(255,255,255,0.6)', cursor: 'pointer', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.06em' }}>
@@ -404,12 +404,12 @@ export function AgentScannerMode({ stationId = '', stationName = '', agentName =
             {(live?.ballotsScanned ?? 0).toLocaleString()}
           </p>
           <p style={{ fontSize: 12, color: isClosed ? '#a16207' : '#45604F', margin: 0 }}>
-            of {(live?.registeredVoters ?? 0).toLocaleString()} registered · <strong style={{ color: isClosed ? '#A84708' : '#007A30' }}>{live?.turnoutPercentage ?? 0}% turnout</strong>
+            of {(live?.registeredVoters ?? 0).toLocaleString()} registered · <strong style={{ color: isClosed ? '#A84708' : '#007F3D' }}>{live?.turnoutPercentage ?? 0}% turnout</strong>
           </p>
         </div>
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
           {[
-            { l: 'VALID', v: live?.validBallots ?? 0, c: '#007A30' },
+            { l: 'VALID', v: live?.validBallots ?? 0, c: '#007F3D' },
             { l: 'REJECTED', v: live?.rejectedBallots ?? 0, c: '#ef4444' },
             { l: 'BLANK', v: live?.blankBallots ?? 0, c: '#9ca3af' },
             { l: 'OVERVOTE', v: live?.overvoteBallots ?? 0, c: '#f59e0b' },
@@ -421,7 +421,7 @@ export function AgentScannerMode({ stationId = '', stationName = '', agentName =
           ))}
         </div>
         {justScanned && !isClosed && (
-          <div style={{ position: 'absolute', right: 20, top: 20, padding: '5px 12px', backgroundColor: '#007A30', borderRadius: 20, display: 'flex', alignItems: 'center', gap: 5 }}>
+          <div style={{ position: 'absolute', right: 20, top: 20, padding: '5px 12px', backgroundColor: '#007F3D', borderRadius: 20, display: 'flex', alignItems: 'center', gap: 5 }}>
             <Zap size={12} color="#fff" />
             <span style={{ fontSize: 11, color: '#fff', fontFamily: 'Oswald, sans-serif' }}>BALLOT IN</span>
           </div>
@@ -462,7 +462,7 @@ export function AgentScannerMode({ stationId = '', stationName = '', agentName =
           <div style={{
             height: '100%',
             width: `${Math.min(live?.turnoutPercentage ?? 0, 100)}%`,
-            background: 'linear-gradient(to right, #007A30, #007A30)',
+            background: 'linear-gradient(to right, #007F3D, #007F3D)',
             borderRadius: 8,
             transition: 'width 0.6s ease',
           }} />
@@ -482,11 +482,11 @@ export function AgentScannerMode({ stationId = '', stationName = '', agentName =
       {showDetails && sessionId && (
         <div style={{ backgroundColor: '#ffffff', borderRadius: 10, padding: '14px 18px', marginBottom: 14, fontSize: 11, fontFamily: 'monospace' }}>
           <p style={{ color: '#45604F', margin: '0 0 4px' }}>SESSION ID</p>
-          <p style={{ color: '#007A30', margin: '0 0 10px', wordBreak: 'break-all' }}>{sessionId}</p>
+          <p style={{ color: '#007F3D', margin: '0 0 10px', wordBreak: 'break-all' }}>{sessionId}</p>
           {live?.reportHash && (
             <>
               <p style={{ color: '#45604F', margin: '0 0 4px' }}>REPORT HASH (SHA-256)</p>
-              <p style={{ color: '#007A30', margin: 0, wordBreak: 'break-all' }}>{live.reportHash}</p>
+              <p style={{ color: '#007F3D', margin: 0, wordBreak: 'break-all' }}>{live.reportHash}</p>
             </>
           )}
           <p style={{ color: '#45604F', margin: '10px 0 0', fontSize: 10 }}>Last polled: {live?.polledAt ? new Date(live.polledAt).toLocaleTimeString() : '—'}</p>
@@ -526,7 +526,7 @@ export function AgentScannerMode({ stationId = '', stationName = '', agentName =
             </div>
           )}
 
-          <button onClick={handleAutoSubmit} disabled={submitting} style={{ width: '100%', padding: '13px 0', backgroundColor: submitting ? '#007A30' : '#007A30', color: '#fff', border: 'none', borderRadius: 10, fontFamily: 'Oswald, sans-serif', letterSpacing: '0.1em', fontSize: 14, cursor: submitting ? 'not-allowed' : 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 9 }}>
+          <button onClick={handleAutoSubmit} disabled={submitting} style={{ width: '100%', padding: '13px 0', backgroundColor: submitting ? '#007F3D' : '#007F3D', color: '#fff', border: 'none', borderRadius: 10, fontFamily: 'Oswald, sans-serif', letterSpacing: '0.1em', fontSize: 14, cursor: submitting ? 'not-allowed' : 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 9 }}>
             {submitting
               ? <><Loader2 size={17} style={{ animation: 'spin 1s linear infinite' }} /> SUBMITTING…</>
               : <><Send size={17} /> AUTO-SUBMIT SCANNER RESULTS</>}
@@ -563,7 +563,7 @@ function FinalTally({ live }: { live: LiveSession }) {
           { l: 'Rejected', v: live.rejectedBallots },
         ].map(({ l, v }) => (
           <div key={l}>
-            <p style={{ fontSize: 10, color: '#007A30', margin: '0 0 2px' }}>{l}</p>
+            <p style={{ fontSize: 10, color: '#007F3D', margin: '0 0 2px' }}>{l}</p>
             <p style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.1rem', color: '#14402A', margin: 0 }}>{v}</p>
           </div>
         ))}

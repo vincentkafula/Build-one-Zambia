@@ -5,8 +5,8 @@ import {
 } from 'lucide-react';
 import { pressApi, PressStatement, PressType } from '../lib/api';
 
-const NAVY = '#14402A';
-const A    = '#C2570C';
+const NAVY = '#1e2d4a';
+const A    = '#d97706';
 
 const TYPE_OPTIONS: { value: PressType; label: string }[] = [
   { value: 'press-release',   label: 'Press Release' },
@@ -16,10 +16,10 @@ const TYPE_OPTIONS: { value: PressType; label: string }[] = [
 ];
 
 const TYPE_CFG: Record<PressType, { color: string; bg: string }> = {
-  'press-release':   { color: '#007A30', bg: '#E3F4E9' },
-  'letter':          { color: '#A84708', bg: '#FFF1E0' },
-  'media-statement': { color: '#007A30', bg: '#E3F4E9' },
-  'communique':      { color: '#007A30', bg: '#F3FBF5' },
+  'press-release':   { color: '#1d4ed8', bg: '#eff6ff' },
+  'letter':          { color: '#7c3aed', bg: '#f5f3ff' },
+  'media-statement': { color: '#0369a1', bg: '#e0f2fe' },
+  'communique':      { color: '#047857', bg: '#ecfdf5' },
 };
 
 function formatBytes(b: number) {
@@ -194,7 +194,7 @@ function UploadForm({
           </label>
           <div
             className="border-2 border-dashed rounded-xl p-6 text-center cursor-pointer transition-colors"
-            style={{ borderColor: pdfFile ? '#007A30' : '#d1d5db', background: pdfFile ? '#F3FBF5' : '#F3FBF5' }}
+            style={{ borderColor: pdfFile ? '#16a34a' : '#d1d5db', background: pdfFile ? '#f0fdf4' : '#fafafa' }}
             onClick={() => fileRef.current?.click()}
           >
             {pdfFile ? (
@@ -204,15 +204,15 @@ function UploadForm({
                   <p className="text-sm font-semibold text-green-700">{pdfFile.name}</p>
                   <p className="text-xs text-green-500">{formatBytes(pdfFile.size)}</p>
                 </div>
-                <button type="button" onClick={e => { e.stopPropagation(); setPdfFile(null); }} className="ml-2 text-gray-500 hover:text-red-500">
+                <button type="button" onClick={e => { e.stopPropagation(); setPdfFile(null); }} className="ml-2 text-gray-400 hover:text-red-500">
                   <X size={16} />
                 </button>
               </div>
             ) : (
               <div>
-                <Upload size={24} className="mx-auto mb-2 text-gray-500" />
+                <Upload size={24} className="mx-auto mb-2 text-gray-400" />
                 <p className="text-sm text-gray-500">Click to select PDF</p>
-                <p className="text-xs text-gray-500 mt-1">PDF only · Max 10 MB</p>
+                <p className="text-xs text-gray-400 mt-1">PDF only · Max 10 MB</p>
               </div>
             )}
             <input ref={fileRef} type="file" accept="application/pdf" className="hidden"
@@ -233,7 +233,7 @@ function UploadForm({
             type="button"
             onClick={() => set('published', !form.published)}
             className="relative w-11 h-6 rounded-full transition-colors"
-            style={{ background: form.published ? '#007A30' : '#d1d5db' }}
+            style={{ background: form.published ? '#16a34a' : '#d1d5db' }}
           >
             <span className="absolute top-1 left-1 w-4 h-4 bg-white rounded-full transition-transform" style={{ transform: form.published ? 'translateX(20px)' : 'none' }} />
           </button>
@@ -254,7 +254,7 @@ function UploadForm({
           type="submit"
           disabled={uploading}
           className="flex items-center gap-2 px-6 py-2.5 rounded-lg text-white text-sm font-semibold disabled:opacity-60"
-          style={{ background: '#C2570C' }}
+          style={{ background: A }}
         >
           <Upload size={15} />
           {uploading ? 'Uploading…' : editing ? 'Save Changes' : 'Upload Statement'}
@@ -306,7 +306,7 @@ function StatRow({
       {/* Info */}
       <div className="flex-1 min-w-0">
         <p className="text-sm font-semibold text-gray-800 truncate">{doc.title}</p>
-        <div className="flex items-center gap-3 mt-0.5 text-xs text-gray-500">
+        <div className="flex items-center gap-3 mt-0.5 text-xs text-gray-400">
           <span className="flex items-center gap-1"><Calendar size={10} />{formatDate(doc.date)}</span>
           {doc.author && <span>{doc.author}</span>}
           <span>{formatBytes(doc.sizeBytes)}</span>
@@ -315,19 +315,19 @@ function StatRow({
       </div>
 
       {/* Status */}
-      <span className="shrink-0 text-xs px-2 py-0.5 rounded-full font-semibold" style={{ background: doc.published ? '#F3FBF5' : '#F3FBF5', color: doc.published ? '#007A30' : '#9ca3af', border: `1px solid ${doc.published ? '#CBE6D4' : '#e5e7eb'}` }}>
+      <span className="shrink-0 text-xs px-2 py-0.5 rounded-full font-semibold" style={{ background: doc.published ? '#f0fdf4' : '#fafafa', color: doc.published ? '#16a34a' : '#9ca3af', border: `1px solid ${doc.published ? '#bbf7d0' : '#e5e7eb'}` }}>
         {doc.published ? 'Published' : 'Draft'}
       </span>
 
       {/* Actions */}
       <div className="flex items-center gap-2 shrink-0">
-        <button onClick={download} disabled={downloading} title="Download" className="p-2 rounded-lg hover:bg-gray-100 text-gray-500 disabled:opacity-50">
+        <button onClick={download} disabled={downloading} title="Download" className="p-2 rounded-lg hover:bg-gray-100 text-gray-400 disabled:opacity-50">
           <Download size={15} />
         </button>
-        <button onClick={() => onToggle(doc.id, !doc.published)} title={doc.published ? 'Unpublish' : 'Publish'} className="p-2 rounded-lg hover:bg-gray-100 text-gray-500">
+        <button onClick={() => onToggle(doc.id, !doc.published)} title={doc.published ? 'Unpublish' : 'Publish'} className="p-2 rounded-lg hover:bg-gray-100 text-gray-400">
           {doc.published ? <EyeOff size={15} /> : <Eye size={15} />}
         </button>
-        <button onClick={() => onEdit(doc)} title="Edit" className="p-2 rounded-lg hover:bg-gray-100 text-gray-500">
+        <button onClick={() => onEdit(doc)} title="Edit" className="p-2 rounded-lg hover:bg-gray-100 text-gray-400">
           <Edit2 size={15} />
         </button>
         {confirmDelete ? (
@@ -336,7 +336,7 @@ function StatRow({
             <button onClick={() => setConfirmDelete(false)} className="text-xs px-2 py-1 rounded bg-gray-200 text-gray-600">Cancel</button>
           </div>
         ) : (
-          <button onClick={() => setConfirmDelete(true)} title="Delete" className="p-2 rounded-lg hover:bg-red-50 text-gray-500 hover:text-red-500">
+          <button onClick={() => setConfirmDelete(true)} title="Delete" className="p-2 rounded-lg hover:bg-red-50 text-gray-400 hover:text-red-500">
             <Trash2 size={15} />
           </button>
         )}
@@ -419,7 +419,7 @@ export function PressStatementsAdmin() {
           <button
             onClick={() => { setEditing(undefined); setShowForm(s => !s); }}
             className="flex items-center gap-1.5 px-4 py-2 text-sm text-white rounded-lg font-semibold"
-            style={{ background: showForm ? '#007A30' : '#C2570C' }}
+            style={{ background: showForm ? '#6b7280' : A }}
           >
             {showForm ? <><X size={14} /> Close</> : <><Plus size={14} /> Upload New</>}
           </button>
@@ -429,16 +429,16 @@ export function PressStatementsAdmin() {
       {/* Stats */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
         {[
-          { label: 'Total', value: totals.total, icon: <Newspaper size={16} className="text-gray-500" /> },
+          { label: 'Total', value: totals.total, icon: <Newspaper size={16} className="text-gray-400" /> },
           { label: 'Published', value: totals.published, icon: <Eye size={16} className="text-green-500" /> },
-          { label: 'Drafts', value: totals.draft, icon: <EyeOff size={16} className="text-gray-500" /> },
+          { label: 'Drafts', value: totals.draft, icon: <EyeOff size={16} className="text-gray-400" /> },
           { label: 'Downloads', value: totals.downloads, icon: <Download size={16} className="text-amber-500" /> },
         ].map(s => (
           <div key={s.label} className="bg-white rounded-xl border border-gray-200 px-4 py-3 flex items-center gap-3">
             {s.icon}
             <div>
               <p className="text-2xl font-bold" style={{ color: NAVY }}>{s.value}</p>
-              <p className="text-xs text-gray-500">{s.label}</p>
+              <p className="text-xs text-gray-400">{s.label}</p>
             </div>
           </div>
         ))}
@@ -471,9 +471,9 @@ export function PressStatementsAdmin() {
             onClick={() => setFilterType(val as PressType | 'all')}
             className="px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors"
             style={{
-              background: filterType === val ? '#007A30' : '#fff',
+              background: filterType === val ? '#007F3D' : '#fff',
               color: filterType === val ? '#fff' : '#6b7280',
-              borderColor: filterType === val ? '#CBE6D4' : '#d1d5db',
+              borderColor: filterType === val ? NAVY : '#d1d5db',
             }}
           >
             {lbl}
@@ -484,18 +484,18 @@ export function PressStatementsAdmin() {
       {/* List */}
       {loading ? (
         <div className="text-center py-12">
-          <RefreshCw size={22} className="animate-spin mx-auto mb-2 text-gray-500" />
-          <p className="text-sm text-gray-500">Loading…</p>
+          <RefreshCw size={22} className="animate-spin mx-auto mb-2 text-gray-300" />
+          <p className="text-sm text-gray-400">Loading…</p>
         </div>
       ) : statements.length === 0 ? (
         <div className="bg-white border border-gray-200 rounded-2xl p-12 text-center">
           <FileText className="w-12 h-12 mx-auto mb-3 text-gray-200" />
-          <p className="text-gray-500 font-medium">No statements uploaded yet</p>
-          <p className="text-sm text-gray-500 mt-1">Click "Upload New" to add your first press statement or letter.</p>
+          <p className="text-gray-400 font-medium">No statements uploaded yet</p>
+          <p className="text-sm text-gray-300 mt-1">Click "Upload New" to add your first press statement or letter.</p>
         </div>
       ) : (
         <div className="space-y-2">
-          <p className="text-xs text-gray-500">{statements.length} statement{statements.length !== 1 ? 's' : ''}</p>
+          <p className="text-xs text-gray-400">{statements.length} statement{statements.length !== 1 ? 's' : ''}</p>
           {statements.map(doc => (
             <StatRow
               key={doc.id}

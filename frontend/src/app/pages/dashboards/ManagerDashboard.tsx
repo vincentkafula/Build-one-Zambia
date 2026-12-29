@@ -49,7 +49,7 @@ function SectionLoader() {
   );
 }
 
-const A = '#007A30';
+const A = '#007F3D';
 const NAVY = '#14402A';
 
 type SectionKey = 'overview' | 'notice-board' | 'system-setup' | 'election-users' |
@@ -93,7 +93,7 @@ const PROVINCES_TURNOUT = [
 ];
 
 function turnoutColor(pct: number) {
-  if (pct >= 70) return '#007A30';
+  if (pct >= 70) return '#007F3D';
   if (pct >= 50) return '#f59e0b';
   return '#ef4444';
 }
@@ -106,7 +106,7 @@ function turnoutLabel(pct: number) {
 }
 
 function StatusBadge({ status }: { status: string }) {
-  const colors: Record<string, string> = { Final: '#007A30', Partial: '#A84708', Counting: A };
+  const colors: Record<string, string> = { Final: '#007F3D', Partial: '#A84708', Counting: A };
   const c = colors[status] || '#6b7280';
   return (
     <span className="text-xs px-2 py-0.5 rounded-full" style={{ backgroundColor: `${c}18`, color: c, border: `1px solid ${c}30`, fontFamily: 'Oswald, sans-serif', letterSpacing: '0.06em' }}>
@@ -144,15 +144,15 @@ function VoterTurnoutSection() {
         <button
           onClick={() => setEditMode(v => !v)}
           className="flex items-center gap-2 px-4 py-2 rounded-xl text-sm"
-          style={{ background: editMode ? '#007A30' : '#007A30', color: '#fff', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.05em' }}
+          style={{ background: editMode ? '#007F3D' : '#007F3D', color: '#fff', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.05em' }}
         >
           {editMode ? <><Save size={13} /> SAVE</> : <><Edit2 size={13} /> EDIT VOTES</>}
         </button>
       </div>
       <div className="grid grid-cols-3 gap-4 mb-6 mt-4">
         {[
-          { label: 'Total Registered', value: totalRegistered.toLocaleString(), color: '#007A30' },
-          { label: 'Total Votes Cast', value: totalVotes.toLocaleString(), color: '#007A30' },
+          { label: 'Total Registered', value: totalRegistered.toLocaleString(), color: '#007F3D' },
+          { label: 'Total Votes Cast', value: totalVotes.toLocaleString(), color: '#007F3D' },
           { label: 'National Turnout', value: `${overallPct.toFixed(1)}%`, color: turnoutColor(overallPct) },
         ].map(s => (
           <div key={s.label} className="rounded-2xl p-4" style={{ backgroundColor: '#ffffff', border: '1px solid #CBE6D4' }}>
@@ -222,8 +222,8 @@ const ROLE_LABELS: Record<string, string> = {
 
 const ROLE_COLORS: Record<string, string> = {
   super_admin:          '#A84708',
-  national_manager:     '#007A30',
-  provincial_manager:   '#007A30',
+  national_manager:     '#007F3D',
+  provincial_manager:   '#007F3D',
   district_manager:     '#005D23',
   constituency_manager: '#005D23',
   ward_manager:         '#65a30d',
@@ -314,7 +314,7 @@ export default function ManagerDashboard() {
       return (
         <SuperAdminGate>
           <div className="flex items-center justify-center py-10">
-            <button onClick={() => setActive('admin')} className="text-sm" style={{ color: '#007A30', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.06em' }}>
+            <button onClick={() => setActive('admin')} className="text-sm" style={{ color: '#007F3D', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.06em' }}>
               &larr; BACK TO ADMIN PANEL
             </button>
           </div>
@@ -367,7 +367,7 @@ export default function ManagerDashboard() {
                   <div key={p.id} className="flex items-center gap-3 py-1">
                     <p className="w-36 shrink-0" style={{ color: '#45604F', fontSize: '0.82rem' }}>{p.name}</p>
                     <div className="flex-1 rounded-full h-1.5 overflow-hidden" style={{ backgroundColor: '#E3F4E9' }}>
-                      <div className="h-1.5 rounded-full" style={{ width: `${(p.registeredVoters / totalRegistered) * 100}%`, background: '#007A30', boxShadow: `0 0 6px ${A}60` }} />
+                      <div className="h-1.5 rounded-full" style={{ width: `${(p.registeredVoters / totalRegistered) * 100}%`, background: '#007F3D', boxShadow: `0 0 6px ${A}60` }} />
                     </div>
                     <p className="w-24 text-right shrink-0" style={{ color: '#45604F', fontSize: '0.75rem' }}>{p.registeredVoters.toLocaleString()}</p>
                   </div>
@@ -466,7 +466,7 @@ export default function ManagerDashboard() {
                       <td className="px-4 py-3" style={{ color: '#45604F' }}>{p.constituencies}</td>
                       <td className="px-4 py-3" style={{ color: '#45604F' }}>{p.wards.toLocaleString()}</td>
                       <td className="px-4 py-3" style={{ color: '#45604F' }}>{p.pollingStations.toLocaleString()}</td>
-                      <td className="px-4 py-3" style={{ color: '#007A30', fontFamily: 'Oswald, sans-serif' }}>{p.registeredVoters.toLocaleString()}</td>
+                      <td className="px-4 py-3" style={{ color: '#007F3D', fontFamily: 'Oswald, sans-serif' }}>{p.registeredVoters.toLocaleString()}</td>
                     </tr>
                   ))}
                   <tr style={{ borderTop: `1px solid ${A}30`, backgroundColor: `${A}08` }}>
@@ -475,7 +475,7 @@ export default function ManagerDashboard() {
                     <td className="px-4 py-3" style={{ color: '#14402A' }}>{totalConst}</td>
                     <td className="px-4 py-3" style={{ color: '#14402A' }}>{totalWards.toLocaleString()}</td>
                     <td className="px-4 py-3" style={{ color: '#14402A' }}>{totalPS.toLocaleString()}</td>
-                    <td className="px-4 py-3" style={{ color: '#007A30', fontFamily: 'Oswald, sans-serif' }}>{totalRegistered.toLocaleString()}</td>
+                    <td className="px-4 py-3" style={{ color: '#007F3D', fontFamily: 'Oswald, sans-serif' }}>{totalRegistered.toLocaleString()}</td>
                   </tr>
                 </tbody>
               </table>
@@ -493,29 +493,29 @@ export default function ManagerDashboard() {
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                 {[
-                  { key: 'system-setup',      label: 'System Setup',         desc: 'Configure backend, check service health.',                          icon: <Server size={18} />,      color: '#007A30' },
-                  { key: 'election-users',    label: 'Election Users',        desc: 'Create & manage all 7 tiers of election staff.',                    icon: <Users size={18} />,       color: '#007A30' },
-                  { key: 'shadow-cabinet',    label: 'Shadow Cabinet',        desc: 'Edit Shadow Ministers — names, roles, bios & photos for male & female pages.', icon: <Users size={18} />, color: '#007A30' },
-                  { key: 'candidates',        label: 'Candidates',            desc: 'Add, edit & remove presidential, MP, mayoral & councillor candidates.', icon: <Shield size={18} />, color: '#007A30' },
-                  { key: 'leadership',        label: 'Party Leadership',      desc: 'Add or remove party leaders and officials.',                        icon: <Crown size={18} />,       color: '#007A30' },
-                  { key: 'news',              label: 'News & Posts',          desc: 'Publish, edit and remove news articles.',                           icon: <Newspaper size={18} />,   color: '#007A30' },
-                  { key: 'shop',              label: 'Shop Manager',          desc: 'Add, edit and remove products in the BOZ shop.',                    icon: <ShoppingBag size={18} />, color: '#007A30' },
-                  { key: 'documents',         label: 'Documents & Letters',   desc: 'Upload official letters and documents.',                            icon: <FileText size={18} />,    color: '#007A30' },
-                  { key: 'press-statements',  label: 'Press Statements',      desc: 'Upload and manage press releases.',                                 icon: <Newspaper size={18} />,   color: '#007A30' },
+                  { key: 'system-setup',      label: 'System Setup',         desc: 'Configure backend, check service health.',                          icon: <Server size={18} />,      color: '#007F3D' },
+                  { key: 'election-users',    label: 'Election Users',        desc: 'Create & manage all 7 tiers of election staff.',                    icon: <Users size={18} />,       color: '#007F3D' },
+                  { key: 'shadow-cabinet',    label: 'Shadow Cabinet',        desc: 'Edit Shadow Ministers — names, roles, bios & photos for male & female pages.', icon: <Users size={18} />, color: '#007F3D' },
+                  { key: 'candidates',        label: 'Candidates',            desc: 'Add, edit & remove presidential, MP, mayoral & councillor candidates.', icon: <Shield size={18} />, color: '#007F3D' },
+                  { key: 'leadership',        label: 'Party Leadership',      desc: 'Add or remove party leaders and officials.',                        icon: <Crown size={18} />,       color: '#007F3D' },
+                  { key: 'news',              label: 'News & Posts',          desc: 'Publish, edit and remove news articles.',                           icon: <Newspaper size={18} />,   color: '#007F3D' },
+                  { key: 'shop',              label: 'Shop Manager',          desc: 'Add, edit and remove products in the BOZ shop.',                    icon: <ShoppingBag size={18} />, color: '#007F3D' },
+                  { key: 'documents',         label: 'Documents & Letters',   desc: 'Upload official letters and documents.',                            icon: <FileText size={18} />,    color: '#007F3D' },
+                  { key: 'press-statements',  label: 'Press Statements',      desc: 'Upload and manage press releases.',                                 icon: <Newspaper size={18} />,   color: '#007F3D' },
                   { key: 'live-streams',      label: 'Live Streaming',        desc: 'Go live and manage stream sessions.',                               icon: <Radio size={18} />,       color: A },
-                  { key: 'events',            label: 'Events Manager',        desc: 'Create and manage party events.',                                   icon: <Calendar size={18} />,    color: '#007A30' },
-                  { key: 'music',             label: 'Party Music',           desc: 'Add and manage campaign tracks (YouTube-based).',                    icon: <Music size={18} />,       color: '#007A30' },
-                  { key: 'membership-admin',  label: 'Membership',            desc: 'View and manage party members.',                                    icon: <Users size={18} />,       color: '#007A30' },
-                  { key: 'registrations',     label: 'Registrations',         desc: 'Approve or reject member registrations.',                           icon: <CheckCircle size={18} />, color: '#007A30' },
-                  { key: 'results-approval',  label: 'Results Approval',      desc: 'Verify and approve polling station results.',                       icon: <CheckCircle size={18} />, color: '#007A30' },
-                  { key: 'presidential-runoff', label: 'Presidential Runoff', desc: 'Declare an Article 101 runoff & archive concluded election years.', icon: <Shield size={18} />,      color: '#007A30' },
-                  { key: 'past-elections',    label: 'Previous Elections',    desc: 'Upload official results for past Zambian elections (1964–2021).',  icon: <Archive size={18} />,     color: '#007A30' },
-                  { key: 'voter-roll-upload', label: 'Voter Roll Upload',     desc: 'Upload the official ECZ voter roll CSV.',                           icon: <FileText size={18} />,    color: '#007A30' },
-                  { key: 'email',             label: 'Email Settings',        desc: 'Configure Resend email service.',                                   icon: <Mail size={18} />,        color: '#007A30' },
-                  { key: 'security-centre',   label: 'Security Centre',       desc: 'Monitor system security and access logs.',                          icon: <ShieldCheck size={18} />, color: '#007A30' },
-                  { key: 'adoption-certs',    label: 'Adoption Certificates', desc: 'Issue and manage adoption certificates.',                           icon: <Award size={18} />,       color: '#007A30' },
-                  { key: 'appointment-certs', label: 'Appointment Certificates', desc: 'Appoint members to national, provincial, district, constituency, or ward offices.', icon: <Shield size={18} />,      color: '#007A30' },
-                  { key: 'chamber-amendments',label: 'Chamber Amendments',    desc: 'Manage chamber amendment submissions.',                             icon: <Building2 size={18} />,   color: '#007A30' },
+                  { key: 'events',            label: 'Events Manager',        desc: 'Create and manage party events.',                                   icon: <Calendar size={18} />,    color: '#007F3D' },
+                  { key: 'music',             label: 'Party Music',           desc: 'Add and manage campaign tracks (YouTube-based).',                    icon: <Music size={18} />,       color: '#007F3D' },
+                  { key: 'membership-admin',  label: 'Membership',            desc: 'View and manage party members.',                                    icon: <Users size={18} />,       color: '#007F3D' },
+                  { key: 'registrations',     label: 'Registrations',         desc: 'Approve or reject member registrations.',                           icon: <CheckCircle size={18} />, color: '#007F3D' },
+                  { key: 'results-approval',  label: 'Results Approval',      desc: 'Verify and approve polling station results.',                       icon: <CheckCircle size={18} />, color: '#007F3D' },
+                  { key: 'presidential-runoff', label: 'Presidential Runoff', desc: 'Declare an Article 101 runoff & archive concluded election years.', icon: <Shield size={18} />,      color: '#007F3D' },
+                  { key: 'past-elections',    label: 'Previous Elections',    desc: 'Upload official results for past Zambian elections (1964–2021).',  icon: <Archive size={18} />,     color: '#007F3D' },
+                  { key: 'voter-roll-upload', label: 'Voter Roll Upload',     desc: 'Upload the official ECZ voter roll CSV.',                           icon: <FileText size={18} />,    color: '#007F3D' },
+                  { key: 'email',             label: 'Email Settings',        desc: 'Configure Resend email service.',                                   icon: <Mail size={18} />,        color: '#007F3D' },
+                  { key: 'security-centre',   label: 'Security Centre',       desc: 'Monitor system security and access logs.',                          icon: <ShieldCheck size={18} />, color: '#007F3D' },
+                  { key: 'adoption-certs',    label: 'Adoption Certificates', desc: 'Issue and manage adoption certificates.',                           icon: <Award size={18} />,       color: '#007F3D' },
+                  { key: 'appointment-certs', label: 'Appointment Certificates', desc: 'Appoint members to national, provincial, district, constituency, or ward offices.', icon: <Shield size={18} />,      color: '#007F3D' },
+                  { key: 'chamber-amendments',label: 'Chamber Amendments',    desc: 'Manage chamber amendment submissions.',                             icon: <Building2 size={18} />,   color: '#007F3D' },
                 ].map(card => (
                   <button key={card.key} onClick={() => setActive(card.key as SectionKey)}
                     className="flex items-start gap-3 p-4 rounded-2xl text-left w-full transition-all hover:scale-[1.02]"
@@ -543,7 +543,7 @@ export default function ManagerDashboard() {
             <div className="flex items-center justify-between mb-6">
               <h2 style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.4rem', letterSpacing: '0.04em', color: '#14402A' }}>Personal Details</h2>
               <button onClick={() => setEditing(!editing)} className="flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm"
-                style={{ background: '#007A30', color: '#fff', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.06em' }}>
+                style={{ background: '#007F3D', color: '#fff', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.06em' }}>
                 {editing ? <><Save size={14} /> SAVE</> : <><Edit2 size={14} /> EDIT</>}
               </button>
             </div>
@@ -589,8 +589,8 @@ export default function ManagerDashboard() {
                       style={{ backgroundColor: '#E3F4E9', border: '1px solid #CBE6D4', color: '#14402A', outline: 'none' }} />
                   </div>
                 ))}
-                {pwMsg && <p className="text-sm" style={{ color: pwMsg.type === 'success' ? '#007A30' : '#B91C1C' }}>{pwMsg.text}</p>}
-                <button onClick={submitPasswordChange} disabled={pwSaving} className="px-5 py-2.5 rounded-xl text-sm" style={{ background: '#007A30', color: '#fff', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.06em', opacity: pwSaving ? 0.6 : 1 }}>
+                {pwMsg && <p className="text-sm" style={{ color: pwMsg.type === 'success' ? '#007F3D' : '#B91C1C' }}>{pwMsg.text}</p>}
+                <button onClick={submitPasswordChange} disabled={pwSaving} className="px-5 py-2.5 rounded-xl text-sm" style={{ background: '#007F3D', color: '#fff', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.06em', opacity: pwSaving ? 0.6 : 1 }}>
                   {pwSaving ? 'UPDATING…' : 'UPDATE PASSWORD'}
                 </button>
               </div>

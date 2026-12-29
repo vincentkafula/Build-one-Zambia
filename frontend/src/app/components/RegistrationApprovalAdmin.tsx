@@ -25,8 +25,8 @@ import {
 } from '../lib/api';
 import { Key } from 'lucide-react';
 
-const A    = '#007A30';
-const NAVY = '#14402A';
+const A    = '#16a34a';
+const NAVY = '#1e2d4a';
 const BASE = API_BASE;
 
 // Get the best available auth token from any active session
@@ -77,8 +77,8 @@ const TABS: { key: TabKey; label: string; icon: React.ReactNode }[] = [
 ];
 
 const STATUS_CFG: Record<RegStatus, { icon: React.ReactNode; color: string; bg: string; label: string }> = {
-  pending:  { icon: <Clock size={12} />,       color: '#C2570C', bg: '#fef3c7', label: 'Pending' },
-  approved: { icon: <CheckCircle size={12} />, color: '#007A30', bg: '#F3FBF5', label: 'Approved' },
+  pending:  { icon: <Clock size={12} />,       color: '#d97706', bg: '#fef3c7', label: 'Pending' },
+  approved: { icon: <CheckCircle size={12} />, color: '#16a34a', bg: '#f0fdf4', label: 'Approved' },
   rejected: { icon: <XCircle size={12} />,     color: '#dc2626', bg: '#fef2f2', label: 'Rejected' },
 };
 
@@ -109,7 +109,7 @@ function CredentialBox({ creds, name }: { creds: GeneratedCredentials; name: str
         </p>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div className="rounded-lg border border-gray-200 p-3">
-            <p className="text-xs text-gray-500 mb-1">Username</p>
+            <p className="text-xs text-gray-400 mb-1">Username</p>
             <div className="flex items-center justify-between gap-2">
               <code className="text-sm font-mono text-gray-900">{creds.username}</code>
               <button onClick={() => copy(creds.username, 'u')} className="shrink-0 text-xs flex items-center gap-1 px-2 py-1 rounded border" style={{ borderColor: A, color: A }}>
@@ -118,11 +118,11 @@ function CredentialBox({ creds, name }: { creds: GeneratedCredentials; name: str
             </div>
           </div>
           <div className="rounded-lg border border-gray-200 p-3">
-            <p className="text-xs text-gray-500 mb-1">Password</p>
+            <p className="text-xs text-gray-400 mb-1">Password</p>
             <div className="flex items-center justify-between gap-2">
               <code className="text-sm font-mono text-gray-900">{showPass ? creds.password : '••••••••••'}</code>
               <div className="flex items-center gap-1">
-                <button onClick={() => setShowPass(s => !s)} className="p-1.5 rounded border border-gray-300 text-gray-500">
+                <button onClick={() => setShowPass(s => !s)} className="p-1.5 rounded border border-gray-300 text-gray-400">
                   {showPass ? <EyeOff size={12} /> : <Eye size={12} />}
                 </button>
                 <button onClick={() => copy(creds.password, 'p')} className="shrink-0 text-xs flex items-center gap-1 px-2 py-1 rounded border" style={{ borderColor: A, color: A }}>
@@ -132,7 +132,7 @@ function CredentialBox({ creds, name }: { creds: GeneratedCredentials; name: str
             </div>
           </div>
         </div>
-        <div className="text-xs text-gray-500">
+        <div className="text-xs text-gray-400">
           Role: <strong className="text-gray-600">{creds.role}</strong> · Generated: {new Date(creds.generatedAt).toLocaleString()}
         </div>
         <button onClick={() => copy(`Username: ${creds.username}\nPassword: ${creds.password}\nRole: ${creds.role}`, 'all')} className="w-full text-sm py-2 rounded-lg border" style={{ borderColor: A, color: A }}>
@@ -149,9 +149,9 @@ function Field({ label, value, icon }: { label: string; value?: string | null; i
   if (!value) return null;
   return (
     <div className="flex gap-2">
-      {icon && <div className="mt-0.5 shrink-0 text-gray-500">{icon}</div>}
+      {icon && <div className="mt-0.5 shrink-0 text-gray-400">{icon}</div>}
       <div>
-        <p className="text-xs text-gray-500 mb-0.5">{label}</p>
+        <p className="text-xs text-gray-400 mb-0.5">{label}</p>
         <p className="text-sm text-gray-800 break-words">{value}</p>
       </div>
     </div>
@@ -185,7 +185,7 @@ function SelfieViewer({ regId, type, hasSelfie }: { regId: string; type: TabKey;
   }
 
   if (!hasSelfie) {
-    return <p className="text-xs text-gray-500 italic">No selfie submitted</p>;
+    return <p className="text-xs text-gray-400 italic">No selfie submitted</p>;
   }
 
   return (
@@ -200,7 +200,7 @@ function SelfieViewer({ regId, type, hasSelfie }: { regId: string; type: TabKey;
       </button>
       {open && (
         <div className="mt-3">
-          {loading && <p className="text-xs text-gray-500">Loading…</p>}
+          {loading && <p className="text-xs text-gray-400">Loading…</p>}
           {error && <p className="text-xs text-red-500">{error}</p>}
           {selfieUrl && (
             <img
@@ -281,7 +281,7 @@ function DocumentViewer({ regId, type }: { regId: string; type: TabKey }) {
 
       {open && (
         <div className="mt-3 space-y-3">
-          {loading && <p className="text-xs text-gray-500">Loading documents…</p>}
+          {loading && <p className="text-xs text-gray-400">Loading documents…</p>}
           {error && <p className="text-xs text-red-500">{error}</p>}
           {loaded && docKeys.length === 0 && (
             <div className="text-xs text-amber-600 bg-amber-50 border border-amber-200 rounded-lg p-3">
@@ -309,7 +309,7 @@ function DocumentViewer({ regId, type }: { regId: string; type: TabKey }) {
                         <span className="text-xs text-gray-500">PDF</span>
                       </div>
                     )}
-                    <div className="absolute bottom-0 left-0 right-0 bg-[#14402A]/40 px-2 py-1">
+                    <div className="absolute bottom-0 left-0 right-0 bg-black/60 px-2 py-1">
                       <p className="text-white text-xs truncate">{label}</p>
                     </div>
                     <div className="absolute top-1 right-1">
@@ -326,7 +326,7 @@ function DocumentViewer({ regId, type }: { regId: string; type: TabKey }) {
       {/* Full-screen preview modal */}
       {preview && (
         <div
-          className="fixed inset-0 z-[9999] flex items-center justify-center bg-[#14402A]/40"
+          className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/80"
           onClick={() => setPreview(null)}
         >
           <div
@@ -571,7 +571,7 @@ function GrantLoginSection({
   return (
     <div className="p-4 rounded-xl border border-dashed border-amber-300 bg-amber-50 space-y-3">
       <div className="flex items-start gap-3">
-        <Key size={16} className="shrink-0 mt-0.5" style={{ color: '#C2570C' }} />
+        <Key size={16} className="shrink-0 mt-0.5" style={{ color: '#d97706' }} />
         <div>
           <p className="text-sm font-semibold text-amber-800">Login Not Yet Granted</p>
           <p className="text-xs text-amber-700 mt-0.5">
@@ -584,7 +584,7 @@ function GrantLoginSection({
         onClick={handleGrant}
         disabled={loading}
         className="flex items-center gap-2 px-5 py-2.5 rounded-lg text-white text-sm font-semibold disabled:opacity-50 transition-opacity"
-        style={{ background: '#C2570C' }}
+        style={{ background: '#d97706' }}
       >
         <Key size={14} />
         {loading ? 'Generating Credentials…' : 'Grant Login Access'}
@@ -677,7 +677,7 @@ function RegRow({
           </span>
           <div className="min-w-0">
             <p className="text-sm font-semibold text-gray-800 truncate">{displayName}</p>
-            <p className="text-xs text-gray-500 truncate">{subLine}</p>
+            <p className="text-xs text-gray-400 truncate">{subLine}</p>
           </div>
           {hasSelfie && (
             <span className="hidden sm:flex items-center gap-1 text-xs px-2 py-0.5 rounded-full bg-blue-50 text-blue-600 border border-blue-200 shrink-0">
@@ -686,14 +686,14 @@ function RegRow({
           )}
         </div>
         <div className="flex items-center gap-3 shrink-0 ml-3">
-          <span className="text-xs text-gray-500">{new Date(reg.submittedAt).toLocaleDateString()}</span>
-          {open ? <ChevronUp size={14} className="text-gray-500" /> : <ChevronDown size={14} className="text-gray-500" />}
+          <span className="text-xs text-gray-400">{new Date(reg.submittedAt).toLocaleDateString()}</span>
+          {open ? <ChevronUp size={14} className="text-gray-400" /> : <ChevronDown size={14} className="text-gray-400" />}
         </div>
       </button>
 
       {/* Expanded panel */}
       {open && (
-        <div className="border-t border-gray-100 px-5 py-5 space-y-5" style={{ background: '#F3FBF5' }}>
+        <div className="border-t border-gray-100 px-5 py-5 space-y-5" style={{ background: '#fafafa' }}>
 
           {/* Type-specific detail */}
           <div className="bg-white rounded-xl border border-gray-200 p-5">
@@ -712,7 +712,7 @@ function RegRow({
 
           {/* Review meta */}
           {reg.reviewedBy && (
-            <p className="text-xs text-gray-500">
+            <p className="text-xs text-gray-400">
               Reviewed by <strong className="text-gray-600">{reg.reviewedBy}</strong>
               {reg.reviewedAt && <> on {new Date(reg.reviewedAt).toLocaleString()}</>}
             </p>
@@ -720,7 +720,7 @@ function RegRow({
 
           {/* Action feedback */}
           {actionMsg && (
-            <div className="p-3 rounded-lg text-xs" style={{ background: freshCreds ? '#F3FBF5' : '#fef2f2', color: freshCreds ? '#007A30' : '#dc2626', border: `1px solid ${freshCreds ? '#CBE6D4' : '#fecaca'}` }}>
+            <div className="p-3 rounded-lg text-xs" style={{ background: freshCreds ? '#f0fdf4' : '#fef2f2', color: freshCreds ? '#007F3D' : '#dc2626', border: `1px solid ${freshCreds ? '#bbf7d0' : '#fecaca'}` }}>
               {actionMsg}
             </div>
           )}
@@ -746,7 +746,7 @@ function RegRow({
                   disabled={acting}
                   onClick={() => decide('approved')}
                   className="flex items-center gap-2 px-5 py-2.5 rounded-lg text-white text-sm font-semibold disabled:opacity-50 transition-opacity"
-                  style={{ background: '#007A30' }}
+                  style={{ background: '#16a34a' }}
                 >
                   <CheckCircle size={15} />
                   {acting ? 'Processing…' : 'Approve & Generate Credentials'}
@@ -755,7 +755,7 @@ function RegRow({
                   disabled={acting}
                   onClick={() => decide('rejected')}
                   className="flex items-center gap-2 px-5 py-2.5 rounded-lg text-white text-sm font-semibold disabled:opacity-50 transition-opacity"
-                  style={{ background: '#DC2626' }}
+                  style={{ background: '#dc2626' }}
                 >
                   <XCircle size={15} />
                   {acting ? 'Processing…' : 'Reject Application'}
@@ -776,7 +776,7 @@ function RegRow({
               {!(reg as any).loginCreated && (
                 <button onClick={() => setShowGrantLogin(v => !v)}
                   className="flex items-center gap-2 px-4 py-2 rounded-lg text-white text-xs font-semibold"
-                  style={{ background: '#007A30' }}>
+                  style={{ background: '#0ea5e9' }}>
                   Grant Login Credentials
                 </button>
               )}
@@ -798,11 +798,11 @@ function RegRow({
                     className="w-full px-3 py-2 rounded-lg border border-blue-200 text-xs bg-white font-mono" placeholder="password" />
                 </div>
               </div>
-              {grantMsg && <p className="text-xs" style={{ color: grantMsg.includes('success') ? '#007A30' : '#dc2626' }}>{grantMsg}</p>}
+              {grantMsg && <p className="text-xs" style={{ color: grantMsg.includes('success') ? '#16a34a' : '#dc2626' }}>{grantMsg}</p>}
               <div className="flex gap-2">
                 <button onClick={handleGrantLogin} disabled={granting}
                   className="flex items-center gap-2 px-4 py-2 rounded-lg text-white text-xs font-semibold disabled:opacity-50"
-                  style={{ background: '#007A30' }}>
+                  style={{ background: '#16a34a' }}>
                   {granting ? 'Granting...' : 'Grant & Activate Account'}
                 </button>
                 <button onClick={() => setShowGrantLogin(false)}
@@ -919,7 +919,7 @@ export function RegistrationApprovalAdmin() {
 
       {/* Alert */}
       {msg && (
-        <div className="p-3 rounded-lg text-sm flex items-center gap-2" style={{ background: msg.startsWith('✓') ? '#F3FBF5' : msg.startsWith('✗') ? '#fef2f2' : '#eff6ff', color: msg.startsWith('✓') ? '#007A30' : msg.startsWith('✗') ? '#dc2626' : '#1d4ed8', border: `1px solid ${msg.startsWith('✓') ? '#CBE6D4' : msg.startsWith('✗') ? '#fecaca' : '#bfdbfe'}` }}>
+        <div className="p-3 rounded-lg text-sm flex items-center gap-2" style={{ background: msg.startsWith('✓') ? '#f0fdf4' : msg.startsWith('✗') ? '#fef2f2' : '#eff6ff', color: msg.startsWith('✓') ? '#007F3D' : msg.startsWith('✗') ? '#dc2626' : '#1d4ed8', border: `1px solid ${msg.startsWith('✓') ? '#bbf7d0' : msg.startsWith('✗') ? '#fecaca' : '#bfdbfe'}` }}>
           <AlertCircle size={14} /> {msg}
         </div>
       )}
@@ -947,14 +947,14 @@ export function RegistrationApprovalAdmin() {
             onClick={() => setActiveTab(t.key)}
             className="flex items-center gap-1.5 px-4 py-2 rounded-t-lg text-sm font-medium transition-colors"
             style={{
-              background: activeTab === t.key ? '#007A30' : 'transparent',
+              background: activeTab === t.key ? A : 'transparent',
               color: activeTab === t.key ? '#fff' : '#6b7280',
               borderBottom: activeTab === t.key ? `2px solid ${A}` : '2px solid transparent',
             }}
           >
             {t.icon} {t.label}
             {stats && stats[t.key].pending > 0 && (
-              <span className="ml-1 text-xs rounded-full px-1.5 py-0.5 font-bold" style={{ background: activeTab === t.key ? 'rgba(255,255,255,0.3)' : '#fef3c7', color: activeTab === t.key ? '#fff' : '#A84708' }}>
+              <span className="ml-1 text-xs rounded-full px-1.5 py-0.5 font-bold" style={{ background: activeTab === t.key ? 'rgba(255,255,255,0.3)' : '#fef3c7', color: activeTab === t.key ? '#fff' : '#92400e' }}>
                 {stats[t.key].pending}
               </span>
             )}
@@ -966,16 +966,16 @@ export function RegistrationApprovalAdmin() {
       <div className="flex gap-3 flex-wrap items-center">
         {/* Status filter */}
         <div className="flex gap-1 items-center">
-          <Filter size={13} className="text-gray-500" />
+          <Filter size={13} className="text-gray-400" />
           {(['all', 'pending', 'approved', 'rejected'] as const).map(f => (
             <button
               key={f}
               onClick={() => setStatusFilter(f)}
               className="px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors"
               style={{
-                background: statusFilter === f ? '#007A30' : '#fff',
+                background: statusFilter === f ? '#007F3D' : '#fff',
                 color: statusFilter === f ? '#fff' : '#6b7280',
-                borderColor: statusFilter === f ? '#CBE6D4' : '#d1d5db',
+                borderColor: statusFilter === f ? NAVY : '#d1d5db',
               }}
             >
               {f === 'all' ? 'All' : f.charAt(0).toUpperCase() + f.slice(1)}
@@ -985,7 +985,7 @@ export function RegistrationApprovalAdmin() {
 
         {/* Search */}
         <div className="relative ml-auto">
-          <Search size={13} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500" />
+          <Search size={13} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
           <input
             value={search}
             onChange={e => setSearch(e.target.value)}
@@ -998,22 +998,22 @@ export function RegistrationApprovalAdmin() {
       {/* Records list */}
       {loading ? (
         <div className="text-center py-12">
-          <RefreshCw size={24} className="animate-spin mx-auto mb-2 text-gray-500" />
-          <p className="text-sm text-gray-500">Loading registrations…</p>
+          <RefreshCw size={24} className="animate-spin mx-auto mb-2 text-gray-300" />
+          <p className="text-sm text-gray-400">Loading registrations…</p>
         </div>
       ) : filtered.length === 0 ? (
         <div className="bg-white border border-gray-200 rounded-xl p-12 text-center">
           <CheckCircle className="w-12 h-12 mx-auto mb-3 text-gray-200" />
-          <p className="text-sm font-medium text-gray-500">
+          <p className="text-sm font-medium text-gray-400">
             {search ? `No results for "${search}"` : `No ${statusFilter === 'all' ? '' : statusFilter + ' '}${activeTab} registrations.`}
           </p>
           {statusFilter !== 'all' && !search && (
-            <button onClick={() => setStatusFilter('all')} className="mt-3 text-xs underline text-gray-500">Show all</button>
+            <button onClick={() => setStatusFilter('all')} className="mt-3 text-xs underline text-gray-400">Show all</button>
           )}
         </div>
       ) : (
         <div className="space-y-3">
-          <p className="text-xs text-gray-500">{filtered.length} record{filtered.length !== 1 ? 's' : ''}</p>
+          <p className="text-xs text-gray-400">{filtered.length} record{filtered.length !== 1 ? 's' : ''}</p>
           {filtered.map(r => (
             <RegRow key={r.id} reg={r} type={activeTab} onDecision={handleDecision} />
           ))}

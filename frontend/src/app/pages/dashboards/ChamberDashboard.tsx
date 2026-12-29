@@ -9,7 +9,7 @@ import {
 import { chambersApi, ChamberAmendment, AmendmentField, registrationApi, orgResourcesApi, InvestorRecord, WardCoordinator, securityApi } from '../../lib/api';
 import { DashboardShell, DashCard } from '../../components/DashboardShell';
 
-const A = '#007A30';
+const A = '#007F3D';
 const NAVY = '#ffffff'; // heading/value text on the dark green theme
 
 type SectionKey = 'overview' | 'investors' | 'cooperatives' | 'intern-coordinator' | 'amendments' | 'personal-details' | 'security' | 'address-book';
@@ -60,7 +60,7 @@ const NAV: { group: string; items: { key: SectionKey; label: string; icon: React
 ];
 
 function StatusBadge({ status }: { status: string }) {
-  const colors: Record<string, string> = { Confirmed: '#007A30', Active: '#007A30', Pending: '#A84708', 'Under Review': A };
+  const colors: Record<string, string> = { Confirmed: '#007F3D', Active: '#007F3D', Pending: '#A84708', 'Under Review': A };
   const c = colors[status] || '#6b7280';
   return <span className="text-xs px-2 py-0.5 rounded-full" style={{ backgroundColor: `${c}18`, color: c, border: `1px solid ${c}30`, fontFamily: 'Oswald, sans-serif', letterSpacing: '0.06em' }}>{status}</span>;
 }
@@ -199,7 +199,7 @@ function ChamberCoordinatorSection() {
               <div className="rounded-lg p-3 text-sm mb-4" style={{ backgroundColor: '#ffffff', color: '#A84708' }}>{coordinator.note}</div>
             )}
             <div className="flex items-center gap-3 mb-4">
-              <div className="w-12 h-12 rounded-full flex items-center justify-center text-white" style={{ background: '#007A30' }}>
+              <div className="w-12 h-12 rounded-full flex items-center justify-center text-white" style={{ background: '#007F3D' }}>
                 {coordinator.name.split(' ').map(n => n[0]).join('').slice(0, 2)}
               </div>
               <div>
@@ -380,9 +380,9 @@ export default function ChamberDashboard() {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
               {[
                 { label: 'Companies to Invest', value: investors.count(), icon: <Globe size={20} />, color: A },
-                { label: 'Zambian Cooperatives', value: cooperatives.count(), icon: <Users size={20} />, color: '#007A30' },
-                { label: 'Intern Coordinator', value: '1 Assigned', icon: <GraduationCap size={20} />, color: '#007A30' },
-                { label: 'Pending Amendments', value: pendingCount, icon: <FilePenLine size={20} />, color: '#007A30' },
+                { label: 'Zambian Cooperatives', value: cooperatives.count(), icon: <Users size={20} />, color: '#007F3D' },
+                { label: 'Intern Coordinator', value: '1 Assigned', icon: <GraduationCap size={20} />, color: '#007F3D' },
+                { label: 'Pending Amendments', value: pendingCount, icon: <FilePenLine size={20} />, color: '#007F3D' },
               ].map(s => (
                 <div key={s.label} className="rounded-xl p-4 flex items-center gap-3" style={{backgroundColor: '#ffffff', border: '1px solid #CBE6D4'}}>
                   <div className="w-10 h-10 rounded-lg flex items-center justify-center text-white" style={{ background: s.color }}>{s.icon}</div>
@@ -434,14 +434,14 @@ export default function ChamberDashboard() {
               <button
                 onClick={() => { setShowAmendForm(true); setAmendMsg(''); }}
                 className="flex items-center gap-2 px-4 py-2 rounded-lg text-white text-sm"
-                style={{ background: '#007A30' }}
+                style={{ background: '#007F3D' }}
               >
                 <Plus size={14} /> New Amendment
               </button>
             </div>
 
             {amendMsg && (
-              <div className="mb-4 p-3 rounded-lg text-sm" style={amendMsg.includes('success') ? {backgroundColor:'#F3FBF5',color:'#007A30',border:'1px solid #47996630'} : {backgroundColor:'#B91C1C',color:'#f87171',border:'1px solid #f8717130'}}>
+              <div className="mb-4 p-3 rounded-lg text-sm" style={amendMsg.includes('success') ? {backgroundColor:'#F3FBF5',color:'#007F3D',border:'1px solid #47996630'} : {backgroundColor:'#B91C1C',color:'#f87171',border:'1px solid #f8717130'}}>
                 {amendMsg}
               </div>
             )}
@@ -496,7 +496,7 @@ export default function ChamberDashboard() {
                     onClick={submitAmendment}
                     disabled={amendSubmitting}
                     className="px-5 py-2 rounded-lg text-white text-sm disabled:opacity-50"
-                    style={{ background: '#007A30' }}
+                    style={{ background: '#007F3D' }}
                   >
                     {amendSubmitting ? 'Submitting…' : 'Submit Amendment'}
                   </button>
@@ -544,7 +544,7 @@ export default function ChamberDashboard() {
                           <div><span className="text-xs text-[#45604F] block">Current Value</span><span className="text-[#45604F]">{a.currentValue || '—'}</span></div>
                           <div><span className="text-xs text-[#45604F] block">Proposed Value</span><span className="text-[#45604F]">{a.proposedValue}</span></div>
                           <div className="md:col-span-2"><span className="text-xs text-[#45604F] block">Reason</span><span className="text-[#45604F]">{a.reason}</span></div>
-                          {a.adminNote && <div className="md:col-span-2 p-3 rounded-lg text-xs" style={{backgroundColor:'#ffffff',color:'#007A30'}}><strong>Admin Note:</strong> {a.adminNote}</div>}
+                          {a.adminNote && <div className="md:col-span-2 p-3 rounded-lg text-xs" style={{backgroundColor:'#ffffff',color:'#007F3D'}}><strong>Admin Note:</strong> {a.adminNote}</div>}
                           {a.reviewedAt && <div className="text-xs text-[#45604F]">Reviewed: {new Date(a.reviewedAt).toLocaleString()} {a.reviewedBy ? `by ${a.reviewedBy}` : ''}</div>}
                         </div>
                       )}
@@ -561,7 +561,7 @@ export default function ChamberDashboard() {
           <div>
             <div className="flex items-center justify-between mb-6">
               <h2 className="text-xl" style={{ color: '#14402A' }}>Personal Details</h2>
-              <button onClick={() => (editing ? savePersonalDetails() : setEditing(true))} disabled={savingDetails} className="flex items-center gap-2 px-4 py-2 rounded-lg text-white text-sm" style={{ background: '#007A30', opacity: savingDetails ? 0.6 : 1 }}>
+              <button onClick={() => (editing ? savePersonalDetails() : setEditing(true))} disabled={savingDetails} className="flex items-center gap-2 px-4 py-2 rounded-lg text-white text-sm" style={{ background: '#007F3D', opacity: savingDetails ? 0.6 : 1 }}>
                 {editing ? <><Save size={14} /> {savingDetails ? 'Saving…' : 'Save'}</> : <><Edit2 size={14} /> Edit</>}
               </button>
             </div>
@@ -603,8 +603,8 @@ export default function ChamberDashboard() {
                       value={value} onChange={e => onChange(e.target.value)} />
                   </div>
                 ))}
-                {pwMsg && <p className="text-sm" style={{ color: pwMsg.type === 'success' ? '#007A30' : '#dc2626' }}>{pwMsg.text}</p>}
-                <button onClick={submitPasswordChange} disabled={pwSaving} className="px-5 py-2 rounded-lg text-white text-sm" style={{ background: '#007A30', opacity: pwSaving ? 0.6 : 1 }}>
+                {pwMsg && <p className="text-sm" style={{ color: pwMsg.type === 'success' ? '#007F3D' : '#dc2626' }}>{pwMsg.text}</p>}
+                <button onClick={submitPasswordChange} disabled={pwSaving} className="px-5 py-2 rounded-lg text-white text-sm" style={{ background: '#007F3D', opacity: pwSaving ? 0.6 : 1 }}>
                   {pwSaving ? 'Updating…' : 'Update Password'}
                 </button>
               </div>

@@ -16,12 +16,12 @@ export function StatCard({ title, value, subtitle, icon: Icon, color = 'primary'
       text: 'text-primary-foreground'
     },
     success: {
-      bg: 'bg-gradient-to-br from-[#007A30] to-[#007A30]',
-      ring: 'ring-[#007A30]/20',
+      bg: 'bg-gradient-to-br from-[#007F3D] to-[#007F3D]',
+      ring: 'ring-[#007F3D]/20',
       text: 'text-white'
     },
     warning: {
-      bg: 'bg-gradient-to-br from-[#F59E0B] to-[#C2570C]',
+      bg: 'bg-gradient-to-br from-[#F59E0B] to-[#D97706]',
       ring: 'ring-[#F59E0B]/20',
       text: 'text-white'
     },

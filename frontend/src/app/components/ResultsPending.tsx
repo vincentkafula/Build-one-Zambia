@@ -27,7 +27,7 @@ export function ResultsUnavailable() {
       <button
         onClick={() => window.location.reload()}
         className="text-sm font-semibold px-5 py-2 rounded-full text-white"
-        style={{ background: '#146C43' }}
+        style={{ background: '#007F3D' }}
       >
         Try again
       </button>

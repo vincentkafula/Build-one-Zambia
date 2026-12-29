@@ -52,47 +52,47 @@ type SectionKey =
 
 const ROLE_DEFS: Record<string, RoleDef> = {
   polling_agent: {
-    label: 'Polling Station Agent', color: '#007A30', scopeLabel: 'Polling Station',
+    label: 'Polling Station Agent', color: '#007F3D', scopeLabel: 'Polling Station',
     eczLevel: 'Polling Station', canEnterPS: true,
     sections: ['overview', 'data-entry', 'ecz-entry', 'comparison', 'personal-details', 'security'],
   },
   agent: {
-    label: 'Polling Station Agent', color: '#007A30', scopeLabel: 'Polling Station',
+    label: 'Polling Station Agent', color: '#007F3D', scopeLabel: 'Polling Station',
     eczLevel: 'Polling Station', canEnterPS: true,
     sections: ['overview', 'data-entry', 'ecz-entry', 'comparison', 'personal-details', 'security'],
   },
   election_agent: {
-    label: 'Polling Station Agent', color: '#007A30', scopeLabel: 'Polling Station',
+    label: 'Polling Station Agent', color: '#007F3D', scopeLabel: 'Polling Station',
     eczLevel: 'Polling Station', canEnterPS: true,
     sections: ['overview', 'data-entry', 'ecz-entry', 'comparison', 'personal-details', 'security'],
   },
   ward_manager: {
-    label: 'Ward Manager', color: '#007A30', scopeLabel: 'Ward',
+    label: 'Ward Manager', color: '#007F3D', scopeLabel: 'Ward',
     eczLevel: 'Ward', canEnterPS: false,
     sections: ['overview', 'ecz-entry', 'comparison', 'discrepancy', 'personal-details', 'security'],
   },
   constituency_manager: {
-    label: 'Constituency Manager', color: '#007A30', scopeLabel: 'Constituency',
+    label: 'Constituency Manager', color: '#007F3D', scopeLabel: 'Constituency',
     eczLevel: 'Constituency', canEnterPS: false,
     sections: ['overview', 'ecz-entry', 'comparison', 'discrepancy', 'personal-details', 'security'],
   },
   district_manager: {
-    label: 'District Manager', color: '#007A30', scopeLabel: 'District',
+    label: 'District Manager', color: '#007F3D', scopeLabel: 'District',
     eczLevel: 'District', canEnterPS: false,
     sections: ['overview', 'ecz-entry', 'comparison', 'discrepancy', 'personal-details', 'security'],
   },
   provincial_manager: {
-    label: 'Provincial Manager', color: '#007A30', scopeLabel: 'Province',
+    label: 'Provincial Manager', color: '#007F3D', scopeLabel: 'Province',
     eczLevel: 'Province', canEnterPS: false,
     sections: ['overview', 'ecz-entry', 'comparison', 'discrepancy', 'personal-details', 'security'],
   },
   national_manager: {
-    label: 'National Manager', color: '#007A30', scopeLabel: 'National',
+    label: 'National Manager', color: '#007F3D', scopeLabel: 'National',
     eczLevel: 'National', canEnterPS: false,
     sections: ['overview', 'ecz-entry', 'comparison', 'discrepancy', 'personal-details', 'security'],
   },
   super_admin: {
-    label: 'Super Administrator', color: '#007A30', scopeLabel: 'National',
+    label: 'Super Administrator', color: '#007F3D', scopeLabel: 'National',
     eczLevel: 'National', canEnterPS: false,
     sections: ['overview', 'ecz-entry', 'comparison', 'discrepancy', 'personal-details', 'security'],
   },
@@ -110,12 +110,12 @@ const NAV_ITEMS: { key: SectionKey; label: string; icon: React.ReactNode; group:
 
 // ── Role selector shown BEFORE login ─────────────────────────────────────────
 const SELECTABLE_ROLES: { role: string; label: string; color: string; icon: React.ReactNode }[] = [
-  { role: 'polling_agent',        label: 'Polling Station Agent', color: '#007A30', icon: <MapPin size={18} /> },
-  { role: 'ward_manager',         label: 'Ward Manager',          color: '#007A30', icon: <Shield size={18} /> },
-  { role: 'constituency_manager', label: 'Constituency Manager',  color: '#007A30', icon: <Shield size={18} /> },
-  { role: 'district_manager',     label: 'District Manager',      color: '#007A30', icon: <Shield size={18} /> },
-  { role: 'provincial_manager',   label: 'Provincial Manager',    color: '#007A30', icon: <Shield size={18} /> },
-  { role: 'national_manager',     label: 'National Manager',      color: '#007A30', icon: <Shield size={18} /> },
+  { role: 'polling_agent',        label: 'Polling Station Agent', color: '#007F3D', icon: <MapPin size={18} /> },
+  { role: 'ward_manager',         label: 'Ward Manager',          color: '#007F3D', icon: <Shield size={18} /> },
+  { role: 'constituency_manager', label: 'Constituency Manager',  color: '#007F3D', icon: <Shield size={18} /> },
+  { role: 'district_manager',     label: 'District Manager',      color: '#007F3D', icon: <Shield size={18} /> },
+  { role: 'provincial_manager',   label: 'Provincial Manager',    color: '#007F3D', icon: <Shield size={18} /> },
+  { role: 'national_manager',     label: 'National Manager',      color: '#007F3D', icon: <Shield size={18} /> },
 ];
 
 // ── Login gate shown when no session ─────────────────────────────────────────
@@ -365,7 +365,7 @@ function ElectionDashboardMain({ user }: { user: Record<string, string> }) {
   }
   const navGroups = Object.entries(groupMap).map(([group, items]) => ({ group, items }));
 
-  const NAVY = '#007A30';
+  const NAVY = '#007F3D';
   const C = roleDef.color;
 
   function renderSection() {
@@ -450,8 +450,8 @@ function ElectionDashboardMain({ user }: { user: Record<string, string> }) {
               </p>
               {/* Show assigned station banner for polling agents */}
               {(user?.role === 'polling_agent' || user?.role === 'agent' || user?.role === 'election_agent') && (user?.pollingStationName || user?.scopeName) && (
-                <div className="mt-3 px-4 py-3 rounded-xl" style={{ backgroundColor: '#007A3018', border: '1px solid #007A3040' }}>
-                  <p className="text-sm" style={{ color: '#007A30' }}>
+                <div className="mt-3 px-4 py-3 rounded-xl" style={{ backgroundColor: '#007F3D18', border: '1px solid #007F3D40' }}>
+                  <p className="text-sm" style={{ color: '#007F3D' }}>
                     📍 You are entering results for: <strong style={{ color: '#14402A' }}>{user?.pollingStationName || user?.scopeName}</strong>
                   </p>
                 </div>

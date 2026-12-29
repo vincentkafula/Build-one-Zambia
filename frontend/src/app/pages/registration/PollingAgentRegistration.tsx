@@ -43,9 +43,9 @@ async function safeFetch(url: string, options?: RequestInit) {
 
 // ── Constants ─────────────────────────────────────────────────────────────────
 
-const GREEN  = '#007A30';
+const GREEN  = '#007F3D';
 const RED    = '#dc2626';
-const DARK   = '#14402A';
+const DARK   = '#0d1f14';
 const BACKEND = API_BASE;
 
 const STEPS = [
@@ -117,17 +117,17 @@ function StepIndicator({ step }: { step: number }) {
               <div
                 className="w-10 h-10 rounded-full flex items-center justify-center transition-all duration-300 shrink-0"
                 style={{
-                  backgroundColor: done ? '#007A30' : current ? '#007A30' : '#e5e7eb',
-                  border: current ? '3px solid #CBE6D4' : done ? 'none' : '2px solid #d1d5db',
+                  backgroundColor: done ? GREEN : current ? GREEN : '#e5e7eb',
+                  border: current ? `3px solid ${GREEN}` : done ? 'none' : '2px solid #d1d5db',
                 }}
               >
                 {done
                   ? <CheckCircle2 className="w-5 h-5 text-white" />
-                  : <Icon className="w-4 h-4" style={{ color: current ? '#fff' : '#45604F' }} />}
+                  : <Icon className="w-4 h-4" style={{ color: current ? '#fff' : '#5f6673' }} />}
               </div>
               <span
                 className="text-xs font-medium text-center hidden sm:block w-20 leading-tight"
-                style={{ color: current || done ? GREEN : '#45604F' }}
+                style={{ color: current || done ? GREEN : '#5f6673' }}
               >
                 {s.label}
               </span>
@@ -135,7 +135,7 @@ function StepIndicator({ step }: { step: number }) {
             {i < STEPS.length - 1 && (
               <div
                 className="h-0.5 w-8 sm:w-12 mx-1 shrink-0 mt-[-14px] sm:mt-[-24px] transition-all duration-300"
-                style={{ backgroundColor: step > s.num ? '#007A30' : '#e5e7eb' }}
+                style={{ backgroundColor: step > s.num ? GREEN : '#e5e7eb' }}
               />
             )}
           </div>
@@ -173,7 +173,7 @@ function SelectField({ value, onChange, children, disabled }: {
       >
         {children}
       </select>
-      <ChevronDown className="w-4 h-4 absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 pointer-events-none" />
+      <ChevronDown className="w-4 h-4 absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none" />
     </div>
   );
 }
@@ -205,7 +205,7 @@ function DocUploadCard({
   return (
     <div
       className="rounded-xl border-2 border-dashed p-4 flex flex-col gap-3 transition-colors"
-      style={{ borderColor: file ? GREEN : '#d1d5db', backgroundColor: file ? '#F3FBF5' : '#F3FBF5' }}
+      style={{ borderColor: file ? GREEN : '#d1d5db', backgroundColor: file ? '#f0fdf4' : '#fafafa' }}
     >
       <div className="flex items-start justify-between gap-2">
         <div>
@@ -234,7 +234,7 @@ function DocUploadCard({
       <button
         onClick={() => ref.current?.click()}
         className="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition-all"
-        style={{ backgroundColor: file ? '#F3FBF5' : '#f3f4f6', color: file ? GREEN : '#374151', border: `1px solid ${file ? '#CBE6D4' : '#e5e7eb'}` }}
+        style={{ backgroundColor: file ? '#f0fdf4' : '#f3f4f6', color: file ? GREEN : '#374151', border: `1px solid ${file ? '#bbf7d0' : '#e5e7eb'}` }}
       >
         <Upload className="w-4 h-4" />
         {file ? 'Replace' : 'Upload'}
@@ -510,9 +510,9 @@ export default function PollingAgentRegistration() {
 
   if (submitted) {
     return (
-      <div className="min-h-screen flex items-center justify-center px-4" style={{ backgroundColor: '#F3FBF5' }}>
+      <div className="min-h-screen flex items-center justify-center px-4" style={{ backgroundColor: '#f0fdf4' }}>
         <div className="bg-white rounded-3xl shadow-xl p-10 max-w-md w-full text-center">
-          <div className="w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-5" style={{ backgroundColor: '#E3F4E9' }}>
+          <div className="w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-5" style={{ backgroundColor: '#dcfce7' }}>
             <CheckCircle2 className="w-10 h-10" style={{ color: GREEN }} />
           </div>
           <h2 className="text-2xl font-bold text-gray-900 mb-2" style={{ fontFamily: 'Oswald, sans-serif' }}>Application Submitted!</h2>
@@ -534,7 +534,7 @@ export default function PollingAgentRegistration() {
           <button
             onClick={() => navigate('/')}
             className="w-full py-3 rounded-xl font-bold text-white transition-all"
-            style={{ backgroundColor: '#007A30' }}
+            style={{ backgroundColor: GREEN }}
           >
             Back to Home
           </button>
@@ -546,9 +546,9 @@ export default function PollingAgentRegistration() {
   // ── Main render ───────────────────────────────────────────────────────────
 
   return (
-    <div className="min-h-screen" style={{ backgroundColor: '#F3FBF5' }}>
+    <div className="min-h-screen" style={{ backgroundColor: '#f0fdf4' }}>
       {/* Header */}
-      <div style={{ background: '#F3FBF5' }} className="px-4 py-8 text-center text-[#14402A]">
+      <div style={{ background: `linear-gradient(135deg, ${GREEN} 0%, #007F3D 100%)` }} className="px-4 py-8 text-center text-white">
         <div className="flex items-center justify-center gap-2 mb-2">
           <ShieldCheck className="w-6 h-6" />
           <span className="text-sm font-semibold tracking-widest uppercase" style={{ fontFamily: 'Oswald, sans-serif', letterSpacing: '0.2em' }}>
@@ -556,7 +556,7 @@ export default function PollingAgentRegistration() {
           </span>
         </div>
         <h1 className="text-3xl font-bold mb-1" style={{ fontFamily: 'Oswald, sans-serif' }}>Polling Agent Application</h1>
-        <p className="text-green-700 text-sm">Zambia 2026 General Election · 14 August 2031</p>
+        <p className="text-green-200 text-sm">Zambia 2026 General Election · 14 August 2031</p>
       </div>
 
       <div className="max-w-2xl mx-auto px-4 py-8">
@@ -585,7 +585,7 @@ export default function PollingAgentRegistration() {
           {step === 1 && (
             <div>
               <div className="flex items-center gap-3 mb-6">
-                <div className="w-10 h-10 rounded-full flex items-center justify-center" style={{ backgroundColor: '#E3F4E9' }}>
+                <div className="w-10 h-10 rounded-full flex items-center justify-center" style={{ backgroundColor: '#dcfce7' }}>
                   <Phone className="w-5 h-5" style={{ color: GREEN }} />
                 </div>
                 <div>
@@ -617,7 +617,7 @@ export default function PollingAgentRegistration() {
           {step === 2 && (
             <div>
               <div className="flex items-center gap-3 mb-6">
-                <div className="w-10 h-10 rounded-full flex items-center justify-center" style={{ backgroundColor: '#E3F4E9' }}>
+                <div className="w-10 h-10 rounded-full flex items-center justify-center" style={{ backgroundColor: '#dcfce7' }}>
                   <Briefcase className="w-5 h-5" style={{ color: GREEN }} />
                 </div>
                 <div>
@@ -648,7 +648,7 @@ export default function PollingAgentRegistration() {
                         className="w-full text-left rounded-2xl border-2 p-4 transition-all"
                         style={{
                           borderColor: isSelected ? GREEN : isFull ? '#fca5a5' : '#e5e7eb',
-                          backgroundColor: isSelected ? '#F3FBF5' : isFull ? '#fef2f2' : '#fff',
+                          backgroundColor: isSelected ? '#f0fdf4' : isFull ? '#fef2f2' : '#fff',
                           opacity: isFull ? 0.7 : 1,
                           cursor: isFull ? 'not-allowed' : 'pointer',
                         }}
@@ -657,7 +657,7 @@ export default function PollingAgentRegistration() {
                           <div className="flex items-start gap-3 flex-1 min-w-0">
                             <div
                               className="w-5 h-5 rounded-full border-2 flex items-center justify-center shrink-0 mt-0.5 transition-all"
-                              style={{ borderColor: isSelected ? '#CBE6D4' : '#d1d5db', backgroundColor: isSelected ? '#007A30' : '#fff' }}
+                              style={{ borderColor: isSelected ? GREEN : '#d1d5db', backgroundColor: isSelected ? GREEN : '#fff' }}
                             >
                               {isSelected && <div className="w-2 h-2 rounded-full bg-white" />}
                             </div>
@@ -672,7 +672,7 @@ export default function PollingAgentRegistration() {
                                 <X className="w-3 h-3" /> Full
                               </span>
                             ) : (
-                              <span className="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-full" style={{ backgroundColor: '#E3F4E9', color: GREEN }}>
+                              <span className="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-full" style={{ backgroundColor: '#dcfce7', color: GREEN }}>
                                 <Users className="w-3 h-3" /> {remaining.toLocaleString()} left
                               </span>
                             )}
@@ -685,10 +685,10 @@ export default function PollingAgentRegistration() {
                             <div className="h-1.5 rounded-full bg-gray-100 overflow-hidden">
                               <div
                                 className="h-full rounded-full transition-all"
-                                style={{ width: `${pct}%`, backgroundColor: isFull ? '#DC2626' : pct > 80 ? '#f59e0b' : '#ffffff' }}
+                                style={{ width: `${pct}%`, backgroundColor: isFull ? RED : pct > 80 ? '#f59e0b' : GREEN }}
                               />
                             </div>
-                            <p className="text-xs text-gray-500 mt-1">{cap.current.toLocaleString()} of {cap.limit.toLocaleString()} positions filled</p>
+                            <p className="text-xs text-gray-400 mt-1">{cap.current.toLocaleString()} of {cap.limit.toLocaleString()} positions filled</p>
                           </div>
                         )}
                       </button>
@@ -710,7 +710,7 @@ export default function PollingAgentRegistration() {
           {step === 3 && (
             <div>
               <div className="flex items-center gap-3 mb-6">
-                <div className="w-10 h-10 rounded-full flex items-center justify-center" style={{ backgroundColor: '#E3F4E9' }}>
+                <div className="w-10 h-10 rounded-full flex items-center justify-center" style={{ backgroundColor: '#dcfce7' }}>
                   <User className="w-5 h-5" style={{ color: GREEN }} />
                 </div>
                 <div>
@@ -788,7 +788,7 @@ export default function PollingAgentRegistration() {
           {step === 4 && (
             <div>
               <div className="flex items-center gap-3 mb-2">
-                <div className="w-10 h-10 rounded-full flex items-center justify-center" style={{ backgroundColor: '#E3F4E9' }}>
+                <div className="w-10 h-10 rounded-full flex items-center justify-center" style={{ backgroundColor: '#dcfce7' }}>
                   <MapPin className="w-5 h-5" style={{ color: GREEN }} />
                 </div>
                 <div>
@@ -799,7 +799,7 @@ export default function PollingAgentRegistration() {
                 </div>
               </div>
 
-              <div className="mb-5 px-4 py-3 rounded-xl text-xs" style={{ backgroundColor: '#F3FBF5', border: `1px solid #CBE6D4`, color: GREEN }}>
+              <div className="mb-5 px-4 py-3 rounded-xl text-xs" style={{ backgroundColor: '#f0fdf4', border: `1px solid #bbf7d0`, color: GREEN }}>
                 Select your assignment area. Only the fields relevant to your role are required.
               </div>
 
@@ -865,13 +865,13 @@ export default function PollingAgentRegistration() {
 
                 {/* Summary card */}
                 {loc.pollingStationId && (
-                  <div className="rounded-xl border-2 p-4 space-y-1" style={{ borderColor: GREEN, backgroundColor: '#F3FBF5' }}>
+                  <div className="rounded-xl border-2 p-4 space-y-1" style={{ borderColor: GREEN, backgroundColor: '#f0fdf4' }}>
                     <p className="text-xs font-semibold uppercase tracking-wider mb-2" style={{ color: GREEN }}>Your Polling Station</p>
                     <p className="font-bold text-gray-900">{loc.pollingStationName}</p>
                     <p className="text-sm text-gray-600">{selWard?.name} Ward</p>
                     <p className="text-sm text-gray-600">{selConstituency?.name} Constituency · {selDistrict?.name} District</p>
                     <p className="text-sm text-gray-600">{selProvince?.name} Province</p>
-                    <p className="text-xs text-gray-500 mt-1">
+                    <p className="text-xs text-gray-400 mt-1">
                       {selWard?.pollingStations.find(s => s.id === loc.pollingStationId)?.registeredVoters.toLocaleString()} registered voters
                     </p>
                   </div>
@@ -884,7 +884,7 @@ export default function PollingAgentRegistration() {
           {step === 5 && (
             <div>
               <div className="flex items-center gap-3 mb-2">
-                <div className="w-10 h-10 rounded-full flex items-center justify-center" style={{ backgroundColor: '#E3F4E9' }}>
+                <div className="w-10 h-10 rounded-full flex items-center justify-center" style={{ backgroundColor: '#dcfce7' }}>
                   <FileText className="w-5 h-5" style={{ color: GREEN }} />
                 </div>
                 <div>
@@ -917,7 +917,7 @@ export default function PollingAgentRegistration() {
           {step === 6 && (
             <div>
               <div className="flex items-center gap-3 mb-6">
-                <div className="w-10 h-10 rounded-full flex items-center justify-center" style={{ backgroundColor: '#E3F4E9' }}>
+                <div className="w-10 h-10 rounded-full flex items-center justify-center" style={{ backgroundColor: '#dcfce7' }}>
                   <CheckCircle2 className="w-5 h-5" style={{ color: GREEN }} />
                 </div>
                 <div>
@@ -1009,7 +1009,7 @@ export default function PollingAgentRegistration() {
                         placeholder="At least 8 characters"
                         className="w-full px-3 py-2.5 rounded-lg border border-gray-300 pr-10 text-sm"
                       />
-                      <button type="button" onClick={() => setShowPass(s => !s)} className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500">
+                      <button type="button" onClick={() => setShowPass(s => !s)} className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400">
                         {showPass ? <EyeOff size={15} /> : <Eye size={15} />}
                       </button>
                     </div>
@@ -1042,7 +1042,7 @@ export default function PollingAgentRegistration() {
                 onClick={onSubmitClick}
                 disabled={submitting}
                 className="mt-6 w-full py-4 rounded-xl font-bold text-white text-base flex items-center justify-center gap-2 transition-all disabled:opacity-60"
-                style={{ backgroundColor: '#007A30' }}
+                style={{ backgroundColor: GREEN }}
               >
                 {submitting ? <Loader2 className="w-5 h-5 animate-spin" /> : <CheckCircle2 className="w-5 h-5" />}
                 {submitting ? 'Submitting Application…' : 'Submit Application'}
@@ -1069,7 +1069,7 @@ export default function PollingAgentRegistration() {
                 onClick={() => { setError(''); setStep(s => s + 1); }}
                 disabled={!canAdvance()}
                 className="flex-1 flex items-center justify-center gap-2 py-3 rounded-xl font-bold text-white text-sm transition-all disabled:opacity-40"
-                style={{ backgroundColor: canAdvance() ? '#007A30' : '#007A30' }}
+                style={{ backgroundColor: canAdvance() ? GREEN : '#5f6673' }}
               >
                 {step === 5 ? 'Review Application' : 'Continue'}
                 <ArrowRight className="w-4 h-4" />

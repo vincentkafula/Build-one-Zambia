@@ -296,7 +296,7 @@ export function SuperAdminGate({ children }: Props) {
             style={{
               background: (!username.trim() || !password || loading || isLocked)
                 ? 'rgba(0,122,48,0.45)'
-                : '#007A30',
+                : '#007F3D',
               color: '#fff',
               fontFamily: 'Oswald, sans-serif',
               letterSpacing: '0.08em',

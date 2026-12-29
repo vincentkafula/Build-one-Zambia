@@ -4,7 +4,7 @@ import { useForm } from 'react-hook-form';
 import { Globe2, Lock, ArrowRight, ArrowLeft, CheckCircle, Eye, EyeOff, Copy, Loader2 } from 'lucide-react';
 import { registrationApi } from '../../lib/api';
 
-const ACCENT_COLOR = '#007A30';
+const ACCENT_COLOR = '#007F3D';
 
 interface IntlPartyFormData {
   partyName: string;
@@ -107,14 +107,14 @@ export default function IntlPartyRegistration() {
 
   if (formComplete) {
     return (
-      <div className="min-h-screen flex items-center justify-center px-4 py-12" style={{ backgroundColor: '#F3FBF5' }}>
+      <div className="min-h-screen flex items-center justify-center px-4 py-12" style={{ backgroundColor: '#fafafa' }}>
         <div className="w-full max-w-2xl relative text-center">
           <div className="rounded-2xl p-12" style={{ backgroundColor: '#fff', boxShadow: '0 8px 32px rgba(0,0,0,0.1)' }}>
             <div className="w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6" style={{ backgroundColor: `${ACCENT_COLOR}15`, border: `3px solid ${ACCENT_COLOR}` }}>
               <CheckCircle className="w-10 h-10" style={{ color: ACCENT_COLOR }} />
             </div>
 
-            <h1 className="mb-4" style={{ fontFamily: 'Oswald, sans-serif', fontSize: '2.2rem', letterSpacing: '0.03em', color: '#14402A' }}>
+            <h1 className="mb-4" style={{ fontFamily: 'Oswald, sans-serif', fontSize: '2.2rem', letterSpacing: '0.03em', color: '#1e2d4a' }}>
               APPLICATION RECEIVED
             </h1>
 
@@ -123,7 +123,7 @@ export default function IntlPartyRegistration() {
             </p>
 
             <div className="p-6 rounded-lg mb-6 text-left" style={{ backgroundColor: `${ACCENT_COLOR}08`, border: `1px solid ${ACCENT_COLOR}30` }}>
-              <p className="text-sm font-semibold mb-2" style={{ color: '#14402A' }}>What happens next?</p>
+              <p className="text-sm font-semibold mb-2" style={{ color: '#1e2d4a' }}>What happens next?</p>
               <ul className="text-sm space-y-1 list-disc list-inside" style={{ color: '#4b5563' }}>
                 <li>Our international relations team will review your application</li>
                 <li>Your login is already created with the password and PIN you set — it just stays inactive until approved</li>
@@ -132,7 +132,7 @@ export default function IntlPartyRegistration() {
             </div>
 
             {activatedInfo ? (
-              <div className="p-4 rounded-lg mb-6 text-left" style={{ backgroundColor: '#F3FBF5', border: '1px solid #CBE6D4' }}>
+              <div className="p-4 rounded-lg mb-6 text-left" style={{ backgroundColor: '#f0fdf4', border: '1px solid #bbf7d0' }}>
                 <p className="text-sm font-semibold text-green-800 mb-1">Approved — account active</p>
                 <div className="flex items-center justify-between">
                   <code className="text-sm font-mono text-gray-900">{activatedInfo.username}</code>
@@ -151,13 +151,13 @@ export default function IntlPartyRegistration() {
                   } catch { /* not yet approved */ }
                 }}
                 className="w-full py-3 rounded-lg text-white font-semibold mb-4"
-                style={{ backgroundColor: '#007A30' }}
+                style={{ backgroundColor: ACCENT_COLOR }}
               >
                 Check Application Status
               </button>
             )}
 
-            <button onClick={() => navigate('/')} className="text-sm underline" style={{ color: '#45604F' }}>
+            <button onClick={() => navigate('/')} className="text-sm underline" style={{ color: '#5f6673' }}>
               Return to home page
             </button>
           </div>
@@ -167,10 +167,10 @@ export default function IntlPartyRegistration() {
   }
 
   return (
-    <div className="min-h-screen px-4 py-12" style={{ backgroundColor: '#F3FBF5' }}>
+    <div className="min-h-screen px-4 py-12" style={{ backgroundColor: '#fafafa' }}>
       <div className="max-w-2xl mx-auto relative">
         <div className="text-center mb-8">
-          <h1 className="mb-2" style={{ fontFamily: 'Oswald, sans-serif', fontSize: '2.2rem', letterSpacing: '0.03em', color: '#14402A' }}>
+          <h1 className="mb-2" style={{ fontFamily: 'Oswald, sans-serif', fontSize: '2.2rem', letterSpacing: '0.03em', color: '#1e2d4a' }}>
             INTERNATIONAL POLITICAL PARTY REGISTRATION
           </h1>
           <p className="text-sm" style={{ color: '#6b7280' }}>
@@ -190,18 +190,18 @@ export default function IntlPartyRegistration() {
                   <div
                     className="w-10 h-10 rounded-full flex items-center justify-center mb-2 transition-all"
                     style={{
-                      backgroundColor: currentStep >= step.num ? '#007A30' : '#e5e7eb',
-                      color: currentStep >= step.num ? '#fff' : '#45604F',
+                      backgroundColor: currentStep >= step.num ? ACCENT_COLOR : '#e5e7eb',
+                      color: currentStep >= step.num ? '#fff' : '#5f6673',
                     }}
                   >
                     <step.icon className="w-4 h-4" />
                   </div>
-                  <span className="text-xs text-center" style={{ color: currentStep >= step.num ? ACCENT_COLOR : '#45604F' }}>
+                  <span className="text-xs text-center" style={{ color: currentStep >= step.num ? ACCENT_COLOR : '#5f6673' }}>
                     {step.label}
                   </span>
                 </div>
                 {idx < 1 && (
-                  <div className="w-24 h-1 mx-3 rounded" style={{ backgroundColor: currentStep > step.num ? '#007A30' : '#e5e7eb' }} />
+                  <div className="w-24 h-1 mx-3 rounded" style={{ backgroundColor: currentStep > step.num ? ACCENT_COLOR : '#e5e7eb' }} />
                 )}
               </div>
             ))}
@@ -212,7 +212,7 @@ export default function IntlPartyRegistration() {
           <div className="p-8">
             {currentStep === 1 && (
               <form onSubmit={handleSubmit(onStep1Submit)}>
-                <h2 className="mb-6" style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.4rem', letterSpacing: '0.03em', color: '#14402A' }}>
+                <h2 className="mb-6" style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.4rem', letterSpacing: '0.03em', color: '#1e2d4a' }}>
                   Step 1: Party Details
                 </h2>
 
@@ -280,7 +280,7 @@ export default function IntlPartyRegistration() {
                 <button
                   type="submit"
                   className="w-full flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg text-white mt-8"
-                  style={{ backgroundColor: '#007A30', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.08em', fontSize: '14px' }}
+                  style={{ backgroundColor: ACCENT_COLOR, fontFamily: 'Oswald, sans-serif', letterSpacing: '0.08em', fontSize: '14px' }}
                 >
                   CONTINUE <ArrowRight className="w-4 h-4" />
                 </button>
@@ -289,7 +289,7 @@ export default function IntlPartyRegistration() {
 
             {currentStep === 2 && (
               <div>
-                <h2 className="mb-2" style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.4rem', letterSpacing: '0.03em', color: '#14402A' }}>
+                <h2 className="mb-2" style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.4rem', letterSpacing: '0.03em', color: '#1e2d4a' }}>
                   Step 2: Create Your Login
                 </h2>
                 <p className="text-sm text-gray-500 mb-6">
@@ -309,7 +309,7 @@ export default function IntlPartyRegistration() {
                         style={{ border: '1px solid #d1d5db' }}
                         placeholder="At least 8 characters"
                       />
-                      <button type="button" onClick={() => setShowPass(s => !s)} className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500">
+                      <button type="button" onClick={() => setShowPass(s => !s)} className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400">
                         {showPass ? <EyeOff size={16} /> : <Eye size={16} />}
                       </button>
                     </div>
@@ -374,7 +374,7 @@ export default function IntlPartyRegistration() {
                     onClick={onStep2Submit}
                     disabled={submitting}
                     className="flex-1 flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg text-white disabled:opacity-50"
-                    style={{ backgroundColor: '#007A30', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.08em', fontSize: '14px' }}
+                    style={{ backgroundColor: ACCENT_COLOR, fontFamily: 'Oswald, sans-serif', letterSpacing: '0.08em', fontSize: '14px' }}
                   >
                     {submitting ? <><Loader2 className="w-4 h-4 animate-spin" /> SUBMITTING…</> : <>SUBMIT APPLICATION <ArrowRight className="w-4 h-4" /></>}
                   </button>

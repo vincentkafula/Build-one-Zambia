@@ -31,12 +31,12 @@ const OUTCOME = {
   disadvantaged: {
     label: 'DISADVANTAGED',
     sublabel: 'ECZ announced fewer than agents recorded',
-    bg: 'rgba(194,87,12,0.08)',
-    border: '#C2570C',
-    textColor: '#C2570C',
-    badgeBg: '#C2570C',
-    icon: <TrendingDown size={16} color="#C2570C" />,
-    headerBg: 'rgba(194,87,12,0.12)',
+    bg: 'rgba(59,130,246,0.08)',
+    border: '#3b82f6',
+    textColor: '#3b82f6',
+    badgeBg: '#3b82f6',
+    icon: <TrendingDown size={16} color="#3b82f6" />,
+    headerBg: 'rgba(59,130,246,0.12)',
   },
   neutral: {
     label: 'MATCHED',
@@ -95,9 +95,9 @@ function CandidateAnalysisCard({ item }: { item: DiscrepancyCandidateAnalysis })
       <div className="grid grid-cols-2 gap-3 mb-3">
         <div className="rounded-xl p-3 text-center" style={{ backgroundColor: 'rgba(139,92,246,0.1)', border: '1px solid rgba(139,92,246,0.25)' }}>
           <p style={{ color: 'rgba(0,0,0,0.4)', fontSize: '0.65rem', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.1em' }}>ECZ ANNOUNCED</p>
-          <p style={{ color: '#A84708', fontFamily: 'Oswald, sans-serif', fontSize: '1.4rem', fontWeight: 700, lineHeight: 1 }}>{item.eczVotes.toLocaleString()}</p>
+          <p style={{ color: '#7c3aed', fontFamily: 'Oswald, sans-serif', fontSize: '1.4rem', fontWeight: 700, lineHeight: 1 }}>{item.eczVotes.toLocaleString()}</p>
         </div>
-        <div className="rounded-xl p-3 text-center" style={{ backgroundColor: 'rgba(194,87,12,0.1)', border: '1px solid rgba(194,87,12,0.25)' }}>
+        <div className="rounded-xl p-3 text-center" style={{ backgroundColor: 'rgba(59,130,246,0.1)', border: '1px solid rgba(59,130,246,0.25)' }}>
           <p style={{ color: 'rgba(0,0,0,0.4)', fontSize: '0.65rem', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.1em' }}>AGENT TOTAL</p>
           <p style={{ color: '#2563eb', fontFamily: 'Oswald, sans-serif', fontSize: '1.4rem', fontWeight: 700, lineHeight: 1 }}>{item.agentVotes.toLocaleString()}</p>
         </div>
@@ -132,7 +132,7 @@ function StationRow({ station, candidateIds, expanded, onToggle }: {
 }) {
   const devAbs = Math.abs(station.deviation);
   const devColor = devAbs > 20 ? '#ef4444' : devAbs > 10 ? '#f59e0b' : '#10b981';
-  const statusColors: Record<string, string> = { verified: '#10b981', pending: '#f59e0b', queried: '#C2570C', rejected: '#ef4444' };
+  const statusColors: Record<string, string> = { verified: '#10b981', pending: '#f59e0b', queried: '#f97316', rejected: '#ef4444' };
   const stColor = statusColors[station.status] || '#9ca3af';
 
   return (
@@ -269,7 +269,7 @@ export function DiscrepancyAnalysisPanel({ electionType, levelType, levelId, lev
   return (
     <div className="border-t-2 border-dashed border-border">
       {/* Analysis header */}
-      <div className="px-5 py-4" style={{ background: 'linear-gradient(135deg, rgba(239,68,68,0.05) 0%, rgba(194,87,12,0.05) 100%)' }}>
+      <div className="px-5 py-4" style={{ background: 'linear-gradient(135deg, rgba(239,68,68,0.05) 0%, rgba(59,130,246,0.05) 100%)' }}>
         <div className="flex items-center justify-between gap-3 mb-4 flex-wrap">
           <div className="flex items-center gap-2">
             <ShieldAlert size={18} className="text-red-500" />
@@ -287,7 +287,7 @@ export function DiscrepancyAnalysisPanel({ electionType, levelType, levelId, lev
         {/* Summary pills */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-5">
           {[
-            { label: 'ECZ Announced', value: data.eczFigure.totalVotesCast.toLocaleString(), color: '#A84708' },
+            { label: 'ECZ Announced', value: data.eczFigure.totalVotesCast.toLocaleString(), color: '#7c3aed' },
             { label: 'Agent Total', value: data.agentSummary.totalVotesCast.toLocaleString(), color: '#2563eb' },
             {
               label: 'Net Difference',
@@ -318,7 +318,7 @@ export function DiscrepancyAnalysisPanel({ electionType, levelType, levelId, lev
               </p>
             )}
             {disadvantaged.length > 0 && (
-              <p className="text-xs text-orange-700">
+              <p className="text-xs text-blue-700">
                 <strong>{disadvantaged.map(c => resolveCandidate(c.candidateId).name).join(', ')}</strong>
                 {' '}— ECZ announced <strong>fewer</strong> votes than agents recorded
                 {' '}({disadvantaged.reduce((s, c) => s + Math.abs(c.diff), 0).toLocaleString()} missing votes in ECZ figures)
@@ -335,7 +335,7 @@ export function DiscrepancyAnalysisPanel({ electionType, levelType, levelId, lev
               onClick={() => setActiveTab(tab)}
               className="px-4 py-2 text-xs font-semibold transition-colors"
               style={{
-                background: activeTab === tab ? '#14402A' : 'transparent',
+                background: activeTab === tab ? '#007F3D' : 'transparent',
                 color: activeTab === tab ? '#fff' : 'rgba(0,0,0,0.5)',
               }}
             >
@@ -355,8 +355,8 @@ export function DiscrepancyAnalysisPanel({ electionType, levelType, levelId, lev
               <span className="text-red-600 font-semibold">Benefited</span> — ECZ announced more votes than agents counted
             </span>
             <span className="flex items-center gap-1.5">
-              <TrendingDown size={12} color="#C2570C" />
-              <span className="text-orange-600 font-semibold">Disadvantaged</span> — ECZ announced fewer votes than agents counted
+              <TrendingDown size={12} color="#3b82f6" />
+              <span className="text-blue-600 font-semibold">Disadvantaged</span> — ECZ announced fewer votes than agents counted
             </span>
             <span className="flex items-center gap-1.5">
               <Minus size={12} color="#10b981" />
@@ -381,8 +381,8 @@ export function DiscrepancyAnalysisPanel({ electionType, levelType, levelId, lev
           {disadvantaged.length > 0 && (
             <div className="mb-5">
               <div className="flex items-center gap-2 mb-3">
-                <TrendingDown size={15} color="#C2570C" />
-                <h4 className="text-sm font-bold text-orange-700">Disadvantaged by ECZ Figures ({disadvantaged.length})</h4>
+                <TrendingDown size={15} color="#3b82f6" />
+                <h4 className="text-sm font-bold text-blue-700">Disadvantaged by ECZ Figures ({disadvantaged.length})</h4>
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                 {disadvantaged.map(item => <CandidateAnalysisCard key={item.candidateId} item={item} />)}

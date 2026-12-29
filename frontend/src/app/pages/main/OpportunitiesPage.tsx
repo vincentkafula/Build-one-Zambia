@@ -2,17 +2,17 @@ import { useState, useEffect } from 'react';
 import { Link } from 'react-router';
 import { Users, Briefcase, GraduationCap, Globe, ArrowRight, CheckCircle, TrendingUp, Building2, ChevronDown } from 'lucide-react';
 
-const O    = '#C2570C';
+const O    = '#f97316';
 const R    = '#ef4444';
-const NAVY = '#14402A';
-const GREEN = '#007A30';
+const NAVY = '#1e2d4a';
+const GREEN = '#007F3D';
 
 const OPPORTUNITIES = [
   {
     icon: Users,
     title: 'Polling Agent',
     subtitle: 'Serve as an official observer at your polling station',
-    color: '#007A30',
+    color: '#007F3D',
     features: [
       'Phone number verification',
       'Personal information',
@@ -33,7 +33,7 @@ const OPPORTUNITIES = [
     icon: Users,
     title: 'Membership',
     subtitle: 'Register as an individual member of the party',
-    color: '#007A30',
+    color: '#2563eb',
     features: [
       'Personal information',
       'Location details',
@@ -54,7 +54,7 @@ const OPPORTUNITIES = [
     icon: Briefcase,
     title: 'Cooperative',
     subtitle: 'Register a cooperative group with 20 members',
-    color: '#007A30',
+    color: '#007F3D',
     features: [
       '20 member group',
       'Cooperative details',
@@ -75,7 +75,7 @@ const OPPORTUNITIES = [
     icon: GraduationCap,
     title: 'Internship',
     subtitle: 'Register for a political internship program',
-    color: '#007A30',
+    color: '#9333ea',
     features: [
       'Membership verification',
       'University details',
@@ -96,7 +96,7 @@ const OPPORTUNITIES = [
     icon: Building2,
     title: 'Chamber of Commerce',
     subtitle: 'Register your ward or district chamber of commerce',
-    color: '#007A30',
+    color: '#0f766e',
     features: [
       'Chamber & contact details',
       'Ward and district',
@@ -117,7 +117,7 @@ const OPPORTUNITIES = [
     icon: Globe,
     title: 'International Political Party',
     subtitle: 'Apply to formally affiliate or partner with Build One Zambia',
-    color: '#007A30',
+    color: '#2563eb',
     features: [
       'Party & contact details',
       'Country and headquarters',
@@ -167,7 +167,7 @@ function OpportunityCard({ opp }: { opp: typeof OPPORTUNITIES[number] }) {
   return (
     <div
       className="group flex flex-col rounded-2xl overflow-hidden transition-all"
-      style={{ backgroundColor: '#F3FBF5', border: '1px solid #f0f0f0', boxShadow: '0 4px 24px rgba(0,0,0,0.06)' }}
+      style={{ backgroundColor: '#fafafa', border: '1px solid #f0f0f0', boxShadow: '0 4px 24px rgba(0,0,0,0.06)' }}
       onMouseEnter={e => (e.currentTarget as HTMLElement).style.boxShadow = `0 12px 48px rgba(249,115,22,0.15)`}
       onMouseLeave={e => (e.currentTarget as HTMLElement).style.boxShadow = '0 4px 24px rgba(0,0,0,0.06)'}
     >
@@ -248,17 +248,17 @@ export function OpportunitiesPage() {
   }, []);
 
   return (
-    <div style={{ backgroundColor: '#F3FBF5', fontFamily: 'Open Sans, sans-serif', color: NAVY }}>
+    <div style={{ backgroundColor: '#fafafa', fontFamily: 'Open Sans, sans-serif', color: NAVY }}>
 
       {/* Hero header */}
-      <section className="relative py-16 px-4 text-center overflow-hidden" style={{ background: 'linear-gradient(135deg, #F3FBF5 0%, #DFF4E6 60%, #FFF1E0 100%)' }}>
+      <section className="relative py-16 px-4 text-center overflow-hidden" style={{ background: 'linear-gradient(135deg, #007F3D 0%, #007F3D 40%, #007F3D 100%)' }}>
         <div className="absolute inset-0 opacity-10" style={{ backgroundImage: `radial-gradient(circle at 50% 40%, ${O} 0%, transparent 60%)` }} />
         <div className="relative max-w-4xl mx-auto">
-          <p className="text-xs tracking-widest mb-4" style={{ color: '#007A30', fontFamily: 'Oswald, sans-serif' }}>BUILD ONE ZAMBIA · REGISTRATION & PARTNERSHIPS</p>
-          <h1 className="mb-4" style={{ fontFamily: 'Oswald, sans-serif', fontSize: 'clamp(2.2rem, 5vw, 4rem)', lineHeight: 1.1, letterSpacing: '0.03em', color: '#14402A' }}>
-            GLOBAL <span style={{ color: '#A84708' }}>OPPORTUNITIES</span>
+          <p className="text-xs tracking-widest mb-4" style={{ color: 'var(--boz-cream)', fontFamily: 'Oswald, sans-serif' }}>BUILD ONE ZAMBIA · REGISTRATION & PARTNERSHIPS</p>
+          <h1 className="mb-4" style={{ fontFamily: 'Oswald, sans-serif', fontSize: 'clamp(2.2rem, 5vw, 4rem)', lineHeight: 1.1, letterSpacing: '0.03em', color: '#fff' }}>
+            GLOBAL <span style={{ color: 'var(--boz-gold)' }}>OPPORTUNITIES</span>
           </h1>
-          <p style={{ color: '#45604F', fontSize: '1rem', lineHeight: 1.8, maxWidth: '640px', margin: '0 auto' }}>
+          <p style={{ color: 'rgba(255,255,255,0.92)', fontSize: '1rem', lineHeight: 1.8, maxWidth: '640px', margin: '0 auto' }}>
             Unite Zambians, Americans, Chinese, and people from across the world — forging lasting people-to-people and economic ties between our nation and the global community, one ward at a time.
           </p>
         </div>
@@ -268,11 +268,11 @@ export function OpportunitiesPage() {
       <section className="py-20 px-4" style={{ backgroundColor: '#fff' }}>
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-14">
-            <p className="text-xs tracking-widest mb-3" style={{ color: '#A84708', fontFamily: 'Oswald, sans-serif' }}>OUR VISION</p>
+            <p className="text-xs tracking-widest mb-3" style={{ color: '#c2410c', fontFamily: 'Oswald, sans-serif' }}>OUR VISION</p>
             <h2 style={{ fontFamily: 'Oswald, sans-serif', fontSize: 'clamp(1.8rem, 4vw, 2.8rem)', letterSpacing: '0.03em', color: NAVY }}>
               A ZAMBIA FULLY CONNECTED TO THE WORLD
             </h2>
-            <div className="w-16 h-1 mx-auto mt-4 rounded-full" style={{ backgroundColor: '#C2570C' }} />
+            <div className="w-16 h-1 mx-auto mt-4 rounded-full" style={{ backgroundColor: O }} />
           </div>
 
           <div className="max-w-4xl mx-auto mb-16">
@@ -287,9 +287,9 @@ export function OpportunitiesPage() {
           {/* Vision points */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {VISION_POINTS.map(point => (
-              <div key={point.title} className="text-center p-8 rounded-xl" style={{ backgroundColor: '#F3FBF5', border: '1px solid #f0f0f0' }}>
+              <div key={point.title} className="text-center p-8 rounded-xl" style={{ backgroundColor: '#fafafa', border: '1px solid #f0f0f0' }}>
                 <div className="w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-5" style={{ backgroundColor: `rgba(249,115,22,0.1)`, border: `2px solid ${O}` }}>
-                  <point.icon className="w-7 h-7" style={{ color: '#A84708' }} />
+                  <point.icon className="w-7 h-7" style={{ color: '#c2410c' }} />
                 </div>
                 <h3 className="mb-3" style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.2rem', letterSpacing: '0.04em', color: NAVY }}>{point.title}</h3>
                 <p className="leading-relaxed text-sm" style={{ color: '#6b7280' }}>{point.desc}</p>
@@ -300,23 +300,23 @@ export function OpportunitiesPage() {
       </section>
 
       {/* Partnership stats */}
-      <section className="relative py-16 px-4 overflow-hidden" style={{ background: 'linear-gradient(135deg, #F3FBF5 0%, #DFF4E6 60%, #FFF1E0 100%)' }}>
+      <section className="relative py-16 px-4 overflow-hidden" style={{ background: `linear-gradient(90deg, #c2410c 0%, #dc2626 100%)` }}>
         <svg className="absolute inset-0 w-full h-full opacity-10" viewBox="0 0 1200 200" preserveAspectRatio="none" aria-hidden>
-          <polygon points="0,0 200,80 100,200 0,160" fill="none" stroke="#007A30" strokeWidth="1" />
-          <polygon points="200,0 400,100 300,200 100,80" fill="none" stroke="#007A30" strokeWidth="1" />
-          <polygon points="400,0 600,80 500,200 300,100" fill="none" stroke="#007A30" strokeWidth="1" />
-          <polygon points="600,0 800,100 700,200 500,80" fill="none" stroke="#007A30" strokeWidth="1" />
-          <polygon points="800,0 1000,80 900,200 700,100" fill="none" stroke="#007A30" strokeWidth="1" />
-          <polygon points="1000,0 1200,100 1100,200 900,80" fill="none" stroke="#007A30" strokeWidth="1" />
+          <polygon points="0,0 200,80 100,200 0,160" fill="none" stroke="#fff" strokeWidth="1" />
+          <polygon points="200,0 400,100 300,200 100,80" fill="none" stroke="#fff" strokeWidth="1" />
+          <polygon points="400,0 600,80 500,200 300,100" fill="none" stroke="#fff" strokeWidth="1" />
+          <polygon points="600,0 800,100 700,200 500,80" fill="none" stroke="#fff" strokeWidth="1" />
+          <polygon points="800,0 1000,80 900,200 700,100" fill="none" stroke="#fff" strokeWidth="1" />
+          <polygon points="1000,0 1200,100 1100,200 900,80" fill="none" stroke="#fff" strokeWidth="1" />
         </svg>
         <div className="relative max-w-6xl mx-auto grid grid-cols-2 lg:grid-cols-4 gap-8">
           {PARTNERSHIP_STATS.map(stat => (
             <div key={stat.label} className="text-center">
-              <stat.icon className="w-10 h-10 mx-auto mb-4" style={{ color: '#14402A', opacity: 0.9 }} />
-              <div style={{ fontFamily: 'Oswald, sans-serif', fontSize: 'clamp(2rem, 4vw, 3rem)', color: '#14402A', lineHeight: 1 }}>
+              <stat.icon className="w-10 h-10 mx-auto mb-4" style={{ color: '#fff', opacity: 0.9 }} />
+              <div style={{ fontFamily: 'Oswald, sans-serif', fontSize: 'clamp(2rem, 4vw, 3rem)', color: '#fff', lineHeight: 1 }}>
                 {stat.value}
               </div>
-              <p className="mt-3 text-sm leading-snug" style={{ color: '#14402A' }}>{stat.label}</p>
+              <p className="mt-3 text-sm leading-snug" style={{ color: '#ffffff' }}>{stat.label}</p>
             </div>
           ))}
         </div>
@@ -326,7 +326,7 @@ export function OpportunitiesPage() {
       <section id="registration-options" className="py-20 px-4" style={{ backgroundColor: '#fff', scrollMarginTop: '96px' }}>
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-14">
-            <p className="text-xs tracking-widest mb-3" style={{ color: '#A84708', fontFamily: 'Oswald, sans-serif' }}>GET STARTED</p>
+            <p className="text-xs tracking-widest mb-3" style={{ color: '#c2410c', fontFamily: 'Oswald, sans-serif' }}>GET STARTED</p>
             <h2 className="mb-4" style={{ fontFamily: 'Oswald, sans-serif', fontSize: 'clamp(1.8rem, 4vw, 2.8rem)', letterSpacing: '0.03em', color: NAVY }}>
               CHOOSE YOUR REGISTRATION TYPE
             </h2>
@@ -344,20 +344,20 @@ export function OpportunitiesPage() {
       </section>
 
       {/* Join CTA */}
-      <section className="py-16 px-4" style={{ backgroundColor: '#F3FBF5' }}>
+      <section className="py-16 px-4" style={{ backgroundColor: '#c2410c' }}>
         <div className="max-w-4xl mx-auto text-center">
-          <p className="text-xs tracking-widest mb-3" style={{ color: '#14402A', fontFamily: 'Oswald, sans-serif' }}>JOIN THE MOVEMENT</p>
-          <h2 className="mb-4" style={{ fontFamily: 'Oswald, sans-serif', fontSize: 'clamp(1.5rem, 3vw, 2.4rem)', letterSpacing: '0.03em', color: '#14402A' }}>
+          <p className="text-xs tracking-widest mb-3" style={{ color: '#ffffff', fontFamily: 'Oswald, sans-serif' }}>JOIN THE MOVEMENT</p>
+          <h2 className="mb-4" style={{ fontFamily: 'Oswald, sans-serif', fontSize: 'clamp(1.5rem, 3vw, 2.4rem)', letterSpacing: '0.03em', color: '#fff' }}>
             JOIN AS A MEMBER TODAY
           </h2>
-          <p className="mb-8 text-sm leading-relaxed max-w-2xl mx-auto" style={{ color: '#14402A' }}>
+          <p className="mb-8 text-sm leading-relaxed max-w-2xl mx-auto" style={{ color: '#ffffff' }}>
             Become a member today and unlock the full benefits of our platform, including access to partnerships, cooperative registration, and internship opportunities. Together, we're building a brighter future for Zambian businesses on the global stage.
           </p>
           <Link
             to="/register/member"
             className="boz-cta inline-flex items-center gap-2 px-8 py-3.5 rounded-full"
-            style={{ fontFamily: 'Oswald, sans-serif', fontSize: '13px', letterSpacing: '0.12em', backgroundColor: '#fff', color: '#A84708', textDecoration: 'none' }}
-            onMouseEnter={e => { (e.currentTarget as HTMLElement).style.backgroundColor = NAVY; (e.currentTarget as HTMLElement).style.color = '#fff'; }}
+            style={{ fontFamily: 'Oswald, sans-serif', fontSize: '13px', letterSpacing: '0.12em', backgroundColor: '#fff', color: '#c2410c', textDecoration: 'none' }}
+            onMouseEnter={e => { (e.currentTarget as HTMLElement).style.backgroundColor = '#007F3D'; (e.currentTarget as HTMLElement).style.color = '#fff'; }}
             onMouseLeave={e => { (e.currentTarget as HTMLElement).style.backgroundColor = '#fff'; (e.currentTarget as HTMLElement).style.color = O; }}
           >
             GET STARTED TODAY <ArrowRight className="w-4 h-4" />
@@ -371,7 +371,7 @@ export function OpportunitiesPage() {
           <blockquote className="mb-6" style={{ fontFamily: 'Georgia, serif', fontSize: 'clamp(1.2rem, 2.5vw, 1.6rem)', color: NAVY, lineHeight: 1.8, fontStyle: 'italic' }}>
             "This is our vision: a Zambia fully connected to the world — to America, to China, and to every nation willing to grow with us."
           </blockquote>
-          <div className="w-20 h-1 mx-auto rounded-full" style={{ backgroundColor: '#C2570C' }} />
+          <div className="w-20 h-1 mx-auto rounded-full" style={{ backgroundColor: O }} />
         </div>
       </section>
 

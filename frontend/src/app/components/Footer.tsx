@@ -7,7 +7,7 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-6">
           <div>
             <div className="flex items-center gap-2 mb-3">
-              <div className="w-8 h-8 bg-gradient-to-br from-[#007A30] to-[#DC2626] rounded-lg flex items-center justify-center">
+              <div className="w-8 h-8 bg-gradient-to-br from-[#007F3D] to-[#DC2626] rounded-lg flex items-center justify-center">
                 <span className="text-white text-sm font-bold">BZ</span>
               </div>
               <h3 className="font-bold text-foreground">Build One Zambia</h3>
@@ -36,7 +36,7 @@ export function Footer() {
             <h4 className="font-semibold text-foreground mb-3">Transparency Principles</h4>
             <ul className="space-y-2 text-sm text-muted-foreground">
               <li className="flex items-center gap-2">
-                <div className="w-2 h-2 bg-[#007A30] rounded-full"></div>
+                <div className="w-2 h-2 bg-[#007F3D] rounded-full"></div>
                 Independent Verification
               </li>
               <li className="flex items-center gap-2">

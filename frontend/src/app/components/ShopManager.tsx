@@ -10,17 +10,17 @@ import { shopApi, ordersApi, emailApi, ShopProduct, ShopPayment, ShopOrder, Shop
 // ─── Helpers ─────────────────────────────────────────────────────────────────
 
 const STATUS_CONFIG: Record<string, { label: string; color: string; icon: React.ReactNode }> = {
-  pending:    { label: 'Pending',    color: '#A84708', icon: <Clock size={12} /> },
-  processing: { label: 'Processing', color: '#007A30', icon: <RefreshCw size={12} /> },
-  paid:       { label: 'Paid',       color: '#007A30', icon: <CheckCircle size={12} /> },
-  shipped:    { label: 'Shipped',    color: '#007A30', icon: <Truck size={12} /> },
+  pending:    { label: 'Pending',    color: '#f59e0b', icon: <Clock size={12} /> },
+  processing: { label: 'Processing', color: '#3b82f6', icon: <RefreshCw size={12} /> },
+  paid:       { label: 'Paid',       color: '#10b981', icon: <CheckCircle size={12} /> },
+  shipped:    { label: 'Shipped',    color: '#6366f1', icon: <Truck size={12} /> },
   delivered:  { label: 'Delivered',  color: '#22c55e', icon: <CheckCircle size={12} /> },
   cancelled:  { label: 'Cancelled',  color: '#ef4444', icon: <XCircle size={12} /> },
 };
 
 const PAY_STATUS: Record<string, { label: string; color: string }> = {
-  pending:   { label: 'Pending',   color: '#A84708' },
-  confirmed: { label: 'Confirmed', color: '#007A30' },
+  pending:   { label: 'Pending',   color: '#f59e0b' },
+  confirmed: { label: 'Confirmed', color: '#10b981' },
   failed:    { label: 'Failed',    color: '#ef4444' },
   expired:   { label: 'Expired',   color: '#6b7280' },
 };
@@ -45,7 +45,7 @@ function StatCard({ icon, label, value, sub, color }: { icon: React.ReactNode; l
       <div>
         <p style={{ fontSize: '12px', color: '#6b7280', margin: '0 0 4px' }}>{label}</p>
         <p style={{ fontSize: '22px', fontWeight: 700, color: '#111827', margin: 0, lineHeight: 1 }}>{value}</p>
-        {sub && <p style={{ fontSize: '11px', color: '#5f6b64', margin: '4px 0 0' }}>{sub}</p>}
+        {sub && <p style={{ fontSize: '11px', color: '#9ca3af', margin: '4px 0 0' }}>{sub}</p>}
       </div>
     </div>
   );
@@ -126,7 +126,7 @@ function ProductForm({ product, onSave, onCancel }: {
   const inp: CSSProperties = { width: '100%', boxSizing: 'border-box', padding: '9px 12px', border: '1px solid #d1d5db', borderRadius: '6px', fontSize: '14px', outline: 'none', color: '#111827', backgroundColor: '#fff' };
 
   return (
-    <div style={{ position: 'fixed', inset: 0, backgroundColor: 'rgba(20,64,42,0.4)', zIndex: 100, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '20px' }}>
+    <div style={{ position: 'fixed', inset: 0, backgroundColor: 'rgba(0,0,0,0.5)', zIndex: 100, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '20px' }}>
       <div style={{ background: '#fff', borderRadius: '12px', padding: '28px', width: '100%', maxWidth: '560px', maxHeight: '90vh', overflowY: 'auto' }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '24px' }}>
           <h3 style={{ margin: 0, fontSize: '18px', fontWeight: 700, color: '#111827' }}>{product ? 'Edit Product' : 'New Product'}</h3>
@@ -178,7 +178,7 @@ function ProductForm({ product, onSave, onCancel }: {
             {imagePreview ? (
               <img src={imagePreview} alt="preview" style={{ maxHeight: '140px', maxWidth: '100%', objectFit: 'contain', borderRadius: '6px' }} />
             ) : (
-              <div style={{ color: '#5f6b64' }}>
+              <div style={{ color: '#9ca3af' }}>
                 <Upload size={28} style={{ margin: '0 auto 8px', display: 'block' }} />
                 <p style={{ margin: 0, fontSize: '13px' }}>Drag & drop or click to upload</p>
                 <p style={{ margin: '4px 0 0', fontSize: '11px' }}>JPG, PNG up to 5MB</p>
@@ -200,7 +200,7 @@ function ProductForm({ product, onSave, onCancel }: {
         )}
 
         <div style={{ display: 'flex', gap: '10px', marginTop: '20px' }}>
-          <button onClick={handleSave} disabled={saving} style={{ flex: 1, padding: '11px', backgroundColor: '#007A30', color: '#fff', border: 'none', borderRadius: '7px', fontWeight: 600, fontSize: '14px', cursor: saving ? 'not-allowed' : 'pointer', opacity: saving ? 0.7 : 1 }}>
+          <button onClick={handleSave} disabled={saving} style={{ flex: 1, padding: '11px', backgroundColor: '#1d4ed8', color: '#fff', border: 'none', borderRadius: '7px', fontWeight: 600, fontSize: '14px', cursor: saving ? 'not-allowed' : 'pointer', opacity: saving ? 0.7 : 1 }}>
             {saving ? 'Saving…' : product ? 'Update Product' : 'Create Product'}
           </button>
           <button onClick={onCancel} style={{ padding: '11px 20px', backgroundColor: '#f3f4f6', color: '#374151', border: '1px solid #d1d5db', borderRadius: '7px', fontWeight: 600, fontSize: '14px', cursor: 'pointer' }}>
@@ -260,7 +260,7 @@ function QuickImageModal({ product, onDone, onCancel }: {
   };
 
   return (
-    <div style={{ position: 'fixed', inset: 0, backgroundColor: 'rgba(20,64,42,0.4)', zIndex: 200, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '20px' }}>
+    <div style={{ position: 'fixed', inset: 0, backgroundColor: 'rgba(0,0,0,0.6)', zIndex: 200, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '20px' }}>
       <div style={{ background: '#fff', borderRadius: '12px', padding: '28px', width: '100%', maxWidth: '420px' }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '8px' }}>
           <div>
@@ -281,7 +281,7 @@ function QuickImageModal({ product, onDone, onCancel }: {
           {preview ? (
             <img src={preview} alt="preview" style={{ maxHeight: '160px', maxWidth: '100%', objectFit: 'contain', borderRadius: '6px' }} />
           ) : (
-            <div style={{ color: '#5f6b64' }}>
+            <div style={{ color: '#9ca3af' }}>
               <ImagePlus size={36} style={{ margin: '0 auto 10px', display: 'block' }} />
               <p style={{ margin: 0, fontSize: '13px', fontWeight: 600 }}>Drag & drop or click to upload</p>
               <p style={{ margin: '4px 0 0', fontSize: '11px' }}>JPG, PNG, WebP — max 5MB</p>
@@ -311,7 +311,7 @@ function QuickImageModal({ product, onDone, onCancel }: {
           <button
             onClick={handleSave}
             disabled={saving || !dataUrl}
-            style={{ flex: 1, padding: '11px', backgroundColor: saving || !dataUrl ? '#93c5fd' : '#007A30', color: '#fff', border: 'none', borderRadius: '7px', fontWeight: 600, fontSize: '14px', cursor: saving || !dataUrl ? 'not-allowed' : 'pointer' }}
+            style={{ flex: 1, padding: '11px', backgroundColor: saving || !dataUrl ? '#93c5fd' : '#1d4ed8', color: '#fff', border: 'none', borderRadius: '7px', fontWeight: 600, fontSize: '14px', cursor: saving || !dataUrl ? 'not-allowed' : 'pointer' }}
           >
             {saving ? 'Uploading…' : 'Save Image'}
           </button>
@@ -406,7 +406,7 @@ function ProductsTab() {
 
       <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '10px', marginBottom: '16px' }}>
         <div style={{ position: 'relative', flex: 1, minWidth: '180px' }}>
-          <Search size={14} style={{ position: 'absolute', left: '10px', top: '50%', transform: 'translateY(-50%)', color: '#5f6b64' }} />
+          <Search size={14} style={{ position: 'absolute', left: '10px', top: '50%', transform: 'translateY(-50%)', color: '#9ca3af' }} />
           <input
             value={search} onChange={e => setSearch(e.target.value)}
             placeholder="Search products…"
@@ -425,19 +425,19 @@ function ProductsTab() {
         <button onClick={handleSeed} disabled={seeding} style={{ padding: '8px 14px', backgroundColor: '#f3f4f6', border: '1px solid #d1d5db', borderRadius: '7px', fontSize: '13px', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '6px' }}>
           <RefreshCw size={13} /> {seeding ? 'Seeding…' : 'Seed Products'}
         </button>
-        <button onClick={() => setCreating(true)} style={{ padding: '8px 16px', backgroundColor: '#007A30', color: '#fff', border: 'none', borderRadius: '7px', fontSize: '13px', fontWeight: 600, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '6px' }}>
+        <button onClick={() => setCreating(true)} style={{ padding: '8px 16px', backgroundColor: '#1d4ed8', color: '#fff', border: 'none', borderRadius: '7px', fontSize: '13px', fontWeight: 600, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '6px' }}>
           <Plus size={14} /> Add Product
         </button>
       </div>
 
       {msg && (
-        <div style={{ padding: '10px 14px', backgroundColor: '#F3FBF5', border: '1px solid #CBE6D4', borderRadius: '7px', fontSize: '13px', color: '#007A30', marginBottom: '14px', display: 'flex', justifyContent: 'space-between' }}>
-          {msg} <button onClick={() => setMsg('')} style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#007A30' }}><X size={14} /></button>
+        <div style={{ padding: '10px 14px', backgroundColor: '#f0fdf4', border: '1px solid #bbf7d0', borderRadius: '7px', fontSize: '13px', color: '#007F3D', marginBottom: '14px', display: 'flex', justifyContent: 'space-between' }}>
+          {msg} <button onClick={() => setMsg('')} style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#007F3D' }}><X size={14} /></button>
         </div>
       )}
 
       {loading ? (
-        <div style={{ textAlign: 'center', padding: '40px', color: '#5f6b64' }}>Loading products…</div>
+        <div style={{ textAlign: 'center', padding: '40px', color: '#9ca3af' }}>Loading products…</div>
       ) : (
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))', gap: '14px' }}>
           {filtered.map(p => {
@@ -468,8 +468,8 @@ function ProductsTab() {
                       <span style={{ fontSize: '11px', fontWeight: 600 }}>Change Image</span>
                     </div>
                   </div>
-                  <span style={{ position: 'absolute', top: '8px', left: '8px', padding: '2px 8px', borderRadius: '10px', fontSize: '10px', fontWeight: 700, backgroundColor: '#007A30', color: '#fff' }}>{p.category}</span>
-                  {!p.active && <span style={{ position: 'absolute', top: '8px', right: '8px', padding: '2px 8px', borderRadius: '10px', fontSize: '10px', fontWeight: 700, backgroundColor: '#DC2626', color: '#fff' }}>ARCHIVED</span>}
+                  <span style={{ position: 'absolute', top: '8px', left: '8px', padding: '2px 8px', borderRadius: '10px', fontSize: '10px', fontWeight: 700, backgroundColor: '#1d4ed8', color: '#fff' }}>{p.category}</span>
+                  {!p.active && <span style={{ position: 'absolute', top: '8px', right: '8px', padding: '2px 8px', borderRadius: '10px', fontSize: '10px', fontWeight: 700, backgroundColor: '#ef4444', color: '#fff' }}>ARCHIVED</span>}
                 </div>
                 <div style={{ padding: '12px' }}>
                   <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '8px', marginBottom: '4px' }}>
@@ -478,7 +478,7 @@ function ProductsTab() {
                   </div>
                   <p style={{ margin: '0 0 10px', fontSize: '11px', color: '#6b7280', lineHeight: 1.5 }}>{p.description.slice(0, 80)}{p.description.length > 80 ? '…' : ''}</p>
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                    <span style={{ fontSize: '11px', color: p.inStock ? '#007A30' : '#ef4444', fontWeight: 600 }}>
+                    <span style={{ fontSize: '11px', color: p.inStock ? '#10b981' : '#ef4444', fontWeight: 600 }}>
                       {p.inStock ? (p.stockQty != null ? `In Stock (${p.stockQty})` : 'In Stock') : 'Out of Stock'}
                     </span>
                     <div style={{ display: 'flex', gap: '6px' }}>
@@ -489,7 +489,7 @@ function ProductsTab() {
                       <button onClick={() => setEditing(p)} title="Edit product" style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#6b7280', padding: '4px' }}><Edit2 size={14} /></button>
                       {p.active
                         ? <button onClick={() => handleDelete(p.id)} style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#ef4444', padding: '4px' }}><Archive size={14} /></button>
-                        : <button onClick={() => handleRestore(p.id)} style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#007A30', padding: '4px' }}><RotateCcw size={14} /></button>
+                        : <button onClick={() => handleRestore(p.id)} style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#10b981', padding: '4px' }}><RotateCcw size={14} /></button>
                       }
                     </div>
                   </div>
@@ -498,7 +498,7 @@ function ProductsTab() {
             );
           })}
           {filtered.length === 0 && (
-            <div style={{ gridColumn: '1/-1', textAlign: 'center', padding: '60px', color: '#5f6b64' }}>
+            <div style={{ gridColumn: '1/-1', textAlign: 'center', padding: '60px', color: '#9ca3af' }}>
               <Package size={48} style={{ margin: '0 auto 16px', display: 'block', opacity: 0.4 }} />
               <p>No products found. Click "Add Product" or "Seed Products" to get started.</p>
             </div>
@@ -549,7 +549,7 @@ function OrdersTab() {
       <div style={{ display: 'flex', gap: '8px', marginBottom: '16px', flexWrap: 'wrap' }}>
         {['all', ...ORDER_STATUSES].map(s => (
           <button key={s} onClick={() => setStatusFilter(s)}
-            style={{ padding: '6px 14px', borderRadius: '20px', fontSize: '12px', fontWeight: 600, border: 'none', cursor: 'pointer', backgroundColor: statusFilter === s ? '#007A30' : '#f3f4f6', color: statusFilter === s ? '#fff' : '#374151' }}>
+            style={{ padding: '6px 14px', borderRadius: '20px', fontSize: '12px', fontWeight: 600, border: 'none', cursor: 'pointer', backgroundColor: statusFilter === s ? '#1d4ed8' : '#f3f4f6', color: statusFilter === s ? '#fff' : '#374151' }}>
             {s === 'all' ? 'All' : STATUS_CONFIG[s]?.label || s}
           </button>
         ))}
@@ -559,9 +559,9 @@ function OrdersTab() {
       </div>
 
       {loading ? (
-        <div style={{ textAlign: 'center', padding: '40px', color: '#5f6b64' }}>Loading orders…</div>
+        <div style={{ textAlign: 'center', padding: '40px', color: '#9ca3af' }}>Loading orders…</div>
       ) : orderList.length === 0 ? (
-        <div style={{ textAlign: 'center', padding: '60px', color: '#5f6b64' }}>
+        <div style={{ textAlign: 'center', padding: '60px', color: '#9ca3af' }}>
           <ShoppingBag size={48} style={{ margin: '0 auto 16px', display: 'block', opacity: 0.4 }} />
           <p>No orders found.</p>
         </div>
@@ -588,12 +588,12 @@ function OrdersTab() {
                 </div>
                 <div style={{ textAlign: 'right' }}>
                   <span style={{ fontWeight: 700, fontSize: '16px', color: '#dc2626' }}>K{order.total.toLocaleString()}</span>
-                  <ChevronDown size={14} style={{ marginLeft: '8px', color: '#5f6b64', transform: expanded === order.id ? 'rotate(180deg)' : 'none', transition: 'transform 0.2s' }} />
+                  <ChevronDown size={14} style={{ marginLeft: '8px', color: '#9ca3af', transform: expanded === order.id ? 'rotate(180deg)' : 'none', transition: 'transform 0.2s' }} />
                 </div>
               </div>
 
               {expanded === order.id && (
-                <div style={{ borderTop: '1px solid #f3f4f6', padding: '14px 18px', backgroundColor: '#F3FBF5' }}>
+                <div style={{ borderTop: '1px solid #f3f4f6', padding: '14px 18px', backgroundColor: '#fafafa' }}>
                   <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px', marginBottom: '14px' }}>
                     <div>
                       <p style={{ fontWeight: 700, fontSize: '12px', color: '#374151', margin: '0 0 8px' }}>ORDER ITEMS</p>
@@ -609,7 +609,7 @@ function OrdersTab() {
                       <p style={{ fontSize: '13px', color: '#374151', margin: '0 0 2px' }}>{order.customerName}</p>
                       <p style={{ fontSize: '13px', color: '#6b7280', margin: '0 0 2px' }}>{order.customerPhone}</p>
                       {order.customerEmail && <p style={{ fontSize: '13px', color: '#6b7280', margin: 0 }}>{order.customerEmail}</p>}
-                      {order.paymentRef && <p style={{ fontSize: '11px', color: '#5f6b64', margin: '6px 0 0' }}>Ref: {order.paymentRef}</p>}
+                      {order.paymentRef && <p style={{ fontSize: '11px', color: '#9ca3af', margin: '6px 0 0' }}>Ref: {order.paymentRef}</p>}
                     </div>
                   </div>
                   <div>
@@ -680,7 +680,7 @@ function PaymentsTab() {
       <div style={{ display: 'flex', gap: '8px', marginBottom: '16px', flexWrap: 'wrap' }}>
         {['all', 'pending', 'confirmed', 'failed', 'expired'].map(s => (
           <button key={s} onClick={() => setStatusFilter(s)}
-            style={{ padding: '6px 14px', borderRadius: '20px', fontSize: '12px', fontWeight: 600, border: 'none', cursor: 'pointer', backgroundColor: statusFilter === s ? '#007A30' : '#f3f4f6', color: statusFilter === s ? '#fff' : '#374151' }}>
+            style={{ padding: '6px 14px', borderRadius: '20px', fontSize: '12px', fontWeight: 600, border: 'none', cursor: 'pointer', backgroundColor: statusFilter === s ? '#1d4ed8' : '#f3f4f6', color: statusFilter === s ? '#fff' : '#374151' }}>
             {s === 'all' ? 'All' : PAY_STATUS[s]?.label || s}
           </button>
         ))}
@@ -690,9 +690,9 @@ function PaymentsTab() {
       </div>
 
       {loading ? (
-        <div style={{ textAlign: 'center', padding: '40px', color: '#5f6b64' }}>Loading payments…</div>
+        <div style={{ textAlign: 'center', padding: '40px', color: '#9ca3af' }}>Loading payments…</div>
       ) : payments.length === 0 ? (
-        <div style={{ textAlign: 'center', padding: '60px', color: '#5f6b64' }}>
+        <div style={{ textAlign: 'center', padding: '60px', color: '#9ca3af' }}>
           <CreditCard size={48} style={{ margin: '0 auto 16px', display: 'block', opacity: 0.4 }} />
           <p>No payments found.</p>
         </div>
@@ -726,10 +726,10 @@ function PaymentsTab() {
                   <td style={{ padding: '12px 14px' }}>
                     {p.status === 'pending' && (
                       <div style={{ display: 'flex', gap: '6px' }}>
-                        <button onClick={() => handleConfirm(p.paymentRef)} disabled={confirming === p.paymentRef} style={{ padding: '4px 10px', backgroundColor: '#007A30', color: '#fff', border: 'none', borderRadius: '5px', fontSize: '11px', cursor: 'pointer', fontWeight: 600 }}>
+                        <button onClick={() => handleConfirm(p.paymentRef)} disabled={confirming === p.paymentRef} style={{ padding: '4px 10px', backgroundColor: '#10b981', color: '#fff', border: 'none', borderRadius: '5px', fontSize: '11px', cursor: 'pointer', fontWeight: 600 }}>
                           Confirm
                         </button>
-                        <button onClick={() => handleFail(p.paymentRef)} disabled={confirming === p.paymentRef} style={{ padding: '4px 10px', backgroundColor: '#DC2626', color: '#fff', border: 'none', borderRadius: '5px', fontSize: '11px', cursor: 'pointer', fontWeight: 600 }}>
+                        <button onClick={() => handleFail(p.paymentRef)} disabled={confirming === p.paymentRef} style={{ padding: '4px 10px', backgroundColor: '#ef4444', color: '#fff', border: 'none', borderRadius: '5px', fontSize: '11px', cursor: 'pointer', fontWeight: 600 }}>
                           Fail
                         </button>
                       </div>
@@ -766,7 +766,7 @@ function EmailTab() {
   };
 
   const inp: React.CSSProperties = { width: '100%', boxSizing: 'border-box', padding: '9px 12px', border: '1px solid #d1d5db', borderRadius: '6px', fontSize: '13px', outline: 'none', color: '#111827', backgroundColor: '#fff', marginBottom: '8px' };
-  const btn = (loading: boolean): React.CSSProperties => ({ display: 'flex', alignItems: 'center', gap: '6px', padding: '9px 16px', backgroundColor: loading ? '#9ca3af' : '#ffffff', color: '#14402A', border: 'none', borderRadius: '6px', fontWeight: 600, fontSize: '13px', cursor: loading ? 'not-allowed' : 'pointer' });
+  const btn = (loading: boolean): React.CSSProperties => ({ display: 'flex', alignItems: 'center', gap: '6px', padding: '9px 16px', backgroundColor: loading ? '#9ca3af' : '#1d4ed8', color: '#fff', border: 'none', borderRadius: '6px', fontWeight: 600, fontSize: '13px', cursor: loading ? 'not-allowed' : 'pointer' });
 
   const actions: { key: string; title: string; desc: string; field: React.ReactNode; action: () => void }[] = [
     {
@@ -794,12 +794,12 @@ function EmailTab() {
 
   return (
     <div>
-      <div style={{ marginBottom: '20px', padding: '16px 18px', backgroundColor: '#E3F4E9', border: '1px solid #bfdbfe', borderRadius: '8px' }}>
+      <div style={{ marginBottom: '20px', padding: '16px 18px', backgroundColor: '#eff6ff', border: '1px solid #bfdbfe', borderRadius: '8px' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '6px' }}>
-          <Mail size={16} style={{ color: '#007A30' }} />
-          <strong style={{ fontSize: '14px', color: '#007A30' }}>Email System — Powered by Resend</strong>
+          <Mail size={16} style={{ color: '#2563eb' }} />
+          <strong style={{ fontSize: '14px', color: '#1e40af' }}>Email System — Powered by Resend</strong>
         </div>
-        <p style={{ fontSize: '13px', color: '#007A30', margin: 0 }}>
+        <p style={{ fontSize: '13px', color: '#1e40af', margin: 0 }}>
           Emails are automatically sent when orders are placed, payments are confirmed, and statuses are updated. Use the tools below to test or manually resend emails.
         </p>
       </div>
@@ -820,7 +820,7 @@ function EmailTab() {
       {/* Automatic triggers info */}
       <div style={{ border: '1px solid #e5e7eb', borderRadius: '10px', padding: '18px', backgroundColor: '#fff', marginBottom: '16px' }}>
         <h4 style={{ margin: '0 0 14px', fontSize: '14px', fontWeight: 700, color: '#111827', display: 'flex', alignItems: 'center', gap: '6px' }}>
-          <CheckCircle size={15} style={{ color: '#007A30' }} /> Automatic Email Triggers
+          <CheckCircle size={15} style={{ color: '#10b981' }} /> Automatic Email Triggers
         </h4>
         {[
           { event: 'Order Placed', recipients: 'Customer + Admin', template: 'Order confirmation with itemised receipt + shipping address' },
@@ -832,7 +832,7 @@ function EmailTab() {
           <div key={i} style={{ display: 'grid', gridTemplateColumns: '220px 100px 1fr', gap: '12px', alignItems: 'start', borderBottom: i < 4 ? '1px solid #f3f4f6' : 'none', padding: '10px 0' }}>
             <span style={{ fontSize: '13px', fontWeight: 600, color: '#374151' }}>{t.event}</span>
             <span style={{ fontSize: '12px', color: '#6b7280' }}>{t.recipients}</span>
-            <span style={{ fontSize: '12px', color: '#5f6b64' }}>{t.template}</span>
+            <span style={{ fontSize: '12px', color: '#9ca3af' }}>{t.template}</span>
           </div>
         ))}
       </div>
@@ -844,7 +844,7 @@ function EmailTab() {
           {results.map((r, i) => (
             <div key={i} style={{ display: 'flex', alignItems: 'center', gap: '10px', padding: '8px 0', borderBottom: i < results.length - 1 ? '1px solid #f3f4f6' : 'none' }}>
               {r.success
-                ? <CheckCircle size={14} style={{ color: '#007A30', flexShrink: 0 }} />
+                ? <CheckCircle size={14} style={{ color: '#10b981', flexShrink: 0 }} />
                 : <XCircle size={14} style={{ color: '#ef4444', flexShrink: 0 }} />}
               <span style={{ fontSize: '12px', color: r.success ? '#374151' : '#ef4444', fontFamily: 'monospace' }}>{r.key}: {r.msg}</span>
             </div>
@@ -890,7 +890,7 @@ export function ShopManager() {
       <div style={{ display: 'flex', borderBottom: '2px solid #e5e7eb', marginBottom: '20px' }}>
         {tabs.map(t => (
           <button key={t.key} onClick={() => setTab(t.key)}
-            style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '10px 18px', border: 'none', borderBottom: tab === t.key ? '2px solid #007A30' : '2px solid transparent', marginBottom: '-2px', backgroundColor: 'transparent', fontWeight: 600, fontSize: '13px', cursor: 'pointer', color: tab === t.key ? '#007A30' : '#6b7280' }}>
+            style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '10px 18px', border: 'none', borderBottom: tab === t.key ? '2px solid #1d4ed8' : '2px solid transparent', marginBottom: '-2px', backgroundColor: 'transparent', fontWeight: 600, fontSize: '13px', cursor: 'pointer', color: tab === t.key ? '#1d4ed8' : '#6b7280' }}>
             {t.icon} {t.label}
           </button>
         ))}
@@ -900,13 +900,13 @@ export function ShopManager() {
       {tab === 'overview' && (
         <div>
           {loadingStats ? (
-            <div style={{ textAlign: 'center', padding: '40px', color: '#5f6b64' }}>Loading stats…</div>
+            <div style={{ textAlign: 'center', padding: '40px', color: '#9ca3af' }}>Loading stats…</div>
           ) : stats ? (
             <>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(200px, 1fr))', gap: '14px', marginBottom: '24px' }}>
-                <StatCard icon={<DollarSign size={20} />} label="Total Revenue" value={`K${stats.totalRevenue.toLocaleString()}`} sub="From paid/shipped/delivered orders" color="#007A30" />
-                <StatCard icon={<ShoppingBag size={20} />} label="Total Orders" value={stats.orderCount} sub={`${stats.recentOrders} in last 7 days`} color="#007A30" />
-                <StatCard icon={<Package size={20} />} label="Active Products" value={stats.activeProducts} sub={`${stats.productCount} total`} color="#007A30" />
+                <StatCard icon={<DollarSign size={20} />} label="Total Revenue" value={`K${stats.totalRevenue.toLocaleString()}`} sub="From paid/shipped/delivered orders" color="#10b981" />
+                <StatCard icon={<ShoppingBag size={20} />} label="Total Orders" value={stats.orderCount} sub={`${stats.recentOrders} in last 7 days`} color="#3b82f6" />
+                <StatCard icon={<Package size={20} />} label="Active Products" value={stats.activeProducts} sub={`${stats.productCount} total`} color="#6366f1" />
                 <StatCard icon={<Clock size={20} />} label="Pending Payments" value={stats.pendingPayments} sub="Awaiting confirmation" color="#f59e0b" />
               </div>
 
@@ -920,7 +920,7 @@ export function ShopManager() {
                       <span style={{ fontWeight: 700, fontSize: '14px', color: '#111827' }}>{n}</span>
                     </div>
                   ))}
-                  {Object.keys(stats.ordersByStatus).length === 0 && <p style={{ fontSize: '13px', color: '#5f6b64' }}>No orders yet</p>}
+                  {Object.keys(stats.ordersByStatus).length === 0 && <p style={{ fontSize: '13px', color: '#9ca3af' }}>No orders yet</p>}
                 </div>
 
                 {/* Top Products */}
@@ -930,12 +930,12 @@ export function ShopManager() {
                     <div key={i} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
                       <div>
                         <p style={{ margin: 0, fontSize: '13px', fontWeight: 600, color: '#374151' }}>{p.name}</p>
-                        <p style={{ margin: 0, fontSize: '11px', color: '#5f6b64' }}>{p.qty} units sold</p>
+                        <p style={{ margin: 0, fontSize: '11px', color: '#9ca3af' }}>{p.qty} units sold</p>
                       </div>
-                      <span style={{ fontWeight: 700, fontSize: '13px', color: '#007A30' }}>K{p.revenue.toLocaleString()}</span>
+                      <span style={{ fontWeight: 700, fontSize: '13px', color: '#10b981' }}>K{p.revenue.toLocaleString()}</span>
                     </div>
                   ))}
-                  {stats.topProducts.length === 0 && <p style={{ fontSize: '13px', color: '#5f6b64' }}>No sales data yet</p>}
+                  {stats.topProducts.length === 0 && <p style={{ fontSize: '13px', color: '#9ca3af' }}>No sales data yet</p>}
                 </div>
 
                 {/* Payment methods */}
@@ -947,16 +947,16 @@ export function ShopManager() {
                       <span style={{ fontWeight: 700, fontSize: '14px', color: '#111827' }}>{n}</span>
                     </div>
                   ))}
-                  {Object.keys(stats.paymentsByMethod).length === 0 && <p style={{ fontSize: '13px', color: '#5f6b64' }}>No payment data yet</p>}
+                  {Object.keys(stats.paymentsByMethod).length === 0 && <p style={{ fontSize: '13px', color: '#9ca3af' }}>No payment data yet</p>}
                 </div>
 
                 {/* Quick nav */}
                 <div style={{ border: '1px solid #e5e7eb', borderRadius: '10px', padding: '18px', backgroundColor: '#fff' }}>
                   <h4 style={{ margin: '0 0 14px', fontSize: '14px', fontWeight: 700, color: '#111827' }}>Quick Actions</h4>
                   {[
-                    { label: 'View All Orders', tab: 'orders' as Tab, icon: <ShoppingBag size={14} />, color: '#007A30' },
-                    { label: 'Manage Products', tab: 'products' as Tab, icon: <Package size={14} />, color: '#007A30' },
-                    { label: 'Review Payments', tab: 'payments' as Tab, icon: <CreditCard size={14} />, color: '#007A30' },
+                    { label: 'View All Orders', tab: 'orders' as Tab, icon: <ShoppingBag size={14} />, color: '#3b82f6' },
+                    { label: 'Manage Products', tab: 'products' as Tab, icon: <Package size={14} />, color: '#6366f1' },
+                    { label: 'Review Payments', tab: 'payments' as Tab, icon: <CreditCard size={14} />, color: '#10b981' },
                   ].map(a => (
                     <button key={a.tab} onClick={() => setTab(a.tab)}
                       style={{ width: '100%', display: 'flex', alignItems: 'center', gap: '10px', padding: '10px 14px', border: '1px solid #e5e7eb', borderRadius: '7px', backgroundColor: '#f9fafb', cursor: 'pointer', marginBottom: '8px', color: a.color, fontWeight: 600, fontSize: '13px' }}>
@@ -967,7 +967,7 @@ export function ShopManager() {
               </div>
             </>
           ) : (
-            <div style={{ textAlign: 'center', padding: '40px', color: '#5f6b64' }}>Could not load stats.</div>
+            <div style={{ textAlign: 'center', padding: '40px', color: '#9ca3af' }}>Could not load stats.</div>
           )}
         </div>
       )}
