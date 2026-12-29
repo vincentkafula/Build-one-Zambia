@@ -98,16 +98,16 @@ const STATUS_CONFIG: Record<VerificationStatus, {
   badgeBg: string;
 }> = {
   registered_here: {
-    icon: <CheckCircle2 size={40} color="#10b981" />,
+    icon: <CheckCircle2 size={40} color="#007A30" />,
     bg: 'rgba(16,185,129,0.07)',
-    border: '#10b981',
-    titleColor: '#10b981',
+    border: '#007A30',
+    titleColor: '#007A30',
     title: 'CLEARED TO VOTE',
     badgeText: 'REGISTERED HERE',
-    badgeBg: '#10b981',
+    badgeBg: '#007A30',
   },
   not_registered: {
-    icon: <XCircle size={40} color="#ef4444" />,
+    icon: <XCircle size={40} color="#B91C1C" />,
     bg: 'rgba(239,68,68,0.07)',
     border: '#ef4444',
     titleColor: '#ef4444',
@@ -116,7 +116,7 @@ const STATUS_CONFIG: Record<VerificationStatus, {
     badgeBg: '#ef4444',
   },
   registered_different_station: {
-    icon: <MapPin size={40} color="#f59e0b" />,
+    icon: <MapPin size={40} color="#A84708" />,
     bg: 'rgba(245,158,11,0.07)',
     border: '#f59e0b',
     titleColor: '#f59e0b',
@@ -125,13 +125,13 @@ const STATUS_CONFIG: Record<VerificationStatus, {
     badgeBg: '#f59e0b',
   },
   already_voted: {
-    icon: <AlertTriangle size={40} color="#f97316" />,
+    icon: <AlertTriangle size={40} color="#A84708" />,
     bg: 'rgba(249,115,22,0.07)',
-    border: '#f97316',
-    titleColor: '#f97316',
+    border: '#C2570C',
+    titleColor: '#C2570C',
     title: 'ALREADY VOTED',
     badgeText: 'DUPLICATE ATTEMPT',
-    badgeBg: '#f97316',
+    badgeBg: '#C2570C',
   },
 };
 
@@ -141,7 +141,7 @@ function StatPill({ label, value, color }: { label: string; value: string | numb
   return (
     <div className="flex flex-col items-center rounded-xl px-4 py-3" style={{ backgroundColor: `${color}12`, border: `1px solid ${color}30` }}>
       <span style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.4rem', color, lineHeight: 1 }}>{value}</span>
-      <span style={{ color: 'rgba(255,255,255,0.45)', fontSize: '0.68rem', letterSpacing: '0.08em', fontFamily: 'Oswald, sans-serif', marginTop: 3 }}>{label}</span>
+      <span style={{ color: '#45604F', fontSize: '0.68rem', letterSpacing: '0.08em', fontFamily: 'Oswald, sans-serif', marginTop: 3 }}>{label}</span>
     </div>
   );
 }
@@ -157,7 +157,7 @@ function ResultCard({ result, onMarkVoted, marking }: {
   return (
     <div
       className="rounded-2xl p-6 mt-4 transition-all"
-      style={{ backgroundColor: cfg.bg, border: `2px solid ${cfg.border}`, background: `linear-gradient(135deg, ${cfg.bg} 0%, rgba(15,31,51,0.9) 100%)` }}
+      style={{ backgroundColor: cfg.bg, border: `2px solid ${cfg.border}`, background: `linear-gradient(135deg, ${cfg.bg} 0%, #ffffff 100%)` }}
     >
       {/* Status header */}
       <div className="flex items-center gap-4 mb-5">
@@ -168,21 +168,21 @@ function ResultCard({ result, onMarkVoted, marking }: {
               {cfg.title}
             </h3>
             <span
-              className="px-2.5 py-0.5 rounded-full text-white"
+              className="px-2.5 py-0.5 rounded-full text-[#14402A]"
               style={{ backgroundColor: cfg.badgeBg, fontFamily: 'Oswald, sans-serif', fontSize: '0.65rem', letterSpacing: '0.1em' }}
             >
               {cfg.badgeText}
             </span>
           </div>
           {v && (
-            <p style={{ color: 'rgba(255,255,255,0.7)', fontSize: '0.9rem', marginTop: 4 }}>{v.fullName}</p>
+            <p style={{ color: '#45604F', fontSize: '0.9rem', marginTop: 4 }}>{v.fullName}</p>
           )}
         </div>
       </div>
 
       {/* Message */}
-      <div className="rounded-xl px-4 py-3 mb-5" style={{ backgroundColor: 'rgba(0,0,0,0.25)', border: '1px solid rgba(255,255,255,0.07)' }}>
-        <p style={{ color: 'rgba(255,255,255,0.75)', fontSize: '0.88rem', lineHeight: 1.6 }}>{result.message}</p>
+      <div className="rounded-xl px-4 py-3 mb-5" style={{ backgroundColor: '#E3F4E9', border: '1px solid #CBE6D4' }}>
+        <p style={{ color: '#45604F', fontSize: '0.88rem', lineHeight: 1.6 }}>{result.message}</p>
       </div>
 
       {/* Voter details */}
@@ -200,8 +200,8 @@ function ResultCard({ result, onMarkVoted, marking }: {
             { label: 'POLLING STATION', value: v.pollingStationName },
           ].map(f => (
             <div key={f.label}>
-              <p style={{ color: 'rgba(255,255,255,0.3)', fontSize: '0.65rem', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.1em', marginBottom: 2 }}>{f.label}</p>
-              <p style={{ color: 'rgba(255,255,255,0.85)', fontSize: '0.82rem' }}>{f.value}</p>
+              <p style={{ color: '#45604F', fontSize: '0.65rem', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.1em', marginBottom: 2 }}>{f.label}</p>
+              <p style={{ color: '#45604F', fontSize: '0.82rem' }}>{f.value}</p>
             </div>
           ))}
         </div>
@@ -210,8 +210,8 @@ function ResultCard({ result, onMarkVoted, marking }: {
       {/* Already voted timestamp */}
       {result.status === 'already_voted' && result.votedAt && (
         <div className="flex items-center gap-2 mb-4 px-3 py-2 rounded-lg" style={{ backgroundColor: 'rgba(249,115,22,0.12)', border: '1px solid rgba(249,115,22,0.3)' }}>
-          <Clock size={14} color="#f97316" />
-          <p style={{ color: '#f97316', fontSize: '0.8rem', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.05em' }}>
+          <Clock size={14} color="#A84708" />
+          <p style={{ color: '#A84708', fontSize: '0.8rem', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.05em' }}>
             VOTED AT: {new Date(result.votedAt).toLocaleString('en-ZM', { dateStyle: 'medium', timeStyle: 'short' })}
           </p>
         </div>
@@ -220,7 +220,7 @@ function ResultCard({ result, onMarkVoted, marking }: {
       {/* Redirect info for wrong station */}
       {result.status === 'registered_different_station' && (
         <div className="rounded-xl p-4 mb-4" style={{ backgroundColor: 'rgba(245,158,11,0.1)', border: '1px solid rgba(245,158,11,0.3)' }}>
-          <p style={{ color: '#f59e0b', fontFamily: 'Oswald, sans-serif', fontSize: '0.75rem', letterSpacing: '0.08em', marginBottom: 6 }}>REDIRECT VOTER TO:</p>
+          <p style={{ color: '#A84708', fontFamily: 'Oswald, sans-serif', fontSize: '0.75rem', letterSpacing: '0.08em', marginBottom: 6 }}>REDIRECT VOTER TO:</p>
           <div className="grid grid-cols-2 gap-2">
             {[
               { label: 'Station', value: result.pollingStationName },
@@ -229,8 +229,8 @@ function ResultCard({ result, onMarkVoted, marking }: {
               { label: 'District', value: result.district },
             ].map(f => f.value && (
               <div key={f.label}>
-                <p style={{ color: 'rgba(255,255,255,0.3)', fontSize: '0.65rem', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.08em' }}>{f.label}</p>
-                <p style={{ color: '#fff', fontSize: '0.85rem' }}>{f.value}</p>
+                <p style={{ color: '#45604F', fontSize: '0.65rem', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.08em' }}>{f.label}</p>
+                <p style={{ color: '#14402A', fontSize: '0.85rem' }}>{f.value}</p>
               </div>
             ))}
           </div>
@@ -244,7 +244,7 @@ function ResultCard({ result, onMarkVoted, marking }: {
           disabled={marking}
           className="w-full flex items-center justify-center gap-2 py-3 rounded-xl text-white transition-all"
           style={{
-            background: marking ? 'rgba(16,185,129,0.4)' : 'linear-gradient(135deg, #10b981, #059669)',
+            background: marking ? 'rgba(16,185,129,0.4)' : '#007A30',
             fontFamily: 'Oswald, sans-serif',
             letterSpacing: '0.08em',
             fontSize: '0.95rem',
@@ -260,7 +260,7 @@ function ResultCard({ result, onMarkVoted, marking }: {
 
 // ─── Main component ───────────────────────────────────────────────────────────
 
-export function VoterVerification({ pollingStationId, pollingStationName, agentName, accentColor = '#0ea5e9' }: VoterVerificationProps) {
+export function VoterVerification({ pollingStationId, pollingStationName, agentName, accentColor = '#007A30' }: VoterVerificationProps) {
   const [cardNumber, setCardNumber] = useState('');
   const [loading, setLoading] = useState(false);
   const [marking, setMarking] = useState(false);
@@ -341,10 +341,10 @@ export function VoterVerification({ pollingStationId, pollingStationName, agentN
   }
 
   const STATUS_HISTORY_COLORS: Record<string, string> = {
-    registered_here: '#10b981',
+    registered_here: '#007A30',
     not_registered: '#ef4444',
     registered_different_station: '#f59e0b',
-    already_voted: '#f97316',
+    already_voted: '#C2570C',
   };
 
   return (
@@ -353,13 +353,13 @@ export function VoterVerification({ pollingStationId, pollingStationName, agentN
       <div className="mb-6">
         <div className="flex items-center gap-3 mb-1">
           <div className="w-9 h-9 rounded-xl flex items-center justify-center" style={{ background: accentColor }}>
-            <ShieldCheck size={18} color="#fff" />
+            <ShieldCheck size={18} color="#007A30" />
           </div>
-          <h2 style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.4rem', letterSpacing: '0.04em', color: '#fff' }}>
+          <h2 style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.4rem', letterSpacing: '0.04em', color: '#14402A' }}>
             Voter Card Verification
           </h2>
         </div>
-        <p style={{ color: 'rgba(255,255,255,0.38)', fontSize: '0.82rem', marginTop: 2 }}>
+        <p style={{ color: '#45604F', fontSize: '0.82rem', marginTop: 2 }}>
           {pollingStationName} · Verify voter eligibility before issuing ballot
         </p>
       </div>
@@ -368,17 +368,17 @@ export function VoterVerification({ pollingStationId, pollingStationName, agentN
       {stats && (
         <div className="grid grid-cols-4 gap-3 mb-6">
           <StatPill label="REGISTERED" value={stats.registered.toLocaleString()} color={accentColor} />
-          <StatPill label="VOTED" value={stats.voted.toLocaleString()} color="#10b981" />
-          <StatPill label="REMAINING" value={stats.remaining.toLocaleString()} color="#f59e0b" />
-          <StatPill label="TURNOUT" value={`${stats.turnoutPercent}%`} color="#8b5cf6" />
+          <StatPill label="VOTED" value={stats.voted.toLocaleString()} color="#007A30" />
+          <StatPill label="REMAINING" value={stats.remaining.toLocaleString()} color="#A84708" />
+          <StatPill label="TURNOUT" value={`${stats.turnoutPercent}%`} color="#A84708" />
         </div>
       )}
 
       {/* Marked success flash */}
       {markedSuccess && (
-        <div className="flex items-center gap-3 px-4 py-3 rounded-xl mb-4" style={{ backgroundColor: 'rgba(16,185,129,0.12)', border: '1px solid #10b981' }}>
-          <CheckCircle2 size={18} color="#10b981" />
-          <p style={{ color: '#10b981', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.05em', fontSize: '0.9rem' }}>
+        <div className="flex items-center gap-3 px-4 py-3 rounded-xl mb-4" style={{ backgroundColor: 'rgba(16,185,129,0.12)', border: '1px solid #007A30' }}>
+          <CheckCircle2 size={18} color="#007A30" />
+          <p style={{ color: '#007A30', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.05em', fontSize: '0.9rem' }}>
             BALLOT ISSUED — Voter marked as voted successfully.
           </p>
         </div>
@@ -388,7 +388,7 @@ export function VoterVerification({ pollingStationId, pollingStationName, agentN
       <form onSubmit={handleVerify} className="mb-2">
         <div className="flex gap-3">
           <div className="flex-1 relative">
-            <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2" style={{ color: 'rgba(255,255,255,0.3)' }} />
+            <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2" style={{ color: '#45604F' }} />
             <input
               ref={inputRef}
               type="text"
@@ -397,9 +397,9 @@ export function VoterVerification({ pollingStationId, pollingStationName, agentN
               placeholder="Enter Voter Card Number e.g. ZM-2026-001-001234"
               className="w-full pl-9 pr-4 py-3 rounded-xl text-sm"
               style={{
-                backgroundColor: 'rgba(255,255,255,0.06)',
-                border: `1px solid ${result ? STATUS_CONFIG[result.status].border : 'rgba(255,255,255,0.12)'}`,
-                color: '#fff',
+                backgroundColor: '#E3F4E9',
+                border: `1px solid ${result ? STATUS_CONFIG[result.status].border : '#CBE6D4'}`,
+                color: '#14402A',
                 outline: 'none',
                 fontFamily: 'monospace',
                 letterSpacing: '0.05em',
@@ -411,9 +411,9 @@ export function VoterVerification({ pollingStationId, pollingStationName, agentN
           <button
             type="submit"
             disabled={loading || !cardNumber.trim()}
-            className="px-6 py-3 rounded-xl text-white text-sm transition-all shrink-0"
+            className="px-6 py-3 rounded-xl text-[#14402A] text-sm transition-all shrink-0"
             style={{
-              background: loading ? 'rgba(255,255,255,0.1)' : accentColor,
+              background: loading ? '#E3F4E9' : accentColor,
               fontFamily: 'Oswald, sans-serif',
               letterSpacing: '0.08em',
               cursor: loading || !cardNumber.trim() ? 'not-allowed' : 'pointer',
@@ -426,7 +426,7 @@ export function VoterVerification({ pollingStationId, pollingStationName, agentN
               type="button"
               onClick={handleReset}
               className="px-4 py-3 rounded-xl text-sm shrink-0"
-              style={{ backgroundColor: 'rgba(255,255,255,0.07)', border: '1px solid rgba(255,255,255,0.1)', color: 'rgba(255,255,255,0.6)', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.06em' }}
+              style={{ backgroundColor: '#E3F4E9', border: '1px solid #CBE6D4', color: '#45604F', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.06em' }}
             >
               CLEAR
             </button>
@@ -434,7 +434,7 @@ export function VoterVerification({ pollingStationId, pollingStationName, agentN
         </div>
 
         {/* Sample card numbers hint */}
-        <p style={{ color: 'rgba(255,255,255,0.2)', fontSize: '0.7rem', marginTop: 6 }}>
+        <p style={{ color: '#45604F', fontSize: '0.7rem', marginTop: 6 }}>
           Sample test cards: ZM-2026-001-001234 · ZM-2026-001-001236 (voted) · ZM-2026-002-010010 (different station)
         </p>
       </form>
@@ -442,8 +442,8 @@ export function VoterVerification({ pollingStationId, pollingStationName, agentN
       {/* Error */}
       {error && (
         <div className="flex items-center gap-2 px-4 py-3 rounded-xl mt-3" style={{ backgroundColor: 'rgba(239,68,68,0.1)', border: '1px solid rgba(239,68,68,0.3)' }}>
-          <XCircle size={15} color="#ef4444" />
-          <p style={{ color: '#ef4444', fontSize: '0.82rem' }}>{error}</p>
+          <XCircle size={15} color="#B91C1C" />
+          <p style={{ color: '#B91C1C', fontSize: '0.82rem' }}>{error}</p>
         </div>
       )}
 
@@ -456,16 +456,16 @@ export function VoterVerification({ pollingStationId, pollingStationName, agentN
       {history.length > 0 && (
         <div className="mt-6">
           <div className="flex items-center gap-2 mb-3">
-            <Clock size={13} style={{ color: 'rgba(255,255,255,0.3)' }} />
-            <p style={{ color: 'rgba(255,255,255,0.3)', fontSize: '0.72rem', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.1em' }}>RECENT VERIFICATIONS</p>
+            <Clock size={13} style={{ color: '#45604F' }} />
+            <p style={{ color: '#45604F', fontSize: '0.72rem', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.1em' }}>RECENT VERIFICATIONS</p>
           </div>
-          <div className="rounded-xl overflow-hidden" style={{ border: '1px solid rgba(255,255,255,0.06)' }}>
+          <div className="rounded-xl overflow-hidden" style={{ border: '1px solid #CBE6D4' }}>
             {history.map((h, i) => (
-              <div key={i} className="flex items-center gap-3 px-4 py-2.5" style={{ borderBottom: i < history.length - 1 ? '1px solid rgba(255,255,255,0.04)' : 'none', backgroundColor: i % 2 === 0 ? 'rgba(255,255,255,0.02)' : 'transparent' }}>
-                <div className="w-2 h-2 rounded-full shrink-0" style={{ background: STATUS_HISTORY_COLORS[h.status] || '#9ca3af' }} />
-                <p className="flex-1 text-xs" style={{ color: 'rgba(255,255,255,0.7)', fontFamily: 'monospace' }}>{h.card}</p>
-                <p className="text-xs" style={{ color: 'rgba(255,255,255,0.55)' }}>{h.name}</p>
-                <p className="text-xs shrink-0" style={{ color: 'rgba(255,255,255,0.3)' }}>{h.time}</p>
+              <div key={i} className="flex items-center gap-3 px-4 py-2.5" style={{ borderBottom: i < history.length - 1 ? '1px solid #CBE6D4' : 'none', backgroundColor: i % 2 === 0 ? '#ffffff' : 'transparent' }}>
+                <div className="w-2 h-2 rounded-full shrink-0" style={{ background: STATUS_HISTORY_COLORS[h.status] || '#007A30' }} />
+                <p className="flex-1 text-xs" style={{ color: '#45604F', fontFamily: 'monospace' }}>{h.card}</p>
+                <p className="text-xs" style={{ color: '#45604F' }}>{h.name}</p>
+                <p className="text-xs shrink-0" style={{ color: '#45604F' }}>{h.time}</p>
               </div>
             ))}
           </div>
@@ -477,35 +477,35 @@ export function VoterVerification({ pollingStationId, pollingStationName, agentN
         <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-4">
           {[
             {
-              icon: <CheckCircle2 size={18} color="#10b981" />,
+              icon: <CheckCircle2 size={18} color="#007A30" />,
               title: 'Registered Here',
               desc: 'Voter is on the register for this polling station. You may issue a ballot and click "Mark as Voted".',
-              color: '#10b981',
+              color: '#007A30',
             },
             {
-              icon: <XCircle size={18} color="#ef4444" />,
+              icon: <XCircle size={18} color="#B91C1C" />,
               title: 'Not Registered',
               desc: 'Voter card number not found in the ECZ electoral register. Do not issue a ballot.',
               color: '#ef4444',
             },
             {
-              icon: <MapPin size={18} color="#f59e0b" />,
+              icon: <MapPin size={18} color="#A84708" />,
               title: 'Wrong Station',
               desc: 'Voter is registered at a different polling station. Redirect them to their correct station.',
               color: '#f59e0b',
             },
             {
-              icon: <AlertTriangle size={18} color="#f97316" />,
+              icon: <AlertTriangle size={18} color="#A84708" />,
               title: 'Already Voted',
               desc: 'Voter has already been issued a ballot today. Do not issue another ballot.',
-              color: '#f97316',
+              color: '#C2570C',
             },
           ].map(c => (
             <div key={c.title} className="flex items-start gap-3 p-4 rounded-xl" style={{ backgroundColor: `${c.color}08`, border: `1px solid ${c.color}20` }}>
               <div className="shrink-0 mt-0.5">{c.icon}</div>
               <div>
                 <p style={{ color: c.color, fontFamily: 'Oswald, sans-serif', fontSize: '0.8rem', letterSpacing: '0.06em', marginBottom: 3 }}>{c.title}</p>
-                <p style={{ color: 'rgba(255,255,255,0.45)', fontSize: '0.75rem', lineHeight: 1.5 }}>{c.desc}</p>
+                <p style={{ color: '#45604F', fontSize: '0.75rem', lineHeight: 1.5 }}>{c.desc}</p>
               </div>
             </div>
           ))}

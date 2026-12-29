@@ -27,7 +27,7 @@ export function DevDisclaimer() {
         {/* Collapsed bar — always visible */}
         <div className="flex items-center gap-3 px-5 py-3">
           <TriangleAlert className="w-4 h-4 shrink-0" style={{ color: '#f59e0b' }} />
-          <p style={{ fontFamily: 'Oswald, sans-serif', fontSize: '13px', letterSpacing: '0.1em', color: '#92400e' }}>
+          <p style={{ fontFamily: 'Oswald, sans-serif', fontSize: '13px', letterSpacing: '0.1em', color: '#A84708' }}>
             DISCLAIMER — Build One Zambia Political Party
           </p>
           <button
@@ -51,31 +51,31 @@ export function DevDisclaimer() {
         {expanded && (
           <div
             className="boz-in px-5 pb-5 overflow-y-auto"
-            style={{ maxHeight: '55vh', borderTop: '1px solid rgba(255,255,255,0.07)' }}
+            style={{ maxHeight: '55vh', borderTop: '1px solid #CBE6D4' }}
           >
             <div className="max-w-4xl mx-auto pt-4 space-y-4" style={{ fontSize: '12px', color: '#334155', lineHeight: 1.8 }}>
 
-              <p style={{ color: '#475569', borderBottom: '1px solid rgba(255,255,255,0.08)', paddingBottom: '12px', fontSize: '11px', letterSpacing: '0.06em' }}>
+              <p style={{ color: '#475569', borderBottom: '1px solid #CBE6D4', paddingBottom: '12px', fontSize: '11px', letterSpacing: '0.06em' }}>
                 Build One Zambia Political Party — Official Website Disclosure
               </p>
-              <div style={{ borderBottom: '1px solid rgba(255,255,255,0.06)', paddingBottom: '4px' }} />
+              <div style={{ borderBottom: '1px solid #CBE6D4', paddingBottom: '4px' }} />
 
               <section>
-                <p className="mb-1" style={{ fontFamily: 'Oswald, sans-serif', fontSize: '12px', letterSpacing: '0.08em', color: '#92400e' }}>1. PARTY STATUS</p>
+                <p className="mb-1" style={{ fontFamily: 'Oswald, sans-serif', fontSize: '12px', letterSpacing: '0.08em', color: '#A84708' }}>1. PARTY STATUS</p>
                 <p>
                   Build One Zambia is a political party currently undergoing formal registration in accordance with the laws of the Republic of Zambia. As such, all activities, publications, and representations on this website are made in that capacity. The founders of Build One Zambia acknowledge that a political party is distinct in nature and purpose from a private commercial entity — it is a constitutional vehicle through which the development and governance of a nation may be pursued on behalf of its citizens.
                 </p>
               </section>
 
               <section>
-                <p className="mb-1" style={{ fontFamily: 'Oswald, sans-serif', fontSize: '12px', letterSpacing: '0.08em', color: '#92400e' }}>2. NATURE OF FEATURED INDIVIDUALS</p>
+                <p className="mb-1" style={{ fontFamily: 'Oswald, sans-serif', fontSize: '12px', letterSpacing: '0.08em', color: '#A84708' }}>2. NATURE OF FEATURED INDIVIDUALS</p>
                 <p>
                   This website features the names, images, and profiles of certain Zambian citizens, including but not limited to former government ministers, former members of parliament, and youth leaders. These individuals have been identified by the founders of Build One Zambia on the basis of their public conduct, professional experience, and perceived alignment with the values and aspirations of this party.
                 </p>
               </section>
 
               <section>
-                <p className="mb-1" style={{ fontFamily: 'Oswald, sans-serif', fontSize: '12px', letterSpacing: '0.08em', color: '#92400e' }}>3. NO MEMBERSHIP OR ENDORSEMENT IMPLIED</p>
+                <p className="mb-1" style={{ fontFamily: 'Oswald, sans-serif', fontSize: '12px', letterSpacing: '0.08em', color: '#A84708' }}>3. NO MEMBERSHIP OR ENDORSEMENT IMPLIED</p>
                 <p className="mb-2">The appearance of any individual on this website shall not be construed as evidence that such individual has:</p>
                 <ul className="space-y-1 pl-4" style={{ color: '#475569' }}>
                   {[
@@ -96,14 +96,14 @@ export function DevDisclaimer() {
               </section>
 
               <section>
-                <p className="mb-1" style={{ fontFamily: 'Oswald, sans-serif', fontSize: '12px', letterSpacing: '0.08em', color: '#92400e' }}>4. DONATIONS AND FINANCIAL SUPPORT</p>
+                <p className="mb-1" style={{ fontFamily: 'Oswald, sans-serif', fontSize: '12px', letterSpacing: '0.08em', color: '#A84708' }}>4. DONATIONS AND FINANCIAL SUPPORT</p>
                 <p>
                   Any person choosing to donate to or financially support Build One Zambia does so on the basis of the party's cause, values, and vision for Zambia — and not on the basis of any individual featured on this website. Build One Zambia expressly discourages any donor from making a financial decision premised upon the assumed membership, endorsement, or participation of any featured individual.
                 </p>
               </section>
 
               <section>
-                <p className="mb-1" style={{ fontFamily: 'Oswald, sans-serif', fontSize: '12px', letterSpacing: '0.08em', color: '#92400e' }}>5. USER ACKNOWLEDGEMENT</p>
+                <p className="mb-1" style={{ fontFamily: 'Oswald, sans-serif', fontSize: '12px', letterSpacing: '0.08em', color: '#A84708' }}>5. USER ACKNOWLEDGEMENT</p>
                 <p>
                   By accessing and using this website, all users acknowledge that they have read, understood, and accepted the terms of this disclaimer in full. This notice governs the interpretation of all individual profiles, images, and references appearing anywhere on this website.
                 </p>

@@ -30,7 +30,7 @@ const TotalRegisteredVotersStat = lazy(() => import('./TotalRegisteredVotersStat
 function SectionLoader() {
   return (
     <div className="flex items-center justify-center py-24">
-      <div className="w-7 h-7 border-2 border-white/20 border-t-white rounded-full animate-spin" />
+      <div className="w-7 h-7 border-2 border-[#CBE6D4] border-t-white rounded-full animate-spin" />
     </div>
   );
 }
@@ -44,18 +44,18 @@ interface RoleConfig {
 }
 
 const ROLE_CONFIGS: Record<string, RoleConfig> = {
-  agent:                { label:'Polling Station Agent',  color: '#00712B', eczLevel:'polling_station', canEnterPollingResults:true,  sections:['overview','data-entry','voter-validation','ecz-entry','comparison','personal-details','security'], comparisonTitle:'Your Results vs ECZ Results', eczEntryTitle:'ECZ Official Figures' },
-  polling_agent:        { label:'Polling Station Agent',  color: '#00712B', eczLevel:'polling_station', canEnterPollingResults:true,  sections:['overview','data-entry','voter-validation','ecz-entry','comparison','personal-details','security'], comparisonTitle:'Your Results vs ECZ Results', eczEntryTitle:'ECZ Official Figures' },
-  election_agent:       { label:'Election Agent',         color: '#00712B', eczLevel:'polling_station', canEnterPollingResults:true,  sections:['overview','data-entry','voter-validation','ecz-entry','comparison','personal-details','security'], comparisonTitle:'Your Results vs ECZ Results', eczEntryTitle:'ECZ Official Figures' },
-  ward_manager:         { label:'Ward Manager',           color: '#00712B', eczLevel:'ward',            canEnterPollingResults:false, sections:['overview','polling-agents','ecz-entry','comparison','discrepancy','personal-details','security'], comparisonTitle:'All Polling Station Results vs ECZ (Ward)', eczEntryTitle:'ECZ Announced Figures — Ward Level' },
-  constituency_manager: { label:'Constituency Manager',   color: '#00712B', eczLevel:'constituency',    canEnterPollingResults:false, sections:['overview','ward-managers','ecz-entry','comparison','discrepancy','personal-details','security'], comparisonTitle:'All Polling Station Results vs ECZ (Constituency)', eczEntryTitle:'ECZ Announced Figures — Constituency Level' },
-  district_manager:     { label:'District Manager',       color: '#00712B', eczLevel:'district',        canEnterPollingResults:false, sections:['overview','constituency-managers','ecz-entry','comparison','discrepancy','personal-details','security'], comparisonTitle:'All Polling Station Results vs ECZ (District)', eczEntryTitle:'ECZ Announced Figures — District Level' },
-  provincial_manager:   { label:'Provincial Manager',     color: '#00712B', eczLevel:'province',        canEnterPollingResults:false, sections:['overview','district-managers','ecz-entry','comparison','discrepancy','personal-details','security'], comparisonTitle:'All Polling Station Results vs ECZ (Province)', eczEntryTitle:'ECZ Announced Figures — Province Level' },
-  province_manager:     { label:'Provincial Manager',     color: '#00712B', eczLevel:'province',        canEnterPollingResults:false, sections:['overview','district-managers','ecz-entry','comparison','discrepancy','personal-details','security'], comparisonTitle:'All Polling Station Results vs ECZ (Province)', eczEntryTitle:'ECZ Announced Figures — Province Level' },
-  national_manager:     { label:'National Manager',       color: '#00712B', eczLevel:'national',        canEnterPollingResults:false, sections:['overview','province-managers','ecz-entry','constituency-entry','comparison','discrepancy','personal-details','security'], comparisonTitle:'All Results vs ECZ (National)', eczEntryTitle:'ECZ Announced Figures — National Level' },
-  super_admin:          { label:'Super Administrator',    color: '#00712B', eczLevel:'national',        canEnterPollingResults:false, sections:['overview','ecz-entry','constituency-entry','comparison','discrepancy','personal-details','security'], comparisonTitle:'All Results vs ECZ (National)', eczEntryTitle:'ECZ Announced Figures — National Level' },
-  admin:                { label:'Administrator',          color: '#00712B', eczLevel:'national',        canEnterPollingResults:false, sections:['overview','ecz-entry','constituency-entry','comparison','discrepancy','personal-details','security'], comparisonTitle:'All Results vs ECZ (National)', eczEntryTitle:'ECZ Announced Figures — National Level' },
-  manager:              { label:'Manager',                color: '#00712B', eczLevel:'national',        canEnterPollingResults:false, sections:['overview','ecz-entry','constituency-entry','comparison','discrepancy','personal-details','security'], comparisonTitle:'All Results vs ECZ (National)', eczEntryTitle:'ECZ Announced Figures — National Level' },
+  agent:                { label:'Polling Station Agent',  color: '#007A30', eczLevel:'polling_station', canEnterPollingResults:true,  sections:['overview','data-entry','voter-validation','ecz-entry','comparison','personal-details','security'], comparisonTitle:'Your Results vs ECZ Results', eczEntryTitle:'ECZ Official Figures' },
+  polling_agent:        { label:'Polling Station Agent',  color: '#007A30', eczLevel:'polling_station', canEnterPollingResults:true,  sections:['overview','data-entry','voter-validation','ecz-entry','comparison','personal-details','security'], comparisonTitle:'Your Results vs ECZ Results', eczEntryTitle:'ECZ Official Figures' },
+  election_agent:       { label:'Election Agent',         color: '#007A30', eczLevel:'polling_station', canEnterPollingResults:true,  sections:['overview','data-entry','voter-validation','ecz-entry','comparison','personal-details','security'], comparisonTitle:'Your Results vs ECZ Results', eczEntryTitle:'ECZ Official Figures' },
+  ward_manager:         { label:'Ward Manager',           color: '#007A30', eczLevel:'ward',            canEnterPollingResults:false, sections:['overview','polling-agents','ecz-entry','comparison','discrepancy','personal-details','security'], comparisonTitle:'All Polling Station Results vs ECZ (Ward)', eczEntryTitle:'ECZ Announced Figures — Ward Level' },
+  constituency_manager: { label:'Constituency Manager',   color: '#007A30', eczLevel:'constituency',    canEnterPollingResults:false, sections:['overview','ward-managers','ecz-entry','comparison','discrepancy','personal-details','security'], comparisonTitle:'All Polling Station Results vs ECZ (Constituency)', eczEntryTitle:'ECZ Announced Figures — Constituency Level' },
+  district_manager:     { label:'District Manager',       color: '#007A30', eczLevel:'district',        canEnterPollingResults:false, sections:['overview','constituency-managers','ecz-entry','comparison','discrepancy','personal-details','security'], comparisonTitle:'All Polling Station Results vs ECZ (District)', eczEntryTitle:'ECZ Announced Figures — District Level' },
+  provincial_manager:   { label:'Provincial Manager',     color: '#007A30', eczLevel:'province',        canEnterPollingResults:false, sections:['overview','district-managers','ecz-entry','comparison','discrepancy','personal-details','security'], comparisonTitle:'All Polling Station Results vs ECZ (Province)', eczEntryTitle:'ECZ Announced Figures — Province Level' },
+  province_manager:     { label:'Provincial Manager',     color: '#007A30', eczLevel:'province',        canEnterPollingResults:false, sections:['overview','district-managers','ecz-entry','comparison','discrepancy','personal-details','security'], comparisonTitle:'All Polling Station Results vs ECZ (Province)', eczEntryTitle:'ECZ Announced Figures — Province Level' },
+  national_manager:     { label:'National Manager',       color: '#007A30', eczLevel:'national',        canEnterPollingResults:false, sections:['overview','province-managers','ecz-entry','constituency-entry','comparison','discrepancy','personal-details','security'], comparisonTitle:'All Results vs ECZ (National)', eczEntryTitle:'ECZ Announced Figures — National Level' },
+  super_admin:          { label:'Super Administrator',    color: '#007A30', eczLevel:'national',        canEnterPollingResults:false, sections:['overview','ecz-entry','constituency-entry','comparison','discrepancy','personal-details','security'], comparisonTitle:'All Results vs ECZ (National)', eczEntryTitle:'ECZ Announced Figures — National Level' },
+  admin:                { label:'Administrator',          color: '#007A30', eczLevel:'national',        canEnterPollingResults:false, sections:['overview','ecz-entry','constituency-entry','comparison','discrepancy','personal-details','security'], comparisonTitle:'All Results vs ECZ (National)', eczEntryTitle:'ECZ Announced Figures — National Level' },
+  manager:              { label:'Manager',                color: '#007A30', eczLevel:'national',        canEnterPollingResults:false, sections:['overview','ecz-entry','constituency-entry','comparison','discrepancy','personal-details','security'], comparisonTitle:'All Results vs ECZ (National)', eczEntryTitle:'ECZ Announced Figures — National Level' },
 };
 
 interface NavItem { key: SectionKey; label: string; icon: React.ReactNode; group: string }
@@ -76,33 +76,33 @@ const ALL_NAV: NavItem[] = [
   { key:'security',         label:'Security Settings',    icon:<Lock size={16}/>,            group:'PROFILE' },
 ];
 
-const SIDEBAR_BG='#007A30', TOPBAR_BG='#EC6D01', TOPBAR_BG_DARK='#D46200';
+const SIDEBAR_BG='#007A30', TOPBAR_BG='#ffffff', TOPBAR_BG_DARK='#F3FBF5';
 // Exactly two background colors used everywhere in this dashboard: green
 // (content/chart panels) and orange (stat cards + action tiles) — no
 // third neutral/near-black tone, per the reference design.
-const CARD_GREEN='#0A5D25', CARD_ORANGE='#EC6D01', CARD_BG='#0A5D25', BORDER='rgba(255,255,255,0.12)';
+const BORDER='#CBE6D4';
 
 function Field({label,value}:{label:string;value:string}) {
   return (
     <div>
-      <p className="text-xs mb-1" style={{color:'rgba(255,255,255,0.88)',fontFamily:'Oswald, sans-serif',letterSpacing:'0.09em'}}>{label}</p>
-      <p style={{color:'rgba(255,255,255,0.88)',fontSize:'0.88rem'}}>{value||'—'}</p>
+      <p className="text-xs mb-1" style={{color:'#45604F',fontFamily:'Oswald, sans-serif',letterSpacing:'0.09em'}}>{label}</p>
+      <p style={{color:'#45604F',fontSize:'0.88rem'}}>{value||'—'}</p>
     </div>
   );
 }
 function Card({title,children}:{title?:string;children:React.ReactNode}) {
   return (
-    <div className="rounded-2xl p-5" style={{backgroundColor:CARD_GREEN,border:`1px solid ${BORDER}`}}>
-      {title&&<p className="mb-4 text-xs" style={{fontFamily:'Oswald, sans-serif',letterSpacing:'0.12em',color:'rgba(255,255,255,0.88)'}}>{title.toUpperCase()}</p>}
+    <div className="rounded-2xl p-5" style={{backgroundColor:'#ffffff',border:'1px solid #CBE6D4'}}>
+      {title&&<p className="mb-4 text-xs" style={{fontFamily:'Oswald, sans-serif',letterSpacing:'0.12em',color:'#45604F'}}>{title.toUpperCase()}</p>}
       {children}
     </div>
   );
 }
 function Stat({label,value,color}:{label:string;value:string|number;color:string}) {
   return (
-    <div className="rounded-2xl p-4 text-center" style={{backgroundColor:CARD_ORANGE}}>
-      <p style={{color:'#fff',fontSize:'1.8rem',fontFamily:'Oswald, sans-serif',lineHeight:1}}>{value}</p>
-      <p style={{color:'rgba(255,255,255,0.88)',fontSize:'0.7rem',marginTop:6}}>{label}</p>
+    <div className="rounded-2xl p-4 text-center" style={{backgroundColor:'#ffffff',border:`1px solid ${BORDER}`,borderTop:'4px solid #F47920'}}>
+      <p style={{color:'#14402A',fontSize:'1.8rem',fontFamily:'Oswald, sans-serif',lineHeight:1}}>{value}</p>
+      <p style={{color:'#45604F',fontSize:'0.7rem',marginTop:6}}>{label}</p>
     </div>
   );
 }
@@ -110,16 +110,16 @@ function RestrictedNotice({notAllowed}:{notAllowed:string[]}) {
   if (!notAllowed.length) return null;
   return (
     <div className="mt-4 flex items-start gap-3 px-4 py-3 rounded-xl" style={{backgroundColor:'rgba(245,158,11,0.08)',border:'1px solid rgba(245,158,11,0.2)'}}>
-      <Shield size={15} style={{color:'#f59e0b',marginTop:2,flexShrink:0}}/>
-      <p style={{color:'rgba(255,255,255,0.88)',fontSize:'0.78rem',lineHeight:1.5}}>
-        <span style={{color:'#f59e0b',fontFamily:'Oswald, sans-serif',letterSpacing:'0.06em'}}>RESTRICTED: </span>
+      <Shield size={15} style={{color:'#A84708',marginTop:2,flexShrink:0}}/>
+      <p style={{color:'#45604F',fontSize:'0.78rem',lineHeight:1.5}}>
+        <span style={{color:'#A84708',fontFamily:'Oswald, sans-serif',letterSpacing:'0.06em'}}>RESTRICTED: </span>
         This role is not permitted to enter results at {notAllowed.join(', ')} level{notAllowed.length>1?'s':''}.
       </p>
     </div>
   );
 }
 
-const PARTY_FALLBACK_COLORS = ['#00712B', '#dc2626', '#2563eb', '#f59e0b', '#6b7280', '#9333ea'];
+const PARTY_FALLBACK_COLORS = ['#007A30', '#dc2626', '#2563eb', '#f59e0b', '#6b7280', '#9333ea'];
 
 function MatchGauge({ percent, color }: { percent: number | null; color: string }) {
   const pct = percent ?? 0;
@@ -128,11 +128,11 @@ function MatchGauge({ percent, color }: { percent: number | null; color: string 
   const toXY = (deg: number) => { const rad = (Math.PI / 180) * (180 - deg); return { x: cx - r * Math.cos(rad), y: cy - r * Math.sin(rad) }; };
   const start = toXY(0), end = toXY(angle);
   const largeArc = angle > 180 ? 1 : 0;
-  const gaugeColor = pct >= 90 ? '#00712B' : pct >= 70 ? '#f59e0b' : '#dc2626';
+  const gaugeColor = pct >= 90 ? '#007A30' : pct >= 70 ? '#f59e0b' : '#dc2626';
   return (
     <div className="flex flex-col items-center">
       <svg viewBox="0 0 180 110" width="180" height="110">
-        <path d={`M ${cx - r} ${cy} A ${r} ${r} 0 1 1 ${cx + r} ${cy}`} fill="none" stroke="rgba(255,255,255,0.08)" strokeWidth="14" strokeLinecap="round" />
+        <path d={`M ${cx - r} ${cy} A ${r} ${r} 0 1 1 ${cx + r} ${cy}`} fill="none" stroke="#007A30" strokeWidth="14" strokeLinecap="round" />
         {percent !== null && (
           <path d={`M ${start.x} ${start.y} A ${r} ${r} 0 ${largeArc} 1 ${end.x} ${end.y}`} fill="none" stroke={gaugeColor} strokeWidth="14" strokeLinecap="round" />
         )}
@@ -193,7 +193,7 @@ function ElectionOverviewCharts({ levelType, levelId, color }: { levelType: Leve
   if (loading) {
     return (
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
-        {[0, 1, 2].map(i => <div key={i} className="rounded-2xl h-64 animate-pulse" style={{ backgroundColor: CARD_BG, border: `1px solid ${BORDER}` }} />)}
+        {[0, 1, 2].map(i => <div key={i} className="rounded-2xl h-64 animate-pulse" style={{ backgroundColor: '#ffffff', border: '1px solid #CBE6D4' }} />)}
       </div>
     );
   }
@@ -208,10 +208,10 @@ function ElectionOverviewCharts({ levelType, levelId, color }: { levelType: Leve
         ) : (
           <ResponsiveContainer width="100%" height={200}>
             <LineChart data={chartData}>
-              <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.06)" />
+              <CartesianGrid strokeDasharray="3 3" stroke="#007A30" />
               <XAxis dataKey="hour" tick={{ fill: 'rgba(255,255,255,0.8)', fontSize: 10 }} axisLine={{ stroke: 'rgba(255,255,255,0.1)' }} />
               <YAxis tick={{ fill: 'rgba(255,255,255,0.8)', fontSize: 10 }} axisLine={{ stroke: 'rgba(255,255,255,0.1)' }} />
-              <Tooltip contentStyle={{ backgroundColor: '#064019', border: `1px solid ${BORDER}`, borderRadius: 8, fontSize: 12 }} labelStyle={{ color: '#fff' }} />
+              <Tooltip contentStyle={{ backgroundColor: '#ffffff', border: '1px solid #CBE6D4', borderRadius: 8, fontSize: 12 }} labelStyle={{ color: '#fff' }} />
               <Line type="monotone" dataKey="votes" stroke={color} strokeWidth={2} dot={{ r: 3, fill: color }} />
             </LineChart>
           </ResponsiveContainer>
@@ -227,8 +227,8 @@ function ElectionOverviewCharts({ levelType, levelId, color }: { levelType: Leve
               <Pie data={partyData} dataKey="value" nameKey="name" innerRadius={45} outerRadius={75} paddingAngle={2}>
                 {partyData.map((p, i) => <Cell key={i} fill={p.color} />)}
               </Pie>
-              <Tooltip contentStyle={{ backgroundColor: '#064019', border: `1px solid ${BORDER}`, borderRadius: 8, fontSize: 12 }} />
-              <Legend wrapperStyle={{ fontSize: 10, color: 'rgba(255,255,255,0.88)' }} />
+              <Tooltip contentStyle={{ backgroundColor: '#ffffff', border: '1px solid #CBE6D4', borderRadius: 8, fontSize: 12 }} />
+              <Legend wrapperStyle={{ fontSize: 10, color: '#45604F' }} />
             </PieChart>
           </ResponsiveContainer>
         )}
@@ -240,7 +240,7 @@ function ElectionOverviewCharts({ levelType, levelId, color }: { levelType: Leve
         ) : (
           <div className="flex flex-col items-center py-2">
             <MatchGauge percent={agreement?.percent ?? null} color={color} />
-            <p style={{ color: 'rgba(255,255,255,0.88)', fontSize: '0.72rem', marginTop: 4 }}>
+            <p style={{ color: '#45604F', fontSize: '0.72rem', marginTop: 4 }}>
               How closely BOZ-collected figures match ECZ's announced figures at this level.
             </p>
           </div>
@@ -253,8 +253,8 @@ function ElectionOverviewCharts({ levelType, levelId, color }: { levelType: Leve
 function EmptyChartState({ icon, text }: { icon: React.ReactNode; text: string }) {
   return (
     <div className="flex flex-col items-center justify-center text-center py-10 gap-2" style={{ minHeight: 200 }}>
-      <span style={{ color: 'rgba(255,255,255,0.88)' }}>{icon}</span>
-      <p style={{ color: 'rgba(255,255,255,0.88)', fontSize: '0.78rem', maxWidth: 220 }}>{text}</p>
+      <span style={{ color: '#45604F' }}>{icon}</span>
+      <p style={{ color: '#45604F', fontSize: '0.78rem', maxWidth: 220 }}>{text}</p>
     </div>
   );
 }
@@ -357,7 +357,7 @@ export default function ElectionDashboard() {
       case 'overview':
         return (
           <div className="space-y-6">
-            <div className="rounded-2xl p-6" style={{backgroundColor:CARD_BG,border:`1px solid ${BORDER}`}}>
+            <div className="rounded-2xl p-6" style={{backgroundColor:'#ffffff',border:'1px solid #CBE6D4'}}>
               <div className="flex flex-wrap items-center justify-between gap-4">
                 <div className="flex items-center gap-4">
                   <div className="relative flex items-center justify-center rounded-full" style={{width:56,height:56,border:`2px solid ${conf.color}`,boxShadow:`0 0 18px ${conf.color}55`}}>
@@ -366,14 +366,14 @@ export default function ElectionDashboard() {
                     </div>
                   </div>
                   <div>
-                    <p style={{color:'rgba(255,255,255,0.88)',fontSize:'0.78rem'}}>Welcome back,</p>
-                    <h2 style={{fontFamily:'Oswald, sans-serif',fontSize:'1.5rem',letterSpacing:'0.03em',color:'#fff'}}>
+                    <p style={{color:'#45604F',fontSize:'0.78rem'}}>Welcome back,</p>
+                    <h2 style={{fontFamily:'Oswald, sans-serif',fontSize:'1.5rem',letterSpacing:'0.03em',color:'#14402A'}}>
                       {profile.name||profile.username} <span style={{fontSize:'1.1rem'}}>👋</span>
                     </h2>
-                    <p style={{color:'rgba(255,255,255,0.88)',fontSize:'0.8rem',marginTop:2}}>
+                    <p style={{color:'#45604F',fontSize:'0.8rem',marginTop:2}}>
                       {conf.label} · {profile.scopeName}
                     </p>
-                    <p style={{color:'rgba(255,255,255,0.88)',fontSize:'0.75rem'}}>2026 Zambian General Election</p>
+                    <p style={{color:'#45604F',fontSize:'0.75rem'}}>2026 Zambian General Election</p>
                   </div>
                 </div>
               </div>
@@ -382,27 +382,27 @@ export default function ElectionDashboard() {
               <Stat label="Role" value={conf.label.split(' ')[0]} color={conf.color}/>
               <Stat label="Area" value={profile.scopeName.split(' ').slice(0,2).join(' ')||'—'} color={conf.color}/>
               <Stat label="ECZ Level" value={conf.eczLevel.charAt(0).toUpperCase()+conf.eczLevel.slice(1)} color={conf.color}/>
-              <Stat label="Status" value="Active" color="#00712B"/>
+              <Stat label="Status" value="Active" color="#007A30"/>
               {(role === 'agent' || role === 'polling_agent' || role === 'election_agent') && (
                 <Suspense fallback={null}><AgentOverviewStats color={conf.color}/></Suspense>
               )}
               <Suspense fallback={null}><TotalRegisteredVotersStat color={conf.color}/></Suspense>
             </div>
             <div>
-              <p className="mb-3 text-xs" style={{fontFamily:'Oswald, sans-serif',letterSpacing:'0.1em',color:'rgba(255,255,255,0.88)'}}>LIVE RESULTS</p>
+              <p className="mb-3 text-xs" style={{fontFamily:'Oswald, sans-serif',letterSpacing:'0.1em',color:'#45604F'}}>LIVE RESULTS</p>
               <ElectionOverviewCharts levelType={chartLevelType} levelId={chartLevelId} color={conf.color}/>
             </div>
             <div>
-              <p className="mb-3 text-xs" style={{fontFamily:'Oswald, sans-serif',letterSpacing:'0.1em',color:'rgba(255,255,255,0.88)'}}>QUICK ACCESS</p>
+              <p className="mb-3 text-xs" style={{fontFamily:'Oswald, sans-serif',letterSpacing:'0.1em',color:'#45604F'}}>QUICK ACCESS</p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {ALL_NAV.filter(n=>allowed.has(n.key)&&n.key!=='overview').map(n=>(
                   <button key={n.key} onClick={()=>handleNav(n.key)}
                     className="flex items-center gap-3 p-4 rounded-2xl text-left w-full transition-all"
-                    style={{backgroundColor:CARD_ORANGE}}
+                    style={{backgroundColor:'#ffffff',border:`1px solid ${BORDER}`}}
                     onMouseEnter={e=>(e.currentTarget as HTMLElement).style.opacity='0.92'}
                     onMouseLeave={e=>(e.currentTarget as HTMLElement).style.opacity='1'}>
-                    <div className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0" style={{background:'rgba(255,255,255,0.2)',color:'#fff'}}>{n.icon}</div>
-                    <span style={{color:'#fff',fontSize:'0.88rem',fontFamily:'Oswald, sans-serif',letterSpacing:'0.04em'}}>{n.label}</span>
+                    <div className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0" style={{background:'#E3F4E9',color:'#007A30'}}>{n.icon}</div>
+                    <span style={{color:'#14402A',fontSize:'0.88rem',fontFamily:'Oswald, sans-serif',letterSpacing:'0.04em'}}>{n.label}</span>
                     <ChevronRight size={15} className="ml-auto" style={{color:'rgba(255,255,255,0.88)'}}/>
                   </button>
                 ))}
@@ -416,9 +416,9 @@ export default function ElectionDashboard() {
         if (!conf.canEnterPollingResults) return (
           <Card title="Access Restricted">
             <div className="flex flex-col items-center py-10 gap-3 text-center">
-              <Shield size={36} style={{color:'#f59e0b'}}/>
-              <p style={{color:'#fff',fontFamily:'Oswald, sans-serif',fontSize:'1.1rem'}}>Not Permitted</p>
-              <p style={{color:'rgba(255,255,255,0.88)',fontSize:'0.85rem',maxWidth:380}}>
+              <Shield size={36} style={{color:'#A84708'}}/>
+              <p style={{color:'#14402A',fontFamily:'Oswald, sans-serif',fontSize:'1.1rem'}}>Not Permitted</p>
+              <p style={{color:'#45604F',fontSize:'0.85rem',maxWidth:380}}>
                 As a {conf.label}, you are not authorised to enter polling station results.
                 Only assigned polling station agents may enter results at station level.
               </p>
@@ -428,8 +428,8 @@ export default function ElectionDashboard() {
         return (
           <div>
             <div className="mb-5">
-              <h2 style={{fontFamily:'Oswald, sans-serif',fontSize:'1.4rem',letterSpacing:'0.04em',color:'#fff'}}>Data Entry — Polling Station Results</h2>
-              <p style={{color:'rgba(255,255,255,0.88)',fontSize:'0.82rem',marginTop:4}}>
+              <h2 style={{fontFamily:'Oswald, sans-serif',fontSize:'1.4rem',letterSpacing:'0.04em',color:'#14402A'}}>Data Entry — Polling Station Results</h2>
+              <p style={{color:'#45604F',fontSize:'0.82rem',marginTop:4}}>
                 Enter the official vote counts for your assigned polling station: <strong style={{color:conf.color}}>{profile.scopeName}</strong>
               </p>
             </div>
@@ -441,8 +441,8 @@ export default function ElectionDashboard() {
         return (
           <div>
             <div className="mb-5">
-              <h2 style={{fontFamily:'Oswald, sans-serif',fontSize:'1.4rem',letterSpacing:'0.04em',color:'#fff'}}>Voter Validation</h2>
-              <p style={{color:'rgba(255,255,255,0.88)',fontSize:'0.82rem',marginTop:4,maxWidth:600}}>
+              <h2 style={{fontFamily:'Oswald, sans-serif',fontSize:'1.4rem',letterSpacing:'0.04em',color:'#14402A'}}>Voter Validation</h2>
+              <p style={{color:'#45604F',fontSize:'0.82rem',marginTop:4,maxWidth:600}}>
                 Upload the official voters roll for your polling station, then check whether a voter is registered
                 there — or find out which polling station to direct them to instead.
               </p>
@@ -455,8 +455,8 @@ export default function ElectionDashboard() {
         return (
           <div>
             <div className="mb-5">
-              <h2 style={{fontFamily:'Oswald, sans-serif',fontSize:'1.4rem',letterSpacing:'0.04em',color:'#fff'}}>Polling Agents Figures</h2>
-              <p style={{color:'rgba(255,255,255,0.88)',fontSize:'0.82rem',marginTop:4,maxWidth:600}}>
+              <h2 style={{fontFamily:'Oswald, sans-serif',fontSize:'1.4rem',letterSpacing:'0.04em',color:'#14402A'}}>Polling Agents Figures</h2>
+              <p style={{color:'#45604F',fontSize:'0.82rem',marginTop:4,maxWidth:600}}>
                 Review the figures submitted by each polling agent in <strong style={{color:conf.color}}>{profile.scopeName}</strong>.
                 Mark each entry Approved or Not Approved once you've checked it against the polling agent's form.
               </p>
@@ -469,8 +469,8 @@ export default function ElectionDashboard() {
         return (
           <div>
             <div className="mb-5">
-              <h2 style={{fontFamily:'Oswald, sans-serif',fontSize:'1.4rem',letterSpacing:'0.04em',color:'#fff'}}>Ward Manager Figures</h2>
-              <p style={{color:'rgba(255,255,255,0.88)',fontSize:'0.82rem',marginTop:4,maxWidth:600}}>
+              <h2 style={{fontFamily:'Oswald, sans-serif',fontSize:'1.4rem',letterSpacing:'0.04em',color:'#14402A'}}>Ward Manager Figures</h2>
+              <p style={{color:'#45604F',fontSize:'0.82rem',marginTop:4,maxWidth:600}}>
                 Review the ECZ figures each ward manager has entered for the wards in <strong style={{color:conf.color}}>{profile.scopeName}</strong>.
                 Mark each ward's figures Approved or Not Approved once you've checked them.
               </p>
@@ -483,8 +483,8 @@ export default function ElectionDashboard() {
         return (
           <div>
             <div className="mb-5">
-              <h2 style={{fontFamily:'Oswald, sans-serif',fontSize:'1.4rem',letterSpacing:'0.04em',color:'#fff'}}>Constituency Manager Figures</h2>
-              <p style={{color:'rgba(255,255,255,0.88)',fontSize:'0.82rem',marginTop:4,maxWidth:600}}>
+              <h2 style={{fontFamily:'Oswald, sans-serif',fontSize:'1.4rem',letterSpacing:'0.04em',color:'#14402A'}}>Constituency Manager Figures</h2>
+              <p style={{color:'#45604F',fontSize:'0.82rem',marginTop:4,maxWidth:600}}>
                 Review the ECZ figures each constituency manager has entered for the constituencies in <strong style={{color:conf.color}}>{profile.scopeName}</strong>.
                 Mark each constituency's figures Approved or Not Approved once you've checked them.
               </p>
@@ -497,8 +497,8 @@ export default function ElectionDashboard() {
         return (
           <div>
             <div className="mb-5">
-              <h2 style={{fontFamily:'Oswald, sans-serif',fontSize:'1.4rem',letterSpacing:'0.04em',color:'#fff'}}>District Manager Figures</h2>
-              <p style={{color:'rgba(255,255,255,0.88)',fontSize:'0.82rem',marginTop:4,maxWidth:600}}>
+              <h2 style={{fontFamily:'Oswald, sans-serif',fontSize:'1.4rem',letterSpacing:'0.04em',color:'#14402A'}}>District Manager Figures</h2>
+              <p style={{color:'#45604F',fontSize:'0.82rem',marginTop:4,maxWidth:600}}>
                 Review the ECZ figures each district manager has entered for the districts in <strong style={{color:conf.color}}>{profile.scopeName}</strong>.
                 Mark each district's figures Approved or Not Approved once you've checked them.
               </p>
@@ -511,8 +511,8 @@ export default function ElectionDashboard() {
         return (
           <div>
             <div className="mb-5">
-              <h2 style={{fontFamily:'Oswald, sans-serif',fontSize:'1.4rem',letterSpacing:'0.04em',color:'#fff'}}>Province Manager Figures</h2>
-              <p style={{color:'rgba(255,255,255,0.88)',fontSize:'0.82rem',marginTop:4,maxWidth:600}}>
+              <h2 style={{fontFamily:'Oswald, sans-serif',fontSize:'1.4rem',letterSpacing:'0.04em',color:'#14402A'}}>Province Manager Figures</h2>
+              <p style={{color:'#45604F',fontSize:'0.82rem',marginTop:4,maxWidth:600}}>
                 Review the ECZ figures each provincial manager has entered for their province, across the Nation.
                 Mark each province's figures Approved or Not Approved once you've checked them.
               </p>
@@ -525,8 +525,8 @@ export default function ElectionDashboard() {
         return (
           <div>
             <div className="mb-5">
-              <h2 style={{fontFamily:'Oswald, sans-serif',fontSize:'1.4rem',letterSpacing:'0.04em',color:'#fff'}}>{conf.eczEntryTitle}</h2>
-              <p style={{color:'rgba(255,255,255,0.88)',fontSize:'0.82rem',marginTop:4,maxWidth:600}}>
+              <h2 style={{fontFamily:'Oswald, sans-serif',fontSize:'1.4rem',letterSpacing:'0.04em',color:'#14402A'}}>{conf.eczEntryTitle}</h2>
+              <p style={{color:'#45604F',fontSize:'0.82rem',marginTop:4,maxWidth:600}}>
                 Enter the figures officially announced by the Electoral Commission of Zambia (ECZ) at each level.
                 These will be compared against agent-captured polling station data to identify any discrepancies.
               </p>
@@ -562,8 +562,8 @@ export default function ElectionDashboard() {
         return (
           <div>
             <div className="mb-5">
-              <h2 style={{fontFamily:'Oswald, sans-serif',fontSize:'1.4rem',letterSpacing:'0.04em',color:'#fff'}}>Enter Constituency Results</h2>
-              <p style={{color:'rgba(255,255,255,0.88)',fontSize:'0.82rem',marginTop:4,maxWidth:640}}>
+              <h2 style={{fontFamily:'Oswald, sans-serif',fontSize:'1.4rem',letterSpacing:'0.04em',color:'#14402A'}}>Enter Constituency Results</h2>
+              <p style={{color:'#45604F',fontSize:'0.82rem',marginTop:4,maxWidth:640}}>
                 Enter ECZ-announced figures directly for any constituency in the country — useful where there's no
                 Constituency Manager assigned, or where BOZ agents didn't cover every polling station and you're
                 relying on the ECZ's own constituency-level announcement instead.
@@ -577,8 +577,8 @@ export default function ElectionDashboard() {
         return (
           <div>
             <div className="mb-5">
-              <h2 style={{fontFamily:'Oswald, sans-serif',fontSize:'1.4rem',letterSpacing:'0.04em',color:'#fff'}}>{conf.comparisonTitle}</h2>
-              <p style={{color:'rgba(255,255,255,0.88)',fontSize:'0.82rem',marginTop:4}}>
+              <h2 style={{fontFamily:'Oswald, sans-serif',fontSize:'1.4rem',letterSpacing:'0.04em',color:'#14402A'}}>{conf.comparisonTitle}</h2>
+              <p style={{color:'#45604F',fontSize:'0.82rem',marginTop:4}}>
                 Side-by-side comparison of agent-submitted results vs ECZ officially announced figures. Discrepancies are automatically flagged.
               </p>
             </div>
@@ -590,16 +590,16 @@ export default function ElectionDashboard() {
         return (
           <div>
             <div className="mb-5">
-              <h2 style={{fontFamily:'Oswald, sans-serif',fontSize:'1.4rem',letterSpacing:'0.04em',color:'#fff'}}>Discrepancy Notices</h2>
-              <p style={{color:'rgba(255,255,255,0.88)',fontSize:'0.82rem',marginTop:4}}>
+              <h2 style={{fontFamily:'Oswald, sans-serif',fontSize:'1.4rem',letterSpacing:'0.04em',color:'#14402A'}}>Discrepancy Notices</h2>
+              <p style={{color:'#45604F',fontSize:'0.82rem',marginTop:4}}>
                 Automatic alerts raised when agent-submitted data does not match ECZ announced figures.
               </p>
             </div>
             <Card title="Active Discrepancy Alerts">
               <div className="flex flex-col items-center py-10 gap-3 text-center">
-                <CheckCircle2 size={36} style={{color:'#00712B'}}/>
-                <p style={{color:'#fff',fontFamily:'Oswald, sans-serif',fontSize:'1rem'}}>No discrepancies detected</p>
-                <p style={{color:'rgba(255,255,255,0.88)',fontSize:'0.82rem',maxWidth:400}}>
+                <CheckCircle2 size={36} style={{color:'#007A30'}}/>
+                <p style={{color:'#14402A',fontFamily:'Oswald, sans-serif',fontSize:'1rem'}}>No discrepancies detected</p>
+                <p style={{color:'#45604F',fontSize:'0.82rem',maxWidth:400}}>
                   Discrepancy notices appear here automatically when BOZ agent results differ from ECZ official figures.
                   Ensure ECZ figures are entered to enable comparison.
                 </p>
@@ -613,9 +613,9 @@ export default function ElectionDashboard() {
         return (
           <div>
             <div className="flex items-center justify-between mb-5">
-              <h2 style={{fontFamily:'Oswald, sans-serif',fontSize:'1.4rem',letterSpacing:'0.04em',color:'#fff'}}>Personal Details</h2>
+              <h2 style={{fontFamily:'Oswald, sans-serif',fontSize:'1.4rem',letterSpacing:'0.04em',color:'#14402A'}}>Personal Details</h2>
               <button onClick={()=>setEditing(e=>!e)} className="px-4 py-2 rounded-xl text-sm"
-                style={{background:editing?'#00712B':conf.color,color:'#fff',fontFamily:'Oswald, sans-serif',letterSpacing:'0.06em'}}>
+                style={{background:editing?'#007A30':conf.color,color:'#fff',fontFamily:'Oswald, sans-serif',letterSpacing:'0.06em'}}>
                 {editing?'DONE':'EDIT'}
               </button>
             </div>
@@ -625,15 +625,15 @@ export default function ElectionDashboard() {
                   const labels:{[k:string]:string}={name:'FULL NAME',username:'USERNAME',email:'EMAIL',phone:'PHONE',scopeName:'ASSIGNED AREA',scopeType:'AREA TYPE'};
                   return editing&&!['username','scopeName','scopeType'].includes(key)?(
                     <div key={key}>
-                      <label className="block text-xs mb-1" style={{color:'rgba(255,255,255,0.88)',fontFamily:'Oswald, sans-serif',letterSpacing:'0.1em'}}>{labels[key]}</label>
+                      <label className="block text-xs mb-1" style={{color:'#45604F',fontFamily:'Oswald, sans-serif',letterSpacing:'0.1em'}}>{labels[key]}</label>
                       <input className="w-full px-3 py-2.5 rounded-xl text-sm" value={profile[key]}
                         onChange={e=>setProfile(p=>({...p,[key]:e.target.value}))}
-                        style={{backgroundColor:'rgba(255,255,255,0.06)',border:`1px solid ${conf.color}40`,color:'#fff',outline:'none'}}/>
+                        style={{backgroundColor:'#E3F4E9',border:`1px solid ${conf.color}40`,color:'#14402A',outline:'none'}}/>
                     </div>
                   ):<Field key={key} label={labels[key]} value={profile[key]}/>;
                 })}
               </div>
-              <div className="mt-4 pt-4" style={{borderTop:`1px solid ${BORDER}`}}>
+              <div className="mt-4 pt-4" style={{borderTop:'1px solid #CBE6D4'}}>
                 <Field label="ROLE" value={conf.label}/>
               </div>
             </Card>
@@ -643,20 +643,20 @@ export default function ElectionDashboard() {
       case 'security':
         return (
           <div>
-            <h2 className="mb-5" style={{fontFamily:'Oswald, sans-serif',fontSize:'1.4rem',letterSpacing:'0.04em',color:'#fff'}}>Security Settings</h2>
+            <h2 className="mb-5" style={{fontFamily:'Oswald, sans-serif',fontSize:'1.4rem',letterSpacing:'0.04em',color:'#14402A'}}>Security Settings</h2>
             <Card title="Change Password">
               <form onSubmit={handlePasswordChange} className="max-w-md space-y-4">
                 {[{f:'current',l:'CURRENT PASSWORD'},{f:'next',l:'NEW PASSWORD'},{f:'confirm',l:'CONFIRM NEW PASSWORD'}].map(({f,l})=>(
                   <div key={f}>
-                    <label className="block text-xs mb-1" style={{color:'rgba(255,255,255,0.88)',fontFamily:'Oswald, sans-serif',letterSpacing:'0.1em'}}>{l}</label>
+                    <label className="block text-xs mb-1" style={{color:'#45604F',fontFamily:'Oswald, sans-serif',letterSpacing:'0.1em'}}>{l}</label>
                     <input type="password" placeholder="••••••••"
                       value={pwFields[f as keyof typeof pwFields]}
                       onChange={e=>setPwFields(p=>({...p,[f]:e.target.value}))}
                       className="w-full px-3 py-2.5 rounded-xl text-sm"
-                      style={{backgroundColor:'rgba(255,255,255,0.06)',border:'1px solid rgba(255,255,255,0.1)',color:'#fff',outline:'none'}}/>
+                      style={{backgroundColor:'#E3F4E9',border:'1px solid #CBE6D4',color:'#14402A',outline:'none'}}/>
                   </div>
                 ))}
-                {pwMsg&&<p className="text-sm" style={{color:pwMsg.startsWith('✓')?'#00712B':'#f87171'}}>{pwMsg}</p>}
+                {pwMsg&&<p className="text-sm" style={{color:pwMsg.startsWith('✓')?'#007A30':'#B91C1C'}}>{pwMsg}</p>}
                 <button type="submit" disabled={pwSaving} className="px-5 py-2.5 rounded-xl text-sm"
                   style={{background:pwSaving?`${conf.color}60`:conf.color,color:'#fff',fontFamily:'Oswald, sans-serif',letterSpacing:'0.06em',cursor:pwSaving?'not-allowed':'pointer'}}>
                   {pwSaving?'UPDATING...':'UPDATE PASSWORD'}
@@ -670,34 +670,34 @@ export default function ElectionDashboard() {
   }
 
   const SidebarContent = (
-    <aside className="relative flex flex-col h-full overflow-hidden" style={{width:260,background:`linear-gradient(160deg, ${SIDEBAR_BG} 0%, #065A22 100%)`,borderRight:`1px solid ${BORDER}`}}>
+    <aside className="relative flex flex-col h-full overflow-hidden" style={{width:260,background:'#F3FBF5',borderRight:'1px solid #CBE6D4'}}>
       <svg className="absolute inset-0 w-full h-full opacity-[0.1] pointer-events-none" style={{zIndex:-1}} preserveAspectRatio="xMidYMid slice">
         <pattern id="election-sidebar-dots" width="14" height="14" patternUnits="userSpaceOnUse">
-          <circle cx="2" cy="2" r="1.4" fill="#ffffff" />
+          <circle cx="2" cy="2" r="1.4" fill="#007A30" />
         </pattern>
         <rect width="100%" height="100%" fill="url(#election-sidebar-dots)" />
       </svg>
-      <div className="px-5 pt-6 pb-5 flex flex-col items-center text-center" style={{borderBottom:`1px solid ${BORDER}`}}>
+      <div className="px-5 pt-6 pb-5 flex flex-col items-center text-center" style={{borderBottom:'1px solid #CBE6D4'}}>
         <img src="/logo-boz.png" alt="Build One Zambia" className="w-14 h-14 object-contain mb-2" />
-        <span style={{fontFamily:'Oswald, sans-serif',fontSize:'0.65rem',letterSpacing:'0.16em',color:'rgba(255,255,255,0.88)'}}>BUILD ONE ZAMBIA</span>
-        <p style={{fontFamily:'Oswald, sans-serif',fontSize:'0.95rem',letterSpacing:'0.06em',color:'#fff',marginTop:2}}>Election Dashboard</p>
+        <span style={{fontFamily:'Oswald, sans-serif',fontSize:'0.65rem',letterSpacing:'0.16em',color:'#45604F'}}>BUILD ONE ZAMBIA</span>
+        <p style={{fontFamily:'Oswald, sans-serif',fontSize:'0.95rem',letterSpacing:'0.06em',color:'#14402A',marginTop:2}}>Election Dashboard</p>
       </div>
       <div className="mx-3 mt-4 p-3 rounded-xl" style={{backgroundColor:`${conf.color}12`,border:`1px solid ${conf.color}25`}}>
-        <p style={{color:'#fff',fontFamily:'Oswald, sans-serif',fontSize:'0.82rem',letterSpacing:'0.04em'}}>{profile.name||profile.username}</p>
-        <p style={{color:'#ffc947',fontSize:'0.7rem',marginTop:2,fontFamily:'Oswald, sans-serif',letterSpacing:'0.06em'}}>{conf.label.toUpperCase()}</p>
-        <p style={{color:'rgba(255,255,255,0.88)',fontSize:'0.68rem',marginTop:1}}>{profile.scopeName}</p>
+        <p style={{color:'#14402A',fontFamily:'Oswald, sans-serif',fontSize:'0.82rem',letterSpacing:'0.04em'}}>{profile.name||profile.username}</p>
+        <p style={{color:'#A84708',fontSize:'0.7rem',marginTop:2,fontFamily:'Oswald, sans-serif',letterSpacing:'0.06em'}}>{conf.label.toUpperCase()}</p>
+        <p style={{color:'#45604F',fontSize:'0.68rem',marginTop:1}}>{profile.scopeName}</p>
       </div>
       <nav className="flex-1 overflow-y-auto px-3 py-4 space-y-5">
         {navGroups.map(([group,items])=>(
           <div key={group}>
-            <p className="px-2 mb-1.5 text-xs" style={{fontFamily:'Oswald, sans-serif',letterSpacing:'0.14em',color:'rgba(255,255,255,0.88)'}}>{group}</p>
+            <p className="px-2 mb-1.5 text-xs" style={{fontFamily:'Oswald, sans-serif',letterSpacing:'0.14em',color:'#45604F'}}>{group}</p>
             {items.map(item=>{
               const isActive=active===item.key;
               return (
                 <button key={item.key} onClick={()=>handleNav(item.key)}
                   className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl mb-1 text-left transition-all"
-                  style={{backgroundColor:isActive?`${conf.color}20`:'transparent',border:`1px solid ${isActive?conf.color+'35':'transparent'}`,color:isActive?'#fff':'rgba(255,255,255,0.82)'}}>
-                  <span style={{color:isActive?conf.color:'rgba(255,255,255,0.88)'}}>{item.icon}</span>
+                  style={{backgroundColor:isActive?`${conf.color}20`:'transparent',border:`1px solid ${isActive?conf.color+'35':'transparent'}`,color:isActive?'#14402A':'#45604F'}}>
+                  <span style={{color:isActive?conf.color:'#45604F'}}>{item.icon}</span>
                   <span style={{fontFamily:'Oswald, sans-serif',fontSize:'0.8rem',letterSpacing:'0.05em'}}>{item.label}</span>
                 </button>
               );
@@ -705,12 +705,12 @@ export default function ElectionDashboard() {
           </div>
         ))}
       </nav>
-      <div className="p-3" style={{borderTop:`1px solid ${BORDER}`}}>
+      <div className="p-3" style={{borderTop:'1px solid #CBE6D4'}}>
         <button onClick={handleLogout}
           className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl transition-all"
-          style={{color:'rgba(255,255,255,0.88)'}}
-          onMouseEnter={e=>(e.currentTarget as HTMLElement).style.color='#ef4444'}
-          onMouseLeave={e=>(e.currentTarget as HTMLElement).style.color='rgba(255,255,255,0.8)'}>
+          style={{color:'#45604F'}}
+          onMouseEnter={e=>(e.currentTarget as HTMLElement).style.color='#B91C1C'}
+          onMouseLeave={e=>(e.currentTarget as HTMLElement).style.color='#45604F'}>
           <LogOut size={16}/>
           <span style={{fontFamily:'Oswald, sans-serif',fontSize:'0.8rem',letterSpacing:'0.06em'}}>SIGN OUT</span>
         </button>
@@ -719,7 +719,7 @@ export default function ElectionDashboard() {
   );
 
   return (
-    <div className="flex h-screen overflow-hidden" style={{backgroundColor:CARD_GREEN}}>
+    <div className="flex h-screen overflow-hidden" style={{backgroundColor:'#F3FBF5'}}>
       {sidebarOpen&&(
         <div className="fixed inset-0 z-40 lg:hidden" style={{backgroundColor:'rgba(0,0,0,0.65)',backdropFilter:'blur(4px)'}}
           onClick={()=>setSidebarOpen(false)}/>
@@ -732,25 +732,25 @@ export default function ElectionDashboard() {
         <header className="flex items-center justify-between px-5 py-3 shrink-0"
           style={{background:`linear-gradient(90deg, ${TOPBAR_BG} 0%, ${TOPBAR_BG_DARK} 100%)`,borderBottom:`1px solid ${BORDER}`,height:64}}>
           <div className="flex items-center gap-3">
-            <button className="lg:hidden p-1.5 rounded-lg" onClick={()=>setSidebarOpen(o=>!o)} style={{color:'rgba(255,255,255,0.88)'}}>
+            <button className="lg:hidden p-1.5 rounded-lg" onClick={()=>setSidebarOpen(o=>!o)} style={{color:'#45604F'}}>
               {sidebarOpen?<X size={20}/>:<Menu size={20}/>}
             </button>
             <div>
-              <p style={{fontFamily:'Oswald, sans-serif',fontSize:'0.95rem',letterSpacing:'0.06em',color:'#fff'}}>
+              <p style={{fontFamily:'Oswald, sans-serif',fontSize:'0.95rem',letterSpacing:'0.06em',color:'#14402A'}}>
                 {ALL_NAV.find(n=>n.key===active)?.label??'Overview'}
               </p>
-              <p style={{fontSize:'0.72rem',color:'rgba(255,255,255,0.88)'}}>{conf.label} · {profile.scopeName}</p>
+              <p style={{fontSize:'0.72rem',color:'#45604F'}}>{conf.label} · {profile.scopeName}</p>
             </div>
           </div>
           <div className="flex items-center gap-3">
-            <div className="hidden sm:flex items-center gap-2 px-3.5 py-1.5 rounded-full" style={{backgroundColor:SIDEBAR_BG}}>
+            <div className="hidden sm:flex items-center gap-2 px-3.5 py-1.5 rounded-full" style={{backgroundColor:'#007A30'}}>
               <div className="w-1.5 h-1.5 rounded-full animate-pulse" style={{backgroundColor:'#fff'}}/>
               <span style={{color:'#fff',fontSize:'0.68rem',fontFamily:'Oswald, sans-serif',letterSpacing:'0.1em'}}>{conf.label.toUpperCase()}</span>
             </div>
             <button onClick={handleLogout} className="p-2 rounded-lg transition-all"
-              style={{color:'rgba(255,255,255,0.88)'}} title="Sign Out"
-              onMouseEnter={e=>(e.currentTarget as HTMLElement).style.color='#fff'}
-              onMouseLeave={e=>(e.currentTarget as HTMLElement).style.color='rgba(255,255,255,0.75)'}>
+              style={{color:'#45604F'}} title="Sign Out"
+              onMouseEnter={e=>(e.currentTarget as HTMLElement).style.color='#DC2626'}
+              onMouseLeave={e=>(e.currentTarget as HTMLElement).style.color='#45604F'}>
               <LogOut size={18}/>
             </button>
           </div>

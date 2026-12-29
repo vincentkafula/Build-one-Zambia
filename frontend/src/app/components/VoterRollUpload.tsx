@@ -192,7 +192,7 @@ export function VoterRollUpload() {
 
       {/* Header */}
       <div style={{ marginBottom: '24px' }}>
-        <h2 style={{ fontSize: '1.25rem', fontWeight: 700, color: '#1e2d4a', marginBottom: '6px' }}>Voter Roll Management</h2>
+        <h2 style={{ fontSize: '1.25rem', fontWeight: 700, color: '#14402A', marginBottom: '6px' }}>Voter Roll Management</h2>
         <p style={{ fontSize: '13px', color: '#6b7280', lineHeight: 1.7 }}>
           Upload the official voter roll per polling station. Once uploaded, all applicants on this website must provide their genuine registered voter details (Full Name, NRC ID, and Voter Number) before any application can be submitted. Unmatched details will be rejected.
         </p>
@@ -210,8 +210,8 @@ export function VoterRollUpload() {
               {stat.icon}
             </div>
             <div>
-              <div style={{ fontSize: '18px', fontWeight: 700, color: '#1e2d4a', lineHeight: 1 }}>{stat.value}</div>
-              <div style={{ fontSize: '11px', color: '#9ca3af', marginTop: '3px' }}>{stat.label}</div>
+              <div style={{ fontSize: '18px', fontWeight: 700, color: '#14402A', lineHeight: 1 }}>{stat.value}</div>
+              <div style={{ fontSize: '11px', color: '#5f6b64', marginTop: '3px' }}>{stat.label}</div>
             </div>
           </div>
         ))}
@@ -235,25 +235,25 @@ export function VoterRollUpload() {
         ) : (
           <>
             <Upload size={32} style={{ color: '#dc2626', margin: '0 auto 12px', display: 'block' }} />
-            <p style={{ fontSize: '15px', fontWeight: 600, color: '#1e2d4a', marginBottom: '6px' }}>Upload Voter Roll</p>
+            <p style={{ fontSize: '15px', fontWeight: 600, color: '#14402A', marginBottom: '6px' }}>Upload Voter Roll</p>
             <p style={{ fontSize: '13px', color: '#6b7280', marginBottom: '4px' }}>Drag and drop or click to browse</p>
-            <p style={{ fontSize: '11px', color: '#9ca3af' }}>Accepts CSV · columns auto-detected from header row</p>
+            <p style={{ fontSize: '11px', color: '#5f6b64' }}>Accepts CSV · columns auto-detected from header row</p>
           </>
         )}
       </div>
 
       {/* Format guide */}
       <div style={{ backgroundColor: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '8px', padding: '14px 16px', marginBottom: '16px', fontSize: '12px', color: '#475569' }}>
-        <p style={{ fontWeight: 600, marginBottom: '6px', color: '#1e2d4a' }}>CSV format — header + data rows (column names are flexible):</p>
+        <p style={{ fontWeight: 600, marginBottom: '6px', color: '#14402A' }}>CSV format — header + data rows (column names are flexible):</p>
         <code style={{ backgroundColor: '#e2e8f0', padding: '4px 8px', borderRadius: '4px', fontSize: '11px', display: 'block', lineHeight: 1.8 }}>
           fullName, nrcId, voterNumber, pollingStation, constituency, district, province
         </code>
-        <p style={{ marginTop: '6px', color: '#94a3b8' }}>Column names like "Full Name", "NRC ID", "Voter Card" and "VoterNumber" are all auto-detected. Quoted fields supported.</p>
+        <p style={{ marginTop: '6px', color: '#5f6b64' }}>Column names like "Full Name", "NRC ID", "Voter Card" and "VoterNumber" are all auto-detected. Quoted fields supported.</p>
       </div>
 
       {/* Action buttons */}
       <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap', marginBottom: '20px' }}>
-        <button onClick={loadDemo} style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '9px 16px', backgroundColor: '#0ea5e9', color: '#fff', border: 'none', borderRadius: '8px', fontSize: '12px', cursor: 'pointer', fontWeight: 600 }}>
+        <button onClick={loadDemo} style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '9px 16px', backgroundColor: '#007A30', color: '#fff', border: 'none', borderRadius: '8px', fontSize: '12px', cursor: 'pointer', fontWeight: 600 }}>
           <FileText size={14} /> Load Demo Records
         </button>
         <button onClick={() => setShowRecords(v => !v)} style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '9px 16px', backgroundColor: '#f1f5f9', color: '#475569', border: '1px solid #e2e8f0', borderRadius: '8px', fontSize: '12px', cursor: 'pointer' }}>
@@ -268,9 +268,9 @@ export function VoterRollUpload() {
 
       {/* Feedback messages */}
       {success && (
-        <div style={{ display: 'flex', alignItems: 'flex-start', gap: '10px', backgroundColor: '#f0fdf4', border: '1px solid #bbf7d0', borderRadius: '8px', padding: '12px 14px', marginBottom: '16px' }}>
-          <CheckCircle size={16} style={{ color: '#16a34a', flexShrink: 0, marginTop: '1px' }} />
-          <p style={{ fontSize: '13px', color: '#166534', margin: 0 }}>{success}</p>
+        <div style={{ display: 'flex', alignItems: 'flex-start', gap: '10px', backgroundColor: '#F3FBF5', border: '1px solid #CBE6D4', borderRadius: '8px', padding: '12px 14px', marginBottom: '16px' }}>
+          <CheckCircle size={16} style={{ color: '#007A30', flexShrink: 0, marginTop: '1px' }} />
+          <p style={{ fontSize: '13px', color: '#007A30', margin: 0 }}>{success}</p>
         </div>
       )}
       {error && (
@@ -285,12 +285,12 @@ export function VoterRollUpload() {
         <div style={{ backgroundColor: '#fff', border: '1px solid #e5e7eb', borderRadius: '12px', overflow: 'hidden' }}>
           <div style={{ padding: '16px', borderBottom: '1px solid #f1f5f9', display: 'flex', alignItems: 'center', gap: '10px' }}>
             <div style={{ position: 'relative', flex: 1 }}>
-              <Search size={14} style={{ position: 'absolute', left: '10px', top: '50%', transform: 'translateY(-50%)', color: '#9ca3af' }} />
+              <Search size={14} style={{ position: 'absolute', left: '10px', top: '50%', transform: 'translateY(-50%)', color: '#5f6b64' }} />
               <input type="text" placeholder="Search by name, NRC, voter number or polling station…" value={search} onChange={e => setSearch(e.target.value)}
                 style={{ width: '100%', boxSizing: 'border-box', padding: '8px 12px 8px 32px', border: '1px solid #e5e7eb', borderRadius: '6px', fontSize: '13px', outline: 'none' }}
               />
             </div>
-            <span style={{ fontSize: '12px', color: '#9ca3af', whiteSpace: 'nowrap' }}>{filtered.length} of {records.length}</span>
+            <span style={{ fontSize: '12px', color: '#5f6b64', whiteSpace: 'nowrap' }}>{filtered.length} of {records.length}</span>
           </div>
           <div style={{ overflowX: 'auto', maxHeight: '400px', overflowY: 'auto' }}>
             <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '12px' }}>
@@ -307,7 +307,7 @@ export function VoterRollUpload() {
                     onMouseEnter={e => (e.currentTarget as HTMLElement).style.backgroundColor = '#f8fafc'}
                     onMouseLeave={e => (e.currentTarget as HTMLElement).style.backgroundColor = 'transparent'}
                   >
-                    <td style={{ padding: '10px 14px', color: '#1e2d4a', fontWeight: 500 }}>{r.fullName}</td>
+                    <td style={{ padding: '10px 14px', color: '#14402A', fontWeight: 500 }}>{r.fullName}</td>
                     <td style={{ padding: '10px 14px', color: '#4b5563', fontFamily: 'monospace' }}>{r.nrcId}</td>
                     <td style={{ padding: '10px 14px', color: '#4b5563', fontFamily: 'monospace' }}>{r.voterNumber}</td>
                     <td style={{ padding: '10px 14px', color: '#4b5563' }}>{r.pollingStation}</td>
@@ -317,7 +317,7 @@ export function VoterRollUpload() {
               </tbody>
             </table>
             {filtered.length > 200 && (
-              <p style={{ padding: '12px 14px', fontSize: '12px', color: '#9ca3af', textAlign: 'center' }}>Showing first 200 of {filtered.length} results. Refine your search to see more.</p>
+              <p style={{ padding: '12px 14px', fontSize: '12px', color: '#5f6b64', textAlign: 'center' }}>Showing first 200 of {filtered.length} results. Refine your search to see more.</p>
             )}
           </div>
         </div>

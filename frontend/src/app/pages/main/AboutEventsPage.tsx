@@ -16,7 +16,7 @@ function eventPhotoUrl(id: string) { return `${BACKEND}/events/${id}/photo`; }
 
 const O    = '#dc2626';
 const GREEN = '#007A30';
-const NAVY  = '#1e2d4a';
+const NAVY  = '#14402A';
 
 const UPCOMING = [
   {
@@ -41,7 +41,7 @@ const UPCOMING = [
     type: 'Rally',
     desc: 'A major public rally across the Copperbelt province bringing together mining communities, youth groups, and business leaders. Presidential candidate Vincent Kafula will address the crowd on economic transformation and job creation.',
     seats: 15000,
-    color: '#1d4ed8',
+    color: '#007A30',
   },
   {
     id: 3,
@@ -53,7 +53,7 @@ const UPCOMING = [
     type: 'Forum',
     desc: 'A national forum bringing together women leaders from all ten provinces to discuss policy priorities on gender equity, maternal health, education, and economic empowerment ahead of the 2026 general election.',
     seats: 500,
-    color: '#7c3aed',
+    color: '#A84708',
   },
   {
     id: 4,
@@ -65,7 +65,7 @@ const UPCOMING = [
     type: 'Summit',
     desc: 'A two-session summit for young entrepreneurs and graduates across Zambia. Sessions will cover SME financing, BOZ cooperative programmes, chamber of commerce partnerships, and the party\'s youth economic empowerment agenda.',
     seats: 800,
-    color: '#047857',
+    color: '#007A30',
   },
   {
     id: 5,
@@ -89,7 +89,7 @@ const PAST = [
     venue: 'Mulungushi Conference Centre, Lusaka',
     type: 'Launch',
     desc: 'Build One Zambia officially unveiled its 2031 election manifesto to the public, press, and invited stakeholders.',
-    color: '#0891b2',
+    color: '#007A30',
   },
   {
     id: 102,
@@ -98,7 +98,7 @@ const PAST = [
     venue: 'Intercontinental Hotel, Lusaka',
     type: 'Symposium',
     desc: 'International Women\'s Day symposium attended by delegates from all 10 provinces, celebrating women in Zambian politics.',
-    color: '#7c3aed',
+    color: '#A84708',
   },
   {
     id: 103,
@@ -107,7 +107,7 @@ const PAST = [
     venue: 'Chipata Agricultural Showgrounds',
     type: 'Forum',
     desc: 'Smallholder farmers from Eastern Province engaged directly with the BOZ policy team on agricultural priorities.',
-    color: '#047857',
+    color: '#007A30',
   },
   {
     id: 104,
@@ -116,7 +116,7 @@ const PAST = [
     venue: 'Ndola Civic Centre',
     type: 'Forum',
     desc: 'Young entrepreneurs pitched business ideas and engaged with the BOZ team on youth economic policy.',
-    color: '#d97706',
+    color: '#C2570C',
   },
   {
     id: 105,
@@ -131,12 +131,12 @@ const PAST = [
 
 const TYPE_COLORS: Record<string, string> = {
   Conference: O,
-  Rally: '#1d4ed8',
-  Forum: '#7c3aed',
-  Summit: '#047857',
+  Rally: '#007A30',
+  Forum: '#A84708',
+  Summit: '#007A30',
   'Election Day': O,
-  Launch: '#0891b2',
-  Symposium: '#7c3aed',
+  Launch: '#007A30',
+  Symposium: '#A84708',
   Founding: O,
 };
 
@@ -172,20 +172,20 @@ export function AboutEventsPage() {
     : PAST;
 
   return (
-    <div style={{ backgroundColor: '#fafafa', fontFamily: 'Open Sans, sans-serif', color: NAVY }}>
+    <div style={{ backgroundColor: '#F3FBF5', fontFamily: 'Open Sans, sans-serif', color: NAVY }}>
 
       {/* Hero */}
-      <section style={{ background: `linear-gradient(135deg, ${GREEN} 0%, #005a22 60%, #1a0000 100%)`, padding: 'clamp(64px, 8vw, 96px) 16px 72px' }}>
+      <section style={{ background: 'linear-gradient(135deg, #F3FBF5 0%, #DFF4E6 60%, #FFF1E0 100%)', padding: 'clamp(64px, 8vw, 96px) 16px 72px' }}>
         <div className="max-w-5xl mx-auto text-center">
           <div className="flex items-center justify-center gap-3 mb-4">
-            <span className="block w-8 h-0.5" style={{ backgroundColor: O }} />
-            <span style={{ fontFamily: 'Oswald, sans-serif', fontSize: '11px', letterSpacing: '0.25em', color: 'var(--boz-cream)' }}>ABOUT BUILD ONE ZAMBIA</span>
-            <span className="block w-8 h-0.5" style={{ backgroundColor: O }} />
+            <span className="block w-8 h-0.5" style={{ backgroundColor: '#DC2626' }} />
+            <span style={{ fontFamily: 'Oswald, sans-serif', fontSize: '11px', letterSpacing: '0.25em', color: '#007A30' }}>ABOUT BUILD ONE ZAMBIA</span>
+            <span className="block w-8 h-0.5" style={{ backgroundColor: '#DC2626' }} />
           </div>
-          <h1 style={{ fontFamily: 'Oswald, sans-serif', fontSize: 'clamp(2.2rem, 5vw, 3.8rem)', color: '#fff', letterSpacing: '0.03em', lineHeight: 1.1 }}>
+          <h1 style={{ fontFamily: 'Oswald, sans-serif', fontSize: 'clamp(2.2rem, 5vw, 3.8rem)', color: '#14402A', letterSpacing: '0.03em', lineHeight: 1.1 }}>
             EVENTS & ACTIVITIES
           </h1>
-          <p style={{ color: 'rgba(255,255,255,0.6)', marginTop: '16px', fontSize: '15px', maxWidth: '560px', margin: '16px auto 0' }}>
+          <p style={{ color: '#45604F', marginTop: '16px', fontSize: '15px', maxWidth: '560px', margin: '16px auto 0' }}>
             Rallies, forums, summits, and key milestones on the road to the 2026 General Election.
           </p>
         </div>
@@ -252,7 +252,7 @@ export function AboutEventsPage() {
                     <div className="flex-1 min-w-0">
                       <div className="flex flex-wrap items-center gap-2 mb-2">
                         <TypeBadge type={ev.type} />
-                        <span style={{ fontSize: '12px', color: '#5f6673' }}>{ev.province}</span>
+                        <span style={{ fontSize: '12px', color: '#45604F' }}>{ev.province}</span>
                       </div>
                       <h3 style={{ fontFamily: 'Oswald, sans-serif', fontSize: 'clamp(1.1rem, 2.5vw, 1.4rem)', letterSpacing: '0.03em', color: NAVY, marginBottom: '8px' }}>
                         {ev.title}
@@ -312,11 +312,11 @@ export function AboutEventsPage() {
                   <div className="p-5">
                     <div className="flex items-center justify-between mb-3">
                       <TypeBadge type={ev.type} />
-                      <span style={{ fontSize: '11px', color: '#5f6673' }}>{ev.date}</span>
+                      <span style={{ fontSize: '11px', color: '#45604F' }}>{ev.date}</span>
                     </div>
                     <h3 style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1rem', letterSpacing: '0.03em', color: NAVY, marginBottom: '8px' }}>{ev.title}</h3>
                     <p style={{ fontSize: '13px', color: '#4b5563', lineHeight: 1.7, marginBottom: '12px' }}>{ev.desc}</p>
-                    <div className="flex items-center gap-1.5 text-xs" style={{ color: '#5f6673' }}>
+                    <div className="flex items-center gap-1.5 text-xs" style={{ color: '#45604F' }}>
                       <MapPin className="w-3 h-3 shrink-0" />
                       {ev.venue}
                     </div>
@@ -329,7 +329,7 @@ export function AboutEventsPage() {
               <Link
                 to="/news/gallery"
                 className="inline-flex items-center gap-2 px-6 py-3 rounded text-white font-bold text-sm transition-opacity hover:opacity-90"
-                style={{ backgroundColor: O, fontFamily: 'Oswald, sans-serif', letterSpacing: '0.08em' }}
+                style={{ backgroundColor: '#DC2626', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.08em' }}
               >
                 VIEW FULL PHOTO GALLERY <ArrowRight className="w-4 h-4" />
               </Link>

@@ -15,12 +15,12 @@ const STYLE: Record<PastRace, {
 }> = {
   parliamentary: {
     status: 'Parliament', title: 'National Assembly Elections', subtitle: 'Member of Parliament results by constituency',
-    gradient: 'from-[#DC2626] to-[#B91C1C]', accent: '#198754', accentDark: '#146c43',
+    gradient: 'from-[#DC2626] to-[#B91C1C]', accent: '#007A30', accentDark: '#007A30',
     seatWord: 'constituency', seatPlural: 'constituencies', officeShort: 'MP',
   },
   mayoral: {
     status: 'Mayoral', title: 'Mayoral & Council Chairperson Elections', subtitle: 'City and district council leadership results',
-    gradient: 'from-[#198754] to-[#146644]', accent: '#0ea5e9', accentDark: '#0369a1',
+    gradient: 'from-[#007A30] to-[#007A30]', accent: '#007A30', accentDark: '#007A30',
     seatWord: 'council', seatPlural: 'councils', officeShort: 'Mayor / Chairperson',
   },
   councillor: {
@@ -133,7 +133,7 @@ export function PastSeatBoard({ electionId, race }: { electionId: string; race: 
             </p>
           </div>
           <div className="inline-flex items-center gap-2 rounded-full border border-border bg-muted px-4 py-2 self-start md:self-auto">
-            <History className="w-3.5 h-3.5 text-[#198754]" />
+            <History className="w-3.5 h-3.5 text-[#007A30]" />
             <span className="text-xs font-bold tracking-wide text-foreground">CONCLUDED ELECTION</span>
           </div>
         </div>

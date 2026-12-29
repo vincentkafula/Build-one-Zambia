@@ -123,10 +123,10 @@ export function BackendStatus() {
       <div style={{ 
         marginBottom: '12px', 
         padding: '8px', 
-        backgroundColor: isHealthy ? '#f0fdf4' : '#fef2f2',
+        backgroundColor: isHealthy ? '#F3FBF5' : '#fef2f2',
         borderRadius: '6px',
         fontSize: '13px',
-        color: isHealthy ? '#166534' : '#991b1b'
+        color: isHealthy ? '#007A30' : '#991b1b'
       }}>
         {isHealthy ? (
           <>
@@ -179,8 +179,8 @@ export function BackendStatus() {
               borderRadius: '6px',
               borderWidth: '1px',
               borderStyle: 'solid',
-              borderColor: loginStatus === 'success' ? '#10b981' : loginStatus === 'error' ? '#ef4444' : '#059669',
-              backgroundColor: loginStatus === 'success' ? '#10b981' : loginStatus === 'error' ? '#ef4444' : '#059669',
+              borderColor: loginStatus === 'success' ? '#10b981' : loginStatus === 'error' ? '#ef4444' : '#007A30',
+              backgroundColor: loginStatus === 'success' ? '#10b981' : loginStatus === 'error' ? '#ef4444' : '#007A30',
               color: '#fff',
               cursor: loginStatus !== 'idle' ? 'not-allowed' : 'pointer',
               opacity: loginStatus !== 'idle' ? 0.6 : 1
@@ -239,23 +239,23 @@ export function BackendStatus() {
                 style={{
                   padding: '8px',
                   borderRadius: '6px',
-                  backgroundColor: result.status === 'success' ? '#f0fdf4' : '#fef2f2',
+                  backgroundColor: result.status === 'success' ? '#F3FBF5' : '#fef2f2',
                   borderWidth: '1px',
                   borderStyle: 'solid',
-                  borderColor: result.status === 'success' ? '#86efac' : '#fca5a5'
+                  borderColor: result.status === 'success' ? '#CBE6D4' : '#fca5a5'
                 }}
               >
                 <div style={{ 
                   fontSize: '12px', 
                   fontWeight: 500,
-                  color: result.status === 'success' ? '#166534' : '#991b1b',
+                  color: result.status === 'success' ? '#007A30' : '#991b1b',
                   marginBottom: '4px'
                 }}>
                   {result.endpoint}
                 </div>
                 <div style={{ 
                   fontSize: '11px',
-                  color: result.status === 'success' ? '#15803d' : '#b91c1c'
+                  color: result.status === 'success' ? '#007A30' : '#b91c1c'
                 }}>
                   {result.message}
                   {result.responseTime && (

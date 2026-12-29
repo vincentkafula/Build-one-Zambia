@@ -148,9 +148,9 @@ export function CandidateCard({ candidate, votes, totalVotes, rank, isLeading: r
               }}
             >
               {percentage}
-              <span style={{ fontSize: '14px', fontWeight: 400, color: '#9ca3af', marginLeft: '2px' }}>%</span>
+              <span style={{ fontSize: '14px', fontWeight: 400, color: '#5f6b64', marginLeft: '2px' }}>%</span>
             </div>
-            <div className="text-xs text-gray-400 mt-0.5" style={{ fontFamily: 'Oswald, sans-serif', letterSpacing: '0.05em' }}>
+            <div className="text-xs text-gray-500 mt-0.5" style={{ fontFamily: 'Oswald, sans-serif', letterSpacing: '0.05em' }}>
               {votes.toLocaleString()} VOTES
             </div>
           </div>

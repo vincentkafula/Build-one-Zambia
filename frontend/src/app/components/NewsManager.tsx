@@ -12,11 +12,11 @@ import { newsApi, Post, PostListItem, PostCategory, PostStatus, NewsStats } from
 const CATEGORIES: PostCategory[] = ['NEWS', 'ANNOUNCEMENT', 'PRESS_RELEASE', 'CAMPAIGN_UPDATE', 'MEDIA'];
 
 const CAT_COLORS: Record<PostCategory, string> = {
-  NEWS: '#3b82f6',
+  NEWS: '#007A30',
   ANNOUNCEMENT: '#f59e0b',
-  PRESS_RELEASE: '#8b5cf6',
+  PRESS_RELEASE: '#A84708',
   CAMPAIGN_UPDATE: '#dc2626',
-  MEDIA: '#10b981',
+  MEDIA: '#007A30',
 };
 
 const CAT_LABELS: Record<PostCategory, string> = {
@@ -28,7 +28,7 @@ const CAT_LABELS: Record<PostCategory, string> = {
 };
 
 const STATUS_CFG: Record<PostStatus, { label: string; color: string; icon: React.ReactNode }> = {
-  published: { label: 'Published', color: '#10b981', icon: <Globe size={11} /> },
+  published: { label: 'Published', color: '#007A30', icon: <Globe size={11} /> },
   draft:     { label: 'Draft',     color: '#f59e0b', icon: <Clock size={11} /> },
   archived:  { label: 'Archived',  color: '#6b7280', icon: <Archive size={11} /> },
 };
@@ -180,12 +180,12 @@ function PostForm({ post, onSave, onCancel }: {
   };
 
   return (
-    <div style={{ position: 'fixed', inset: 0, backgroundColor: 'rgba(0,0,0,0.55)', zIndex: 200, display: 'flex', alignItems: 'flex-start', justifyContent: 'center', padding: '20px', overflowY: 'auto' }}>
+    <div style={{ position: 'fixed', inset: 0, backgroundColor: 'rgba(20,64,42,0.4)', zIndex: 200, display: 'flex', alignItems: 'flex-start', justifyContent: 'center', padding: '20px', overflowY: 'auto' }}>
       <div style={{ background: '#fff', borderRadius: '12px', width: '100%', maxWidth: '780px', marginTop: '20px', marginBottom: '40px' }}>
         {/* Header */}
         <div style={{ padding: '22px 28px', borderBottom: '1px solid #e5e7eb', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-            <Newspaper size={20} color="#1d4ed8" />
+            <Newspaper size={20} color="#007A30" />
             <h3 style={{ margin: 0, fontSize: '18px', fontWeight: 700, color: '#111827' }}>
               {post ? 'Edit Post' : 'New Post'}
             </h3>
@@ -197,7 +197,7 @@ function PostForm({ post, onSave, onCancel }: {
         <div style={{ display: 'flex', borderBottom: '1px solid #e5e7eb', padding: '0 28px' }}>
           {(['content', 'settings'] as const).map(t => (
             <button key={t} onClick={() => setTab(t)}
-              style={{ padding: '12px 16px', border: 'none', background: 'none', cursor: 'pointer', fontSize: '13px', fontWeight: 600, color: tab === t ? '#1d4ed8' : '#6b7280', borderBottom: tab === t ? '2px solid #1d4ed8' : '2px solid transparent', textTransform: 'capitalize' }}>
+              style={{ padding: '12px 16px', border: 'none', background: 'none', cursor: 'pointer', fontSize: '13px', fontWeight: 600, color: tab === t ? '#007A30' : '#6b7280', borderBottom: tab === t ? '2px solid #007A30' : '2px solid transparent', textTransform: 'capitalize' }}>
               {t}
             </button>
           ))}
@@ -255,7 +255,7 @@ function PostForm({ post, onSave, onCancel }: {
               <div style={{ gridColumn: '1/-1' }}>
                 <label style={{ fontSize: '12px', fontWeight: 600, color: '#374151', display: 'block', marginBottom: '4px' }}>External Cover Image URL (optional)</label>
                 <input style={inp} value={coverUrl} onChange={e => setCoverUrl(e.target.value)} placeholder="https://example.com/image.jpg" />
-                <p style={{ margin: '4px 0 0', fontSize: '11px', color: '#9ca3af' }}>Leave blank if uploading a file below.</p>
+                <p style={{ margin: '4px 0 0', fontSize: '11px', color: '#5f6b64' }}>Leave blank if uploading a file below.</p>
               </div>
               <div style={{ gridColumn: '1/-1' }}>
                 <label style={{ fontSize: '12px', fontWeight: 600, color: '#374151', display: 'block', marginBottom: '6px' }}>Upload Cover Image</label>
@@ -268,7 +268,7 @@ function PostForm({ post, onSave, onCancel }: {
                   {imagePreview ? (
                     <img src={imagePreview} alt="preview" style={{ maxHeight: '110px', maxWidth: '100%', objectFit: 'contain', borderRadius: '6px' }} />
                   ) : (
-                    <div style={{ color: '#9ca3af' }}>
+                    <div style={{ color: '#5f6b64' }}>
                       <ImagePlus size={28} style={{ display: 'block', margin: '0 auto 8px' }} />
                       <p style={{ margin: 0, fontSize: '13px' }}>Drag & drop or click — JPG, PNG, WebP up to 8MB</p>
                     </div>
@@ -298,7 +298,7 @@ function PostForm({ post, onSave, onCancel }: {
 
           <div style={{ display: 'flex', gap: '10px', marginTop: '20px' }}>
             <button onClick={handleSave} disabled={saving}
-              style={{ flex: 1, padding: '11px', backgroundColor: saving ? '#93c5fd' : '#1d4ed8', color: '#fff', border: 'none', borderRadius: '7px', fontWeight: 600, fontSize: '14px', cursor: saving ? 'not-allowed' : 'pointer' }}>
+              style={{ flex: 1, padding: '11px', backgroundColor: saving ? '#93c5fd' : '#007A30', color: '#fff', border: 'none', borderRadius: '7px', fontWeight: 600, fontSize: '14px', cursor: saving ? 'not-allowed' : 'pointer' }}>
               {saving ? 'Saving…' : post ? 'Update Post' : 'Create Post'}
             </button>
             <button onClick={onCancel}
@@ -349,7 +349,7 @@ function QuickImageModal({ post, onDone, onCancel }: {
   };
 
   return (
-    <div style={{ position: 'fixed', inset: 0, backgroundColor: 'rgba(0,0,0,0.6)', zIndex: 300, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '20px' }}>
+    <div style={{ position: 'fixed', inset: 0, backgroundColor: 'rgba(20,64,42,0.4)', zIndex: 300, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '20px' }}>
       <div style={{ background: '#fff', borderRadius: '12px', padding: '28px', width: '100%', maxWidth: '420px' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '16px' }}>
           <div>
@@ -367,7 +367,7 @@ function QuickImageModal({ post, onDone, onCancel }: {
           {preview ? (
             <img src={preview} alt="preview" style={{ maxHeight: '140px', maxWidth: '100%', objectFit: 'contain', borderRadius: '6px' }} />
           ) : (
-            <div style={{ color: '#9ca3af' }}>
+            <div style={{ color: '#5f6b64' }}>
               <ImagePlus size={32} style={{ display: 'block', margin: '0 auto 8px' }} />
               <p style={{ margin: 0, fontSize: '13px' }}>Drag & drop or click to upload</p>
             </div>
@@ -377,7 +377,7 @@ function QuickImageModal({ post, onDone, onCancel }: {
         {error && <p style={{ margin: '8px 0 0', fontSize: '12px', color: '#dc2626' }}>{error}</p>}
         <div style={{ display: 'flex', gap: '10px', marginTop: '16px' }}>
           <button onClick={handleSave} disabled={saving || !dataUrl}
-            style={{ flex: 1, padding: '10px', backgroundColor: saving || !dataUrl ? '#93c5fd' : '#1d4ed8', color: '#fff', border: 'none', borderRadius: '7px', fontWeight: 600, fontSize: '14px', cursor: saving || !dataUrl ? 'not-allowed' : 'pointer' }}>
+            style={{ flex: 1, padding: '10px', backgroundColor: saving || !dataUrl ? '#93c5fd' : '#007A30', color: '#fff', border: 'none', borderRadius: '7px', fontWeight: 600, fontSize: '14px', cursor: saving || !dataUrl ? 'not-allowed' : 'pointer' }}>
             {saving ? 'Uploading…' : 'Save Image'}
           </button>
           <button onClick={onCancel} style={{ padding: '10px 16px', backgroundColor: '#f3f4f6', color: '#374151', border: '1px solid #d1d5db', borderRadius: '7px', fontWeight: 600, fontSize: '14px', cursor: 'pointer' }}>Cancel</button>
@@ -445,19 +445,19 @@ function PostRow({ post, onEdit, onChangeImage, onAction, actionLoading }: {
         <div style={{ display: 'flex', alignItems: 'center', gap: '4px', flexShrink: 0 }}>
           <button onClick={onChangeImage} title="Change cover" style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#6b7280', padding: '6px' }}><Camera size={15} /></button>
           <button onClick={onEdit} title="Edit" style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#6b7280', padding: '6px' }}><Edit2 size={15} /></button>
-          {post.status === 'draft'     && <button onClick={() => onAction('publish')}   disabled={actionLoading} title="Publish"   style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#10b981', padding: '6px' }}><Globe size={15} /></button>}
+          {post.status === 'draft'     && <button onClick={() => onAction('publish')}   disabled={actionLoading} title="Publish"   style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#007A30', padding: '6px' }}><Globe size={15} /></button>}
           {post.status === 'published' && <button onClick={() => onAction('unpublish')} disabled={actionLoading} title="Unpublish" style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#f59e0b', padding: '6px' }}><EyeOff size={15} /></button>}
-          {post.status !== 'archived'  && <button onClick={() => onAction('archive')}   disabled={actionLoading} title="Archive"  style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#9ca3af', padding: '6px' }}><Archive size={15} /></button>}
-          {post.status === 'archived' && <button onClick={() => onAction('restore')}   disabled={actionLoading} title="Restore"  style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#3b82f6', padding: '6px' }}><Clock size={15} /></button>}
-          <button onClick={() => setExpanded(v => !v)} style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#9ca3af', padding: '6px' }}>
+          {post.status !== 'archived'  && <button onClick={() => onAction('archive')}   disabled={actionLoading} title="Archive"  style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#5f6b64', padding: '6px' }}><Archive size={15} /></button>}
+          {post.status === 'archived' && <button onClick={() => onAction('restore')}   disabled={actionLoading} title="Restore"  style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#007A30', padding: '6px' }}><Clock size={15} /></button>}
+          <button onClick={() => setExpanded(v => !v)} style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#5f6b64', padding: '6px' }}>
             {expanded ? <ChevronUp size={15} /> : <ChevronDown size={15} />}
           </button>
         </div>
       </div>
 
       {expanded && (
-        <div style={{ borderTop: '1px solid #f3f4f6', padding: '12px 16px', backgroundColor: '#fafafa' }}>
-          <p style={{ margin: '0 0 8px', fontSize: '13px', color: '#374151' }}>{post.summary || <em style={{ color: '#9ca3af' }}>No summary</em>}</p>
+        <div style={{ borderTop: '1px solid #f3f4f6', padding: '12px 16px', backgroundColor: '#F3FBF5' }}>
+          <p style={{ margin: '0 0 8px', fontSize: '13px', color: '#374151' }}>{post.summary || <em style={{ color: '#5f6b64' }}>No summary</em>}</p>
           <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
             <span style={{ fontSize: '11px', color: '#6b7280' }}>Slug: <code style={{ backgroundColor: '#e5e7eb', padding: '1px 5px', borderRadius: '4px' }}>{post.slug}</code></span>
             <span style={{ fontSize: '11px', color: '#6b7280' }}>Created: {new Date(post.createdAt).toLocaleString()}</span>
@@ -542,8 +542,8 @@ export function NewsManager() {
 
   const tabStyle = (active: boolean): CSSProperties => ({
     padding: '10px 18px', border: 'none', background: 'none', cursor: 'pointer',
-    fontSize: '13px', fontWeight: 600, color: active ? '#1d4ed8' : '#6b7280',
-    borderBottom: active ? '2px solid #1d4ed8' : '2px solid transparent',
+    fontSize: '13px', fontWeight: 600, color: active ? '#007A30' : '#6b7280',
+    borderBottom: active ? '2px solid #007A30' : '2px solid transparent',
   });
 
   return (
@@ -567,8 +567,8 @@ export function NewsManager() {
       {/* Header */}
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '20px' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-          <div style={{ width: '40px', height: '40px', borderRadius: '10px', backgroundColor: '#eff6ff', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-            <Newspaper size={20} color="#1d4ed8" />
+          <div style={{ width: '40px', height: '40px', borderRadius: '10px', backgroundColor: '#E3F4E9', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <Newspaper size={20} color="#007A30" />
           </div>
           <div>
             <h2 style={{ margin: 0, fontSize: '20px', fontWeight: 700, color: '#111827' }}>News Manager</h2>
@@ -576,7 +576,7 @@ export function NewsManager() {
           </div>
         </div>
         <button onClick={() => setCreating(true)}
-          style={{ padding: '10px 18px', backgroundColor: '#1d4ed8', color: '#fff', border: 'none', borderRadius: '8px', fontWeight: 600, fontSize: '13px', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '7px' }}>
+          style={{ padding: '10px 18px', backgroundColor: '#007A30', color: '#fff', border: 'none', borderRadius: '8px', fontWeight: 600, fontSize: '13px', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '7px' }}>
           <Plus size={15} /> New Post
         </button>
       </div>
@@ -591,9 +591,9 @@ export function NewsManager() {
 
       {/* Success message */}
       {msg && (
-        <div style={{ padding: '10px 14px', backgroundColor: '#f0fdf4', border: '1px solid #bbf7d0', borderRadius: '7px', fontSize: '13px', color: '#15803d', marginBottom: '14px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+        <div style={{ padding: '10px 14px', backgroundColor: '#F3FBF5', border: '1px solid #CBE6D4', borderRadius: '7px', fontSize: '13px', color: '#007A30', marginBottom: '14px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           <span style={{ display: 'flex', alignItems: 'center', gap: '6px' }}><CheckCircle size={14} /> {msg}</span>
-          <button onClick={() => setMsg('')} style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#15803d' }}><X size={14} /></button>
+          <button onClick={() => setMsg('')} style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#007A30' }}><X size={14} /></button>
         </div>
       )}
 
@@ -601,8 +601,8 @@ export function NewsManager() {
       {tab === 'overview' && stats && (
         <div>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(160px, 1fr))', gap: '12px', marginBottom: '24px' }}>
-            <StatCard icon={<FileText size={18} />}    label="Total Posts"  value={stats.total ?? 0}     color="#1d4ed8" />
-            <StatCard icon={<Globe size={18} />}       label="Published"    value={stats.published ?? 0} color="#10b981" />
+            <StatCard icon={<FileText size={18} />}    label="Total Posts"  value={stats.total ?? 0}     color="#007A30" />
+            <StatCard icon={<Globe size={18} />}       label="Published"    value={stats.published ?? 0} color="#007A30" />
             <StatCard icon={<Clock size={18} />}       label="Drafts"       value={stats.drafts ?? 0}    color="#f59e0b" />
             <StatCard icon={<Archive size={18} />}     label="Archived"     value={stats.archived ?? 0}  color="#6b7280" />
             <StatCard icon={<Star size={18} />}        label="Featured"     value={stats.featured ?? 0}  color="#f59e0b" />
@@ -628,9 +628,9 @@ export function NewsManager() {
                 ['GET', '/news/posts/:id/image', 'Serve stored cover image'],
               ].map(([method, path, desc]) => (
                 <div key={path} style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '12px' }}>
-                  <span style={{ padding: '2px 6px', borderRadius: '4px', backgroundColor: '#dbeafe', color: '#1d4ed8', fontWeight: 700, fontSize: '10px', minWidth: '34px', textAlign: 'center' }}>{method}</span>
+                  <span style={{ padding: '2px 6px', borderRadius: '4px', backgroundColor: '#E3F4E9', color: '#007A30', fontWeight: 700, fontSize: '10px', minWidth: '34px', textAlign: 'center' }}>{method}</span>
                   <code style={{ color: '#374151' }}>{path}</code>
-                  <span style={{ color: '#9ca3af' }}>— {desc}</span>
+                  <span style={{ color: '#5f6b64' }}>— {desc}</span>
                 </div>
               ))}
             </div>
@@ -644,7 +644,7 @@ export function NewsManager() {
           {/* Filters */}
           <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap', marginBottom: '16px' }}>
             <div style={{ position: 'relative', flex: 1, minWidth: '180px' }}>
-              <Search size={13} style={{ position: 'absolute', left: '10px', top: '50%', transform: 'translateY(-50%)', color: '#9ca3af' }} />
+              <Search size={13} style={{ position: 'absolute', left: '10px', top: '50%', transform: 'translateY(-50%)', color: '#5f6b64' }} />
               <input value={search} onChange={e => setSearch(e.target.value)} placeholder="Search posts…"
                 style={{ width: '100%', boxSizing: 'border-box', padding: '8px 12px 8px 30px', border: '1px solid #d1d5db', borderRadius: '7px', fontSize: '13px', outline: 'none' }} />
             </div>
@@ -667,22 +667,22 @@ export function NewsManager() {
           </div>
 
           {loading ? (
-            <div style={{ textAlign: 'center', padding: '60px', color: '#9ca3af' }}>
+            <div style={{ textAlign: 'center', padding: '60px', color: '#5f6b64' }}>
               <RefreshCw size={24} style={{ margin: '0 auto 12px', display: 'block', opacity: 0.5 }} />
               Loading posts…
             </div>
           ) : filtered.length === 0 ? (
-            <div style={{ textAlign: 'center', padding: '60px', color: '#9ca3af', border: '2px dashed #e5e7eb', borderRadius: '10px' }}>
+            <div style={{ textAlign: 'center', padding: '60px', color: '#5f6b64', border: '2px dashed #e5e7eb', borderRadius: '10px' }}>
               <Newspaper size={32} style={{ margin: '0 auto 12px', display: 'block', opacity: 0.3 }} />
               <p style={{ margin: '0 0 12px', fontSize: '14px', fontWeight: 600 }}>No posts found</p>
               <button onClick={() => setCreating(true)}
-                style={{ padding: '9px 18px', backgroundColor: '#1d4ed8', color: '#fff', border: 'none', borderRadius: '7px', fontWeight: 600, fontSize: '13px', cursor: 'pointer' }}>
+                style={{ padding: '9px 18px', backgroundColor: '#007A30', color: '#fff', border: 'none', borderRadius: '7px', fontWeight: 600, fontSize: '13px', cursor: 'pointer' }}>
                 Create First Post
               </button>
             </div>
           ) : (
             <div>
-              <p style={{ margin: '0 0 12px', fontSize: '12px', color: '#9ca3af' }}>Showing {filtered.length} of {posts.length} posts</p>
+              <p style={{ margin: '0 0 12px', fontSize: '12px', color: '#5f6b64' }}>Showing {filtered.length} of {posts.length} posts</p>
               {filtered.map(p => (
                 <PostRow
                   key={p.id}

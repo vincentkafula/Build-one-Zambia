@@ -111,15 +111,15 @@ export function EmailAdmin() {
       ) : config ? (
         <>
           {/* Status card */}
-          <div className={`rounded-xl p-6 border ${config.connected ? 'bg-[#198754]/5 border-[#198754]/30' : 'bg-destructive/5 border-destructive/30'}`}>
+          <div className={`rounded-xl p-6 border ${config.connected ? 'bg-[#007A30]/5 border-[#007A30]/30' : 'bg-destructive/5 border-destructive/30'}`}>
             <div className="flex items-start gap-4">
-              <div className={`w-12 h-12 rounded-full flex items-center justify-center shrink-0 ${config.connected ? 'bg-[#198754]/15' : 'bg-destructive/15'}`}>
+              <div className={`w-12 h-12 rounded-full flex items-center justify-center shrink-0 ${config.connected ? 'bg-[#007A30]/15' : 'bg-destructive/15'}`}>
                 {config.connected
-                  ? <CheckCircle2 className="w-6 h-6 text-[#198754]" />
+                  ? <CheckCircle2 className="w-6 h-6 text-[#007A30]" />
                   : <XCircle className="w-6 h-6 text-destructive" />}
               </div>
               <div className="flex-1">
-                <h3 className={`font-bold text-lg ${config.connected ? 'text-[#198754]' : 'text-destructive'}`}>
+                <h3 className={`font-bold text-lg ${config.connected ? 'text-[#007A30]' : 'text-destructive'}`}>
                   {config.connected ? 'Resend Connected ✓' : 'Resend Not Connected'}
                 </h3>
                 <p className="text-sm text-muted-foreground mt-1">
@@ -196,18 +196,18 @@ export function EmailAdmin() {
                 <button
                   onClick={sendTest}
                   disabled={sending || !testEmail.trim()}
-                  className="flex items-center gap-2 px-4 py-2 bg-[#198754] text-white rounded-lg text-sm font-semibold hover:bg-[#146644] disabled:opacity-50 transition-colors"
+                  className="flex items-center gap-2 px-4 py-2 bg-[#007A30] text-white rounded-lg text-sm font-semibold hover:bg-[#007A30] disabled:opacity-50 transition-colors"
                 >
                   {sending ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
                   {sending ? 'Sending…' : 'Send Test'}
                 </button>
               </div>
               {testResult && (
-                <div className={`mt-3 flex items-start gap-2 p-3 rounded-lg text-sm ${testResult.success ? 'bg-[#198754]/10 border border-[#198754]/30' : 'bg-destructive/10 border border-destructive/30'}`}>
+                <div className={`mt-3 flex items-start gap-2 p-3 rounded-lg text-sm ${testResult.success ? 'bg-[#007A30]/10 border border-[#007A30]/30' : 'bg-destructive/10 border border-destructive/30'}`}>
                   {testResult.success
-                    ? <CheckCircle2 className="w-4 h-4 text-[#198754] mt-0.5 shrink-0" />
+                    ? <CheckCircle2 className="w-4 h-4 text-[#007A30] mt-0.5 shrink-0" />
                     : <XCircle className="w-4 h-4 text-destructive mt-0.5 shrink-0" />}
-                  <span className={testResult.success ? 'text-[#198754]' : 'text-destructive'}>{testResult.message}</span>
+                  <span className={testResult.success ? 'text-[#007A30]' : 'text-destructive'}>{testResult.message}</span>
                 </div>
               )}
             </div>
@@ -220,13 +220,13 @@ export function EmailAdmin() {
               {emails.map(e => (
                 <div key={e.trigger} className="flex items-center justify-between py-2.5 border-b border-border last:border-0">
                   <div className="flex items-center gap-3">
-                    <div className={`w-2 h-2 rounded-full ${config.connected && e.active ? 'bg-[#198754]' : 'bg-muted-foreground'}`} />
+                    <div className={`w-2 h-2 rounded-full ${config.connected && e.active ? 'bg-[#007A30]' : 'bg-muted-foreground'}`} />
                     <div>
                       <p className="text-sm font-medium text-foreground">{e.trigger}</p>
                       <p className="text-xs text-muted-foreground">Sent to: {e.recipient}</p>
                     </div>
                   </div>
-                  <span className={`text-xs px-2 py-0.5 rounded-full font-semibold ${config.connected && e.active ? 'bg-[#198754]/15 text-[#198754]' : 'bg-muted text-muted-foreground'}`}>
+                  <span className={`text-xs px-2 py-0.5 rounded-full font-semibold ${config.connected && e.active ? 'bg-[#007A30]/15 text-[#007A30]' : 'bg-muted text-muted-foreground'}`}>
                     {config.connected && e.active ? 'Active' : 'Inactive'}
                   </span>
                 </div>

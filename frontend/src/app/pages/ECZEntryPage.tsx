@@ -247,12 +247,12 @@ export function ECZEntryPage() {
   const needsWard = levelType === 'ward';
 
   return (
-    <div className="min-h-screen" style={{ backgroundColor: "#1e3a5f", color: "#ffffff", border: "1px solid #3b82f6" }}>
+    <div className="min-h-screen" style={{ backgroundColor: "#ffffff", color: "#14402A", border: "1px solid #CBE6D4" }}>
       <div className="max-w-4xl mx-auto px-4 py-8">
         {/* Header */}
         <div className="mb-8">
           <div className="flex items-center gap-3 mb-2">
-            <Scale className="w-8 h-8" style={{ color: '#7C3AED' }} />
+            <Scale className="w-8 h-8" style={{ color: '#A84708' }} />
             <h1 className="text-3xl font-bold text-gray-900">ECZ Announced Figures Entry</h1>
           </div>
           <p className="text-gray-500">
@@ -496,7 +496,7 @@ export function ECZEntryPage() {
                 type="submit"
                 disabled={saving}
                 className="flex items-center gap-2 px-6 py-2.5 rounded-xl text-white font-bold shadow transition hover:opacity-90 disabled:opacity-60"
-                style={{ background: '#7C3AED' }}
+                style={{ background: '#A84708' }}
               >
                 {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
                 {saving ? 'Saving...' : 'Save ECZ Figures'}

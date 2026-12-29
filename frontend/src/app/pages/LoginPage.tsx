@@ -58,12 +58,12 @@ export default function LoginPage() {
   return (
     <div className="min-h-screen bg-white flex">
       {/* Left panel */}
-      <div className="hidden lg:flex lg:w-1/2 bg-gradient-to-br from-green-900 via-green-800 to-emerald-900 p-12 flex-col justify-between relative overflow-hidden">
+      <div className="hidden lg:flex lg:w-1/2 bg-gradient-to-br from-[#F3FBF5] via-[#DFF4E6] to-[#FFF1E0] p-12 flex-col justify-between relative overflow-hidden">
         <div className="absolute inset-0 opacity-10">
           {Array.from({ length: 20 }).map((_, i) => (
             <div
               key={i}
-              className="absolute rounded-full border border-white/20"
+              className="absolute rounded-full border border-[#CBE6D4]"
               style={{
                 width: `${80 + i * 40}px`, height: `${80 + i * 40}px`,
                 top: `${Math.random() * 100}%`, left: `${Math.random() * 100}%`,
@@ -75,18 +75,18 @@ export default function LoginPage() {
 
         <div className="relative">
           <div className="flex items-center gap-3 mb-8">
-            <div className="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center">
+            <div className="w-12 h-12 bg-[#007A30] rounded-xl flex items-center justify-center">
               <Shield className="w-7 h-7 text-white" />
             </div>
             <div>
-              <div className="text-white font-bold text-xl">Build One Zambia</div>
-              <div className="text-green-200 text-sm">Election Results Portal 2026</div>
+              <div className="text-[#14402A] font-bold text-xl">Build One Zambia</div>
+              <div className="text-[#45604F] text-sm">Election Results Portal 2026</div>
             </div>
           </div>
-          <h1 className="text-white text-4xl font-bold leading-tight mb-4">
+          <h1 className="text-[#14402A] text-4xl font-bold leading-tight mb-4">
             Secure Election<br />Results Backend
           </h1>
-          <p className="text-green-100 text-lg leading-relaxed">
+          <p className="text-[#45604F] text-lg leading-relaxed">
             Real-time, station-by-station election results with multi-level verification,
             ECZ figure comparison, and comprehensive audit trails.
           </p>
@@ -100,8 +100,8 @@ export default function LoginPage() {
           ].map((stat) => (
             <div key={stat.label} className="flex items-center gap-4">
               <div className={`w-2 h-2 rounded-full ${stat.color}`} />
-              <span className="text-green-100">{stat.label}</span>
-              <span className="text-white font-semibold ml-auto">{stat.value}</span>
+              <span className="text-[#45604F]">{stat.label}</span>
+              <span className="text-[#14402A] font-semibold ml-auto">{stat.value}</span>
             </div>
           ))}
         </div>
@@ -130,7 +130,7 @@ export default function LoginPage() {
             <div>
               <label className="block text-gray-700 text-sm font-medium mb-1">Username</label>
               <div className="relative">
-                <User className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+                <User className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500" />
                 <input
                   type="text"
                   value={username}
@@ -145,7 +145,7 @@ export default function LoginPage() {
             <div>
               <label className="block text-gray-700 text-sm font-medium mb-1">Password</label>
               <div className="relative">
-                <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+                <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500" />
                 <input
                   type={showPassword ? 'text' : 'password'}
                   value={password}
@@ -157,7 +157,7 @@ export default function LoginPage() {
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-600"
                 >
                   {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                 </button>

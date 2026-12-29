@@ -1,12 +1,12 @@
 import { provinces } from '../../data/mockData';
 
-const CARD_BG = '#EC6D01';
+const CARD_BG = '#ffffff';
 
 function StatCard({ label, value }: { label: string; value: string | number; color: string }) {
   return (
-    <div className="rounded-2xl p-4 text-center" style={{ backgroundColor: CARD_BG }}>
-      <p style={{ color: '#fff', fontSize: '1.8rem', fontFamily: 'Oswald, sans-serif', lineHeight: 1 }}>{value}</p>
-      <p style={{ color: 'rgba(255,255,255,0.88)', fontSize: '0.7rem', marginTop: 6 }}>{label}</p>
+    <div className="rounded-2xl p-4 text-center" style={{ backgroundColor: CARD_BG, border: '1px solid #CBE6D4', borderTop: '4px solid #F47920' }}>
+      <p style={{ color: '#14402A', fontSize: '1.8rem', fontFamily: 'Oswald, sans-serif', lineHeight: 1 }}>{value}</p>
+      <p style={{ color: '#45604F', fontSize: '0.7rem', marginTop: 6 }}>{label}</p>
     </div>
   );
 }

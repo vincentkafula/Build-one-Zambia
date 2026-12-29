@@ -56,9 +56,9 @@ export function ChambersPage() {
     switch (type) {
       case 'national': return '#dc2626';
       case 'provincial': return '#f59e0b';
-      case 'district': return '#10b981';
-      case 'constituency': return '#3b82f6';
-      case 'ward': return '#8b5cf6';
+      case 'district': return '#007A30';
+      case 'constituency': return '#007A30';
+      case 'ward': return '#A84708';
       default: return '#6b7280';
     }
   };
@@ -68,7 +68,7 @@ export function ChambersPage() {
   };
 
   return (
-    <div className="min-h-screen" style={{ backgroundColor: '#007A30' }}>
+    <div className="min-h-screen" style={{ backgroundColor: '#F3FBF5' }}>
       {/* Hero Section */}
       <div className="relative overflow-hidden" style={{ backgroundcolor: '#111111' }}>
         <div className="absolute inset-0 opacity-5">
@@ -88,7 +88,7 @@ export function ChambersPage() {
               Chambers of Commerce
             </h1>
 
-            <p className="text-xl mb-8" style={{ color: '#9ca3af', lineHeight: '1.7' }}>
+            <p className="text-xl mb-8" style={{ color: '#007A30', lineHeight: '1.7' }}>
               Connecting businesses, entrepreneurs, and economic opportunities across all 10 provinces of Zambia. 
               From ward-level chambers to national networks, we're building a thriving business ecosystem.
             </p>
@@ -105,7 +105,7 @@ export function ChambersPage() {
               </div>
               <div className="flex items-center gap-2">
                 <div className="w-12 h-12 rounded-full flex items-center justify-center" style={{ backgroundColor: 'rgba(245, 158, 11, 0.15)' }}>
-                  <MapPin size={20} style={{ color: '#f59e0b' }} />
+                  <MapPin size={20} style={{ color: '#A84708' }} />
                 </div>
                 <div className="text-left">
                   <div className="font-bold text-2xl" style={{ color: '#111111', fontFamily: 'Oswald, sans-serif' }}>226</div>
@@ -114,7 +114,7 @@ export function ChambersPage() {
               </div>
               <div className="flex items-center gap-2">
                 <div className="w-12 h-12 rounded-full flex items-center justify-center" style={{ backgroundColor: 'rgba(16, 185, 129, 0.15)' }}>
-                  <Users size={20} style={{ color: '#10b981' }} />
+                  <Users size={20} style={{ color: '#007A30' }} />
                 </div>
                 <div className="text-left">
                   <div className="font-bold text-2xl" style={{ color: '#111111', fontFamily: 'Oswald, sans-serif' }}>1,858</div>
@@ -127,7 +127,7 @@ export function ChambersPage() {
       </div>
 
       {/* Search and Filters */}
-      <div className="sticky top-20 z-40 border-b" style={{ backgroundColor: '#007A30', borderColor: '#1f1f1f' }}>
+      <div className="sticky top-20 z-40 border-b" style={{ backgroundColor: '#F3FBF5', borderColor: '#CBE6D4' }}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
           <div className="grid grid-cols-1 lg:grid-cols-5 gap-4">
             {/* Search */}
@@ -142,12 +142,12 @@ export function ChambersPage() {
                   className="w-full pl-12 pr-4 py-3 rounded-lg outline-none transition-all"
                   style={{
                     backgroundcolor: '#111111',
-                    border: '1px solid #1f1f1f',
+                    border: '1px solid #CBE6D4',
                     color: '#111111',
                     fontSize: '14px'
                   }}
                   onFocus={(e) => e.currentTarget.style.borderColor = '#dc2626'}
-                  onBlur={(e) => e.currentTarget.style.borderColor = '#1f1f1f'}
+                  onBlur={(e) => e.currentTarget.style.borderColor = '#7CC596'}
                 />
               </div>
             </div>
@@ -160,7 +160,7 @@ export function ChambersPage() {
                 className="w-full px-4 py-3 rounded-lg outline-none appearance-none cursor-pointer"
                 style={{
                   backgroundcolor: '#111111',
-                  border: '1px solid #1f1f1f',
+                  border: '1px solid #CBE6D4',
                   color: '#111111',
                   fontSize: '14px'
                 }}
@@ -181,7 +181,7 @@ export function ChambersPage() {
                 className="w-full px-4 py-3 rounded-lg outline-none appearance-none cursor-pointer"
                 style={{
                   backgroundcolor: '#111111',
-                  border: '1px solid #1f1f1f',
+                  border: '1px solid #CBE6D4',
                   color: '#111111',
                   fontSize: '14px'
                 }}
@@ -202,7 +202,7 @@ export function ChambersPage() {
                 className="w-full px-4 py-3 rounded-lg outline-none appearance-none cursor-pointer"
                 style={{
                   backgroundcolor: '#111111',
-                  border: '1px solid #1f1f1f',
+                  border: '1px solid #CBE6D4',
                   color: '#111111',
                   fontSize: '14px'
                 }}
@@ -259,7 +259,7 @@ export function ChambersPage() {
               <h2 className="text-2xl font-bold mb-6 flex items-center gap-3" style={{ fontFamily: 'Oswald, sans-serif', color: '#111111' }}>
                 <MapPin size={24} style={{ color: '#dc2626' }} />
                 {province}
-                <span className="text-sm font-normal px-3 py-1 rounded-full" style={{ backgroundcolor: '#111111', color: '#9ca3af' }}>
+                <span className="text-sm font-normal px-3 py-1 rounded-full" style={{ backgroundcolor: '#111111', color: '#007A30' }}>
                   {chambers.length} {chambers.length === 1 ? 'chamber' : 'chambers'}
                 </span>
               </h2>
@@ -269,18 +269,18 @@ export function ChambersPage() {
                   <div
                     key={chamber.id}
                     className="rounded-xl overflow-hidden transition-all duration-300 group"
-                    style={{ backgroundcolor: '#111111', border: '1px solid #1f1f1f' }}
+                    style={{ backgroundcolor: '#111111', border: '1px solid #CBE6D4' }}
                     onMouseEnter={(e) => {
                       e.currentTarget.style.borderColor = '#dc2626';
                       e.currentTarget.style.transform = 'translateY(-4px)';
                     }}
                     onMouseLeave={(e) => {
-                      e.currentTarget.style.borderColor = '#1f1f1f';
+                      e.currentTarget.style.borderColor = '#7CC596';
                       e.currentTarget.style.transform = 'translateY(0)';
                     }}
                   >
                     {/* Header */}
-                    <div className="p-6 border-b" style={{ borderColor: '#1f1f1f' }}>
+                    <div className="p-6 border-b" style={{ borderColor: '#CBE6D4' }}>
                       <div className="flex items-start justify-between mb-3">
                         <div className="flex items-center gap-2">
                           <div className="w-10 h-10 rounded-lg flex items-center justify-center" style={{ backgroundColor: `${getTypeColor(chamber.type)}20` }}>
@@ -306,7 +306,7 @@ export function ChambersPage() {
 
                       <div className="flex items-center gap-2 mb-3">
                         <MapPin size={14} style={{ color: '#6b7280' }} />
-                        <span className="text-sm" style={{ color: '#9ca3af' }}>{chamber.location}</span>
+                        <span className="text-sm" style={{ color: '#007A30' }}>{chamber.location}</span>
                       </div>
 
                       <p className="text-sm leading-relaxed" style={{ color: '#6b7280' }}>
@@ -317,34 +317,34 @@ export function ChambersPage() {
                     {/* Details */}
                     <div className="p-6 space-y-3">
                       <div className="flex items-center gap-2">
-                        <Briefcase size={16} style={{ color: '#f59e0b' }} />
-                        <span className="text-sm" style={{ color: '#9ca3af' }}>Sector:</span>
+                        <Briefcase size={16} style={{ color: '#A84708' }} />
+                        <span className="text-sm" style={{ color: '#007A30' }}>Sector:</span>
                         <span className="text-sm font-semibold" style={{ color: '#111111' }}>{chamber.sector}</span>
                       </div>
 
                       <div className="flex items-center gap-2">
-                        <Users size={16} style={{ color: '#10b981' }} />
-                        <span className="text-sm" style={{ color: '#9ca3af' }}>Members:</span>
+                        <Users size={16} style={{ color: '#007A30' }} />
+                        <span className="text-sm" style={{ color: '#007A30' }}>Members:</span>
                         <span className="text-sm font-semibold" style={{ color: '#111111' }}>{chamber.memberBusinesses}</span>
                       </div>
 
                       <div className="flex items-center gap-2">
-                        <Calendar size={16} style={{ color: '#3b82f6' }} />
-                        <span className="text-sm" style={{ color: '#9ca3af' }}>Est:</span>
+                        <Calendar size={16} style={{ color: '#007A30' }} />
+                        <span className="text-sm" style={{ color: '#007A30' }}>Est:</span>
                         <span className="text-sm font-semibold" style={{ color: '#111111' }}>{chamber.established}</span>
                       </div>
 
-                      <div className="pt-3 mt-3 border-t space-y-2" style={{ borderColor: '#1f1f1f' }}>
+                      <div className="pt-3 mt-3 border-t space-y-2" style={{ borderColor: '#CBE6D4' }}>
                         <div className="flex items-center gap-2">
                           <Phone size={14} style={{ color: '#6b7280' }} />
-                          <a href={`tel:${chamber.contactPhone}`} className="text-sm hover:underline" style={{ color: '#9ca3af' }}>
+                          <a href={`tel:${chamber.contactPhone}`} className="text-sm hover:underline" style={{ color: '#007A30' }}>
                             {chamber.contactPhone}
                           </a>
                         </div>
 
                         <div className="flex items-center gap-2">
                           <Mail size={14} style={{ color: '#6b7280' }} />
-                          <a href={`mailto:${chamber.contactEmail}`} className="text-sm hover:underline" style={{ color: '#9ca3af' }}>
+                          <a href={`mailto:${chamber.contactEmail}`} className="text-sm hover:underline" style={{ color: '#007A30' }}>
                             {chamber.contactEmail}
                           </a>
                         </div>
@@ -352,7 +352,7 @@ export function ChambersPage() {
                         {chamber.website && (
                           <div className="flex items-center gap-2">
                             <Globe size={14} style={{ color: '#6b7280' }} />
-                            <a href={chamber.website} target="_blank" rel="noopener noreferrer" className="text-sm hover:underline" style={{ color: '#9ca3af' }}>
+                            <a href={chamber.website} target="_blank" rel="noopener noreferrer" className="text-sm hover:underline" style={{ color: '#007A30' }}>
                               Visit website
                             </a>
                           </div>
@@ -368,13 +368,13 @@ export function ChambersPage() {
       </div>
 
       {/* Call to Action */}
-      <div className="border-t" style={{ borderColor: '#1f1f1f' }}>
+      <div className="border-t" style={{ borderColor: '#CBE6D4' }}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
           <div className="max-w-3xl mx-auto text-center">
             <h2 className="text-3xl md:text-4xl font-bold mb-4" style={{ fontFamily: 'Oswald, sans-serif', color: '#111111' }}>
               Join Your Local Chamber
             </h2>
-            <p className="text-lg mb-8" style={{ color: '#9ca3af', lineHeight: '1.7' }}>
+            <p className="text-lg mb-8" style={{ color: '#007A30', lineHeight: '1.7' }}>
               Connect with fellow business owners, access resources, and grow your enterprise. 
               Chambers of commerce provide networking, advocacy, and support for businesses of all sizes.
             </p>
@@ -382,7 +382,7 @@ export function ChambersPage() {
               <a
                 href="/contact"
                 className="boz-cta inline-flex items-center gap-2 px-8 py-4 rounded-lg font-semibold"
-                style={{ fontFamily: 'Oswald, sans-serif', backgroundColor: '#dc2626', color: '#ffffff', letterSpacing: '0.05em' }}
+                style={{ fontFamily: 'Oswald, sans-serif', backgroundColor: '#DC2626', color: '#ffffff', letterSpacing: '0.05em' }}
                 onMouseEnter={(e) => e.currentTarget.style.backgroundColor = '#b91c1c'}
                 onMouseLeave={(e) => e.currentTarget.style.backgroundColor = '#dc2626'}
               >
@@ -391,14 +391,14 @@ export function ChambersPage() {
               <a
                 href="/register/internship"
                 className="boz-cta inline-flex items-center gap-2 px-8 py-4 rounded-lg font-semibold"
-                style={{ fontFamily: 'Oswald, sans-serif', backgroundColor: 'transparent', color: '#ffffff', border: '1px solid #dc2626', letterSpacing: '0.05em' }}
+                style={{ fontFamily: 'Oswald, sans-serif', backgroundColor: 'transparent', color: '#14402A', border: '1px solid #dc2626', letterSpacing: '0.05em' }}
                 onMouseEnter={(e) => {
                   e.currentTarget.style.backgroundColor = '#dc2626';
-                  e.currentTarget.style.color = '#ffffff';
+                  e.currentTarget.style.color = '#14402A';
                 }}
                 onMouseLeave={(e) => {
                   e.currentTarget.style.backgroundColor = 'transparent';
-                  e.currentTarget.style.color = '#ffffff';
+                  e.currentTarget.style.color = '#14402A';
                 }}
               >
                 Internship Program

@@ -209,10 +209,10 @@ export function WardECZEntryPage() {
 
   if (!wardId) {
     return (
-      <div className="rounded-2xl p-6 flex flex-col items-center gap-3 text-center" style={{ backgroundColor: '#0A5D25', border: '1px solid rgba(255,255,255,0.07)' }}>
-        <ShieldAlert size={32} style={{ color: '#f59e0b' }} />
-        <p style={{ color: '#fff', fontFamily: 'Oswald, sans-serif', fontSize: '1rem' }}>Ward Not Configured</p>
-        <p style={{ color: 'rgba(255,255,255,0.5)', fontSize: '0.85rem', maxWidth: 420 }}>
+      <div className="rounded-2xl p-6 flex flex-col items-center gap-3 text-center" style={{ backgroundColor: '#ffffff', border: '1px solid #CBE6D4' }}>
+        <ShieldAlert size={32} style={{ color: '#A84708' }} />
+        <p style={{ color: '#14402A', fontFamily: 'Oswald, sans-serif', fontSize: '1rem' }}>Ward Not Configured</p>
+        <p style={{ color: '#45604F', fontSize: '0.85rem', maxWidth: 420 }}>
           Your account isn't linked to a specific ward yet. Please contact your Build One Zambia administrator.
         </p>
       </div>
@@ -229,9 +229,9 @@ export function WardECZEntryPage() {
             className="px-3 py-2 rounded-xl text-sm transition-all"
             style={{
               fontFamily: 'Oswald, sans-serif', letterSpacing: '0.03em',
-              background: electionType === opt.value ? '#16a34a' : 'rgba(255,255,255,0.06)',
-              color: electionType === opt.value ? '#fff' : 'rgba(255,255,255,0.6)',
-              border: `1px solid ${electionType === opt.value ? '#16a34a' : 'rgba(255,255,255,0.1)'}`,
+              background: electionType === opt.value ? '#007A30' : '#E3F4E9',
+              color: electionType === opt.value ? '#fff' : '#45604F',
+              border: `1px solid ${electionType === opt.value ? '#007A30' : 'rgba(255,255,255,0.1)'}`,
             }}
           >
             {opt.label}
@@ -240,16 +240,16 @@ export function WardECZEntryPage() {
       </div>
 
       <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full" style={{ backgroundColor: 'rgba(22,163,74,0.1)', border: '1px solid rgba(22,163,74,0.3)' }}>
-        <Lock size={13} style={{ color: '#16a34a' }} />
-        <span style={{ color: '#16a34a', fontSize: '0.75rem', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.08em' }}>
+        <Lock size={13} style={{ color: '#007A30' }} />
+        <span style={{ color: '#007A30', fontSize: '0.75rem', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.08em' }}>
           {resolvedWardName?.toUpperCase() || 'YOUR WARD'} — LOCKED TO YOUR ASSIGNED WARD
         </span>
       </div>
 
       {!canEnterFigures && (
         <div className="flex items-start gap-3 px-4 py-3 rounded-xl" style={{ backgroundColor: 'rgba(245,158,11,0.08)', border: '1px solid rgba(245,158,11,0.2)' }}>
-          <AlertCircle size={16} style={{ color: '#f59e0b', marginTop: 2, flexShrink: 0 }} />
-          <p style={{ color: 'rgba(255,255,255,0.6)', fontSize: '0.8rem', lineHeight: 1.5 }}>
+          <AlertCircle size={16} style={{ color: '#A84708', marginTop: 2, flexShrink: 0 }} />
+          <p style={{ color: '#45604F', fontSize: '0.8rem', lineHeight: 1.5 }}>
             {agentSubs.length === 0
               ? 'No polling agent submissions have been received yet for this election type in your ward. ECZ figures cannot be entered until agents submit and you approve their results.'
               : `${pendingCount} polling agent submission${pendingCount !== 1 ? 's' : ''} still need review. Go to Polling Agents Figures and mark each as Approved or Not Approved before entering ECZ figures.`}
@@ -259,8 +259,8 @@ export function WardECZEntryPage() {
 
       {canEnterFigures && (
         <div className="flex items-start gap-3 px-4 py-3 rounded-xl" style={{ backgroundColor: 'rgba(22,163,74,0.08)', border: '1px solid rgba(22,163,74,0.2)' }}>
-          <CheckCircle2 size={16} style={{ color: '#16a34a', marginTop: 2, flexShrink: 0 }} />
-          <p style={{ color: 'rgba(255,255,255,0.6)', fontSize: '0.8rem', lineHeight: 1.5 }}>
+          <CheckCircle2 size={16} style={{ color: '#007A30', marginTop: 2, flexShrink: 0 }} />
+          <p style={{ color: '#45604F', fontSize: '0.8rem', lineHeight: 1.5 }}>
             All {agentSubs.length} polling agent submission{agentSubs.length !== 1 ? 's' : ''} reviewed
             ({approvedSubs.length} approved). Enter the ECZ announced figures below — they must equal the approved
             agent totals shown for this ward.
@@ -269,14 +269,14 @@ export function WardECZEntryPage() {
       )}
 
       <form onSubmit={handleSave} className="space-y-5">
-        <div className="rounded-2xl p-6" style={{ backgroundColor: '#0A5D25', border: '1px solid rgba(255,255,255,0.07)' }}>
-          <h2 className="mb-4" style={{ color: '#fff', fontFamily: 'Oswald, sans-serif', fontSize: '1.05rem' }}>
-            <Scale className="inline w-5 h-5 mr-2" style={{ color: '#16a34a' }} />
+        <div className="rounded-2xl p-6" style={{ backgroundColor: '#ffffff', border: '1px solid #CBE6D4' }}>
+          <h2 className="mb-4" style={{ color: '#14402A', fontFamily: 'Oswald, sans-serif', fontSize: '1.05rem' }}>
+            <Scale className="inline w-5 h-5 mr-2" style={{ color: '#007A30' }} />
             ECZ Announced Votes per Candidate
           </h2>
 
           {candidates.length === 0 ? (
-            <p style={{ color: 'rgba(255,255,255,0.4)', fontSize: '0.85rem' }}>
+            <p style={{ color: '#45604F', fontSize: '0.85rem' }}>
               No candidates configured for this election type in your ward yet.
             </p>
           ) : (
@@ -289,8 +289,8 @@ export function WardECZEntryPage() {
                   <div key={c.id} className="flex items-center gap-3">
                     <div className="w-1.5 self-stretch rounded-full flex-shrink-0" style={{ background: c.partyColor }} />
                     <div className="flex-1 min-w-0">
-                      <p style={{ color: '#fff', fontSize: '0.85rem' }}>{c.name}</p>
-                      <p style={{ color: 'rgba(255,255,255,0.4)', fontSize: '0.72rem' }}>{c.party} · Agents: {agentVal.toLocaleString()}</p>
+                      <p style={{ color: '#14402A', fontSize: '0.85rem' }}>{c.name}</p>
+                      <p style={{ color: '#45604F', fontSize: '0.72rem' }}>{c.party} · Agents: {agentVal.toLocaleString()}</p>
                     </div>
                     <input
                       type="text"
@@ -301,9 +301,9 @@ export function WardECZEntryPage() {
                       placeholder="0"
                       className="w-32 px-3 py-2 rounded-lg text-right font-mono text-sm disabled:opacity-40"
                       style={{
-                        backgroundColor: 'rgba(255,255,255,0.06)',
+                        backgroundColor: '#E3F4E9',
                         border: `1px solid ${mismatch ? '#dc2626' : 'rgba(255,255,255,0.1)'}`,
-                        color: '#fff', outline: 'none',
+                        color: '#14402A', outline: 'none',
                       }}
                     />
                   </div>
@@ -312,40 +312,40 @@ export function WardECZEntryPage() {
             </div>
           )}
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-6 pt-5" style={{ borderTop: '1px solid rgba(255,255,255,0.07)' }}>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-6 pt-5" style={{ borderTop: '1px solid #CBE6D4' }}>
             <div>
-              <label className="block text-xs mb-1.5 flex items-center gap-1.5" style={{ color: 'rgba(255,255,255,0.4)', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.06em' }}>
+              <label className="block text-xs mb-1.5 flex items-center gap-1.5" style={{ color: '#45604F', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.06em' }}>
                 REGISTERED VOTERS
-                <span className="text-[10px] px-1 rounded" style={{ background: 'rgba(22,163,74,0.2)', color: '#16a34a' }}>ECZ register</span>
+                <span className="text-[10px] px-1 rounded" style={{ background: 'rgba(22,163,74,0.2)', color: '#007A30' }}>ECZ register</span>
               </label>
-              <div className="w-full px-3 py-2.5 rounded-lg font-mono text-sm relative" style={{ backgroundColor: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.08)', color: '#fff' }}>
+              <div className="w-full px-3 py-2.5 rounded-lg font-mono text-sm relative" style={{ backgroundColor: '#ffffff', border: '1px solid #CBE6D4', color: '#14402A' }}>
                 {registeredInt > 0 ? registeredInt.toLocaleString() : '—'}
-                {registeredInt > 0 && <span className="absolute right-3 top-1/2 -translate-y-1/2 text-xs" style={{ color: '#16a34a' }}>✓</span>}
+                {registeredInt > 0 && <span className="absolute right-3 top-1/2 -translate-y-1/2 text-xs" style={{ color: '#007A30' }}>✓</span>}
               </div>
               {canEnterFigures && approvedTotals.registered !== authoritativeRegistered && (
-                <p style={{ color: '#f59e0b', fontSize: '0.68rem', marginTop: 4 }}>
+                <p style={{ color: '#A84708', fontSize: '0.68rem', marginTop: 4 }}>
                   ⚠ Agents reported {approvedTotals.registered.toLocaleString()} — differs from the ECZ figure above
                 </p>
               )}
             </div>
             <div>
-              <label className="block text-xs mb-1.5 flex items-center gap-1.5" style={{ color: 'rgba(255,255,255,0.4)', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.06em' }}>
+              <label className="block text-xs mb-1.5 flex items-center gap-1.5" style={{ color: '#45604F', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.06em' }}>
                 TOTAL VOTES CAST
-                <span className="text-[10px] px-1 rounded" style={{ background: 'rgba(22,163,74,0.2)', color: '#16a34a' }}>Auto-calculated</span>
+                <span className="text-[10px] px-1 rounded" style={{ background: 'rgba(22,163,74,0.2)', color: '#007A30' }}>Auto-calculated</span>
               </label>
               <div className="w-full px-3 py-2.5 rounded-lg font-mono text-sm" style={{
-                backgroundColor: 'rgba(255,255,255,0.03)',
+                backgroundColor: '#ffffff',
                 border: `1px solid ${canEnterFigures && computedTotalVotesCast !== approvedTotals.total ? '#dc2626' : 'rgba(255,255,255,0.08)'}`,
-                color: '#fff',
+                color: '#14402A',
               }}>
                 {computedTotalVotesCast.toLocaleString()}
               </div>
-              <p style={{ color: 'rgba(255,255,255,0.35)', fontSize: '0.68rem', marginTop: 4 }}>
+              <p style={{ color: '#45604F', fontSize: '0.68rem', marginTop: 4 }}>
                 Candidate votes + rejected ballots · Agents: {approvedTotals.total.toLocaleString()}
               </p>
             </div>
             <div>
-              <label className="block text-xs mb-1.5" style={{ color: 'rgba(255,255,255,0.4)', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.06em' }}>
+              <label className="block text-xs mb-1.5" style={{ color: '#45604F', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.06em' }}>
                 REJECTED BALLOTS (ECZ) — Agents: {approvedTotals.rejected.toLocaleString()}
               </label>
               <input
@@ -354,14 +354,14 @@ export function WardECZEntryPage() {
                 onChange={e => setRejectedBallots(e.target.value.replace(/[^0-9]/g, ''))}
                 placeholder="0"
                 className="w-full px-3 py-2.5 rounded-lg font-mono text-sm disabled:opacity-40"
-                style={{ backgroundColor: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.1)', color: '#fff', outline: 'none' }}
+                style={{ backgroundColor: '#E3F4E9', border: '1px solid #CBE6D4', color: '#14402A', outline: 'none' }}
               />
             </div>
           </div>
         </div>
 
-        <div className="rounded-2xl p-6" style={{ backgroundColor: '#0A5D25', border: '1px solid rgba(255,255,255,0.07)' }}>
-          <label className="block text-xs mb-1.5" style={{ color: 'rgba(255,255,255,0.4)', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.06em' }}>
+        <div className="rounded-2xl p-6" style={{ backgroundColor: '#ffffff', border: '1px solid #CBE6D4' }}>
+          <label className="block text-xs mb-1.5" style={{ color: '#45604F', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.06em' }}>
             NAME OF PERSON ENTERING THESE FIGURES
           </label>
           <input
@@ -370,22 +370,22 @@ export function WardECZEntryPage() {
             onChange={e => setEnteredBy(e.target.value)}
             placeholder="Full name — e.g. Grace Mwansa, Ward Manager"
             className="w-full px-3 py-2.5 rounded-lg text-sm disabled:opacity-40"
-            style={{ backgroundColor: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.1)', color: '#fff', outline: 'none' }}
+            style={{ backgroundColor: '#E3F4E9', border: '1px solid #CBE6D4', color: '#14402A', outline: 'none' }}
           />
           {existing?.enteredBy && (
-            <p style={{ color: 'rgba(255,255,255,0.35)', fontSize: '0.72rem', marginTop: 8 }}>
+            <p style={{ color: '#45604F', fontSize: '0.72rem', marginTop: 8 }}>
               Existing figures were entered by {existing.enteredBy}{existing.savedAt ? ` on ${new Date(existing.savedAt).toLocaleString()}` : ''}. Saving will overwrite them.
             </p>
           )}
         </div>
 
         {error && (
-          <div className="px-4 py-3 rounded-xl text-sm whitespace-pre-line" style={{ backgroundColor: 'rgba(220,38,38,0.1)', border: '1px solid rgba(220,38,38,0.3)', color: '#f87171' }}>
+          <div className="px-4 py-3 rounded-xl text-sm whitespace-pre-line" style={{ backgroundColor: 'rgba(220,38,38,0.1)', border: '1px solid rgba(220,38,38,0.3)', color: '#B91C1C' }}>
             {error}
           </div>
         )}
         {saved && (
-          <div className="flex items-center gap-2 px-4 py-3 rounded-xl text-sm" style={{ backgroundColor: 'rgba(22,163,74,0.1)', border: '1px solid rgba(22,163,74,0.3)', color: '#16a34a' }}>
+          <div className="flex items-center gap-2 px-4 py-3 rounded-xl text-sm" style={{ backgroundColor: 'rgba(22,163,74,0.1)', border: '1px solid rgba(22,163,74,0.3)', color: '#007A30' }}>
             <CheckCircle2 size={16} />
             ECZ figures saved for {resolvedWardName}. They match the approved polling agent totals.
           </div>
@@ -395,7 +395,7 @@ export function WardECZEntryPage() {
           type="submit"
           disabled={!canEnterFigures || saving || loadingAgents}
           className="flex items-center gap-2 px-6 py-3 rounded-xl text-sm disabled:opacity-40 disabled:cursor-not-allowed"
-          style={{ background: '#16a34a', color: '#fff', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.04em' }}
+          style={{ background: '#007A30', color: '#fff', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.04em' }}
         >
           {saving ? <Loader2 size={16} className="animate-spin" /> : <Save size={16} />}
           {saving ? 'Saving…' : 'Save ECZ Announced Figures'}

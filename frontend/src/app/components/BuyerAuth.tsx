@@ -2,9 +2,9 @@ import { useState, CSSProperties } from 'react';
 import { X, User, Loader2 } from 'lucide-react';
 import { buyerApi, setToken, BuyerProfile } from '../lib/api';
 
-const INK = '#181C12';
+const INK = '#14402A';
 const RED = '#dc2626';
-const ORANGE = '#DE8A2A';
+const GREEN = '#007A30';
 
 const ZAMBIA_PROVINCES = [
   'Lusaka', 'Copperbelt', 'Central', 'Eastern', 'Southern',
@@ -12,15 +12,15 @@ const ZAMBIA_PROVINCES = [
 ];
 
 const s = {
-  overlay: { position: 'fixed', inset: 0, backgroundColor: 'rgba(0,0,0,0.6)', zIndex: 1100, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '16px' } as CSSProperties,
+  overlay: { position: 'fixed', inset: 0, backgroundColor: 'rgba(20,64,42,0.4)', zIndex: 1100, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '16px' } as CSSProperties,
   card: { background: '#fff', color: INK, width: '100%', maxWidth: '420px', maxHeight: '90vh', overflowY: 'auto', borderRadius: '4px', fontFamily: 'Open Sans, sans-serif', position: 'relative' } as CSSProperties,
   header: { padding: '22px 24px 0', display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between' } as CSSProperties,
   body: { padding: '18px 24px 24px' } as CSSProperties,
-  label: { fontSize: '11px', letterSpacing: '0.1em', color: '#6b6455', fontFamily: 'Oswald, sans-serif', display: 'block', marginBottom: '5px', textTransform: 'uppercase' } as CSSProperties,
-  input: { width: '100%', boxSizing: 'border-box', padding: '11px 12px', background: '#F7F3E7', border: '1px solid #D8CDA9', color: INK, fontSize: '14px', outline: 'none', fontFamily: 'Open Sans, sans-serif', borderRadius: '2px', marginBottom: '13px' } as CSSProperties,
+  label: { fontSize: '11px', letterSpacing: '0.1em', color: '#45604F', fontFamily: 'Oswald, sans-serif', display: 'block', marginBottom: '5px', textTransform: 'uppercase' } as CSSProperties,
+  input: { width: '100%', boxSizing: 'border-box', padding: '11px 12px', background: '#F3FBF5', border: '1px solid #CBE6D4', color: INK, fontSize: '14px', outline: 'none', fontFamily: 'Open Sans, sans-serif', borderRadius: '2px', marginBottom: '13px' } as CSSProperties,
   row2: { display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' } as CSSProperties,
-  btnPrimary: { width: '100%', padding: '13px', backgroundColor: RED, color: '#fff', border: 'none', fontFamily: 'Oswald, sans-serif', fontSize: '13px', letterSpacing: '0.08em', cursor: 'pointer', borderRadius: '2px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', marginTop: '4px' } as CSSProperties,
-  tab: (active: boolean) => ({ flex: 1, padding: '10px', textAlign: 'center', fontFamily: 'Oswald, sans-serif', fontSize: '12.5px', letterSpacing: '0.06em', cursor: 'pointer', color: active ? '#fff' : '#6b6455', backgroundColor: active ? ORANGE : '#F0EAD6', border: 'none' } as CSSProperties),
+  btnPrimary: { width: '100%', padding: '13px', backgroundColor: '#DC2626', color: '#fff', border: 'none', fontFamily: 'Oswald, sans-serif', fontSize: '13px', letterSpacing: '0.08em', cursor: 'pointer', borderRadius: '2px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', marginTop: '4px' } as CSSProperties,
+  tab: (active: boolean) => ({ flex: 1, padding: '10px', textAlign: 'center', fontFamily: 'Oswald, sans-serif', fontSize: '12.5px', letterSpacing: '0.06em', cursor: 'pointer', color: active ? '#fff' : '#45604F', backgroundColor: active ? '#007A30' : '#E3F4E9', border: 'none' } as CSSProperties),
 };
 
 interface Props {
@@ -79,9 +79,9 @@ export function BuyerAuth({ onClose, onAuthed }: Props) {
               <span style={{ fontFamily: 'Oswald, sans-serif', fontSize: '10px', letterSpacing: '0.14em', color: RED }}>BOZ CAMPAIGN STORE</span>
             </div>
             <h2 style={{ fontFamily: 'Oswald, sans-serif', fontSize: '20px', margin: 0 }}>{mode === 'signin' ? 'Sign in to continue' : 'Create your account'}</h2>
-            <p style={{ fontSize: '12.5px', color: '#6b6455', margin: '4px 0 0' }}>You don't need to be a BOZ member — just a quick account so we can deliver your order.</p>
+            <p style={{ fontSize: '12.5px', color: '#45604F', margin: '4px 0 0' }}>You don't need to be a BOZ member — just a quick account so we can deliver your order.</p>
           </div>
-          <button onClick={onClose} style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#6b6455', padding: '4px' }} aria-label="Close">
+          <button onClick={onClose} style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#45604F', padding: '4px' }} aria-label="Close">
             <X style={{ width: '18px', height: '18px' }} />
           </button>
         </div>
@@ -136,7 +136,7 @@ export function BuyerAuth({ onClose, onAuthed }: Props) {
             {loading ? 'Please wait…' : mode === 'signin' ? 'Sign in' : 'Create account'}
           </button>
 
-          <p style={{ textAlign: 'center', fontSize: '12px', color: '#6b6455', marginTop: '14px' }}>
+          <p style={{ textAlign: 'center', fontSize: '12px', color: '#45604F', marginTop: '14px' }}>
             {mode === 'signin' ? "Don't have an account? " : 'Already have an account? '}
             <button onClick={() => { setMode(mode === 'signin' ? 'register' : 'signin'); setError(''); }} style={{ background: 'none', border: 'none', color: RED, cursor: 'pointer', fontWeight: 600, padding: 0, fontFamily: 'inherit', fontSize: 'inherit' }}>
               {mode === 'signin' ? 'Register' : 'Sign in'}

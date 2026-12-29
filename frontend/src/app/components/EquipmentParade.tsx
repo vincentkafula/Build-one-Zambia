@@ -71,7 +71,7 @@ export function EquipmentParade() {
         width: '100%',
         height: '380px',
         overflow: 'hidden',
-        backgroundColor: '#007A30',
+        backgroundColor: '#F3FBF5',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
@@ -102,7 +102,7 @@ export function EquipmentParade() {
           left: 0,
           right: 0,
           height: '140px',
-          background: 'linear-gradient(to top, rgba(0,0,0,0.82) 0%, transparent 100%)',
+          background: '#F3FBF5',
           pointerEvents: 'none',
         }}
       />
@@ -127,7 +127,7 @@ export function EquipmentParade() {
             fontFamily: 'Oswald, sans-serif',
             fontSize: 'clamp(1.6rem, 3.5vw, 2.6rem)',
             fontWeight: 700,
-            color: '#ffffff',
+            color: '#14402A',
             letterSpacing: '0.08em',
             lineHeight: 1,
             textShadow: '0 2px 12px rgba(0,0,0,0.6)',
@@ -139,7 +139,7 @@ export function EquipmentParade() {
           style={{
             fontFamily: 'Open Sans, sans-serif',
             fontSize: '14px',
-            color: '#ffffff',
+            color: '#14402A',
             opacity: 0.9,
             textShadow: '0 1px 6px rgba(0,0,0,0.5)',
           }}
@@ -161,7 +161,7 @@ export function EquipmentParade() {
                 border: 'none',
                 cursor: 'pointer',
                 transition: 'width 0.3s ease, background 0.3s ease',
-                backgroundColor: i === current ? '#4ade80' : 'rgba(255,255,255,0.4)',
+                backgroundColor: i === current ? '#4ade80' : '#ffffff',
                 padding: 0,
               }}
             />
@@ -177,7 +177,7 @@ export function EquipmentParade() {
           right: '24px',
           fontFamily: 'Oswald, sans-serif',
           fontSize: '13px',
-          color: '#ffffff',
+          color: '#14402A',
           letterSpacing: '0.12em',
         }}
       >
@@ -196,9 +196,9 @@ export function EquipmentParade() {
           width: '44px',
           height: '44px',
           borderRadius: '50%',
-          border: '2px solid rgba(255,255,255,0.35)',
-          backgroundColor: 'rgba(0,0,0,0.35)',
-          color: '#fff',
+          border: '2px solid #CBE6D4',
+          backgroundColor: '#E3F4E9',
+          color: '#14402A',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
@@ -207,7 +207,7 @@ export function EquipmentParade() {
           transition: 'background 0.2s',
         }}
         onMouseEnter={e => (e.currentTarget.style.backgroundColor = 'rgba(22,163,74,0.7)')}
-        onMouseLeave={e => (e.currentTarget.style.backgroundColor = 'rgba(0,0,0,0.35)')}
+        onMouseLeave={e => (e.currentTarget.style.backgroundColor = '#E3F4E9')}
       >
         <ChevronLeft size={20} />
       </button>
@@ -222,9 +222,9 @@ export function EquipmentParade() {
           width: '44px',
           height: '44px',
           borderRadius: '50%',
-          border: '2px solid rgba(255,255,255,0.35)',
-          backgroundColor: 'rgba(0,0,0,0.35)',
-          color: '#fff',
+          border: '2px solid #CBE6D4',
+          backgroundColor: '#E3F4E9',
+          color: '#14402A',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
@@ -233,7 +233,7 @@ export function EquipmentParade() {
           transition: 'background 0.2s',
         }}
         onMouseEnter={e => (e.currentTarget.style.backgroundColor = 'rgba(22,163,74,0.7)')}
-        onMouseLeave={e => (e.currentTarget.style.backgroundColor = 'rgba(0,0,0,0.35)')}
+        onMouseLeave={e => (e.currentTarget.style.backgroundColor = '#E3F4E9')}
       >
         <ChevronRight size={20} />
       </button>

@@ -9,11 +9,11 @@ import { leadershipApi, Leader, LeaderTier } from '../lib/api';
 // ─── Constants ────────────────────────────────────────────────────────────────
 
 const TIERS: { value: LeaderTier; label: string; color: string }[] = [
-  { value: 'national',   label: 'National',   color: '#1d4ed8' },
-  { value: 'provincial', label: 'Provincial', color: '#7c3aed' },
-  { value: 'district',   label: 'District',   color: '#0891b2' },
-  { value: 'youth',      label: 'Youth',      color: '#16a34a' },
-  { value: 'women',      label: 'Women',      color: '#db2777' },
+  { value: 'national',   label: 'National',   color: '#007A30' },
+  { value: 'provincial', label: 'Provincial', color: '#A84708' },
+  { value: 'district',   label: 'District',   color: '#007A30' },
+  { value: 'youth',      label: 'Youth',      color: '#007A30' },
+  { value: 'women',      label: 'Women',      color: '#A84708' },
 ];
 
 const PROVINCES = [
@@ -65,7 +65,7 @@ function ImageModal({ leader, onDone, onCancel }: {
   };
 
   return (
-    <div style={{ position: 'fixed', inset: 0, backgroundColor: 'rgba(0,0,0,0.6)', zIndex: 300, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '20px' }}>
+    <div style={{ position: 'fixed', inset: 0, backgroundColor: 'rgba(20,64,42,0.4)', zIndex: 300, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '20px' }}>
       <div style={{ background: '#fff', borderRadius: '12px', padding: '28px', width: '100%', maxWidth: '400px' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '16px' }}>
           <div>
@@ -84,7 +84,7 @@ function ImageModal({ leader, onDone, onCancel }: {
           {preview ? (
             <img src={preview} alt="preview" style={{ width: '100%', maxHeight: '220px', objectFit: 'cover' }} />
           ) : (
-            <div style={{ textAlign: 'center', color: '#9ca3af', padding: '20px' }}>
+            <div style={{ textAlign: 'center', color: '#5f6b64', padding: '20px' }}>
               <ImagePlus size={32} style={{ display: 'block', margin: '0 auto 8px' }} />
               <p style={{ margin: 0, fontSize: '13px' }}>Drag & drop or click to upload</p>
               <p style={{ margin: '4px 0 0', fontSize: '11px' }}>JPG, PNG, WebP — max 8MB</p>
@@ -97,7 +97,7 @@ function ImageModal({ leader, onDone, onCancel }: {
 
         <div style={{ display: 'flex', gap: '10px', marginTop: '16px' }}>
           <button onClick={handleSave} disabled={saving || !dataUrl}
-            style={{ flex: 1, padding: '10px', backgroundColor: saving || !dataUrl ? '#93c5fd' : '#1d4ed8', color: '#fff', border: 'none', borderRadius: '7px', fontWeight: 600, fontSize: '14px', cursor: saving || !dataUrl ? 'not-allowed' : 'pointer' }}>
+            style={{ flex: 1, padding: '10px', backgroundColor: saving || !dataUrl ? '#93c5fd' : '#007A30', color: '#fff', border: 'none', borderRadius: '7px', fontWeight: 600, fontSize: '14px', cursor: saving || !dataUrl ? 'not-allowed' : 'pointer' }}>
             {saving ? 'Uploading…' : 'Save Photo'}
           </button>
           <button onClick={onCancel} style={{ padding: '10px 16px', backgroundColor: '#f3f4f6', color: '#374151', border: '1px solid #d1d5db', borderRadius: '7px', fontWeight: 600, cursor: 'pointer' }}>Cancel</button>
@@ -157,11 +157,11 @@ function LeaderForm({ leader, onSave, onCancel }: {
   const inp: CSSProperties = { width: '100%', boxSizing: 'border-box', padding: '9px 12px', border: '1px solid #d1d5db', borderRadius: '6px', fontSize: '14px', outline: 'none', color: '#111827', backgroundColor: '#fff' };
 
   return (
-    <div style={{ position: 'fixed', inset: 0, backgroundColor: 'rgba(0,0,0,0.55)', zIndex: 200, display: 'flex', alignItems: 'flex-start', justifyContent: 'center', padding: '20px', overflowY: 'auto' }}>
+    <div style={{ position: 'fixed', inset: 0, backgroundColor: 'rgba(20,64,42,0.4)', zIndex: 200, display: 'flex', alignItems: 'flex-start', justifyContent: 'center', padding: '20px', overflowY: 'auto' }}>
       <div style={{ background: '#fff', borderRadius: '12px', width: '100%', maxWidth: '600px', marginTop: '24px', marginBottom: '40px' }}>
         <div style={{ padding: '22px 28px', borderBottom: '1px solid #e5e7eb', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
           <h3 style={{ margin: 0, fontSize: '18px', fontWeight: 700, color: '#111827', display: 'flex', alignItems: 'center', gap: '10px' }}>
-            <Users size={20} color="#1d4ed8" />
+            <Users size={20} color="#007A30" />
             {leader ? 'Edit Leader' : 'Add Leader'}
           </h3>
           <button onClick={onCancel} style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#6b7280' }}><X size={20} /></button>
@@ -222,7 +222,7 @@ function LeaderForm({ leader, onSave, onCancel }: {
                   {imagePreview ? (
                     <img src={imagePreview} alt="preview" style={{ width: '100%', height: '120px', objectFit: 'cover' }} />
                   ) : (
-                    <div style={{ textAlign: 'center', color: '#9ca3af', padding: '12px' }}>
+                    <div style={{ textAlign: 'center', color: '#5f6b64', padding: '12px' }}>
                       <Upload size={24} style={{ display: 'block', margin: '0 auto 6px' }} />
                       <p style={{ margin: 0, fontSize: '12px' }}>Upload photo</p>
                     </div>
@@ -234,7 +234,7 @@ function LeaderForm({ leader, onSave, onCancel }: {
               <div>
                 <label style={{ fontSize: '11px', color: '#6b7280', display: 'block', marginBottom: '4px' }}>Or use external URL</label>
                 <input style={{ ...inp, fontSize: '12px' }} value={imageUrl} onChange={e => setImageUrl(e.target.value)} placeholder="https://example.com/photo.jpg" />
-                <p style={{ margin: '4px 0 0', fontSize: '11px', color: '#9ca3af' }}>Used as fallback when no photo is uploaded.</p>
+                <p style={{ margin: '4px 0 0', fontSize: '11px', color: '#5f6b64' }}>Used as fallback when no photo is uploaded.</p>
               </div>
             </div>
           </div>
@@ -247,7 +247,7 @@ function LeaderForm({ leader, onSave, onCancel }: {
 
           <div style={{ display: 'flex', gap: '10px' }}>
             <button onClick={handleSave} disabled={saving}
-              style={{ flex: 1, padding: '11px', backgroundColor: saving ? '#93c5fd' : '#1d4ed8', color: '#fff', border: 'none', borderRadius: '7px', fontWeight: 600, fontSize: '14px', cursor: saving ? 'not-allowed' : 'pointer' }}>
+              style={{ flex: 1, padding: '11px', backgroundColor: saving ? '#93c5fd' : '#007A30', color: '#fff', border: 'none', borderRadius: '7px', fontWeight: 600, fontSize: '14px', cursor: saving ? 'not-allowed' : 'pointer' }}>
               {saving ? 'Saving…' : leader ? 'Update Leader' : 'Add Leader'}
             </button>
             <button onClick={onCancel} style={{ padding: '11px 20px', backgroundColor: '#f3f4f6', color: '#374151', border: '1px solid #d1d5db', borderRadius: '7px', fontWeight: 600, fontSize: '14px', cursor: 'pointer' }}>Cancel</button>
@@ -320,7 +320,7 @@ function LeaderRow({ leader, onEdit, onPhoto, onToggle, onMoveUp, onMoveDown, is
       <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
         <button onClick={onPhoto} title="Change photo" style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#6b7280', padding: '6px' }}><Camera size={15} /></button>
         <button onClick={onEdit} title="Edit details" style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#6b7280', padding: '6px' }}><Edit2 size={15} /></button>
-        <button onClick={onToggle} title={leader.active ? 'Deactivate' : 'Activate'} style={{ background: 'none', border: 'none', cursor: 'pointer', color: leader.active ? '#f59e0b' : '#10b981', padding: '6px' }}>
+        <button onClick={onToggle} title={leader.active ? 'Deactivate' : 'Activate'} style={{ background: 'none', border: 'none', cursor: 'pointer', color: leader.active ? '#f59e0b' : '#007A30', padding: '6px' }}>
           {leader.active ? <EyeOff size={15} /> : <Eye size={15} />}
         </button>
       </div>
@@ -399,8 +399,8 @@ export function LeadershipManager() {
 
   const tabStyle = (active: boolean): CSSProperties => ({
     padding: '8px 14px', border: 'none', background: 'none', cursor: 'pointer',
-    fontSize: '13px', fontWeight: 600, color: active ? '#1d4ed8' : '#6b7280',
-    borderBottom: active ? '2px solid #1d4ed8' : '2px solid transparent',
+    fontSize: '13px', fontWeight: 600, color: active ? '#007A30' : '#6b7280',
+    borderBottom: active ? '2px solid #007A30' : '2px solid transparent',
   });
 
   return (
@@ -424,8 +424,8 @@ export function LeadershipManager() {
       {/* Header */}
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '20px' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-          <div style={{ width: '40px', height: '40px', borderRadius: '10px', backgroundColor: '#eff6ff', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-            <Users size={20} color="#1d4ed8" />
+          <div style={{ width: '40px', height: '40px', borderRadius: '10px', backgroundColor: '#E3F4E9', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <Users size={20} color="#007A30" />
           </div>
           <div>
             <h2 style={{ margin: 0, fontSize: '20px', fontWeight: 700, color: '#111827' }}>Leadership Manager</h2>
@@ -438,7 +438,7 @@ export function LeadershipManager() {
             <RefreshCw size={13} /> {seeding ? 'Seeding…' : 'Seed Nationals'}
           </button>
           <button onClick={() => setCreating(true)}
-            style={{ padding: '9px 16px', backgroundColor: '#1d4ed8', color: '#fff', border: 'none', borderRadius: '7px', fontWeight: 600, fontSize: '13px', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '6px' }}>
+            style={{ padding: '9px 16px', backgroundColor: '#007A30', color: '#fff', border: 'none', borderRadius: '7px', fontWeight: 600, fontSize: '13px', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '6px' }}>
             <Plus size={14} /> Add Leader
           </button>
         </div>
@@ -479,31 +479,31 @@ export function LeadershipManager() {
 
       {/* Success message */}
       {msg && (
-        <div style={{ padding: '10px 14px', backgroundColor: '#f0fdf4', border: '1px solid #bbf7d0', borderRadius: '7px', fontSize: '13px', color: '#15803d', marginBottom: '14px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+        <div style={{ padding: '10px 14px', backgroundColor: '#F3FBF5', border: '1px solid #CBE6D4', borderRadius: '7px', fontSize: '13px', color: '#007A30', marginBottom: '14px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           <span style={{ display: 'flex', alignItems: 'center', gap: '6px' }}><CheckCircle size={14} /> {msg}</span>
-          <button onClick={() => setMsg('')} style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#15803d' }}><X size={14} /></button>
+          <button onClick={() => setMsg('')} style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#007A30' }}><X size={14} /></button>
         </div>
       )}
 
       {/* List */}
       {loading ? (
-        <div style={{ textAlign: 'center', padding: '60px', color: '#9ca3af' }}>
+        <div style={{ textAlign: 'center', padding: '60px', color: '#5f6b64' }}>
           <RefreshCw size={24} style={{ margin: '0 auto 12px', display: 'block', opacity: 0.5 }} />
           Loading leaders…
         </div>
       ) : filtered.length === 0 ? (
-        <div style={{ textAlign: 'center', padding: '60px', color: '#9ca3af', border: '2px dashed #e5e7eb', borderRadius: '10px' }}>
+        <div style={{ textAlign: 'center', padding: '60px', color: '#5f6b64', border: '2px dashed #e5e7eb', borderRadius: '10px' }}>
           <Users size={32} style={{ margin: '0 auto 12px', display: 'block', opacity: 0.3 }} />
           <p style={{ margin: '0 0 12px', fontSize: '14px', fontWeight: 600 }}>No leaders found</p>
           <p style={{ margin: '0 0 16px', fontSize: '12px' }}>Click "Seed Nationals" to load the national leadership team, or add leaders manually.</p>
           <button onClick={() => setCreating(true)}
-            style={{ padding: '9px 18px', backgroundColor: '#1d4ed8', color: '#fff', border: 'none', borderRadius: '7px', fontWeight: 600, fontSize: '13px', cursor: 'pointer' }}>
+            style={{ padding: '9px 18px', backgroundColor: '#007A30', color: '#fff', border: 'none', borderRadius: '7px', fontWeight: 600, fontSize: '13px', cursor: 'pointer' }}>
             Add First Leader
           </button>
         </div>
       ) : (
         <div>
-          <p style={{ margin: '0 0 12px', fontSize: '12px', color: '#9ca3af' }}>{filtered.length} leader{filtered.length !== 1 ? 's' : ''} — click a photo to change it</p>
+          <p style={{ margin: '0 0 12px', fontSize: '12px', color: '#5f6b64' }}>{filtered.length} leader{filtered.length !== 1 ? 's' : ''} — click a photo to change it</p>
           {filtered.map((leader, idx) => {
             const groupLeaders = filtered.filter(l => l.tier === leader.tier && (l.province || '') === (leader.province || ''));
             const groupIdx = groupLeaders.findIndex(l => l.id === leader.id);

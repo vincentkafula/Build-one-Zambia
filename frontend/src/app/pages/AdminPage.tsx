@@ -28,30 +28,30 @@ import { toast } from 'sonner';
 type AdminTab = 'dashboard' | 'results' | 'verifications' | 'users' | 'audit' | 'sync' | 'notifications';
 
 const STATUS_COLORS: Record<string, string> = {
-  submitted: '#00712B',
+  submitted: '#007A30',
   draft: '#f59e0b',
   verified: '#3b82f6',
   rejected: '#ef4444',
   pending: '#f59e0b',
-  signed: '#00712B',
-  completed: '#00712B',
+  signed: '#007A30',
+  completed: '#007A30',
   failed: '#ef4444',
   in_progress: '#3b82f6',
 };
 
-function StatCard({ icon: Icon, label, value, sub, color = '#00712B' }: {
+function StatCard({ icon: Icon, label, value, sub, color = '#007A30' }: {
   icon: React.ElementType; label: string; value: string | number; sub?: string; color?: string;
 }) {
   return (
-    <div className="bg-gray-800/60 border border-gray-700/50 rounded-xl p-5">
+    <div className="bg-white border border-[#CBE6D4] rounded-xl p-5">
       <div className="flex items-start justify-between mb-3">
         <div className="w-10 h-10 rounded-lg flex items-center justify-center" style={{ backgroundColor: `${color}20` }}>
           <Icon className="w-5 h-5" style={{ color }} />
         </div>
       </div>
-      <div className="text-2xl font-bold text-white mb-1">{value}</div>
-      <div className="text-gray-400 text-sm">{label}</div>
-      {sub && <div className="text-gray-500 text-xs mt-1">{sub}</div>}
+      <div className="text-2xl font-bold text-[#14402A] mb-1">{value}</div>
+      <div className="text-[#45604F] text-sm">{label}</div>
+      {sub && <div className="text-[#45604F] text-xs mt-1">{sub}</div>}
     </div>
   );
 }
@@ -191,29 +191,29 @@ export default function AdminPage() {
   })) : [];
 
   return (
-    <div className="min-h-screen bg-gray-950 flex">
+    <div className="min-h-screen bg-white flex">
       {/* Sidebar */}
-      <aside className="w-64 bg-gray-900 border-r border-gray-800 flex flex-col shrink-0">
-        <div className="p-5 border-b border-gray-800">
+      <aside className="w-64 bg-white border-r border-[#CBE6D4] flex flex-col shrink-0">
+        <div className="p-5 border-b border-[#CBE6D4]">
           <div className="flex items-center gap-3">
             <div className="w-9 h-9 bg-green-600/20 border border-green-500/30 rounded-lg flex items-center justify-center">
               <Shield className="w-5 h-5 text-green-400" />
             </div>
             <div>
-              <div className="text-white font-semibold text-sm leading-tight">Admin Backend</div>
-              <div className="text-gray-500 text-xs">2026 Elections</div>
+              <div className="text-[#14402A] font-semibold text-sm leading-tight">Admin Backend</div>
+              <div className="text-[#45604F] text-xs">2026 Elections</div>
             </div>
           </div>
         </div>
 
         {/* User info */}
-        <div className="p-4 border-b border-gray-800">
+        <div className="p-4 border-b border-[#CBE6D4]">
           <div className="flex items-center gap-3">
             <div className="w-8 h-8 rounded-full bg-gray-700 flex items-center justify-center text-white text-sm font-semibold">
               {session?.name?.charAt(0) ?? 'U'}
             </div>
             <div className="flex-1 min-w-0">
-              <div className="text-white text-sm font-medium truncate">{session?.name}</div>
+              <div className="text-[#14402A] text-sm font-medium truncate">{session?.name}</div>
               <div
                 className="text-xs truncate"
                 style={{ color: ROLE_COLORS[session?.role ?? 'OBSERVER'] }}
@@ -236,7 +236,7 @@ export default function AdminPage() {
                 className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm transition ${
                   isActive
                     ? 'bg-green-600/20 text-green-400 border border-green-500/30'
-                    : 'text-gray-400 hover:text-white hover:bg-gray-800'
+                    : 'text-gray-500 hover:text-white hover:bg-gray-800'
                 }`}
               >
                 <Icon className="w-4 h-4 shrink-0" />
@@ -252,14 +252,14 @@ export default function AdminPage() {
         </nav>
 
         {/* Footer */}
-        <div className="p-3 border-t border-gray-800 space-y-2">
-          <div className={`flex items-center gap-2 px-3 py-2 rounded-lg text-xs ${isOnline ? 'text-green-400' : 'text-red-400'}`}>
+        <div className="p-3 border-t border-[#CBE6D4] space-y-2">
+          <div className={`flex items-center gap-2 px-3 py-2 rounded-lg text-xs ${isOnline ? 'text-green-700' : 'text-red-700'}`}>
             {isOnline ? <Wifi className="w-3 h-3" /> : <WifiOff className="w-3 h-3" />}
             {isOnline ? 'Online' : 'Offline'}
           </div>
           <button
             onClick={() => { logout(); navigate('/'); }}
-            className="w-full flex items-center gap-3 px-3 py-2 text-gray-400 hover:text-red-400 hover:bg-red-900/10 rounded-lg text-sm transition"
+            className="w-full flex items-center gap-3 px-3 py-2 text-[#45604F] hover:text-red-700 hover:bg-red-900/10 rounded-lg text-sm transition"
           >
             <LogOut className="w-4 h-4" />
             Sign Out
@@ -270,10 +270,10 @@ export default function AdminPage() {
       {/* Main */}
       <main className="flex-1 overflow-auto">
         {/* Header */}
-        <header className="bg-gray-900/80 border-b border-gray-800 px-6 py-4 flex items-center justify-between sticky top-0 z-10 backdrop-blur">
+        <header className="bg-white border-b border-[#CBE6D4] px-6 py-4 flex items-center justify-between sticky top-0 z-10 backdrop-blur">
           <div>
-            <h1 className="text-white font-bold text-lg capitalize">{activeTab.replace('_', ' ')}</h1>
-            <p className="text-gray-500 text-xs">
+            <h1 className="text-[#14402A] font-bold text-lg capitalize">{activeTab.replace('_', ' ')}</h1>
+            <p className="text-[#45604F] text-xs">
               {activeTab === 'dashboard' && 'System overview and live statistics'}
               {activeTab === 'results' && 'Submitted polling station results'}
               {activeTab === 'verifications' && 'Multi-level verification records'}
@@ -287,7 +287,7 @@ export default function AdminPage() {
             <button
               onClick={handleSync}
               disabled={syncing}
-              className="flex items-center gap-2 bg-gray-800 hover:bg-gray-700 border border-gray-700 text-gray-300 text-sm px-3 py-2 rounded-lg transition"
+              className="flex items-center gap-2 bg-gray-800 hover:bg-gray-700 border border-gray-700 text-gray-500 text-sm px-3 py-2 rounded-lg transition"
             >
               <RefreshCw className={`w-4 h-4 ${syncing ? 'animate-spin' : ''}`} />
               {syncing ? 'Syncing…' : 'Sync Now'}
@@ -305,16 +305,16 @@ export default function AdminPage() {
           {activeTab === 'dashboard' && (
             <div className="space-y-6">
               <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-                <StatCard icon={Database} label="Total Results" value={resultStats?.total ?? 0} sub="Across all stations" color="#00712B" />
-                <StatCard icon={ClipboardCheck} label="Verifications" value={verifStats?.total ?? 0} sub={`${verifStats?.completionRate ?? 0}% complete`} color="#3b82f6" />
-                <StatCard icon={AlertTriangle} label="Discrepancies" value={verifStats?.withDiscrepancies ?? 0} sub="Requires review" color="#f59e0b" />
-                <StatCard icon={RefreshCw} label="Sync Queue" value={syncStats?.pending ?? 0} sub={`${syncStats?.completed ?? 0} completed`} color="#a855f7" />
+                <StatCard icon={Database} label="Total Results" value={resultStats?.total ?? 0} sub="Across all stations" color="#007A30" />
+                <StatCard icon={ClipboardCheck} label="Verifications" value={verifStats?.total ?? 0} sub={`${verifStats?.completionRate ?? 0}% complete`} color="#1D4ED8" />
+                <StatCard icon={AlertTriangle} label="Discrepancies" value={verifStats?.withDiscrepancies ?? 0} sub="Requires review" color="#A84708" />
+                <StatCard icon={RefreshCw} label="Sync Queue" value={syncStats?.pending ?? 0} sub={`${syncStats?.completed ?? 0} completed`} color="#6D28D9" />
               </div>
 
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                 {/* Results by status pie */}
-                <div className="bg-gray-800/60 border border-gray-700/50 rounded-xl p-5">
-                  <h3 className="text-white font-semibold mb-4">Results by Status</h3>
+                <div className="bg-white border border-[#CBE6D4] rounded-xl p-5">
+                  <h3 className="text-[#14402A] font-semibold mb-4">Results by Status</h3>
                   {resultPieData.length > 0 ? (
                     <ResponsiveContainer width="100%" height={220}>
                       <PieChart>
@@ -323,31 +323,31 @@ export default function AdminPage() {
                             <Cell key={`cell-${idx}`} fill={entry.fill} />
                           ))}
                         </Pie>
-                        <Tooltip contentStyle={{ backgroundColor: '#1f2937', border: '1px solid #374151', borderRadius: '8px', color: '#fff' }} />
+                        <Tooltip contentStyle={{ backgroundColor: '#ffffff', border: '1px solid #CBE6D4', borderRadius: '8px', color: '#14402A' }} />
                       </PieChart>
                     </ResponsiveContainer>
                   ) : (
-                    <div className="h-[220px] flex items-center justify-center text-gray-500">
+                    <div className="h-[220px] flex items-center justify-center text-[#45604F]">
                       No results submitted yet
                     </div>
                   )}
                 </div>
 
                 {/* Results by election type bar */}
-                <div className="bg-gray-800/60 border border-gray-700/50 rounded-xl p-5">
-                  <h3 className="text-white font-semibold mb-4">Results by Election Type</h3>
+                <div className="bg-white border border-[#CBE6D4] rounded-xl p-5">
+                  <h3 className="text-[#14402A] font-semibold mb-4">Results by Election Type</h3>
                   {electionTypeData.length > 0 ? (
                     <ResponsiveContainer width="100%" height={220}>
                       <BarChart data={electionTypeData} margin={{ top: 5, right: 10, left: -10, bottom: 5 }}>
                         <CartesianGrid strokeDasharray="3 3" stroke="#374151" />
                         <XAxis dataKey="name" tick={{ fill: '#9ca3af', fontSize: 12 }} />
                         <YAxis tick={{ fill: '#9ca3af', fontSize: 12 }} />
-                        <Tooltip contentStyle={{ backgroundColor: '#1f2937', border: '1px solid #374151', borderRadius: '8px', color: '#fff' }} />
-                        <Bar dataKey="value" fill="#00712B" radius={[4, 4, 0, 0]} />
+                        <Tooltip contentStyle={{ backgroundColor: '#ffffff', border: '1px solid #CBE6D4', borderRadius: '8px', color: '#14402A' }} />
+                        <Bar dataKey="value" fill="#007A30" radius={[4, 4, 0, 0]} />
                       </BarChart>
                     </ResponsiveContainer>
                   ) : (
-                    <div className="h-[220px] flex items-center justify-center text-gray-500">
+                    <div className="h-[220px] flex items-center justify-center text-[#45604F]">
                       No results submitted yet
                     </div>
                   )}
@@ -356,18 +356,18 @@ export default function AdminPage() {
 
               {/* Verification status breakdown */}
               {verifStats && (
-                <div className="bg-gray-800/60 border border-gray-700/50 rounded-xl p-5">
-                  <h3 className="text-white font-semibold mb-4">Verification Status</h3>
+                <div className="bg-white border border-[#CBE6D4] rounded-xl p-5">
+                  <h3 className="text-[#14402A] font-semibold mb-4">Verification Status</h3>
                   <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                     {Object.entries(verifStats.byStatus).map(([status, count]) => (
                       <div key={status} className="text-center">
-                        <div className="text-2xl font-bold" style={{ color: STATUS_COLORS[status] ?? '#fff' }}>{count}</div>
-                        <div className="text-gray-400 text-sm capitalize">{status}</div>
+                        <div className="text-2xl font-bold" style={{ color: STATUS_COLORS[status] ?? '#14402A' }}>{count}</div>
+                        <div className="text-[#45604F] text-sm capitalize">{status}</div>
                       </div>
                     ))}
                   </div>
                   <div className="mt-4">
-                    <div className="flex justify-between text-xs text-gray-400 mb-1">
+                    <div className="flex justify-between text-xs text-[#45604F] mb-1">
                       <span>Completion Rate</span>
                       <span>{verifStats.completionRate}%</span>
                     </div>
@@ -384,17 +384,17 @@ export default function AdminPage() {
               {/* System info */}
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 {[
-                  { label: 'Database', value: 'IndexedDB v1', icon: Server, color: '#00712B', sub: '8 object stores' },
-                  { label: 'Auth System', value: 'Session-based', icon: Lock, color: '#00712B', sub: '8-hour sessions' },
-                  { label: 'Sync Status', value: syncStats?.lastSyncAt ? 'Active' : 'Idle', icon: Globe, color: '#00712B', sub: syncStats?.lastSyncAt ? `Last: ${new Date(syncStats.lastSyncAt).toLocaleTimeString()}` : 'Never synced' },
+                  { label: 'Database', value: 'IndexedDB v1', icon: Server, color: '#007A30', sub: '8 object stores' },
+                  { label: 'Auth System', value: 'Session-based', icon: Lock, color: '#007A30', sub: '8-hour sessions' },
+                  { label: 'Sync Status', value: syncStats?.lastSyncAt ? 'Active' : 'Idle', icon: Globe, color: '#007A30', sub: syncStats?.lastSyncAt ? `Last: ${new Date(syncStats.lastSyncAt).toLocaleTimeString()}` : 'Never synced' },
                 ].map((info) => (
-                  <div key={info.label} className="bg-gray-800/40 border border-gray-700/50 rounded-xl p-4 flex items-center gap-4">
+                  <div key={info.label} className="bg-white border border-[#CBE6D4] rounded-xl p-4 flex items-center gap-4">
                     <div className="w-10 h-10 rounded-lg flex items-center justify-center" style={{ backgroundColor: `${info.color}20` }}>
                       <info.icon className="w-5 h-5" style={{ color: info.color }} />
                     </div>
                     <div>
-                      <div className="text-white font-medium">{info.value}</div>
-                      <div className="text-gray-500 text-xs">{info.label} · {info.sub}</div>
+                      <div className="text-[#14402A] font-medium">{info.value}</div>
+                      <div className="text-[#45604F] text-xs">{info.label} · {info.sub}</div>
                     </div>
                   </div>
                 ))}
@@ -411,10 +411,10 @@ export default function AdminPage() {
           {activeTab === 'verifications' && (
             <div className="space-y-4">
               <div className="flex justify-between items-center">
-                <span className="text-gray-400 text-sm">{verifications.length} records</span>
+                <span className="text-[#45604F] text-sm">{verifications.length} records</span>
                 <button
                   onClick={() => handleExport('verifications')}
-                  className="flex items-center gap-2 bg-gray-800 hover:bg-gray-700 border border-gray-700 text-gray-300 text-sm px-3 py-2 rounded-lg transition"
+                  className="flex items-center gap-2 bg-gray-800 hover:bg-gray-700 border border-gray-700 text-gray-500 text-sm px-3 py-2 rounded-lg transition"
                 >
                   <Download className="w-4 h-4" /> Export CSV
                 </button>
@@ -424,7 +424,7 @@ export default function AdminPage() {
                   <div className="w-8 h-8 border-2 border-green-500/30 border-t-green-500 rounded-full animate-spin" />
                 </div>
               ) : verifications.length === 0 ? (
-                <div className="text-center py-20 text-gray-500">
+                <div className="text-center py-20 text-[#45604F]">
                   <ClipboardCheck className="w-12 h-12 mx-auto mb-3 opacity-30" />
                   <p>No verification records yet</p>
                   <p className="text-sm mt-1">Records appear when returning officers sign off on results</p>
@@ -432,17 +432,17 @@ export default function AdminPage() {
               ) : (
                 <div className="space-y-2">
                   {verifications.map((v) => (
-                    <div key={v.id} className="bg-gray-800/60 border border-gray-700/50 rounded-xl p-4">
+                    <div key={v.id} className="bg-white border border-[#CBE6D4] rounded-xl p-4">
                       <div className="flex items-start justify-between">
                         <div>
-                          <div className="text-white font-medium">{v.levelName}</div>
-                          <div className="text-gray-400 text-sm">{v.levelType} · {v.electionType}</div>
-                          <div className="text-gray-500 text-xs mt-1">Officer: {v.officer.name} ({v.officer.eczId})</div>
+                          <div className="text-[#14402A] font-medium">{v.levelName}</div>
+                          <div className="text-[#45604F] text-sm">{v.levelType} · {v.electionType}</div>
+                          <div className="text-[#45604F] text-xs mt-1">Officer: {v.officer.name} ({v.officer.eczId})</div>
                         </div>
                         <div className="text-right">
                           <StatusBadge status={v.status} />
                           {v.discrepancy > 0 && (
-                            <div className="text-amber-400 text-xs mt-1 flex items-center gap-1 justify-end">
+                            <div className="text-[#A84708] text-xs mt-1 flex items-center gap-1 justify-end">
                               <AlertTriangle className="w-3 h-3" />
                               {v.discrepancy} vote diff
                             </div>
@@ -460,7 +460,7 @@ export default function AdminPage() {
           {activeTab === 'users' && can('users:read') && (
             <div className="space-y-4">
               <div className="flex justify-between items-center">
-                <span className="text-gray-400 text-sm">{users.length} users</span>
+                <span className="text-[#45604F] text-sm">{users.length} users</span>
               </div>
               {tabLoading ? (
                 <div className="flex items-center justify-center h-40">
@@ -469,17 +469,17 @@ export default function AdminPage() {
               ) : (
                 <div className="space-y-2">
                   {users.map((user) => (
-                    <div key={user.id} className="bg-gray-800/60 border border-gray-700/50 rounded-xl p-4 flex items-center gap-4">
+                    <div key={user.id} className="bg-white border border-[#CBE6D4] rounded-xl p-4 flex items-center gap-4">
                       <div
-                        className="w-10 h-10 rounded-full flex items-center justify-center text-white font-semibold text-sm shrink-0"
+                        className="w-10 h-10 rounded-full flex items-center justify-center text-[#14402A] font-semibold text-sm shrink-0"
                         style={{ backgroundColor: `${ROLE_COLORS[user.role]}30`, border: `1px solid ${ROLE_COLORS[user.role]}40` }}
                       >
                         {user.name.charAt(0)}
                       </div>
                       <div className="flex-1 min-w-0">
-                        <div className="text-white font-medium">{user.name}</div>
-                        <div className="text-gray-400 text-sm">@{user.username}</div>
-                        {user.eczId && <div className="text-gray-500 text-xs">ECZ ID: {user.eczId}</div>}
+                        <div className="text-[#14402A] font-medium">{user.name}</div>
+                        <div className="text-[#45604F] text-sm">@{user.username}</div>
+                        {user.eczId && <div className="text-[#45604F] text-xs">ECZ ID: {user.eczId}</div>}
                       </div>
                       <div className="text-right shrink-0">
                         <div
@@ -488,7 +488,7 @@ export default function AdminPage() {
                         >
                           {ROLE_LABELS[user.role]}
                         </div>
-                        <div className={`text-xs mt-1 ${user.active ? 'text-green-400' : 'text-red-400'}`}>
+                        <div className={`text-xs mt-1 ${user.active ? 'text-green-700' : 'text-red-700'}`}>
                           {user.active ? '● Active' : '● Inactive'}
                         </div>
                         {user.lastLogin && (
@@ -509,22 +509,22 @@ export default function AdminPage() {
             <div className="space-y-4">
               <div className="flex items-center gap-3">
                 <div className="relative flex-1">
-                  <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500" />
+                  <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#45604F]" />
                   <input
                     value={auditSearch}
                     onChange={(e) => setAuditSearch(e.target.value)}
                     placeholder="Search audit log…"
-                    className="w-full bg-gray-800 border border-gray-700 rounded-lg pl-9 pr-4 py-2 text-white text-sm placeholder-gray-500 focus:outline-none focus:border-green-500"
+                    className="w-full bg-white border border-[#CBE6D4] rounded-lg pl-9 pr-4 py-2 text-[#14402A] text-sm placeholder-gray-500 focus:outline-none focus:border-green-500"
                   />
                 </div>
                 <button
                   onClick={() => handleExport('audit')}
-                  className="flex items-center gap-2 bg-gray-800 hover:bg-gray-700 border border-gray-700 text-gray-300 text-sm px-3 py-2 rounded-lg transition"
+                  className="flex items-center gap-2 bg-gray-800 hover:bg-gray-700 border border-gray-700 text-gray-500 text-sm px-3 py-2 rounded-lg transition"
                 >
                   <Download className="w-4 h-4" /> Export
                 </button>
               </div>
-              <div className="text-gray-400 text-xs">{filteredAudit.length} entries</div>
+              <div className="text-[#45604F] text-xs">{filteredAudit.length} entries</div>
               {tabLoading ? (
                 <div className="flex items-center justify-center h-40">
                   <div className="w-8 h-8 border-2 border-green-500/30 border-t-green-500 rounded-full animate-spin" />
@@ -532,19 +532,19 @@ export default function AdminPage() {
               ) : (
                 <div className="space-y-1.5 max-h-[600px] overflow-y-auto">
                   {filteredAudit.map((entry) => (
-                    <div key={entry.id} className="bg-gray-800/40 border border-gray-700/30 rounded-lg px-4 py-3 flex items-start gap-3 text-sm">
-                      <Activity className="w-4 h-4 text-gray-500 shrink-0 mt-0.5" />
+                    <div key={entry.id} className="bg-white border border-[#CBE6D4] rounded-lg px-4 py-3 flex items-start gap-3 text-sm">
+                      <Activity className="w-4 h-4 text-[#45604F] shrink-0 mt-0.5" />
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center gap-2 flex-wrap">
-                          <span className="text-green-400 font-medium">{entry.action}</span>
-                          <span className="text-gray-500">→</span>
-                          <span className="text-gray-300">{entry.entity}</span>
+                          <span className="text-green-700 font-medium">{entry.action}</span>
+                          <span className="text-[#45604F]">→</span>
+                          <span className="text-[#45604F]">{entry.entity}</span>
                           {entry.entityId && (
-                            <span className="text-gray-500 text-xs font-mono">{entry.entityId.slice(0, 16)}…</span>
+                            <span className="text-[#45604F] text-xs font-mono">{entry.entityId.slice(0, 16)}…</span>
                           )}
                         </div>
                         {entry.userId && (
-                          <div className="text-gray-500 text-xs">User: {entry.userId}</div>
+                          <div className="text-[#45604F] text-xs">User: {entry.userId}</div>
                         )}
                       </div>
                       <div className="text-gray-600 text-xs shrink-0">
@@ -553,7 +553,7 @@ export default function AdminPage() {
                     </div>
                   ))}
                   {filteredAudit.length === 0 && (
-                    <div className="text-center py-10 text-gray-500">No audit entries found</div>
+                    <div className="text-center py-10 text-[#45604F]">No audit entries found</div>
                   )}
                 </div>
               )}
@@ -565,30 +565,30 @@ export default function AdminPage() {
             <div className="space-y-6">
               {syncStats && (
                 <div className="grid grid-cols-3 gap-4">
-                  <StatCard icon={Clock} label="Pending" value={syncStats.pending} color="#f59e0b" />
-                  <StatCard icon={CheckCircle2} label="Completed" value={syncStats.completed} color="#00712B" />
-                  <StatCard icon={XCircle} label="Failed" value={syncStats.failed} color="#ef4444" />
+                  <StatCard icon={Clock} label="Pending" value={syncStats.pending} color="#A84708" />
+                  <StatCard icon={CheckCircle2} label="Completed" value={syncStats.completed} color="#007A30" />
+                  <StatCard icon={XCircle} label="Failed" value={syncStats.failed} color="#B91C1C" />
                 </div>
               )}
-              <div className="bg-gray-800/60 border border-gray-700/50 rounded-xl p-5">
-                <h3 className="text-white font-semibold mb-4">Sync Queue</h3>
+              <div className="bg-white border border-[#CBE6D4] rounded-xl p-5">
+                <h3 className="text-[#14402A] font-semibold mb-4">Sync Queue</h3>
                 {tabLoading ? (
                   <div className="flex items-center justify-center h-32">
                     <div className="w-8 h-8 border-2 border-green-500/30 border-t-green-500 rounded-full animate-spin" />
                   </div>
                 ) : syncQueue.length === 0 ? (
-                  <div className="text-center py-10 text-gray-500">Queue is empty</div>
+                  <div className="text-center py-10 text-[#45604F]">Queue is empty</div>
                 ) : (
                   <div className="space-y-2">
                     {syncQueue.slice(0, 50).map((item) => (
-                      <div key={item.id} className="flex items-center gap-3 text-sm border-b border-gray-700/30 pb-2">
+                      <div key={item.id} className="flex items-center gap-3 text-sm border-b border-[#CBE6D4] pb-2">
                         <StatusBadge status={item.status} />
-                        <span className="text-gray-400">{item.operation}</span>
-                        <span className="text-white">{item.entity}</span>
-                        <span className="text-gray-500 font-mono text-xs">{item.entityId.slice(0, 12)}…</span>
+                        <span className="text-[#45604F]">{item.operation}</span>
+                        <span className="text-[#14402A]">{item.entity}</span>
+                        <span className="text-[#45604F] font-mono text-xs">{item.entityId.slice(0, 12)}…</span>
                         <span className="ml-auto text-gray-600 text-xs">Priority {item.priority}</span>
                         {item.retryCount > 0 && (
-                          <span className="text-amber-400 text-xs">retry {item.retryCount}/{item.maxRetries}</span>
+                          <span className="text-[#A84708] text-xs">retry {item.retryCount}/{item.maxRetries}</span>
                         )}
                       </div>
                     ))}
@@ -602,18 +602,18 @@ export default function AdminPage() {
           {activeTab === 'notifications' && (
             <div className="space-y-4">
               <div className="flex justify-between items-center">
-                <span className="text-gray-400 text-sm">{unreadCount} unread</span>
+                <span className="text-[#45604F] text-sm">{unreadCount} unread</span>
                 {unreadCount > 0 && (
                   <button
                     onClick={markAllRead}
-                    className="text-green-400 hover:text-green-300 text-sm transition"
+                    className="text-green-700 hover:text-green-700 text-sm transition"
                   >
                     Mark all read
                   </button>
                 )}
               </div>
               {notifications.length === 0 ? (
-                <div className="text-center py-20 text-gray-500">
+                <div className="text-center py-20 text-[#45604F]">
                   <Bell className="w-12 h-12 mx-auto mb-3 opacity-30" />
                   <p>No notifications yet</p>
                 </div>
@@ -622,8 +622,8 @@ export default function AdminPage() {
                   {notifications.map((n) => (
                     <div
                       key={n.id}
-                      className={`bg-gray-800/60 border rounded-xl p-4 transition ${
-                        n.read ? 'border-gray-700/30 opacity-60' : 'border-gray-600/60'
+                      className={`bg-white border rounded-xl p-4 transition ${
+                        n.read ? 'border-[#CBE6D4] opacity-60' : 'border-[#CBE6D4]'
                       }`}
                     >
                       <div className="flex items-start gap-3">
@@ -633,8 +633,8 @@ export default function AdminPage() {
                           n.type === 'success' ? 'bg-green-500' : 'bg-blue-500'
                         }`} />
                         <div className="flex-1">
-                          <div className="text-white font-medium text-sm">{n.title}</div>
-                          <div className="text-gray-400 text-sm mt-0.5">{n.message}</div>
+                          <div className="text-[#14402A] font-medium text-sm">{n.title}</div>
+                          <div className="text-[#45604F] text-sm mt-0.5">{n.message}</div>
                           <div className="text-gray-600 text-xs mt-1">{new Date(n.createdAt).toLocaleString()}</div>
                         </div>
                       </div>
@@ -677,28 +677,28 @@ function ResultsTab() {
     <div className="space-y-4">
       <div className="flex items-center gap-3">
         <div className="relative flex-1">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500" />
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#45604F]" />
           <input
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search by station, province, district…"
-            className="w-full bg-gray-800 border border-gray-700 rounded-lg pl-9 pr-4 py-2 text-white text-sm placeholder-gray-500 focus:outline-none focus:border-green-500"
+            className="w-full bg-white border border-[#CBE6D4] rounded-lg pl-9 pr-4 py-2 text-[#14402A] text-sm placeholder-gray-500 focus:outline-none focus:border-green-500"
           />
         </div>
         <button
           onClick={() => api.export.results()}
-          className="flex items-center gap-2 bg-gray-800 hover:bg-gray-700 border border-gray-700 text-gray-300 text-sm px-3 py-2 rounded-lg transition"
+          className="flex items-center gap-2 bg-gray-800 hover:bg-gray-700 border border-gray-700 text-gray-500 text-sm px-3 py-2 rounded-lg transition"
         >
           <Download className="w-4 h-4" /> Export CSV
         </button>
       </div>
-      <div className="text-gray-400 text-xs">{filtered.length} results</div>
+      <div className="text-[#45604F] text-xs">{filtered.length} results</div>
       {loading ? (
         <div className="flex items-center justify-center h-40">
           <div className="w-8 h-8 border-2 border-green-500/30 border-t-green-500 rounded-full animate-spin" />
         </div>
       ) : filtered.length === 0 ? (
-        <div className="text-center py-20 text-gray-500">
+        <div className="text-center py-20 text-[#45604F]">
           <BarChart3 className="w-12 h-12 mx-auto mb-3 opacity-30" />
           <p>No results submitted yet</p>
           <p className="text-sm mt-1">Results appear after polling agents submit data</p>
@@ -707,26 +707,26 @@ function ResultsTab() {
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead>
-              <tr className="border-b border-gray-700">
+              <tr className="border-b border-[#CBE6D4]">
                 {['Polling Station', 'Province', 'District', 'Election', 'Votes Cast', 'Turnout', 'Status', 'Agent', 'Submitted'].map((h) => (
-                  <th key={h} className="text-left text-gray-400 font-medium py-3 px-3 whitespace-nowrap">{h}</th>
+                  <th key={h} className="text-left text-[#45604F] font-medium py-3 px-3 whitespace-nowrap">{h}</th>
                 ))}
               </tr>
             </thead>
             <tbody>
               {filtered.map((r) => (
-                <tr key={r.id} className="border-b border-gray-800/50 hover:bg-gray-800/30 transition">
-                  <td className="py-3 px-3 text-white">{r.pollingStationName}</td>
-                  <td className="py-3 px-3 text-gray-300">{r.provinceName}</td>
-                  <td className="py-3 px-3 text-gray-400">{r.districtName}</td>
-                  <td className="py-3 px-3 text-gray-400 capitalize">{r.electionType}</td>
-                  <td className="py-3 px-3 text-gray-300">{r.totalVotesCast.toLocaleString()}</td>
-                  <td className="py-3 px-3 text-gray-300">
+                <tr key={r.id} className="border-b border-[#CBE6D4] hover:bg-white transition">
+                  <td className="py-3 px-3 text-[#14402A]">{r.pollingStationName}</td>
+                  <td className="py-3 px-3 text-[#45604F]">{r.provinceName}</td>
+                  <td className="py-3 px-3 text-[#45604F]">{r.districtName}</td>
+                  <td className="py-3 px-3 text-[#45604F] capitalize">{r.electionType}</td>
+                  <td className="py-3 px-3 text-[#45604F]">{r.totalVotesCast.toLocaleString()}</td>
+                  <td className="py-3 px-3 text-[#45604F]">
                     {r.registeredVoters > 0 ? ((r.totalVotesCast / r.registeredVoters) * 100).toFixed(1) : 0}%
                   </td>
                   <td className="py-3 px-3"><StatusBadge status={r.status} /></td>
-                  <td className="py-3 px-3 text-gray-400">{r.agentName}</td>
-                  <td className="py-3 px-3 text-gray-500">{new Date(r.submittedAt).toLocaleDateString()}</td>
+                  <td className="py-3 px-3 text-[#45604F]">{r.agentName}</td>
+                  <td className="py-3 px-3 text-[#45604F]">{new Date(r.submittedAt).toLocaleDateString()}</td>
                 </tr>
               ))}
             </tbody>

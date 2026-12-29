@@ -386,7 +386,7 @@ export function DataEntryPage() {
                     candidateVotes: {},
                   });
                 }}
-                className="w-full px-3 py-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400" style={{ backgroundColor: "#1e3a5f", color: "#ffffff", border: "1px solid #3b82f6" }}
+                className="w-full px-3 py-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400" style={{ backgroundColor: "#ffffff", color: "#14402A", border: "1px solid #CBE6D4" }}
               >
                 <option value="">-- Select Election Type --</option>
                 <option value="presidential">Presidential Candidate</option>
@@ -432,7 +432,7 @@ export function DataEntryPage() {
                     <label className="block text-sm mb-2 font-semibold" style={{ color: "#e2e8f0" }}>Province *</label>
                     <select required value={formData.province}
                       onChange={(e) => setFormData({ ...formData, province: e.target.value, district: '', constituency: '', ward: '', pollingStation: '' })}
-                      className="w-full px-3 py-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400" style={{ backgroundColor: "#1e3a5f", color: "#ffffff", border: "1px solid #3b82f6" }}>
+                      className="w-full px-3 py-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400" style={{ backgroundColor: "#ffffff", color: "#14402A", border: "1px solid #CBE6D4" }}>
                       <option value="">Select Province</option>
                       {provinces.map(p => <option key={p.id} value={p.id}>{p.name}</option>)}
                     </select>
@@ -441,7 +441,7 @@ export function DataEntryPage() {
                     <label className="block text-sm mb-2 font-semibold" style={{ color: "#e2e8f0" }}>District *</label>
                     <select required disabled={!formData.province} value={formData.district}
                       onChange={(e) => setFormData({ ...formData, district: e.target.value, constituency: '', ward: '', pollingStation: '' })}
-                      className="w-full px-3 py-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400 disabled:opacity-50" style={{ backgroundColor: "#1e3a5f", color: "#ffffff", border: "1px solid #3b82f6" }}>
+                      className="w-full px-3 py-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400 disabled:opacity-50" style={{ backgroundColor: "#ffffff", color: "#14402A", border: "1px solid #CBE6D4" }}>
                       <option value="">Select District</option>
                       {currentProvince?.districts.map(d => <option key={d.id} value={d.id}>{d.name}</option>)}
                     </select>
@@ -450,7 +450,7 @@ export function DataEntryPage() {
                     <label className="block text-sm mb-2 font-semibold" style={{ color: "#e2e8f0" }}>Constituency *</label>
                     <select required disabled={!formData.district} value={formData.constituency}
                       onChange={(e) => setFormData({ ...formData, constituency: e.target.value, ward: '', pollingStation: '' })}
-                      className="w-full px-3 py-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400 disabled:opacity-50" style={{ backgroundColor: "#1e3a5f", color: "#ffffff", border: "1px solid #3b82f6" }}>
+                      className="w-full px-3 py-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400 disabled:opacity-50" style={{ backgroundColor: "#ffffff", color: "#14402A", border: "1px solid #CBE6D4" }}>
                       <option value="">Select Constituency</option>
                       {currentDistrict?.constituencies.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}
                     </select>
@@ -459,7 +459,7 @@ export function DataEntryPage() {
                     <label className="block text-sm mb-2 font-semibold" style={{ color: "#e2e8f0" }}>Ward *</label>
                     <select required disabled={!formData.constituency} value={formData.ward}
                       onChange={(e) => setFormData({ ...formData, ward: e.target.value, pollingStation: '' })}
-                      className="w-full px-3 py-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400 disabled:opacity-50" style={{ backgroundColor: "#1e3a5f", color: "#ffffff", border: "1px solid #3b82f6" }}>
+                      className="w-full px-3 py-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400 disabled:opacity-50" style={{ backgroundColor: "#ffffff", color: "#14402A", border: "1px solid #CBE6D4" }}>
                       <option value="">Select Ward</option>
                       {currentConstituency?.wards.map(w => <option key={w.id} value={w.id}>{w.name}</option>)}
                     </select>
@@ -471,7 +471,7 @@ export function DataEntryPage() {
                         const ps = currentWard?.pollingStations.find(s => s.id === e.target.value);
                         setFormData({ ...formData, pollingStation: e.target.value, registeredVoters: ps ? String(ps.registeredVoters) : '' });
                       }}
-                      className="w-full px-3 py-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400 disabled:opacity-50" style={{ backgroundColor: "#1e3a5f", color: "#ffffff", border: "1px solid #3b82f6" }}>
+                      className="w-full px-3 py-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400 disabled:opacity-50" style={{ backgroundColor: "#ffffff", color: "#14402A", border: "1px solid #CBE6D4" }}>
                       <option value="">Select Polling Station</option>
                       {currentWard?.pollingStations.map(ps => <option key={ps.id} value={ps.id}>{ps.name}</option>)}
                     </select>
@@ -500,10 +500,10 @@ export function DataEntryPage() {
                     type="text"
                     readOnly
                     value={formData.registeredVoters ? Number(formData.registeredVoters).toLocaleString() : '—'}
-                    className="w-full px-3 py-2 rounded-lg font-semibold cursor-default select-none" style={{ backgroundColor: "#0f2d4a", color: "#7dd3fc", border: "1px solid #3b82f6" }}
+                    className="w-full px-3 py-2 rounded-lg font-semibold cursor-default select-none" style={{ backgroundColor: "#ffffff", color: "#14402A", border: "1px solid #CBE6D4" }}
                   />
                   {formData.registeredVoters && (
-                    <span className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-[#198754] font-semibold">✓ ECZ</span>
+                    <span className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-[#007A30] font-semibold">✓ ECZ</span>
                   )}
                 </div>
                 {!formData.pollingStation && (
@@ -520,19 +520,19 @@ export function DataEntryPage() {
                   min="0"
                   value={formData.rejectedBallots}
                   onChange={(e) => setFormData({ ...formData, rejectedBallots: e.target.value })}
-                  className="w-full px-3 py-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400" style={{ backgroundColor: "#1e3a5f", color: "#ffffff", border: "1px solid #3b82f6" }}
+                  className="w-full px-3 py-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400" style={{ backgroundColor: "#ffffff", color: "#14402A", border: "1px solid #CBE6D4" }}
                   placeholder="0"
                 />
               </div>
             </div>
 
             {/* Auto-computed: Total Votes Cast + Voter Turnout */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-[#198754]/5 border border-[#198754]/30 rounded-lg p-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-[#007A30]/5 border border-[#007A30]/30 rounded-lg p-4">
               <div>
                 <p className="text-xs text-muted-foreground mb-1 flex items-center gap-1">
-                  <span className="w-2 h-2 bg-[#198754] rounded-full inline-block"></span>
+                  <span className="w-2 h-2 bg-[#007A30] rounded-full inline-block"></span>
                   Total Votes Cast
-                  <span className="text-[10px] bg-[#198754]/20 text-[#198754] px-1 rounded ml-1">Auto-calculated</span>
+                  <span className="text-[10px] bg-[#007A30]/20 text-[#007A30] px-1 rounded ml-1">Auto-calculated</span>
                 </p>
                 <p className="text-2xl font-bold text-foreground">{computedTotalVotes.toLocaleString()}</p>
                 <p className="text-xs text-muted-foreground mt-0.5">
@@ -541,9 +541,9 @@ export function DataEntryPage() {
               </div>
               <div>
                 <p className="text-xs text-muted-foreground mb-1 flex items-center gap-1">
-                  <span className="w-2 h-2 bg-[#198754] rounded-full inline-block"></span>
+                  <span className="w-2 h-2 bg-[#007A30] rounded-full inline-block"></span>
                   Voter Turnout
-                  <span className="text-[10px] bg-[#198754]/20 text-[#198754] px-1 rounded ml-1">Auto-calculated</span>
+                  <span className="text-[10px] bg-[#007A30]/20 text-[#007A30] px-1 rounded ml-1">Auto-calculated</span>
                 </p>
                 <p className="text-2xl font-bold text-foreground">
                   {registeredVotersNum > 0 ? `${voterTurnoutPct.toFixed(1)}%` : '—'}
@@ -563,7 +563,7 @@ export function DataEntryPage() {
             <div className="mb-6 pt-6 border-t border-border">
               {isPresidentialRunoff && (
                 <div className="mb-4 flex items-center gap-2 px-3 py-2 rounded-lg bg-green-50 border border-green-300 text-green-800 text-sm font-medium">
-                  <span className="px-2 py-0.5 rounded-full bg-[#198754] text-white text-xs font-bold uppercase">Runoff — Round 2</span>
+                  <span className="px-2 py-0.5 rounded-full bg-[#007A30] text-white text-xs font-bold uppercase">Runoff — Round 2</span>
                   Only the two runoff candidates are shown below.
                 </div>
               )}
@@ -599,7 +599,7 @@ export function DataEntryPage() {
                       min="0"
                       value={formData.candidateVotes[candidate.id] ?? ''}
                       onChange={(e) => updateCandidateVote(candidate.id, e.target.value)}
-                      className="w-full px-3 py-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400" style={{ backgroundColor: "#1e3a5f", color: "#ffffff", border: "1px solid #3b82f6" }}
+                      className="w-full px-3 py-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400" style={{ backgroundColor: "#ffffff", color: "#14402A", border: "1px solid #CBE6D4" }}
                       placeholder="0"
                     />
                   </div>
@@ -693,7 +693,7 @@ export function DataEntryPage() {
                               {(uploadedFile.file.size / 1024 / 1024).toFixed(2)} MB
                             </p>
                             <div className="mt-1 flex items-center gap-1">
-                              <div className="w-2 h-2 bg-[#198754] rounded-full"></div>
+                              <div className="w-2 h-2 bg-[#007A30] rounded-full"></div>
                               <span className="text-xs text-muted-foreground">Ready to submit</span>
                             </div>
                           </div>
@@ -754,12 +754,12 @@ export function DataEntryPage() {
 
           {/* Success Message */}
           {submitted && (
-            <div className="mb-4 bg-[#198754]/10 border border-[#198754] rounded-lg p-4">
+            <div className="mb-4 bg-[#007A30]/10 border border-[#007A30] rounded-lg p-4">
               <div className="flex items-start gap-2">
-                <CheckCircle2 className="w-5 h-5 text-[#198754] mt-0.5" />
+                <CheckCircle2 className="w-5 h-5 text-[#007A30] mt-0.5" />
                 <div>
-                  <p className="text-sm font-semibold text-[#198754]">Results submitted and recorded successfully!</p>
-                  {submissionId && <p className="text-xs text-[#198754] mt-1">Reference ID: {submissionId}</p>}
+                  <p className="text-sm font-semibold text-[#007A30]">Results submitted and recorded successfully!</p>
+                  {submissionId && <p className="text-xs text-[#007A30] mt-1">Reference ID: {submissionId}</p>}
                 </div>
               </div>
             </div>
@@ -789,7 +789,7 @@ export function DataEntryPage() {
               <div className="flex flex-col sm:flex-row justify-between items-center gap-3">
                 <div className="text-sm">
                   {uploadedFiles.length > 0 ? (
-                    <span className="text-[#198754] flex items-center gap-1 font-semibold">
+                    <span className="text-[#007A30] flex items-center gap-1 font-semibold">
                       <CheckCircle2 className="w-4 h-4" />
                       {uploadedFiles.length} document{uploadedFiles.length !== 1 ? 's' : ''} attached
                     </span>
@@ -802,7 +802,7 @@ export function DataEntryPage() {
                 </div>
                 <button
                   type="submit"
-                  className="flex items-center gap-2 px-6 py-3 bg-[#198754] text-white rounded-lg hover:bg-[#146644] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="flex items-center gap-2 px-6 py-3 bg-[#007A30] text-white rounded-lg hover:bg-[#007A30] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                   disabled={submitted || submitting || uploadedFiles.length === 0}
                   title={uploadedFiles.length === 0 ? 'Please upload official signed vote sheets first' : ''}
                 >
@@ -838,9 +838,9 @@ export function DataEntryPage() {
         </div>
 
         {/* Document Upload Information */}
-        <div className="mt-4 bg-card border-2 border-[#198754] rounded-lg p-4">
+        <div className="mt-4 bg-card border-2 border-[#007A30] rounded-lg p-4">
           <h4 className="font-semibold text-foreground mb-2 flex items-center gap-2">
-            <CheckCircle2 className="w-5 h-5 text-[#198754]" />
+            <CheckCircle2 className="w-5 h-5 text-[#007A30]" />
             About Mandatory Document Uploads
           </h4>
           <p className="text-sm text-muted-foreground mb-2">
@@ -850,15 +850,15 @@ export function DataEntryPage() {
           </p>
           <div className="space-y-2 text-xs text-muted-foreground">
             <div className="flex items-start gap-2">
-              <CheckCircle2 className="w-4 h-4 text-[#198754] mt-0.5 flex-shrink-0" />
+              <CheckCircle2 className="w-4 h-4 text-[#007A30] mt-0.5 flex-shrink-0" />
               <span>All uploaded documents are securely stored with timestamps</span>
             </div>
             <div className="flex items-start gap-2">
-              <CheckCircle2 className="w-4 h-4 text-[#198754] mt-0.5 flex-shrink-0" />
+              <CheckCircle2 className="w-4 h-4 text-[#007A30] mt-0.5 flex-shrink-0" />
               <span>Documents will be publicly available for verification and audit</span>
             </div>
             <div className="flex items-start gap-2">
-              <CheckCircle2 className="w-4 h-4 text-[#198754] mt-0.5 flex-shrink-0" />
+              <CheckCircle2 className="w-4 h-4 text-[#007A30] mt-0.5 flex-shrink-0" />
               <span>This ensures the integrity of Build One Zambia's election observation process</span>
             </div>
           </div>

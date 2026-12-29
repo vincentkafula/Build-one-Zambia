@@ -7,11 +7,11 @@ import {
 } from '../lib/api';
 import { KNOWN_ZAMBIAN_ELECTIONS, TYPE_LABELS, electionId } from '../data/pastElections';
 
-const A = '#00712B';
-const card: React.CSSProperties = { backgroundColor: '#007A30', border: '1px solid rgba(255,255,255,0.07)', borderRadius: 16 };
-const input: React.CSSProperties = { background: 'rgba(0,0,0,0.25)', border: '1px solid rgba(255,255,255,0.15)', color: '#fff', borderRadius: 10, padding: '8px 12px', fontSize: '0.85rem', width: '100%' };
-const label: React.CSSProperties = { color: 'rgba(255,255,255,0.88)', fontSize: '0.72rem', letterSpacing: '0.06em', marginBottom: 4, display: 'block' };
-const H = { fontFamily: 'Oswald, sans-serif', letterSpacing: '0.04em', color: '#fff' };
+const A = '#007A30';
+const card: React.CSSProperties = { backgroundColor: '#ffffff', border: '1px solid #CBE6D4', borderRadius: 16 };
+const input: React.CSSProperties = { background: '#E3F4E9', border: '1px solid #CBE6D4', color: '#14402A', borderRadius: 10, padding: '8px 12px', fontSize: '0.85rem', width: '100%' };
+const label: React.CSSProperties = { color: '#45604F', fontSize: '0.72rem', letterSpacing: '0.06em', marginBottom: 4, display: 'block' };
+const H = { fontFamily: 'Oswald, sans-serif', letterSpacing: '0.04em', color: '#14402A' };
 
 // ─── File parsing (CSV or Excel) ─────────────────────────────────────────────
 
@@ -213,26 +213,26 @@ function Editor({ initial, onBack }: { initial: Draft; onBack: () => void }) {
 
   return (
     <div>
-      <button onClick={onBack} className="flex items-center gap-2 mb-4 text-sm" style={{ color: 'rgba(255,255,255,0.88)' }}>
+      <button onClick={onBack} className="flex items-center gap-2 mb-4 text-sm" style={{ color: '#45604F' }}>
         <ArrowLeft size={16} /> All previous elections
       </button>
 
       <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
         <h2 style={{ ...H, fontSize: '1.35rem' }}>{d.title || (d.year ? `${d.year} ${TYPE_LABELS[d.type]}` : 'New election')}</h2>
-        <span className="px-3 py-1 rounded-full text-xs" style={{ background: d.published ? '#16a34a' : 'rgba(255,255,255,0.12)', color: '#fff' }}>
+        <span className="px-3 py-1 rounded-full text-xs" style={{ background: d.published ? '#007A30' : '#E3F4E9', color: '#fff' }}>
           {d.published ? 'PUBLISHED' : d.id ? 'DRAFT' : 'NOT SAVED'}
         </span>
       </div>
 
       {msg && (
-        <div className="flex items-start gap-2 p-3 rounded-xl mb-4 text-sm" style={{ background: msg.ok ? 'rgba(22,163,74,0.25)' : 'rgba(220,38,38,0.25)', color: '#fff' }}>
+        <div className="flex items-start gap-2 p-3 rounded-xl mb-4 text-sm" style={{ background: msg.ok ? 'rgba(22,163,74,0.25)' : 'rgba(220,38,38,0.25)', color: '#14402A' }}>
           {msg.ok ? <CheckCircle size={16} className="mt-0.5 shrink-0" /> : <AlertCircle size={16} className="mt-0.5 shrink-0" />} {msg.text}
         </div>
       )}
 
       {/* What matched the boundaries, per race */}
       {placement && (placement.geography || raceReports.length > 0) && (
-        <div className="p-3 rounded-xl mb-4 text-sm space-y-2" style={{ background: (placement.unmatched || raceReports.some(([, r]) => r.unmatched)) ? 'rgba(245,158,11,0.25)' : 'rgba(255,255,255,0.08)', color: '#fff' }}>
+        <div className="p-3 rounded-xl mb-4 text-sm space-y-2" style={{ background: (placement.unmatched || raceReports.some(([, r]) => r.unmatched)) ? 'rgba(245,158,11,0.25)' : '#E3F4E9', color: '#14402A' }}>
           {placement.geography && d.saved.presidential > 0 && (
             <div>
               <strong>Presidential:</strong>{' '}
@@ -292,9 +292,9 @@ function Editor({ initial, onBack }: { initial: Draft; onBack: () => void }) {
           return (
             <div key={k.key} style={card} className="p-5">
               <p style={{ ...H, fontSize: '0.85rem', opacity: 0.7 }}>{k.title}</p>
-              <p className="mt-2 mb-2" style={{ color: 'rgba(255,255,255,0.88)', fontSize: '0.75rem', lineHeight: 1.5 }}>{k.help}</p>
-              <p className="mb-3" style={{ color: 'rgba(255,255,255,0.88)', fontSize: '0.7rem' }}>Columns: {k.template.replace(/,/g, ', ')}</p>
-              <p className="mb-3 text-xs" style={{ color: pending != null ? '#FCD34D' : 'rgba(255,255,255,0.75)' }}>
+              <p className="mt-2 mb-2" style={{ color: '#45604F', fontSize: '0.75rem', lineHeight: 1.5 }}>{k.help}</p>
+              <p className="mb-3" style={{ color: '#45604F', fontSize: '0.7rem' }}>Columns: {k.template.replace(/,/g, ', ')}</p>
+              <p className="mb-3 text-xs" style={{ color: pending != null ? '#A84708' : '#45604F' }}>
                 {pending != null ? `${pending.toLocaleString()} rows loaded — not saved yet` : saved ? `${saved.toLocaleString()} rows saved` : 'Nothing uploaded yet'}
               </p>
               <div className="flex flex-wrap gap-2">
@@ -303,12 +303,12 @@ function Editor({ initial, onBack }: { initial: Draft; onBack: () => void }) {
                   <Upload size={15} /> Upload file
                 </button>
                 <button onClick={() => downloadTemplate(k.key)} className="flex items-center gap-2 px-4 py-2 rounded-xl text-sm"
-                  style={{ border: '1px solid rgba(255,255,255,0.3)', color: '#fff' }}>
+                  style={{ border: '1px solid #CBE6D4', color: '#14402A' }}>
                   <Download size={15} /> Template
                 </button>
               </div>
               {saved > 0 && (
-                <label className="flex items-start gap-2 mt-3 text-xs cursor-pointer" style={{ color: 'rgba(255,255,255,0.88)' }}>
+                <label className="flex items-start gap-2 mt-3 text-xs cursor-pointer" style={{ color: '#45604F' }}>
                   <input type="checkbox" className="mt-0.5" checked={!!d.merge[k.key]}
                     onChange={e => setD(prev => ({ ...prev, merge: { ...prev.merge, [k.key]: e.target.checked } }))} />
                   Add to what's already uploaded — only replace the provinces in this file (for uploading one province at a time)
@@ -320,7 +320,7 @@ function Editor({ initial, onBack }: { initial: Draft; onBack: () => void }) {
               {k.key === 'presidential' && presPreview.length > 0 && (
                 <div className="mt-4 space-y-1">
                   {presPreview.slice(0, 8).map(r => (
-                    <div key={r.candidate + r.party} className="flex justify-between text-xs" style={{ color: '#fff' }}>
+                    <div key={r.candidate + r.party} className="flex justify-between text-xs" style={{ color: '#14402A' }}>
                       <span>{r.candidate} <span style={{ opacity: 0.6 }}>· {r.party}</span></span>
                       <span>{r.votes.toLocaleString()}</span>
                     </div>
@@ -335,22 +335,22 @@ function Editor({ initial, onBack }: { initial: Draft; onBack: () => void }) {
       {/* Actions */}
       <div className="flex flex-wrap gap-2">
         <button disabled={busy} onClick={() => save()} className="flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm"
-          style={{ border: '1px solid rgba(255,255,255,0.35)', color: '#fff' }}>
+          style={{ border: '1px solid #CBE6D4', color: '#14402A' }}>
           <Save size={15} /> Save draft
         </button>
         <button disabled={busy} onClick={() => save(!d.published)} className="flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm"
-          style={{ background: d.published ? '#b45309' : '#fff', color: d.published ? '#fff' : A, fontWeight: 600 }}>
+          style={{ background: d.published ? '#A84708' : '#fff', color: d.published ? '#fff' : '#007A30', fontWeight: 600 }}>
           {d.published ? <><EyeOff size={15} /> Unpublish</> : <><Eye size={15} /> Save &amp; publish</>}
         </button>
         {d.id && d.published && (
           <a href={`/results/history/${d.id}`} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm"
-            style={{ border: '1px solid rgba(255,255,255,0.35)', color: '#fff' }}>
+            style={{ border: '1px solid #CBE6D4', color: '#14402A' }}>
             <ExternalLink size={15} /> View public page
           </a>
         )}
         {d.id && (
           <button disabled={busy} onClick={remove} className="flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm ml-auto"
-            style={{ background: 'rgba(220,38,38,0.3)', color: '#fff' }}>
+            style={{ background: 'rgba(220,38,38,0.3)', color: '#14402A' }}>
             <Trash2 size={15} /> Delete
           </button>
         )}
@@ -407,7 +407,7 @@ export function PastElectionsAdmin() {
       <div className="flex flex-wrap items-end justify-between gap-3 mb-5">
         <div>
           <h2 className="flex items-center gap-2" style={{ ...H, fontSize: '1.4rem' }}><History size={20} /> Previous Elections</h2>
-          <p style={{ color: 'rgba(255,255,255,0.88)', fontSize: '0.8rem', marginTop: 4 }}>
+          <p style={{ color: '#45604F', fontSize: '0.8rem', marginTop: 4 }}>
             Upload official ECZ results for past elections. Published ones appear on the results home page.
           </p>
         </div>
@@ -416,25 +416,25 @@ export function PastElectionsAdmin() {
         </button>
       </div>
 
-      {error && <p className="mb-3 text-sm" style={{ color: '#FCA5A5' }}>{error}</p>}
-      {loading && <p style={{ color: 'rgba(255,255,255,0.88)' }}>Loading…</p>}
+      {error && <p className="mb-3 text-sm" style={{ color: '#B91C1C' }}>{error}</p>}
+      {loading && <p style={{ color: '#45604F' }}>Loading…</p>}
 
       <div style={card} className="overflow-hidden">
         {rows.map((r, i) => (
           <button key={r.id} onClick={() => open(r.s ? r.id : null, emptyDraft(String(r.year), r.type, r.title))}
-            className="w-full flex items-center gap-4 px-5 py-3 text-left hover:bg-white/5 transition-colors"
-            style={{ borderTop: i ? '1px solid rgba(255,255,255,0.06)' : 'none' }}>
+            className="w-full flex items-center gap-4 px-5 py-3 text-left hover:bg-[#E3F4E9] transition-colors"
+            style={{ borderTop: i ? '1px solid #CBE6D4' : 'none' }}>
             <span style={{ ...H, fontSize: '1.3rem', width: 56 }}>{r.year}</span>
             <span className="flex-1 min-w-0">
-              <span style={{ color: '#fff', fontSize: '0.88rem' }}>{r.title}</span>
-              <span className="block" style={{ color: 'rgba(255,255,255,0.88)', fontSize: '0.72rem' }}>
+              <span style={{ color: '#14402A', fontSize: '0.88rem' }}>{r.title}</span>
+              <span className="block" style={{ color: '#45604F', fontSize: '0.72rem' }}>
                 {r.s
                   ? [r.s.hasPresidential && 'Presidential', r.s.hasParliamentary && 'MPs', r.s.hasMayoral && 'Mayors', r.s.hasCouncillor && 'Councillors'].filter(Boolean).join(' · ') || 'Details only'
                   : 'No results uploaded'}
               </span>
             </span>
             <span className="px-2.5 py-1 rounded-full text-[10px]" style={{
-              background: r.s?.published ? '#16a34a' : r.s ? 'rgba(245,158,11,0.35)' : 'rgba(255,255,255,0.1)', color: '#fff', letterSpacing: '0.06em',
+              background: r.s?.published ? '#007A30' : r.s ? '#FFF1E0' : '#E3F4E9', color: r.s?.published ? '#fff' : r.s ? '#A84708' : '#45604F', letterSpacing: '0.06em',
             }}>
               {r.s?.published ? 'PUBLISHED' : r.s ? 'DRAFT' : 'EMPTY'}
             </span>

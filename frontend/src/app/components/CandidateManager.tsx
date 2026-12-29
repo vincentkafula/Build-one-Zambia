@@ -202,7 +202,7 @@ function CandidateFormModal({
   const elType = ELECTION_TYPES.find(x => x.value === form.electionType);
 
   return (
-    <div className="fixed inset-0 z-40 bg-black/50 flex items-start justify-center p-4 overflow-y-auto">
+    <div className="fixed inset-0 z-40 bg-[#14402A]/40 flex items-start justify-center p-4 overflow-y-auto">
       <div className="bg-card rounded-2xl shadow-2xl w-full max-w-2xl my-8 overflow-hidden">
         {/* Header */}
         <div className="bg-gradient-to-r from-green-700 to-green-600 px-6 py-4 flex items-center justify-between">
@@ -623,7 +623,7 @@ function SeedModal({ onDone, onClose }: { onDone: () => void; onClose: () => voi
   };
 
   return (
-    <div className="fixed inset-0 z-40 bg-black/50 flex items-center justify-center p-4">
+    <div className="fixed inset-0 z-40 bg-[#14402A]/40 flex items-center justify-center p-4">
       <div className="bg-card rounded-2xl shadow-2xl w-full max-w-md p-6">
         <h3 className="font-bold text-lg text-foreground mb-2">Seed Presidential Candidates</h3>
         <p className="text-sm text-muted-foreground mb-4">

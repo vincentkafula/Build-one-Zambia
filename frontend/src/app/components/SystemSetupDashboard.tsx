@@ -63,12 +63,12 @@ function CodeBlock({ code }: { code: string }) {
   const [copied, setCopied] = useState(false);
   return (
     <div className="relative group mt-2">
-      <pre className="bg-gray-900 text-green-300 text-xs rounded-lg px-4 py-3 overflow-x-auto font-mono leading-relaxed">
+      <pre className="bg-white text-green-700 text-xs rounded-lg px-4 py-3 overflow-x-auto font-mono leading-relaxed">
         {code}
       </pre>
       <button
         onClick={() => { navigator.clipboard.writeText(code); setCopied(true); setTimeout(() => setCopied(false), 2000); }}
-        className="absolute top-2 right-2 p-1.5 rounded bg-gray-700 hover:bg-gray-600 text-gray-300 opacity-0 group-hover:opacity-100 transition-opacity"
+        className="absolute top-2 right-2 p-1.5 rounded bg-gray-700 hover:bg-gray-600 text-gray-500 opacity-0 group-hover:opacity-100 transition-opacity"
         title="Copy"
       >
         {copied ? <CheckCircle2 className="w-3.5 h-3.5 text-green-400" /> : <Copy className="w-3.5 h-3.5" />}
@@ -292,7 +292,7 @@ export function SystemSetupDashboard() {
         <div className="h-3 bg-muted rounded-full overflow-hidden">
           <div
             className="h-full rounded-full transition-all duration-500"
-            style={{ width: `${progress}%`, background: progress === 100 ? '#005D23' : '#F47920' }}
+            style={{ width: `${progress}%`, background: progress === 100 ? '#007A30' : '#F47920' }}
           />
         </div>
         {progress === 100 && (

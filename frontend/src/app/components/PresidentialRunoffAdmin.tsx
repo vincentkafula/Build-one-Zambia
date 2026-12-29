@@ -113,7 +113,7 @@ export function PresidentialRunoffAdmin() {
 
         {config?.round === 'runoff' ? (
           <div className="flex items-center gap-2 mb-3">
-            <span className="px-3 py-1 rounded-full bg-[#198754] text-white text-xs font-bold uppercase">Runoff Active</span>
+            <span className="px-3 py-1 rounded-full bg-[#007A30] text-white text-xs font-bold uppercase">Runoff Active</span>
             <span className="text-sm text-foreground">
               Between the two candidates declared on {config.updatedAt ? new Date(config.updatedAt).toLocaleString() : '—'} by {config.updatedBy}
             </span>
@@ -148,7 +148,7 @@ export function PresidentialRunoffAdmin() {
             <button
               onClick={declareRunoff}
               disabled={!canManage || saving || !leader || !runnerUp}
-              className="px-4 py-2 bg-[#198754] hover:bg-[#146c43] text-white rounded-lg text-sm font-semibold disabled:opacity-50"
+              className="px-4 py-2 bg-[#007A30] hover:bg-[#146c43] text-white rounded-lg text-sm font-semibold disabled:opacity-50"
             >
               Declare Runoff — {leader?.candidate.name ?? '—'} vs {runnerUp?.candidate.name ?? '—'}
             </button>
@@ -167,7 +167,7 @@ export function PresidentialRunoffAdmin() {
       {/* Archive */}
       <div className="rounded-2xl border border-border bg-card p-5">
         <div className="flex items-center gap-2 mb-3">
-          <Archive className="w-4 h-4 text-[#198754]" />
+          <Archive className="w-4 h-4 text-[#007A30]" />
           <h3 className="font-bold text-foreground">Archive a Concluded Result</h3>
         </div>
         <p className="text-sm text-muted-foreground mb-4">
@@ -209,7 +209,7 @@ export function PresidentialRunoffAdmin() {
           <button
             onClick={archiveNow}
             disabled={!canManage || saving}
-            className="px-4 py-2 bg-[#198754] hover:bg-[#146c43] text-white rounded-lg text-sm font-semibold disabled:opacity-50"
+            className="px-4 py-2 bg-[#007A30] hover:bg-[#146c43] text-white rounded-lg text-sm font-semibold disabled:opacity-50"
           >
             Archive Now
           </button>

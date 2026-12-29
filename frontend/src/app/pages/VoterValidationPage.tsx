@@ -56,10 +56,10 @@ const POLLINGDISTRICT_ALIASES = ['pollingdistrict', 'district'];
 function CardField({ label, value, light }: { label: string; value?: string; light?: boolean }) {
   return (
     <div>
-      <p style={{ fontSize: '9.5px', letterSpacing: '0.08em', fontFamily: 'Oswald, sans-serif', color: light ? 'rgba(255,255,255,0.75)' : 'rgba(255,255,255,0.4)', marginBottom: 2 }}>
+      <p style={{ fontSize: '9.5px', letterSpacing: '0.08em', fontFamily: 'Oswald, sans-serif', color: light ? '#45604F' : '#45604F', marginBottom: 2 }}>
         {label}
       </p>
-      <p style={{ fontSize: '0.88rem', color: '#fff', fontWeight: light ? 700 : 400 }}>
+      <p style={{ fontSize: '0.88rem', color: '#14402A', fontWeight: light ? 700 : 400 }}>
         {value?.trim() ? value : '—'}
       </p>
     </div>
@@ -79,17 +79,17 @@ function VoterCardPanel({ voter, registeredHere }: { voter: VoterRollMatch; regi
     <div className="mt-3">
       {registeredHere ? (
         <div className="flex items-start gap-3 px-4 py-3 rounded-xl mb-3" style={{ backgroundColor: 'rgba(22,163,74,0.12)', border: '1px solid rgba(22,163,74,0.35)' }}>
-          <CheckCircle2 size={18} style={{ color: '#16a34a', marginTop: 1, flexShrink: 0 }} />
-          <p style={{ color: '#fff', fontSize: '0.85rem' }}>
-            <strong style={{ color: '#16a34a', fontFamily: 'Oswald, sans-serif' }}>Registered at this polling station.</strong>{' '}
+          <CheckCircle2 size={18} style={{ color: '#007A30', marginTop: 1, flexShrink: 0 }} />
+          <p style={{ color: '#14402A', fontSize: '0.85rem' }}>
+            <strong style={{ color: '#007A30', fontFamily: 'Oswald, sans-serif' }}>Registered at this polling station.</strong>{' '}
             Confirm the details below match the card and photo in hand before allowing this voter to vote.
           </p>
         </div>
       ) : (
         <div className="flex items-start gap-3 px-4 py-3 rounded-xl mb-3" style={{ backgroundColor: 'rgba(245,158,11,0.12)', border: '1px solid rgba(245,158,11,0.35)' }}>
-          <MapPin size={18} style={{ color: '#f59e0b', marginTop: 1, flexShrink: 0 }} />
-          <p style={{ color: '#fff', fontSize: '0.85rem' }}>
-            <strong style={{ color: '#f59e0b', fontFamily: 'Oswald, sans-serif' }}>Registered at a different polling station.</strong>{' '}
+          <MapPin size={18} style={{ color: '#A84708', marginTop: 1, flexShrink: 0 }} />
+          <p style={{ color: '#14402A', fontSize: '0.85rem' }}>
+            <strong style={{ color: '#A84708', fontFamily: 'Oswald, sans-serif' }}>Registered at a different polling station.</strong>{' '}
             Please direct this voter to <strong>{voter.pollingStationName}</strong>
             {[voter.wardName, voter.constituencyName, voter.districtName, voter.provinceName].filter(Boolean).length > 0
               ? ` (${[voter.wardName, voter.constituencyName, voter.districtName, voter.provinceName].filter(Boolean).join(', ')})`
@@ -98,18 +98,18 @@ function VoterCardPanel({ voter, registeredHere }: { voter: VoterRollMatch; regi
         </div>
       )}
 
-      <div className="rounded-2xl overflow-hidden" style={{ border: '1px solid rgba(255,255,255,0.14)' }}>
+      <div className="rounded-2xl overflow-hidden" style={{ border: '1px solid #CBE6D4' }}>
         {/* Front — matches the orange card face */}
-        <div style={{ background: 'linear-gradient(135deg, #E8A24A 0%, #C97A22 55%, #9c5f1c 100%)', padding: '18px' }}>
+        <div style={{ background: '#F3FBF5', padding: '18px' }}>
           <div className="flex items-center gap-2 mb-4">
-            <ShieldCheck size={15} color="#fff" />
-            <span style={{ color: '#fff', fontFamily: 'Oswald, sans-serif', fontSize: '10px', letterSpacing: '0.12em' }}>
+            <ShieldCheck size={15} color="#007A30" />
+            <span style={{ color: '#14402A', fontFamily: 'Oswald, sans-serif', fontSize: '10px', letterSpacing: '0.12em' }}>
               REPUBLIC OF ZAMBIA · VOTER'S CARD
             </span>
           </div>
           <div className="flex gap-4 items-start mb-4">
-            <div className="flex items-center justify-center flex-shrink-0" style={{ width: 60, height: 60, borderRadius: 8, background: 'rgba(255,255,255,0.22)' }}>
-              <User size={28} color="#fff" />
+            <div className="flex items-center justify-center flex-shrink-0" style={{ width: 60, height: 60, borderRadius: 8, background: '#E3F4E9' }}>
+              <User size={28} color="#007A30" />
             </div>
             <div className="flex-1 grid grid-cols-1 gap-2">
               <CardField label="SURNAME" value={surname} light />
@@ -123,7 +123,7 @@ function VoterCardPanel({ voter, registeredHere }: { voter: VoterRollMatch; regi
         </div>
 
         {/* Back — the rest of the card's fields, plus NRC on file */}
-        <div style={{ background: '#0d1810', padding: '18px' }}>
+        <div style={{ background: '#ffffff', padding: '18px' }}>
           <div className="grid grid-cols-2 gap-x-4 gap-y-3">
             <CardField label="GENDER" value={voter.gender} />
             <CardField label="DATE OF BIRTH" value={voter.dob} />
@@ -133,13 +133,13 @@ function VoterCardPanel({ voter, registeredHere }: { voter: VoterRollMatch; regi
             <CardField label="EXPIRY DATE" value={voter.expiryDate} />
             <CardField label="POLLING DISTRICT" value={voter.pollingDistrict} />
           </div>
-          <div className="mt-3 pt-3 flex items-center gap-3" style={{ borderTop: '1px dashed rgba(255,255,255,0.15)' }}>
-            <IdCard size={16} style={{ color: '#16a34a', flexShrink: 0 }} />
+          <div className="mt-3 pt-3 flex items-center gap-3" style={{ borderTop: '1px dashed #CBE6D4' }}>
+            <IdCard size={16} style={{ color: '#007A30', flexShrink: 0 }} />
             <div>
-              <p style={{ fontSize: '9.5px', letterSpacing: '0.08em', fontFamily: 'Oswald, sans-serif', color: 'rgba(255,255,255,0.4)', marginBottom: 2 }}>
-                NRC NUMBER <span style={{ color: 'rgba(255,255,255,0.3)' }}>(on file — not printed on the card)</span>
+              <p style={{ fontSize: '9.5px', letterSpacing: '0.08em', fontFamily: 'Oswald, sans-serif', color: '#45604F', marginBottom: 2 }}>
+                NRC NUMBER <span style={{ color: '#45604F' }}>(on file — not printed on the card)</span>
               </p>
-              <p style={{ fontSize: '0.95rem', color: '#fff', fontWeight: 700 }}>{voter.nrcDisplay || voter.nrc}</p>
+              <p style={{ fontSize: '0.95rem', color: '#14402A', fontWeight: 700 }}>{voter.nrcDisplay || voter.nrc}</p>
             </div>
           </div>
         </div>
@@ -299,26 +299,26 @@ export function VoterValidationPage() {
     }
   }
 
-  const selectStyle = { backgroundColor: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.1)', color: '#fff', outline: 'none' } as const;
+  const selectStyle = { backgroundColor: '#E3F4E9', border: '1px solid #CBE6D4', color: '#14402A', outline: 'none' } as const;
 
   return (
     <div className="space-y-5">
       {/* Auto-detected assignment — no manual selection required */}
-      <div className="rounded-2xl p-6 flex items-start gap-3" style={{ backgroundColor: '#0A5D25', border: '1px solid rgba(255,255,255,0.07)' }}>
-        <MapPin className="flex-shrink-0" size={20} style={{ color: pollingStationId ? '#16a34a' : '#f59e0b', marginTop: 2 }} />
+      <div className="rounded-2xl p-6 flex items-start gap-3" style={{ backgroundColor: '#ffffff', border: '1px solid #CBE6D4' }}>
+        <MapPin className="flex-shrink-0" size={20} style={{ color: pollingStationId ? '#007A30' : '#A84708', marginTop: 2 }} />
         <div>
-          <h2 className="mb-1" style={{ color: '#fff', fontFamily: 'Oswald, sans-serif', fontSize: '1.05rem' }}>
+          <h2 className="mb-1" style={{ color: '#14402A', fontFamily: 'Oswald, sans-serif', fontSize: '1.05rem' }}>
             {pollingStationId ? 'Your Polling Station' : 'No Polling Station Assigned'}
           </h2>
           {pollingStationId ? (
             <>
-              <p style={{ color: '#fff', fontSize: '0.92rem', marginBottom: 2 }}>{station?.name}</p>
-              <p style={{ color: 'rgba(255,255,255,0.4)', fontSize: '0.78rem' }}>
+              <p style={{ color: '#14402A', fontSize: '0.92rem', marginBottom: 2 }}>{station?.name}</p>
+              <p style={{ color: '#45604F', fontSize: '0.78rem' }}>
                 {[ward?.name, constituency?.name, district?.name, province?.name].filter(Boolean).join(', ')}
               </p>
             </>
           ) : (
-            <p style={{ color: 'rgba(255,255,255,0.5)', fontSize: '0.82rem', lineHeight: 1.6 }}>
+            <p style={{ color: '#45604F', fontSize: '0.82rem', lineHeight: 1.6 }}>
               Your account isn't linked to a specific polling station yet, so voter roll upload and verification
               aren't available. Contact an admin to have your assignment set on your account.
             </p>
@@ -329,19 +329,19 @@ export function VoterValidationPage() {
       {!pollingStationId ? null : (
         <>
           {/* Voters roll upload / status */}
-          <div className="rounded-2xl p-6" style={{ backgroundColor: '#0A5D25', border: '1px solid rgba(255,255,255,0.07)' }}>
+          <div className="rounded-2xl p-6" style={{ backgroundColor: '#ffffff', border: '1px solid #CBE6D4' }}>
             <div className="flex items-center justify-between gap-3 mb-1">
-              <h2 style={{ color: '#fff', fontFamily: 'Oswald, sans-serif', fontSize: '1.05rem' }}>
-                <FileSpreadsheet className="inline w-5 h-5 mr-2" style={{ color: '#16a34a' }} />
+              <h2 style={{ color: '#14402A', fontFamily: 'Oswald, sans-serif', fontSize: '1.05rem' }}>
+                <FileSpreadsheet className="inline w-5 h-5 mr-2" style={{ color: '#007A30' }} />
                 Voters Roll — {station?.name}
               </h2>
               <button onClick={loadStatus} disabled={loadingStatus} className="flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs"
-                style={{ backgroundColor: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.1)', color: 'rgba(255,255,255,0.6)' }}>
+                style={{ backgroundColor: '#E3F4E9', border: '1px solid #CBE6D4', color: '#45604F' }}>
                 <RefreshCw size={12} className={loadingStatus ? 'animate-spin' : ''} />
                 Refresh
               </button>
             </div>
-            <p style={{ color: 'rgba(255,255,255,0.4)', fontSize: '0.78rem', marginBottom: 16 }}>
+            <p style={{ color: '#45604F', fontSize: '0.78rem', marginBottom: 16 }}>
               Upload the official voters roll (CSV or Excel) for this polling station. It must include at least an
               NRC Number and Full Name column. Adding columns for Voter Card Number, Gender, Date of Birth,
               Residential Address, Expiry Date and Polling District lets agents pull up the full card on lookup.
@@ -350,16 +350,16 @@ export function VoterValidationPage() {
 
             {status ? (
               <div className="flex items-start gap-3 px-4 py-3 rounded-xl mb-4" style={{ backgroundColor: 'rgba(22,163,74,0.08)', border: '1px solid rgba(22,163,74,0.2)' }}>
-                <ShieldCheck size={16} style={{ color: '#16a34a', marginTop: 2, flexShrink: 0 }} />
-                <p style={{ color: 'rgba(255,255,255,0.6)', fontSize: '0.8rem', lineHeight: 1.5 }}>
-                  <strong style={{ color: '#16a34a' }}>{status.count.toLocaleString()}</strong> voter record{status.count !== 1 ? 's' : ''} loaded
+                <ShieldCheck size={16} style={{ color: '#007A30', marginTop: 2, flexShrink: 0 }} />
+                <p style={{ color: '#45604F', fontSize: '0.8rem', lineHeight: 1.5 }}>
+                  <strong style={{ color: '#007A30' }}>{status.count.toLocaleString()}</strong> voter record{status.count !== 1 ? 's' : ''} loaded
                   {status.uploadedBy ? ` by ${status.uploadedBy}` : ''}{status.uploadedAt ? ` on ${new Date(status.uploadedAt).toLocaleString()}` : ''}.
                 </p>
               </div>
             ) : (
               <div className="flex items-start gap-3 px-4 py-3 rounded-xl mb-4" style={{ backgroundColor: 'rgba(245,158,11,0.08)', border: '1px solid rgba(245,158,11,0.2)' }}>
-                <AlertTriangle size={16} style={{ color: '#f59e0b', marginTop: 2, flexShrink: 0 }} />
-                <p style={{ color: 'rgba(255,255,255,0.6)', fontSize: '0.8rem', lineHeight: 1.5 }}>
+                <AlertTriangle size={16} style={{ color: '#A84708', marginTop: 2, flexShrink: 0 }} />
+                <p style={{ color: '#45604F', fontSize: '0.8rem', lineHeight: 1.5 }}>
                   No voters roll has been uploaded yet for this station. Upload one below to start verifying voters.
                 </p>
               </div>
@@ -372,7 +372,7 @@ export function VoterValidationPage() {
                 disabled={uploading}
                 onClick={() => fileInputRef.current?.click()}
                 className="flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm disabled:opacity-50"
-                style={{ background: '#16a34a', color: '#fff', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.03em' }}
+                style={{ background: '#007A30', color: '#fff', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.03em' }}
               >
                 {uploading ? <Loader2 size={16} className="animate-spin" /> : <Upload size={16} />}
                 {status ? 'Replace Voters Roll' : 'Upload Voters Roll'}
@@ -392,25 +392,25 @@ export function VoterValidationPage() {
             </div>
 
             {uploadMsg && (
-              <div className="flex items-center gap-2 px-4 py-3 rounded-xl text-sm mt-4" style={{ backgroundColor: 'rgba(22,163,74,0.1)', border: '1px solid rgba(22,163,74,0.3)', color: '#16a34a' }}>
+              <div className="flex items-center gap-2 px-4 py-3 rounded-xl text-sm mt-4" style={{ backgroundColor: 'rgba(22,163,74,0.1)', border: '1px solid rgba(22,163,74,0.3)', color: '#007A30' }}>
                 <CheckCircle2 size={16} />
                 {uploadMsg}
               </div>
             )}
             {uploadErr && (
-              <div className="px-4 py-3 rounded-xl text-sm mt-4" style={{ backgroundColor: 'rgba(220,38,38,0.1)', border: '1px solid rgba(220,38,38,0.3)', color: '#f87171' }}>
+              <div className="px-4 py-3 rounded-xl text-sm mt-4" style={{ backgroundColor: 'rgba(220,38,38,0.1)', border: '1px solid rgba(220,38,38,0.3)', color: '#B91C1C' }}>
                 {uploadErr}
               </div>
             )}
           </div>
 
           {/* Voter verification */}
-          <div className="rounded-2xl p-6" style={{ backgroundColor: '#0A5D25', border: '1px solid rgba(255,255,255,0.07)' }}>
-            <h2 className="mb-1" style={{ color: '#fff', fontFamily: 'Oswald, sans-serif', fontSize: '1.05rem' }}>
-              <UserSearch className="inline w-5 h-5 mr-2" style={{ color: '#16a34a' }} />
+          <div className="rounded-2xl p-6" style={{ backgroundColor: '#ffffff', border: '1px solid #CBE6D4' }}>
+            <h2 className="mb-1" style={{ color: '#14402A', fontFamily: 'Oswald, sans-serif', fontSize: '1.05rem' }}>
+              <UserSearch className="inline w-5 h-5 mr-2" style={{ color: '#007A30' }} />
               Verify a Voter
             </h2>
-            <p style={{ color: 'rgba(255,255,255,0.4)', fontSize: '0.78rem', marginBottom: 16 }}>
+            <p style={{ color: '#45604F', fontSize: '0.78rem', marginBottom: 16 }}>
               Enter the number printed on the voter's card — every registered detail on file comes up automatically.
               NRC or name search are there as a backup if the card is damaged or unreadable.
             </p>
@@ -424,9 +424,9 @@ export function VoterValidationPage() {
                   className="px-3 py-2 rounded-xl text-sm"
                   style={{
                     fontFamily: 'Oswald, sans-serif', letterSpacing: '0.03em',
-                    background: searchMode === m ? '#16a34a' : 'rgba(255,255,255,0.06)',
-                    color: searchMode === m ? '#fff' : 'rgba(255,255,255,0.6)',
-                    border: `1px solid ${searchMode === m ? '#16a34a' : 'rgba(255,255,255,0.1)'}`,
+                    background: searchMode === m ? '#007A30' : '#E3F4E9',
+                    color: searchMode === m ? '#fff' : '#45604F',
+                    border: `1px solid ${searchMode === m ? '#007A30' : 'rgba(255,255,255,0.1)'}`,
                   }}
                 >
                   {m === 'card' ? 'Voter Card Number' : m === 'nrc' ? 'Search by NRC' : 'Search by Name'}
@@ -468,7 +468,7 @@ export function VoterValidationPage() {
                 type="submit"
                 disabled={searching}
                 className="flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-sm disabled:opacity-50"
-                style={{ background: '#16a34a', color: '#fff', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.03em' }}
+                style={{ background: '#007A30', color: '#fff', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.03em' }}
               >
                 {searching ? <Loader2 size={16} className="animate-spin" /> : <Search size={16} />}
                 Check
@@ -476,7 +476,7 @@ export function VoterValidationPage() {
             </form>
 
             {searchErr && (
-              <div className="px-4 py-3 rounded-xl text-sm mt-2" style={{ backgroundColor: 'rgba(220,38,38,0.1)', border: '1px solid rgba(220,38,38,0.3)', color: '#f87171' }}>
+              <div className="px-4 py-3 rounded-xl text-sm mt-2" style={{ backgroundColor: 'rgba(220,38,38,0.1)', border: '1px solid rgba(220,38,38,0.3)', color: '#B91C1C' }}>
                 {searchErr}
               </div>
             )}
@@ -489,7 +489,7 @@ export function VoterValidationPage() {
                   <XCircle size={20} style={{ color: '#dc2626', marginTop: 2, flexShrink: 0 }} />
                   <div>
                     <p style={{ color: '#dc2626', fontFamily: 'Oswald, sans-serif', fontSize: '0.95rem' }}>Not found in the voters roll</p>
-                    <p style={{ color: 'rgba(255,255,255,0.6)', fontSize: '0.82rem', marginTop: 4 }}>
+                    <p style={{ color: '#45604F', fontSize: '0.82rem', marginTop: 4 }}>
                       {searchResult.mode === 'card'
                         ? "This voter card number does not appear in any uploaded voters roll. Double-check the number on the card, or the voter's station roll hasn't been uploaded yet."
                         : "This NRC does not appear in any uploaded voters roll. This person is not a registered voter, or their station's roll hasn't been uploaded yet."}
@@ -507,14 +507,14 @@ export function VoterValidationPage() {
                       backgroundColor: m.registeredHere ? 'rgba(22,163,74,0.08)' : 'rgba(245,158,11,0.08)',
                       border: `1px solid ${m.registeredHere ? 'rgba(22,163,74,0.25)' : 'rgba(245,158,11,0.25)'}`,
                     }}>
-                      {m.registeredHere ? <CheckCircle2 size={18} style={{ color: '#16a34a', marginTop: 2, flexShrink: 0 }} /> : <MapPin size={18} style={{ color: '#f59e0b', marginTop: 2, flexShrink: 0 }} />}
+                      {m.registeredHere ? <CheckCircle2 size={18} style={{ color: '#007A30', marginTop: 2, flexShrink: 0 }} /> : <MapPin size={18} style={{ color: '#A84708', marginTop: 2, flexShrink: 0 }} />}
                       <div>
-                        <p style={{ color: '#fff', fontSize: '0.88rem' }}>{m.fullName}</p>
-                        <p style={{ color: 'rgba(255,255,255,0.4)', fontSize: '0.72rem' }}>NRC: {m.nrcDisplay || m.nrc}{m.voterId ? ` · Card: ${m.voterId}` : ''}</p>
+                        <p style={{ color: '#14402A', fontSize: '0.88rem' }}>{m.fullName}</p>
+                        <p style={{ color: '#45604F', fontSize: '0.72rem' }}>NRC: {m.nrcDisplay || m.nrc}{m.voterId ? ` · Card: ${m.voterId}` : ''}</p>
                         {m.registeredHere ? (
-                          <p style={{ color: '#16a34a', fontSize: '0.78rem', marginTop: 4 }}>Registered at this polling station</p>
+                          <p style={{ color: '#007A30', fontSize: '0.78rem', marginTop: 4 }}>Registered at this polling station</p>
                         ) : (
-                          <p style={{ color: '#f59e0b', fontSize: '0.78rem', marginTop: 4 }}>
+                          <p style={{ color: '#A84708', fontSize: '0.78rem', marginTop: 4 }}>
                             Registered at {m.pollingStationName} — {[m.wardName, m.constituencyName, m.districtName].filter(Boolean).join(', ')}
                           </p>
                         )}
@@ -527,7 +527,7 @@ export function VoterValidationPage() {
                   <XCircle size={20} style={{ color: '#dc2626', marginTop: 2, flexShrink: 0 }} />
                   <div>
                     <p style={{ color: '#dc2626', fontFamily: 'Oswald, sans-serif', fontSize: '0.95rem' }}>No matching voter found</p>
-                    <p style={{ color: 'rgba(255,255,255,0.6)', fontSize: '0.82rem', marginTop: 4 }}>
+                    <p style={{ color: '#45604F', fontSize: '0.82rem', marginTop: 4 }}>
                       Try the exact spelling, or search by voter card number instead for a more reliable match.
                     </p>
                   </div>

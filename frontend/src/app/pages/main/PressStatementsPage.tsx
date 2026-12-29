@@ -1,17 +1,15 @@
 import { useState, useEffect } from 'react';
 import { FileText, Download, Search, Filter, Calendar, ChevronDown, ExternalLink, Newspaper } from 'lucide-react';
 import { pressApi, PressStatement, PressType } from '../../lib/api';
-import { MainNavigation } from '../../components/MainNavigation';
-import { MainFooter } from '../../components/MainFooter';
 
-const O    = '#d97706';
-const NAVY = '#1e2d4a';
+const O    = '#C2570C';
+const NAVY = '#14402A';
 
 const TYPE_CFG: Record<PressType, { label: string; color: string; bg: string }> = {
-  'press-release':   { label: 'Press Release',   color: '#1d4ed8', bg: '#eff6ff' },
-  'letter':          { label: 'Letter',           color: '#7c3aed', bg: '#f5f3ff' },
-  'media-statement': { label: 'Media Statement',  color: '#0369a1', bg: '#e0f2fe' },
-  'communique':      { label: 'Communiqué',       color: '#047857', bg: '#ecfdf5' },
+  'press-release':   { label: 'Press Release',   color: '#007A30', bg: '#E3F4E9' },
+  'letter':          { label: 'Letter',           color: '#A84708', bg: '#FFF1E0' },
+  'media-statement': { label: 'Media Statement',  color: '#007A30', bg: '#E3F4E9' },
+  'communique':      { label: 'Communiqué',       color: '#007A30', bg: '#F3FBF5' },
 };
 
 const TYPE_OPTIONS: { value: PressType | 'all'; label: string }[] = [
@@ -74,7 +72,7 @@ function StatementCard({ doc }: { doc: PressStatement }) {
   return (
     <div className="bg-white rounded-2xl border border-gray-200 overflow-hidden shadow-sm hover:shadow-md transition-shadow">
       {/* Header stripe */}
-      <div className="h-1" style={{ background: `linear-gradient(90deg, ${O}, ${NAVY})` }} />
+      <div className="h-1" style={{ background: '#C2570C' }} />
 
       <div className="p-6">
         <div className="flex items-start justify-between gap-4 mb-3">
@@ -85,15 +83,15 @@ function StatementCard({ doc }: { doc: PressStatement }) {
             </span>
             <h3 className="text-base font-bold leading-snug mb-1" style={{ color: NAVY }}>{doc.title}</h3>
             {doc.author && (
-              <p className="text-xs text-gray-400 mb-1">By {doc.author}</p>
+              <p className="text-xs text-gray-500 mb-1">By {doc.author}</p>
             )}
           </div>
           <div className="shrink-0 text-right">
-            <div className="flex items-center gap-1 text-xs text-gray-400 mb-1">
+            <div className="flex items-center gap-1 text-xs text-gray-500 mb-1">
               <Calendar size={11} />
               {formatDate(doc.date)}
             </div>
-            <p className="text-xs text-gray-300">{formatBytes(doc.sizeBytes)}</p>
+            <p className="text-xs text-gray-500">{formatBytes(doc.sizeBytes)}</p>
           </div>
         </div>
 
@@ -116,7 +114,7 @@ function StatementCard({ doc }: { doc: PressStatement }) {
             onClick={handleDownload}
             disabled={downloading}
             className="flex items-center gap-1.5 px-4 py-2 rounded-lg text-white text-sm font-semibold transition-opacity disabled:opacity-60"
-            style={{ background: O }}
+            style={{ background: '#C2570C' }}
           >
             <Download size={14} />
             {downloading ? 'Loading…' : 'Download PDF'}
@@ -144,7 +142,7 @@ function StatementCard({ doc }: { doc: PressStatement }) {
 
         {/* Download count */}
         {doc.downloadCount > 0 && (
-          <p className="text-xs text-gray-300 mt-3">{doc.downloadCount} download{doc.downloadCount !== 1 ? 's' : ''}</p>
+          <p className="text-xs text-gray-500 mt-3">{doc.downloadCount} download{doc.downloadCount !== 1 ? 's' : ''}</p>
         )}
       </div>
     </div>
@@ -188,19 +186,18 @@ export function PressStatementsPage() {
   });
 
   return (
-    <div style={{ backgroundColor: '#f8f7f4', minHeight: '100vh' }}>
-      <MainNavigation />
+    <div style={{ backgroundColor: '#F3FBF5', minHeight: '100vh' }}>
 
       {/* Hero */}
-      <div style={{ background: `linear-gradient(135deg, ${NAVY} 0%, #2d3f5e 60%, #1a2035 100%)` }} className="pt-24 pb-16 px-4">
+      <div style={{ background: '#F3FBF5' }} className="pt-24 pb-16 px-4">
         <div className="max-w-5xl mx-auto text-center">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full mb-5 text-sm font-semibold" style={{ background: 'rgba(217,119,6,0.15)', border: '1px solid rgba(217,119,6,0.5)', color: 'var(--boz-gold)' }}>
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full mb-5 text-sm font-semibold" style={{ background: 'rgba(217,119,6,0.15)', border: '1px solid rgba(217,119,6,0.5)', color: '#A84708' }}>
             <Newspaper size={14} /> Official Communications
           </div>
-          <h1 style={{ fontFamily: 'Oswald, sans-serif', fontSize: 'clamp(2rem,5vw,3.5rem)', letterSpacing: '0.04em', color: '#fff' }}>
+          <h1 style={{ fontFamily: 'Oswald, sans-serif', fontSize: 'clamp(2rem,5vw,3.5rem)', letterSpacing: '0.04em', color: '#14402A' }}>
             PRESS STATEMENTS
           </h1>
-          <p className="mt-3 text-lg max-w-2xl mx-auto" style={{ color: 'rgba(255,255,255,0.7)' }}>
+          <p className="mt-3 text-lg max-w-2xl mx-auto" style={{ color: '#45604F' }}>
             Official press releases, open letters, and media statements from Build One Zambia
           </p>
         </div>
@@ -220,7 +217,7 @@ export function PressStatementsPage() {
               <option value="all">All Years</option>
               {years.map(y => <option key={y} value={y}>{y}</option>)}
             </select>
-            <ChevronDown size={14} className="absolute right-2.5 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none" />
+            <ChevronDown size={14} className="absolute right-2.5 top-1/2 -translate-y-1/2 text-gray-500 pointer-events-none" />
           </div>
 
           {/* Type */}
@@ -232,12 +229,12 @@ export function PressStatementsPage() {
             >
               {TYPE_OPTIONS.map(o => <option key={o.value} value={o.value}>{o.label}</option>)}
             </select>
-            <ChevronDown size={14} className="absolute right-2.5 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none" />
+            <ChevronDown size={14} className="absolute right-2.5 top-1/2 -translate-y-1/2 text-gray-500 pointer-events-none" />
           </div>
 
           {/* Search */}
           <div className="relative flex-1 min-w-48">
-            <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
+            <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500" />
             <input
               value={search}
               onChange={e => setSearch(e.target.value)}
@@ -247,7 +244,7 @@ export function PressStatementsPage() {
           </div>
 
           {/* Count */}
-          <span className="text-xs text-gray-400 ml-auto hidden sm:block">
+          <span className="text-xs text-gray-500 ml-auto hidden sm:block">
             {filtered.length} result{filtered.length !== 1 ? 's' : ''}
           </span>
         </div>
@@ -260,9 +257,9 @@ export function PressStatementsPage() {
               onClick={() => setSelectedType(o.value as PressType | 'all')}
               className="text-xs px-3 py-1.5 rounded-full font-medium transition-colors border"
               style={{
-                background: selectedType === o.value ? NAVY : '#fff',
+                background: selectedType === o.value ? '#007A30' : '#fff',
                 color: selectedType === o.value ? '#fff' : '#6b7280',
-                borderColor: selectedType === o.value ? NAVY : '#d1d5db',
+                borderColor: selectedType === o.value ? '#CBE6D4' : '#d1d5db',
               }}
             >
               {o.label}
@@ -276,19 +273,19 @@ export function PressStatementsPage() {
         {loading ? (
           <div className="text-center py-20">
             <div className="w-10 h-10 border-4 border-gray-200 border-t-amber-500 rounded-full animate-spin mx-auto mb-4" />
-            <p className="text-gray-400 text-sm">Loading statements…</p>
+            <p className="text-gray-500 text-sm">Loading statements…</p>
           </div>
         ) : filtered.length === 0 ? (
           <div className="text-center py-20 bg-white rounded-2xl border border-gray-200">
             <FileText className="w-14 h-14 mx-auto mb-4 text-gray-200" />
-            <p className="text-gray-400 font-medium mb-2">No statements found</p>
-            <p className="text-sm text-gray-300">
+            <p className="text-gray-500 font-medium mb-2">No statements found</p>
+            <p className="text-sm text-gray-500">
               {search ? `No results for "${search}"` : 'No press statements have been published yet for the selected filters.'}
             </p>
             {(selectedType !== 'all' || selectedYear !== 'all' || search) && (
               <button
                 onClick={() => { setSelectedType('all'); setSelectedYear('all'); setSearch(''); }}
-                className="mt-4 text-sm underline text-gray-400"
+                className="mt-4 text-sm underline text-gray-500"
               >
                 Clear filters
               </button>
@@ -300,8 +297,6 @@ export function PressStatementsPage() {
           </div>
         )}
       </div>
-
-      <MainFooter />
     </div>
   );
 }

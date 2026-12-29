@@ -38,7 +38,7 @@ export function ResultsStatusBar({ title, stage, onStageChange }: ResultsStatusB
           </div>
           {stage === 'provisional' ? (
             <p className="text-sm text-muted-foreground flex items-center gap-1.5">
-              <Radio className="w-3.5 h-3.5" style={{ color: '#198754' }} />
+              <Radio className="w-3.5 h-3.5" style={{ color: '#007A30' }} />
               <span className="font-semibold text-foreground">Provisional Results</span>
               — as submitted by polling agents, not yet verified — last updated {updatedLabel}
             </p>

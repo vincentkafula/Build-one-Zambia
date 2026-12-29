@@ -151,23 +151,23 @@ export function SuperAdminGate({ children }: Props) {
       <div>
         <div
           className="flex items-center justify-between px-5 py-3 rounded-xl mb-6"
-          style={{ backgroundColor: '#7c3aed18', border: '1px solid #7c3aed40' }}
+          style={{ backgroundColor: '#A8470818', border: '1px solid #A8470840' }}
         >
           <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded-lg flex items-center justify-center" style={{ backgroundColor: '#7c3aed30' }}>
-              <Shield size={15} style={{ color: '#7c3aed' }} />
+            <div className="w-8 h-8 rounded-lg flex items-center justify-center" style={{ backgroundColor: '#A8470830' }}>
+              <Shield size={15} style={{ color: '#A84708' }} />
             </div>
             <div>
-              <p className="text-sm font-semibold text-white">Admin Panel — Super Administrator</p>
-              <p className="text-xs" style={{ color: 'rgba(255,255,255,0.88)' }}>
-                Signed in as <span style={{ color: '#a78bfa' }}>@{session.username}</span> · Session expires when tab closes
+              <p className="text-sm font-semibold text-[#14402A]">Admin Panel — Super Administrator</p>
+              <p className="text-xs" style={{ color: '#45604F' }}>
+                Signed in as <span style={{ color: '#A84708' }}>@{session.username}</span> · Session expires when tab closes
               </p>
             </div>
           </div>
           <button
             onClick={handleLogout}
             className="flex items-center gap-2 px-4 py-2 rounded-xl text-sm"
-            style={{ backgroundColor: '#7c3aed20', color: '#a78bfa', border: '1px solid #7c3aed40' }}
+            style={{ backgroundColor: '#A8470820', color: '#A84708', border: '1px solid #A8470840' }}
           >
             <LogOut size={13} /> Sign Out
           </button>
@@ -185,23 +185,23 @@ export function SuperAdminGate({ children }: Props) {
     <div className="flex flex-col items-center justify-center min-h-[60vh] px-4">
       <div
         className="w-full max-w-md rounded-2xl p-8"
-        style={{ backgroundColor: '#007A30', border: '1px solid rgba(255,255,255,0.08)' }}
+        style={{ backgroundColor: '#ffffff', border: '1px solid #CBE6D4' }}
       >
         {/* Header */}
         <div className="flex flex-col items-center mb-8">
           <div
             className="w-16 h-16 rounded-2xl flex items-center justify-center mb-4"
-            style={{ backgroundColor: '#7c3aed20', border: '1px solid #7c3aed40' }}
+            style={{ backgroundColor: '#A8470820', border: '1px solid #A8470840' }}
           >
-            <Lock size={28} style={{ color: '#7c3aed' }} />
+            <Lock size={28} style={{ color: '#A84708' }} />
           </div>
           <h2
-            className="text-2xl text-white text-center"
+            className="text-2xl text-[#14402A] text-center"
             style={{ fontFamily: 'Oswald, sans-serif', letterSpacing: '0.06em' }}
           >
             ADMIN PANEL ACCESS
           </h2>
-          <p className="text-sm text-center mt-2" style={{ color: 'rgba(255,255,255,0.88)' }}>
+          <p className="text-sm text-center mt-2" style={{ color: '#45604F' }}>
             Restricted to authorised Super Administrators only
           </p>
         </div>
@@ -212,8 +212,8 @@ export function SuperAdminGate({ children }: Props) {
             className="flex items-start gap-3 px-4 py-3 rounded-xl mb-6"
             style={{ backgroundColor: '#ef444418', border: '1px solid #ef444440' }}
           >
-            <AlertCircle size={16} className="shrink-0 mt-0.5" style={{ color: '#ef4444' }} />
-            <p className="text-sm" style={{ color: '#fca5a5' }}>{error}</p>
+            <AlertCircle size={16} className="shrink-0 mt-0.5" style={{ color: '#B91C1C' }} />
+            <p className="text-sm" style={{ color: '#B91C1C' }}>{error}</p>
           </div>
         )}
 
@@ -223,7 +223,7 @@ export function SuperAdminGate({ children }: Props) {
             className="px-4 py-3 rounded-xl mb-6 text-center"
             style={{ backgroundColor: '#f59e0b18', border: '1px solid #f59e0b40' }}
           >
-            <p className="text-sm" style={{ color: '#fcd34d' }}>
+            <p className="text-sm" style={{ color: '#A84708' }}>
               Account locked. Try again in <strong>{Math.floor(lockSecondsLeft / 60)}:{String(lockSecondsLeft % 60).padStart(2, '0')}</strong>
             </p>
           </div>
@@ -234,7 +234,7 @@ export function SuperAdminGate({ children }: Props) {
           <div>
             <label
               className="block text-xs mb-2"
-              style={{ color: 'rgba(255,255,255,0.88)', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.1em' }}
+              style={{ color: '#45604F', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.1em' }}
             >
               ADMIN USERNAME
             </label>
@@ -244,13 +244,13 @@ export function SuperAdminGate({ children }: Props) {
               onChange={e => setUsername(e.target.value)}
               disabled={isLocked || loading}
               autoComplete="username"
-              className="w-full px-4 py-3 rounded-xl text-sm text-white outline-none transition-all"
+              className="w-full px-4 py-3 rounded-xl text-sm text-[#14402A] outline-none transition-all"
               style={{
-                backgroundColor: 'rgba(255,255,255,0.05)',
-                border: '1px solid rgba(255,255,255,0.12)',
+                backgroundColor: '#ffffff',
+                border: '1px solid #CBE6D4',
               }}
-              onFocus={e => (e.target.style.borderColor = '#7c3aed')}
-              onBlur={e => (e.target.style.borderColor = 'rgba(255,255,255,0.12)')}
+              onFocus={e => (e.target.style.borderColor = '#7CC596')}
+              onBlur={e => (e.target.style.borderColor = '#7CC596')}
               placeholder="Enter admin username"
             />
           </div>
@@ -258,7 +258,7 @@ export function SuperAdminGate({ children }: Props) {
           <div>
             <label
               className="block text-xs mb-2"
-              style={{ color: 'rgba(255,255,255,0.88)', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.1em' }}
+              style={{ color: '#45604F', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.1em' }}
             >
               ADMIN PASSWORD
             </label>
@@ -269,20 +269,20 @@ export function SuperAdminGate({ children }: Props) {
                 onChange={e => setPassword(e.target.value)}
                 disabled={isLocked || loading}
                 autoComplete="current-password"
-                className="w-full px-4 py-3 pr-12 rounded-xl text-sm text-white outline-none transition-all"
+                className="w-full px-4 py-3 pr-12 rounded-xl text-sm text-[#14402A] outline-none transition-all"
                 style={{
-                  backgroundColor: 'rgba(255,255,255,0.05)',
-                  border: '1px solid rgba(255,255,255,0.12)',
+                  backgroundColor: '#ffffff',
+                  border: '1px solid #CBE6D4',
                 }}
-                onFocus={e => (e.target.style.borderColor = '#7c3aed')}
-                onBlur={e => (e.target.style.borderColor = 'rgba(255,255,255,0.12)')}
+                onFocus={e => (e.target.style.borderColor = '#7CC596')}
+                onBlur={e => (e.target.style.borderColor = '#7CC596')}
                 placeholder="••••••••"
               />
               <button
                 type="button"
                 onClick={() => setShowPassword(v => !v)}
                 className="absolute right-3 top-1/2 -translate-y-1/2 p-1"
-                style={{ color: 'rgba(255,255,255,0.88)' }}
+                style={{ color: '#45604F' }}
               >
                 {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
               </button>
@@ -295,8 +295,8 @@ export function SuperAdminGate({ children }: Props) {
             className="w-full py-3 rounded-xl text-sm font-semibold transition-all"
             style={{
               background: (!username.trim() || !password || loading || isLocked)
-                ? 'rgba(124,58,237,0.3)'
-                : '#7c3aed',
+                ? 'rgba(0,122,48,0.45)'
+                : '#007A30',
               color: '#fff',
               fontFamily: 'Oswald, sans-serif',
               letterSpacing: '0.08em',
@@ -307,7 +307,7 @@ export function SuperAdminGate({ children }: Props) {
           </button>
         </form>
 
-        <p className="text-xs text-center mt-6" style={{ color: 'rgba(255,255,255,0.88)' }}>
+        <p className="text-xs text-center mt-6" style={{ color: '#45604F' }}>
           All access attempts are logged and monitored · Unauthorised access is prohibited
         </p>
       </div>

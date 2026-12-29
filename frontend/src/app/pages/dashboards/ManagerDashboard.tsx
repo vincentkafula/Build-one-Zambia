@@ -44,13 +44,13 @@ const PastElectionsAdmin      = lazy(() => import('../../components/PastElection
 function SectionLoader() {
   return (
     <div className="flex items-center justify-center py-20">
-      <div className="w-6 h-6 border-2 border-white/20 border-t-white rounded-full animate-spin" />
+      <div className="w-6 h-6 border-2 border-[#CBE6D4] border-t-white rounded-full animate-spin" />
     </div>
   );
 }
 
-const A = '#00712B';
-const NAVY = '#1e2d4a';
+const A = '#007A30';
+const NAVY = '#14402A';
 
 type SectionKey = 'overview' | 'notice-board' | 'system-setup' | 'election-users' |
   'ecz-figures' | 'results-by-province' | 'admin' | 'candidates' | 'ecz-comparison' |
@@ -93,7 +93,7 @@ const PROVINCES_TURNOUT = [
 ];
 
 function turnoutColor(pct: number) {
-  if (pct >= 70) return '#00712B';
+  if (pct >= 70) return '#007A30';
   if (pct >= 50) return '#f59e0b';
   return '#ef4444';
 }
@@ -106,8 +106,8 @@ function turnoutLabel(pct: number) {
 }
 
 function StatusBadge({ status }: { status: string }) {
-  const colors: Record<string, string> = { Final: '#00712B', Partial: '#f59e0b', Counting: A };
-  const c = colors[status] || 'rgba(255,255,255,0.4)';
+  const colors: Record<string, string> = { Final: '#007A30', Partial: '#A84708', Counting: A };
+  const c = colors[status] || '#6b7280';
   return (
     <span className="text-xs px-2 py-0.5 rounded-full" style={{ backgroundColor: `${c}18`, color: c, border: `1px solid ${c}30`, fontFamily: 'Oswald, sans-serif', letterSpacing: '0.06em' }}>
       {status}
@@ -118,8 +118,8 @@ function StatusBadge({ status }: { status: string }) {
 function Field({ label, value }: { label: string; value: string }) {
   return (
     <div>
-      <p className="text-xs mb-1" style={{ color: 'rgba(255,255,255,0.88)', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.08em' }}>{label}</p>
-      <p style={{ color: 'rgba(255,255,255,0.88)', fontSize: '0.9rem' }}>{value}</p>
+      <p className="text-xs mb-1" style={{ color: '#45604F', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.08em' }}>{label}</p>
+      <p style={{ color: '#45604F', fontSize: '0.9rem' }}>{value}</p>
     </div>
   );
 }
@@ -138,33 +138,33 @@ function VoterTurnoutSection() {
     <div>
       <div className="flex items-center justify-between mb-2">
         <div>
-          <h2 style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.4rem', letterSpacing: '0.04em', color: '#fff' }}>Voter Turnout by Provinces</h2>
-          <p style={{ color: 'rgba(255,255,255,0.88)', fontSize: '0.8rem', marginTop: 3 }}>2026 Zambian General Elections — Admin only · ECZ Electoral Register</p>
+          <h2 style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.4rem', letterSpacing: '0.04em', color: '#14402A' }}>Voter Turnout by Provinces</h2>
+          <p style={{ color: '#45604F', fontSize: '0.8rem', marginTop: 3 }}>2026 Zambian General Elections — Admin only · ECZ Electoral Register</p>
         </div>
         <button
           onClick={() => setEditMode(v => !v)}
           className="flex items-center gap-2 px-4 py-2 rounded-xl text-sm"
-          style={{ background: editMode ? '#00712B' : '#0ea5e9', color: '#fff', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.05em' }}
+          style={{ background: editMode ? '#007A30' : '#007A30', color: '#fff', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.05em' }}
         >
           {editMode ? <><Save size={13} /> SAVE</> : <><Edit2 size={13} /> EDIT VOTES</>}
         </button>
       </div>
       <div className="grid grid-cols-3 gap-4 mb-6 mt-4">
         {[
-          { label: 'Total Registered', value: totalRegistered.toLocaleString(), color: '#00712B' },
-          { label: 'Total Votes Cast', value: totalVotes.toLocaleString(), color: '#00712B' },
+          { label: 'Total Registered', value: totalRegistered.toLocaleString(), color: '#007A30' },
+          { label: 'Total Votes Cast', value: totalVotes.toLocaleString(), color: '#007A30' },
           { label: 'National Turnout', value: `${overallPct.toFixed(1)}%`, color: turnoutColor(overallPct) },
         ].map(s => (
-          <div key={s.label} className="rounded-2xl p-4" style={{ backgroundColor: '#007A30', border: '1px solid rgba(255,255,255,0.07)' }}>
-            <p style={{ color: 'rgba(255,255,255,0.88)', fontSize: '0.72rem', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.1em' }}>{s.label}</p>
+          <div key={s.label} className="rounded-2xl p-4" style={{ backgroundColor: '#ffffff', border: '1px solid #CBE6D4' }}>
+            <p style={{ color: '#45604F', fontSize: '0.72rem', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.1em' }}>{s.label}</p>
             <p style={{ color: s.color, fontFamily: 'Oswald, sans-serif', fontSize: '1.4rem', letterSpacing: '0.04em', marginTop: 4 }}>{s.value}</p>
           </div>
         ))}
       </div>
-      <div className="rounded-2xl overflow-hidden" style={{ backgroundColor: '#007A30', border: '1px solid rgba(255,255,255,0.07)' }}>
-        <div className="grid grid-cols-12 px-5 py-3" style={{ borderBottom: '1px solid rgba(255,255,255,0.06)' }}>
+      <div className="rounded-2xl overflow-hidden" style={{ backgroundColor: '#ffffff', border: '1px solid #CBE6D4' }}>
+        <div className="grid grid-cols-12 px-5 py-3" style={{ borderBottom: '1px solid #CBE6D4' }}>
           {['Province', 'Votes Cast / Registered', 'Turnout %', 'Status'].map(h => (
-            <p key={h} className="text-xs col-span-3" style={{ color: 'rgba(255,255,255,0.88)', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.1em' }}>{h}</p>
+            <p key={h} className="text-xs col-span-3" style={{ color: '#45604F', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.1em' }}>{h}</p>
           ))}
         </div>
         {PROVINCES_TURNOUT.map((p, idx) => {
@@ -173,9 +173,9 @@ function VoterTurnoutSection() {
           const color = turnoutColor(pct);
           const isLast = idx === PROVINCES_TURNOUT.length - 1;
           return (
-            <div key={p.name} className="grid grid-cols-12 items-center px-5 py-4" style={{ borderBottom: isLast ? 'none' : '1px solid rgba(255,255,255,0.04)' }}>
+            <div key={p.name} className="grid grid-cols-12 items-center px-5 py-4" style={{ borderBottom: isLast ? 'none' : '1px solid #CBE6D4' }}>
               <div className="col-span-3">
-                <p style={{ color: 'rgba(255,255,255,0.88)', fontSize: '0.88rem' }}>{p.name}</p>
+                <p style={{ color: '#45604F', fontSize: '0.88rem' }}>{p.name}</p>
               </div>
               <div className="col-span-3 pr-4">
                 {editMode ? (
@@ -183,12 +183,12 @@ function VoterTurnoutSection() {
                     type="number" min={0} max={p.registered} value={cast}
                     onChange={e => setVotesCast(prev => ({ ...prev, [p.name]: Math.min(p.registered, Math.max(0, Number(e.target.value))) }))}
                     className="w-full px-3 py-1.5 rounded-lg text-sm"
-                    style={{ backgroundColor: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.15)', color: '#fff', outline: 'none' }}
+                    style={{ backgroundColor: '#E3F4E9', border: '1px solid #CBE6D4', color: '#14402A', outline: 'none' }}
                   />
                 ) : (
                   <div>
-                    <p style={{ color: 'rgba(255,255,255,0.88)', fontSize: '0.75rem' }}>{cast.toLocaleString()} / {p.registered.toLocaleString()}</p>
-                    <div className="h-1.5 rounded-full overflow-hidden mt-1.5" style={{ backgroundColor: 'rgba(255,255,255,0.07)' }}>
+                    <p style={{ color: '#45604F', fontSize: '0.75rem' }}>{cast.toLocaleString()} / {p.registered.toLocaleString()}</p>
+                    <div className="h-1.5 rounded-full overflow-hidden mt-1.5" style={{ backgroundColor: '#E3F4E9' }}>
                       <div className="h-1.5 rounded-full transition-all duration-700" style={{ width: `${pct}%`, background: color, boxShadow: `0 0 6px ${color}60` }} />
                     </div>
                   </div>
@@ -221,9 +221,9 @@ const ROLE_LABELS: Record<string, string> = {
 };
 
 const ROLE_COLORS: Record<string, string> = {
-  super_admin:          '#7c3aed',
-  national_manager:     '#0ea5e9',
-  provincial_manager:   '#0891b2',
+  super_admin:          '#A84708',
+  national_manager:     '#007A30',
+  provincial_manager:   '#007A30',
   district_manager:     '#005D23',
   constituency_manager: '#005D23',
   ward_manager:         '#65a30d',
@@ -314,7 +314,7 @@ export default function ManagerDashboard() {
       return (
         <SuperAdminGate>
           <div className="flex items-center justify-center py-10">
-            <button onClick={() => setActive('admin')} className="text-sm" style={{ color: A, fontFamily: 'Oswald, sans-serif', letterSpacing: '0.06em' }}>
+            <button onClick={() => setActive('admin')} className="text-sm" style={{ color: '#007A30', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.06em' }}>
               &larr; BACK TO ADMIN PANEL
             </button>
           </div>
@@ -333,8 +333,8 @@ export default function ManagerDashboard() {
                   <Shield size={16} style={{ color: ROLE_COLORS[electionUser.role] ?? '#6b7280' }} />
                 </div>
                 <div>
-                  <p className="text-sm font-bold text-white">{ROLE_LABELS[electionUser.role] ?? electionUser.role}</p>
-                  <p className="text-xs" style={{ color: 'rgba(255,255,255,0.88)' }}>
+                  <p className="text-sm font-bold text-[#14402A]">{ROLE_LABELS[electionUser.role] ?? electionUser.role}</p>
+                  <p className="text-xs" style={{ color: '#45604F' }}>
                     {electionUser.name} · Scope: {electionUser.scopeName ?? 'National'} · @{electionUser.username}
                   </p>
                 </div>
@@ -350,8 +350,8 @@ export default function ManagerDashboard() {
               </div>
             )}
             <div className="mb-6">
-              <h2 style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.4rem', letterSpacing: '0.04em', color: '#fff' }}>Manager Dashboard</h2>
-              <p style={{ color: 'rgba(255,255,255,0.88)', fontSize: '0.82rem', marginTop: 4 }}>2026 Zambian General Elections — National Electoral Register (ECZ Official)</p>
+              <h2 style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.4rem', letterSpacing: '0.04em', color: '#14402A' }}>Manager Dashboard</h2>
+              <p style={{ color: '#45604F', fontSize: '0.82rem', marginTop: 4 }}>2026 Zambian General Elections — National Electoral Register (ECZ Official)</p>
             </div>
             <div className="grid grid-cols-2 md:grid-cols-3 gap-4 mb-6">
               <StatCard label="Registered Voters" value={totalRegistered.toLocaleString()} sub="ECZ Electoral Register 2026" accentColor={A} icon={<Users size={16} />} />
@@ -365,11 +365,11 @@ export default function ManagerDashboard() {
               <div className="space-y-3">
                 {provinceStats.map(p => (
                   <div key={p.id} className="flex items-center gap-3 py-1">
-                    <p className="w-36 shrink-0" style={{ color: 'rgba(255,255,255,0.88)', fontSize: '0.82rem' }}>{p.name}</p>
-                    <div className="flex-1 rounded-full h-1.5 overflow-hidden" style={{ backgroundColor: 'rgba(255,255,255,0.07)' }}>
-                      <div className="h-1.5 rounded-full" style={{ width: `${(p.registeredVoters / totalRegistered) * 100}%`, background: A, boxShadow: `0 0 6px ${A}60` }} />
+                    <p className="w-36 shrink-0" style={{ color: '#45604F', fontSize: '0.82rem' }}>{p.name}</p>
+                    <div className="flex-1 rounded-full h-1.5 overflow-hidden" style={{ backgroundColor: '#E3F4E9' }}>
+                      <div className="h-1.5 rounded-full" style={{ width: `${(p.registeredVoters / totalRegistered) * 100}%`, background: '#007A30', boxShadow: `0 0 6px ${A}60` }} />
                     </div>
-                    <p className="w-24 text-right shrink-0" style={{ color: 'rgba(255,255,255,0.88)', fontSize: '0.75rem' }}>{p.registeredVoters.toLocaleString()}</p>
+                    <p className="w-24 text-right shrink-0" style={{ color: '#45604F', fontSize: '0.75rem' }}>{p.registeredVoters.toLocaleString()}</p>
                   </div>
                 ))}
               </div>
@@ -424,13 +424,13 @@ export default function ManagerDashboard() {
         return (
           <div className="space-y-6">
             <div>
-              <h2 className="text-xl font-bold" style={{ color: 'rgba(255,255,255,0.9)' }}>Live Results Engine</h2>
-              <p className="text-sm mt-1" style={{ color: 'rgba(255,255,255,0.88)' }}>Auto-calculated aggregations from all polling station submissions. Refreshes every 30 seconds.</p>
+              <h2 className="text-xl font-bold" style={{ color: '#45604F' }}>Live Results Engine</h2>
+              <p className="text-sm mt-1" style={{ color: '#45604F' }}>Auto-calculated aggregations from all polling station submissions. Refreshes every 30 seconds.</p>
             </div>
             <div className="grid grid-cols-1 gap-8">
               {(['presidential', 'parliament', 'mayoral', 'councillor'] as const).map(et => (
-                <div key={et} className="rounded-2xl p-6" style={{ backgroundColor: '#007A30', border: '1px solid rgba(255,255,255,0.07)' }}>
-                  <h3 className="text-base font-semibold capitalize mb-4 pb-3" style={{ color: 'rgba(255,255,255,0.88)', borderBottom: '1px solid rgba(255,255,255,0.07)' }}>
+                <div key={et} className="rounded-2xl p-6" style={{ backgroundColor: '#ffffff', border: '1px solid #CBE6D4' }}>
+                  <h3 className="text-base font-semibold capitalize mb-4 pb-3" style={{ color: '#45604F', borderBottom: '1px solid #CBE6D4' }}>
                     {et === 'parliament' ? 'Parliamentary' : et.charAt(0).toUpperCase() + et.slice(1)} Election
                   </h3>
                   <Suspense fallback={<SectionLoader />}>
@@ -446,36 +446,36 @@ export default function ManagerDashboard() {
         return (
           <div>
             <div className="mb-6">
-              <h2 style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.4rem', letterSpacing: '0.04em', color: '#fff' }}>Electoral Register by Province</h2>
-              <p style={{ color: 'rgba(255,255,255,0.88)', fontSize: '0.82rem', marginTop: 4 }}>Source: ECZ — 2026 General Elections official register</p>
+              <h2 style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.4rem', letterSpacing: '0.04em', color: '#14402A' }}>Electoral Register by Province</h2>
+              <p style={{ color: '#45604F', fontSize: '0.82rem', marginTop: 4 }}>Source: ECZ — 2026 General Elections official register</p>
             </div>
             <div className="overflow-x-auto">
-              <table className="w-full text-sm rounded-2xl overflow-hidden" style={{ backgroundColor: '#007A30', border: '1px solid rgba(255,255,255,0.07)' }}>
+              <table className="w-full text-sm rounded-2xl overflow-hidden" style={{ backgroundColor: '#ffffff', border: '1px solid #CBE6D4' }}>
                 <thead>
-                  <tr style={{ borderBottom: '1px solid rgba(255,255,255,0.07)' }}>
+                  <tr style={{ borderBottom: '1px solid #CBE6D4' }}>
                     {['Province', 'Districts', 'Constituencies', 'Wards', 'Polling Stations', 'Registered Voters'].map(h => (
-                      <th key={h} className="text-left px-4 py-3" style={{ color: 'rgba(255,255,255,0.88)', fontFamily: 'Oswald, sans-serif', fontSize: '0.7rem', letterSpacing: '0.1em' }}>{h}</th>
+                      <th key={h} className="text-left px-4 py-3" style={{ color: '#45604F', fontFamily: 'Oswald, sans-serif', fontSize: '0.7rem', letterSpacing: '0.1em' }}>{h}</th>
                     ))}
                   </tr>
                 </thead>
                 <tbody>
                   {provinceStats.map(p => (
-                    <tr key={p.id} style={{ borderBottom: '1px solid rgba(255,255,255,0.04)' }}>
-                      <td className="px-4 py-3" style={{ color: 'rgba(255,255,255,0.88)' }}>{p.name} Province</td>
-                      <td className="px-4 py-3" style={{ color: 'rgba(255,255,255,0.88)' }}>{p.districts}</td>
-                      <td className="px-4 py-3" style={{ color: 'rgba(255,255,255,0.88)' }}>{p.constituencies}</td>
-                      <td className="px-4 py-3" style={{ color: 'rgba(255,255,255,0.88)' }}>{p.wards.toLocaleString()}</td>
-                      <td className="px-4 py-3" style={{ color: 'rgba(255,255,255,0.88)' }}>{p.pollingStations.toLocaleString()}</td>
-                      <td className="px-4 py-3" style={{ color: A, fontFamily: 'Oswald, sans-serif' }}>{p.registeredVoters.toLocaleString()}</td>
+                    <tr key={p.id} style={{ borderBottom: '1px solid #CBE6D4' }}>
+                      <td className="px-4 py-3" style={{ color: '#45604F' }}>{p.name} Province</td>
+                      <td className="px-4 py-3" style={{ color: '#45604F' }}>{p.districts}</td>
+                      <td className="px-4 py-3" style={{ color: '#45604F' }}>{p.constituencies}</td>
+                      <td className="px-4 py-3" style={{ color: '#45604F' }}>{p.wards.toLocaleString()}</td>
+                      <td className="px-4 py-3" style={{ color: '#45604F' }}>{p.pollingStations.toLocaleString()}</td>
+                      <td className="px-4 py-3" style={{ color: '#007A30', fontFamily: 'Oswald, sans-serif' }}>{p.registeredVoters.toLocaleString()}</td>
                     </tr>
                   ))}
                   <tr style={{ borderTop: `1px solid ${A}30`, backgroundColor: `${A}08` }}>
-                    <td className="px-4 py-3" style={{ color: '#fff', fontFamily: 'Oswald, sans-serif', fontSize: '0.8rem', letterSpacing: '0.06em' }}>TOTAL</td>
-                    <td className="px-4 py-3" style={{ color: '#fff' }}>{totalDistricts}</td>
-                    <td className="px-4 py-3" style={{ color: '#fff' }}>{totalConst}</td>
-                    <td className="px-4 py-3" style={{ color: '#fff' }}>{totalWards.toLocaleString()}</td>
-                    <td className="px-4 py-3" style={{ color: '#fff' }}>{totalPS.toLocaleString()}</td>
-                    <td className="px-4 py-3" style={{ color: A, fontFamily: 'Oswald, sans-serif' }}>{totalRegistered.toLocaleString()}</td>
+                    <td className="px-4 py-3" style={{ color: '#14402A', fontFamily: 'Oswald, sans-serif', fontSize: '0.8rem', letterSpacing: '0.06em' }}>TOTAL</td>
+                    <td className="px-4 py-3" style={{ color: '#14402A' }}>{totalDistricts}</td>
+                    <td className="px-4 py-3" style={{ color: '#14402A' }}>{totalConst}</td>
+                    <td className="px-4 py-3" style={{ color: '#14402A' }}>{totalWards.toLocaleString()}</td>
+                    <td className="px-4 py-3" style={{ color: '#14402A' }}>{totalPS.toLocaleString()}</td>
+                    <td className="px-4 py-3" style={{ color: '#007A30', fontFamily: 'Oswald, sans-serif' }}>{totalRegistered.toLocaleString()}</td>
                   </tr>
                 </tbody>
               </table>
@@ -488,47 +488,47 @@ export default function ManagerDashboard() {
           <SuperAdminGate>
             <div>
               <div className="mb-6">
-                <h2 style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.4rem', letterSpacing: '0.04em', color: '#fff' }}>Admin Panel — Management Hub</h2>
-                <p style={{ color: 'rgba(255,255,255,0.88)', fontSize: '0.82rem', marginTop: 4 }}>Manage all content, users, candidates, and system settings</p>
+                <h2 style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.4rem', letterSpacing: '0.04em', color: '#14402A' }}>Admin Panel — Management Hub</h2>
+                <p style={{ color: '#45604F', fontSize: '0.82rem', marginTop: 4 }}>Manage all content, users, candidates, and system settings</p>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                 {[
-                  { key: 'system-setup',      label: 'System Setup',         desc: 'Configure backend, check service health.',                          icon: <Server size={18} />,      color: '#00712B' },
-                  { key: 'election-users',    label: 'Election Users',        desc: 'Create & manage all 7 tiers of election staff.',                    icon: <Users size={18} />,       color: '#00712B' },
-                  { key: 'shadow-cabinet',    label: 'Shadow Cabinet',        desc: 'Edit Shadow Ministers — names, roles, bios & photos for male & female pages.', icon: <Users size={18} />, color: '#00712B' },
-                  { key: 'candidates',        label: 'Candidates',            desc: 'Add, edit & remove presidential, MP, mayoral & councillor candidates.', icon: <Shield size={18} />, color: '#00712B' },
-                  { key: 'leadership',        label: 'Party Leadership',      desc: 'Add or remove party leaders and officials.',                        icon: <Crown size={18} />,       color: '#00712B' },
-                  { key: 'news',              label: 'News & Posts',          desc: 'Publish, edit and remove news articles.',                           icon: <Newspaper size={18} />,   color: '#00712B' },
-                  { key: 'shop',              label: 'Shop Manager',          desc: 'Add, edit and remove products in the BOZ shop.',                    icon: <ShoppingBag size={18} />, color: '#00712B' },
-                  { key: 'documents',         label: 'Documents & Letters',   desc: 'Upload official letters and documents.',                            icon: <FileText size={18} />,    color: '#00712B' },
-                  { key: 'press-statements',  label: 'Press Statements',      desc: 'Upload and manage press releases.',                                 icon: <Newspaper size={18} />,   color: '#00712B' },
+                  { key: 'system-setup',      label: 'System Setup',         desc: 'Configure backend, check service health.',                          icon: <Server size={18} />,      color: '#007A30' },
+                  { key: 'election-users',    label: 'Election Users',        desc: 'Create & manage all 7 tiers of election staff.',                    icon: <Users size={18} />,       color: '#007A30' },
+                  { key: 'shadow-cabinet',    label: 'Shadow Cabinet',        desc: 'Edit Shadow Ministers — names, roles, bios & photos for male & female pages.', icon: <Users size={18} />, color: '#007A30' },
+                  { key: 'candidates',        label: 'Candidates',            desc: 'Add, edit & remove presidential, MP, mayoral & councillor candidates.', icon: <Shield size={18} />, color: '#007A30' },
+                  { key: 'leadership',        label: 'Party Leadership',      desc: 'Add or remove party leaders and officials.',                        icon: <Crown size={18} />,       color: '#007A30' },
+                  { key: 'news',              label: 'News & Posts',          desc: 'Publish, edit and remove news articles.',                           icon: <Newspaper size={18} />,   color: '#007A30' },
+                  { key: 'shop',              label: 'Shop Manager',          desc: 'Add, edit and remove products in the BOZ shop.',                    icon: <ShoppingBag size={18} />, color: '#007A30' },
+                  { key: 'documents',         label: 'Documents & Letters',   desc: 'Upload official letters and documents.',                            icon: <FileText size={18} />,    color: '#007A30' },
+                  { key: 'press-statements',  label: 'Press Statements',      desc: 'Upload and manage press releases.',                                 icon: <Newspaper size={18} />,   color: '#007A30' },
                   { key: 'live-streams',      label: 'Live Streaming',        desc: 'Go live and manage stream sessions.',                               icon: <Radio size={18} />,       color: A },
-                  { key: 'events',            label: 'Events Manager',        desc: 'Create and manage party events.',                                   icon: <Calendar size={18} />,    color: '#00712B' },
-                  { key: 'music',             label: 'Party Music',           desc: 'Add and manage campaign tracks (YouTube-based).',                    icon: <Music size={18} />,       color: '#00712B' },
-                  { key: 'membership-admin',  label: 'Membership',            desc: 'View and manage party members.',                                    icon: <Users size={18} />,       color: '#00712B' },
-                  { key: 'registrations',     label: 'Registrations',         desc: 'Approve or reject member registrations.',                           icon: <CheckCircle size={18} />, color: '#00712B' },
-                  { key: 'results-approval',  label: 'Results Approval',      desc: 'Verify and approve polling station results.',                       icon: <CheckCircle size={18} />, color: '#00712B' },
-                  { key: 'presidential-runoff', label: 'Presidential Runoff', desc: 'Declare an Article 101 runoff & archive concluded election years.', icon: <Shield size={18} />,      color: '#00712B' },
-                  { key: 'past-elections',    label: 'Previous Elections',    desc: 'Upload official results for past Zambian elections (1964–2021).',  icon: <Archive size={18} />,     color: '#00712B' },
-                  { key: 'voter-roll-upload', label: 'Voter Roll Upload',     desc: 'Upload the official ECZ voter roll CSV.',                           icon: <FileText size={18} />,    color: '#00712B' },
-                  { key: 'email',             label: 'Email Settings',        desc: 'Configure Resend email service.',                                   icon: <Mail size={18} />,        color: '#00712B' },
-                  { key: 'security-centre',   label: 'Security Centre',       desc: 'Monitor system security and access logs.',                          icon: <ShieldCheck size={18} />, color: '#00712B' },
-                  { key: 'adoption-certs',    label: 'Adoption Certificates', desc: 'Issue and manage adoption certificates.',                           icon: <Award size={18} />,       color: '#00712B' },
-                  { key: 'appointment-certs', label: 'Appointment Certificates', desc: 'Appoint members to national, provincial, district, constituency, or ward offices.', icon: <Shield size={18} />,      color: '#00712B' },
-                  { key: 'chamber-amendments',label: 'Chamber Amendments',    desc: 'Manage chamber amendment submissions.',                             icon: <Building2 size={18} />,   color: '#00712B' },
+                  { key: 'events',            label: 'Events Manager',        desc: 'Create and manage party events.',                                   icon: <Calendar size={18} />,    color: '#007A30' },
+                  { key: 'music',             label: 'Party Music',           desc: 'Add and manage campaign tracks (YouTube-based).',                    icon: <Music size={18} />,       color: '#007A30' },
+                  { key: 'membership-admin',  label: 'Membership',            desc: 'View and manage party members.',                                    icon: <Users size={18} />,       color: '#007A30' },
+                  { key: 'registrations',     label: 'Registrations',         desc: 'Approve or reject member registrations.',                           icon: <CheckCircle size={18} />, color: '#007A30' },
+                  { key: 'results-approval',  label: 'Results Approval',      desc: 'Verify and approve polling station results.',                       icon: <CheckCircle size={18} />, color: '#007A30' },
+                  { key: 'presidential-runoff', label: 'Presidential Runoff', desc: 'Declare an Article 101 runoff & archive concluded election years.', icon: <Shield size={18} />,      color: '#007A30' },
+                  { key: 'past-elections',    label: 'Previous Elections',    desc: 'Upload official results for past Zambian elections (1964–2021).',  icon: <Archive size={18} />,     color: '#007A30' },
+                  { key: 'voter-roll-upload', label: 'Voter Roll Upload',     desc: 'Upload the official ECZ voter roll CSV.',                           icon: <FileText size={18} />,    color: '#007A30' },
+                  { key: 'email',             label: 'Email Settings',        desc: 'Configure Resend email service.',                                   icon: <Mail size={18} />,        color: '#007A30' },
+                  { key: 'security-centre',   label: 'Security Centre',       desc: 'Monitor system security and access logs.',                          icon: <ShieldCheck size={18} />, color: '#007A30' },
+                  { key: 'adoption-certs',    label: 'Adoption Certificates', desc: 'Issue and manage adoption certificates.',                           icon: <Award size={18} />,       color: '#007A30' },
+                  { key: 'appointment-certs', label: 'Appointment Certificates', desc: 'Appoint members to national, provincial, district, constituency, or ward offices.', icon: <Shield size={18} />,      color: '#007A30' },
+                  { key: 'chamber-amendments',label: 'Chamber Amendments',    desc: 'Manage chamber amendment submissions.',                             icon: <Building2 size={18} />,   color: '#007A30' },
                 ].map(card => (
                   <button key={card.key} onClick={() => setActive(card.key as SectionKey)}
                     className="flex items-start gap-3 p-4 rounded-2xl text-left w-full transition-all hover:scale-[1.02]"
-                    style={{ backgroundColor: '#007A30', border: '1px solid rgba(255,255,255,0.07)' }}
+                    style={{ backgroundColor: '#ffffff', border: '1px solid #CBE6D4' }}
                     onMouseEnter={e => (e.currentTarget as HTMLElement).style.border = `1px solid ${card.color}40`}
-                    onMouseLeave={e => (e.currentTarget as HTMLElement).style.border = '1px solid rgba(255,255,255,0.07)'}>
+                    onMouseLeave={e => (e.currentTarget as HTMLElement).style.border = '1px solid #CBE6D4'}>
                     <div className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 mt-0.5"
                       style={{ background: `${card.color}20`, border: `1px solid ${card.color}30`, color: card.color }}>
                       {card.icon}
                     </div>
                     <div>
-                      <p style={{ color: '#fff', fontSize: '0.88rem', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.04em' }}>{card.label}</p>
-                      <p className="mt-1" style={{ color: 'rgba(255,255,255,0.88)', fontSize: '0.73rem', lineHeight: 1.4 }}>{card.desc}</p>
+                      <p style={{ color: '#14402A', fontSize: '0.88rem', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.04em' }}>{card.label}</p>
+                      <p className="mt-1" style={{ color: '#45604F', fontSize: '0.73rem', lineHeight: 1.4 }}>{card.desc}</p>
                     </div>
                   </button>
                 ))}
@@ -541,9 +541,9 @@ export default function ManagerDashboard() {
         return (
           <div>
             <div className="flex items-center justify-between mb-6">
-              <h2 style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.4rem', letterSpacing: '0.04em', color: '#fff' }}>Personal Details</h2>
+              <h2 style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.4rem', letterSpacing: '0.04em', color: '#14402A' }}>Personal Details</h2>
               <button onClick={() => setEditing(!editing)} className="flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm"
-                style={{ background: A, color: '#fff', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.06em' }}>
+                style={{ background: '#007A30', color: '#fff', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.06em' }}>
                 {editing ? <><Save size={14} /> SAVE</> : <><Edit2 size={14} /> EDIT</>}
               </button>
             </div>
@@ -557,10 +557,10 @@ export default function ManagerDashboard() {
                   };
                   return editing ? (
                     <div key={k}>
-                      <label className="block text-xs mb-1" style={{ color: 'rgba(255,255,255,0.88)', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.1em' }}>{labels[k]}</label>
+                      <label className="block text-xs mb-1" style={{ color: '#45604F', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.1em' }}>{labels[k]}</label>
                       <input className="w-full px-3 py-2.5 rounded-xl text-sm" value={manager[k]}
                         onChange={e => setManager(p => ({ ...p, [k]: e.target.value }))}
-                        style={{ backgroundColor: 'rgba(255,255,255,0.06)', border: `1px solid ${A}40`, color: '#fff', outline: 'none' }} />
+                        style={{ backgroundColor: '#E3F4E9', border: `1px solid ${A}40`, color: '#14402A', outline: 'none' }} />
                     </div>
                   ) : (
                     <Field key={k} label={labels[k]} value={manager[k]} />
@@ -574,7 +574,7 @@ export default function ManagerDashboard() {
       case 'security':
         return (
           <div>
-            <h2 className="mb-6" style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.4rem', letterSpacing: '0.04em', color: '#fff' }}>Security Settings</h2>
+            <h2 className="mb-6" style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.4rem', letterSpacing: '0.04em', color: '#14402A' }}>Security Settings</h2>
             <DashCard title="Change Password">
               <div className="max-w-md space-y-4">
                 {[
@@ -583,14 +583,14 @@ export default function ManagerDashboard() {
                   { label: 'Confirm New Password', value: pwConfirm, onChange: setPwConfirm },
                 ].map(({ label, value, onChange }) => (
                   <div key={label}>
-                    <label className="text-xs mb-1 block" style={{ color: 'rgba(255,255,255,0.88)', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.1em' }}>{label.toUpperCase()}</label>
+                    <label className="text-xs mb-1 block" style={{ color: '#45604F', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.1em' }}>{label.toUpperCase()}</label>
                     <input type="password" className="w-full px-3 py-2.5 rounded-xl text-sm" placeholder="••••••••"
                       value={value} onChange={e => onChange(e.target.value)}
-                      style={{ backgroundColor: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.1)', color: '#fff', outline: 'none' }} />
+                      style={{ backgroundColor: '#E3F4E9', border: '1px solid #CBE6D4', color: '#14402A', outline: 'none' }} />
                   </div>
                 ))}
-                {pwMsg && <p className="text-sm" style={{ color: pwMsg.type === 'success' ? '#00712B' : '#f87171' }}>{pwMsg.text}</p>}
-                <button onClick={submitPasswordChange} disabled={pwSaving} className="px-5 py-2.5 rounded-xl text-sm" style={{ background: A, color: '#fff', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.06em', opacity: pwSaving ? 0.6 : 1 }}>
+                {pwMsg && <p className="text-sm" style={{ color: pwMsg.type === 'success' ? '#007A30' : '#B91C1C' }}>{pwMsg.text}</p>}
+                <button onClick={submitPasswordChange} disabled={pwSaving} className="px-5 py-2.5 rounded-xl text-sm" style={{ background: '#007A30', color: '#fff', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.06em', opacity: pwSaving ? 0.6 : 1 }}>
                   {pwSaving ? 'UPDATING…' : 'UPDATE PASSWORD'}
                 </button>
               </div>
