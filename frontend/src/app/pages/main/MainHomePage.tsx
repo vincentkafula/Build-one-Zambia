@@ -410,20 +410,18 @@ export default function MainHomePage() {
       </section>
 
       {/* ── STATE HOUSE / RESULTS CTA ───────────────────────────────────────── */}
-      <section className="relative overflow-hidden lg:h-[480px]" style={{ backgroundColor: '#007F3D' }}>
-        {/* Picture on top on phones, on the right on larger screens, so the whole building stays in view */}
-        <div className="relative h-60 sm:h-80 lg:absolute lg:inset-y-0 lg:right-0 lg:h-full lg:w-[66%] 2xl:w-[58%]">
+      <section className="overflow-hidden lg:grid lg:grid-cols-[38fr_62fr] 2xl:grid-cols-[45fr_55fr]" style={{ backgroundColor: '#007F3D' }}>
+        {/* Picture on top on phones, on the right on larger screens. Nothing is laid over it, and it keeps its own shape. */}
+        <div className="aspect-[16/9] lg:order-2 lg:aspect-auto lg:min-h-full">
           <ImageWithFallback
             src={STATE_HOUSE_IMG}
             alt="State House, Lusaka, with the Zambian flag flying"
-            className="w-full h-full object-cover"
-            style={{ objectPosition: 'center 60%' }}
+            className="block w-full h-full object-cover lg:aspect-[16/9]"
           />
-          <div className="absolute inset-0 hidden lg:block" style={{ background: 'linear-gradient(to right, #007F3D 0%, rgba(0,127,61,0) 24%)' }} />
         </div>
-        <div className="relative py-12 lg:absolute lg:inset-0 lg:py-0 flex items-center">
-          <div className="max-w-7xl mx-auto px-6 lg:px-12 w-full">
-            <div className="max-w-xl lg:max-w-[360px]">
+        <div className="py-12 lg:order-1 lg:py-8 flex items-center">
+          <div className="px-6 lg:pr-8 lg:pl-[max(3rem,calc((100vw-80rem)/2+3rem))] w-full">
+            <div className="max-w-xl lg:max-w-[400px]">
               <div className="flex items-center gap-3 mb-4">
                 <span className="block w-8 h-0.5" style={{ backgroundColor: '#dc2626' }} />
                 <span className="text-xs tracking-widest uppercase" style={{ color: 'var(--boz-cream)', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.2em', fontWeight: 600 }}>ELECTION RESULTS PORTAL</span>
