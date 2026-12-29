@@ -83,16 +83,9 @@ async function proxyToBackend(req, res, targetPath) {
   } catch (err) {
     console.error(`[proxy] ${req.method} ${url} → ERROR: ${err.name}: ${err.message}`);
     if (err.name === 'TimeoutError') {
-      res.status(504).json({ error: 'Backend request timed out', url, hint: 'Backend may be overloaded or BACKEND_URL points to wrong host.' });
+      res.status(504).json({ error: 'The server took too long to answer. Please try again.' });
     } else {
-      res.status(502).json({
-        error: 'Backend unreachable',
-        details: err.message,
-        errorType: err.name,
-        triedUrl: url,
-        backendUrlEnv: BACKEND,
-        hint: 'Check: (1) IS_BACKEND=true on backend service, (2) both services in same Railway project, (3) BACKEND_URL uses correct private networking URL shown in backend logs.',
-      });
+      res.status(502).json({ error: 'The server cannot be reached right now. Please try again in a moment.' });
     }
   }
 }
@@ -114,84 +107,11 @@ app.get('/health', (req, res) => {
     status: 'ok',
     service: 'boz-frontend',
     backendConfigured: !!BACKEND,
-    backendUrl: BACKEND ? `${BACKEND.replace(/\/+$/, '')} (configured)` : 'NOT SET',
     timestamp: new Date().toISOString(),
   });
 });
 
-// ─── 4. Debug endpoints ───────────────────────────────────────────────────────
-app.get('/__debug/backend', async (req, res) => {
-  // Also probe common private networking hostnames automatically
-  const privateGuesses = [
-    'http://backend.railway.internal:3001',
-    'http://backend.railway.internal:8080',
-    'http://Backend.railway.internal:3001',
-    'http://Backend.railway.internal:8080',
-    'http://web.railway.internal:3001',
-    'http://web.railway.internal:8080',
-    'http://api.railway.internal:3001',
-    'http://api.railway.internal:8080',
-    'http://server.railway.internal:3001',
-    'http://server.railway.internal:8080',
-    'http://build-one-zambia.railway.internal:3001',
-    'http://build-one-zambia.railway.internal:8080',
-    'http://build-one-zambia-production.railway.internal:3001',
-    'http://build-one-zambia-production.railway.internal:8080',
-    'http://boz.railway.internal:3001',
-    'http://boz.railway.internal:8080',
-  ];
-
-  const probe = async (url) => {
-    try {
-      const r = await fetch(`${url}/make-server-8fca9621/health`, { signal: AbortSignal.timeout(4000) });
-      const text = await r.text();
-      let body; try { body = JSON.parse(text); } catch { body = text; }
-      return { url, status: r.status, body };
-    } catch (e) {
-      return { url, error: e.message };
-    }
-  };
-
-  const [main, ...privates] = await Promise.all([
-    probe(BACKEND),
-    ...privateGuesses.map(probe),
-  ]);
-
-  const workingPrivate = privates.find(p => p.status === 200);
-
-  res.json({
-    configured: true,
-    usingEnvVar: !!process.env.BACKEND_URL,
-    currentBackendUrl: BACKEND,
-    currentStatus: main.status,
-    currentResponse: main.body || main.error,
-    privateNetworkProbes: privates,
-    recommendation: workingPrivate
-      ? `✅ Private networking works! Set BACKEND_URL = ${workingPrivate.url} in frontend Railway variables.`
-      : main.status === 200
-      ? '✅ Backend reachable via public URL.'
-      : '❌ Backend unreachable on all probed URLs. Check backend service is running with IS_BACKEND=true.',
-  });
-});
-
-// Shows what port this frontend is on — helpful when Railway shows it
-app.get('/__debug/env', (req, res) => {
-  const serviceName = process.env.RAILWAY_SERVICE_NAME || '(unknown)';
-  res.json({
-    PORT,
-    BACKEND_URL: BACKEND || '(NOT SET)',
-    backendConfigured: !!BACKEND,
-    nodeEnv: process.env.NODE_ENV || 'production',
-    railwayService: serviceName,
-    railwayEnv: process.env.RAILWAY_ENVIRONMENT || '(unknown)',
-    publicDomain: process.env.RAILWAY_PUBLIC_DOMAIN || '(unknown)',
-    hint: !BACKEND
-      ? 'Set BACKEND_URL in Railway frontend service variables. Check backend service logs for the private networking URL.'
-      : 'BACKEND_URL is set. If API calls fail, visit /__debug/backend to test connectivity.',
-  });
-});
-
-// ─── 5. SPA: inject config + serve index.html ────────────────────────────────
+// ─── 4. SPA: inject config + serve index.html ────────────────────────────────
 function serveIndex(req, res) {
   try {
     const html = fs.readFileSync(path.join(DIST, 'index.html'), 'utf8');
@@ -204,11 +124,12 @@ function serveIndex(req, res) {
     );
     res.send(injected);
   } catch (err) {
-    res.status(500).send(`<h1>Build error</h1><pre>${err.message}</pre><p>The frontend dist/ folder may not have been built.</p>`);
+    console.error('[index]', err.message);
+    res.status(500).send('<h1>The site is being updated</h1><p>Please try again in a minute.</p>');
   }
 }
 
-// ─── 6. Static assets (JS/CSS/images - long cache) ───────────────────────────
+// ─── 5. Static assets (JS/CSS/images - long cache) ───────────────────────────
 app.use(express.static(DIST, {
   maxAge: '1y',
   immutable: true,
@@ -216,7 +137,7 @@ app.use(express.static(DIST, {
   index: false,
 }));
 
-// ─── 7. SPA fallback ─────────────────────────────────────────────────────────
+// ─── 6. SPA fallback ─────────────────────────────────────────────────────────
 app.get('*', serveIndex);
 
 // ─── Start ────────────────────────────────────────────────────────────────────

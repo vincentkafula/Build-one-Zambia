@@ -682,7 +682,7 @@ export const shopApi = {
 
 export const ordersApi = {
   create: (data: Record<string, unknown>) =>
-    request<{ success: boolean; message: string; order: unknown }>('POST', '/orders', data),
+    request<{ success: boolean; message: string; order: unknown }>('POST', '/orders', data, true),
 
   list: (filters?: Record<string, string>) => {
     const qs = filters ? '?' + new URLSearchParams(filters).toString() : '';
@@ -1481,7 +1481,7 @@ export const membershipApi = {
 
   getMe: (emailOrNumber: string, byNumber = false) => {
     const qs = byNumber ? `number=${encodeURIComponent(emailOrNumber)}` : `email=${encodeURIComponent(emailOrNumber)}`;
-    return request<{ member: Member; eligibility: { membership: { eligible: boolean; reason?: string }; adoption: { eligible: boolean; reason?: string } } }>('GET', `/membership/me?${qs}`);
+    return request<{ member: Member; eligibility: { membership: { eligible: boolean; reason?: string }; adoption: { eligible: boolean; reason?: string } } }>('GET', `/membership/me?${qs}`, undefined, true);
   },
 
   listMembers: (params?: { status?: MemberStatus; tier?: MemberTier; province?: string; search?: string; adopted?: boolean; limit?: number; offset?: number }) => {
@@ -1550,22 +1550,22 @@ export const membershipApi = {
 
   getMembershipCert: (emailOrNumber: string, byNumber = false) => {
     const qs = byNumber ? `number=${encodeURIComponent(emailOrNumber)}` : `email=${encodeURIComponent(emailOrNumber)}`;
-    return request<MembershipCert>('GET', `/membership/certificate/membership?${qs}`);
+    return request<MembershipCert>('GET', `/membership/certificate/membership?${qs}`, undefined, true);
   },
 
   getMembershipCard: (emailOrNumber: string, byNumber = false) => {
     const qs = byNumber ? `number=${encodeURIComponent(emailOrNumber)}` : `email=${encodeURIComponent(emailOrNumber)}`;
-    return request<MembershipCardInfo>('GET', `/membership/certificate/card?${qs}`);
+    return request<MembershipCardInfo>('GET', `/membership/certificate/card?${qs}`, undefined, true);
   },
 
   getAdoptionCert: (emailOrNumber: string, byNumber = false) => {
     const qs = byNumber ? `number=${encodeURIComponent(emailOrNumber)}` : `email=${encodeURIComponent(emailOrNumber)}`;
-    return request<AdoptionCert>('GET', `/membership/certificate/adoption?${qs}`);
+    return request<AdoptionCert>('GET', `/membership/certificate/adoption?${qs}`, undefined, true);
   },
 
   getAppointmentCert: (emailOrNumber: string, byNumber = false) => {
     const qs = byNumber ? `number=${encodeURIComponent(emailOrNumber)}` : `email=${encodeURIComponent(emailOrNumber)}`;
-    return request<AppointmentCert>('GET', `/membership/certificate/appointment?${qs}`);
+    return request<AppointmentCert>('GET', `/membership/certificate/appointment?${qs}`, undefined, true);
   },
 
   getCertificatePdfUrl: (memberId: string) => `${BASE}/membership/members/${memberId}/certificate.pdf`,

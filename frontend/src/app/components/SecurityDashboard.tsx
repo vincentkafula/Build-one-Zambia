@@ -260,18 +260,18 @@ export function SecurityDashboard() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
               {[
                 { label: 'PBKDF2-SHA256 Password Hashing (310k iterations)', status: true },
-                { label: 'Brute-Force Protection (5 failures → progressive lockout)', status: true },
-                { label: 'Global Rate Limit (300 req/min per IP)', status: true },
-                { label: 'Login Rate Limit (10 attempts per 15 min per IP)', status: true },
-                { label: 'OTP Rate Limit (5 sends per 60 sec per IP)', status: true },
+                { label: 'Password guessing limit (10 tries per account, 15 min)', status: true },
+                { label: 'Traffic limit per address (12,000 reads, 1,500 writes per 15 min)', status: true },
+                { label: 'Login limit per address (100 failures per 15 min)', status: true },
+                { label: 'Verification codes limited to 5 per number per 15 min', status: true },
                 { label: 'IP Blocklist Enforcement', status: true },
-                { label: 'Audit Logging for All Sensitive Operations', status: true },
-                { label: 'HTTP Security Headers (CSP, HSTS, X-Frame-Options)', status: true },
+                { label: 'Activity log for logins and account changes', status: true },
+                { label: 'HTTP security headers on the API', status: true },
                 { label: 'CORS Restricted to Known Origins', status: true },
                 { label: 'Session IP & User-Agent Tracking', status: true },
                 { label: 'Error Sanitisation (No Internal Leakage)', status: true },
                 { label: 'Admin Role Enforcement on All Sensitive Routes', status: true },
-                { label: 'Credential Access Rate Limiting (10 req/min)', status: true },
+                { label: 'Login collection limited to 60 lookups per 15 min', status: true },
                 { label: 'Selfie / Biometric Data Admin-Only Access', status: true },
               ].map(item => (
                 <div key={item.label} className="flex items-center gap-2 text-sm">
@@ -461,15 +461,13 @@ export function SecurityDashboard() {
                 ['Password Algorithm', 'PBKDF2-SHA256'],
                 ['Hash Iterations', '310,000'],
                 ['Session Duration', '24 hours'],
-                ['Max Login Attempts', '5 per 15 min'],
-                ['Lockout Level 1', '15 minutes'],
-                ['Lockout Level 2', '1 hour'],
-                ['Lockout Level 3', '24 hours'],
-                ['Global Rate Limit', '300 req/min/IP'],
-                ['Login Rate Limit', '10 req/15min/IP'],
-                ['OTP Rate Limit', '5 req/min/IP'],
-                ['Credential Rate Limit', '10 req/min/IP'],
-                ['Max Audit Entries', '20,000'],
+                ['Max Login Attempts', '10 per account per 15 min'],
+                ['Lockout', '15 minutes'],
+                ['Global Rate Limit', '12,000 reads, 1,500 writes / 15 min / IP'],
+                ['Login Rate Limit', '100 failures / 15 min / IP'],
+                ['OTP Rate Limit', '5 codes / 15 min / number'],
+                ['Credential Rate Limit', '60 / 15 min / IP'],
+                ['Max Audit Entries', '1,000'],
               ].map(([k, v]) => (
                 <div key={k} className="rounded-lg p-3" style={{ background: '#f8fafc', border: '1px solid #e2e8f0' }}>
                   <p className="text-xs text-gray-400 mb-1">{k}</p>
