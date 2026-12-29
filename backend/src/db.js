@@ -30,11 +30,8 @@ try {
 // ── PostgreSQL (optional) ─────────────────────────────────────────────────────
 let pgClient = null;
 let pgReady  = false;
-let pgConnectFailed = false;
-// Writes that happen before Postgres finishes connecting used to be silently
-// dropped from durable storage (kept only in memory + the ephemeral file).
-// Queue them instead and flush once the connection is up, so nothing posted
-// in the first second or two after a cold start gets lost on the next deploy.
+// Writes the database did not accept (for example while it was restarting).
+// They are kept here and sent again until they are saved.
 const pendingPgWrites = new Map(); // key -> value | '__DELETE__'
 
 async function initPostgres() {
@@ -60,11 +57,16 @@ async function initPostgres() {
     // use SSL for external hosts (public DATABASE_PUBLIC_URL, other
     // providers), never for *.railway.internal.
     const isInternalHost = /\.railway\.internal(:\d+)?/.test(process.env.DATABASE_URL);
-    const client = new pg.Client({
+    // One connection, so writes reach the database in the order they were
+    // made. Unlike a plain Client, the pool reconnects by itself if the
+    // database restarts.
+    const client = new pg.Pool({
       connectionString: process.env.DATABASE_URL,
       ssl: isInternalHost ? false : { rejectUnauthorized: false },
+      max: 1,
+      connectionTimeoutMillis: 10_000,
     });
-    await client.connect();
+    client.on('error', err => console.warn('[db] connection lost, will reconnect:', err.message));
 
     // Create table if not exists
     await client.query(`
@@ -85,36 +87,39 @@ async function initPostgres() {
     pgClient = client;
     pgReady  = true;
     console.log(`[db] PostgreSQL connected — ${rows.length} keys loaded. All writes are now persisted durably.`);
-
-    // Flush anything that was written during the connection handshake
-    if (pendingPgWrites.size > 0) {
-      console.log(`[db] Flushing ${pendingPgWrites.size} write(s) queued during startup...`);
-      for (const [key, value] of pendingPgWrites) {
-        if (value === '__DELETE__') await pgDel(key);
-        else await pgSet(key, value);
-      }
-      pendingPgWrites.clear();
-    }
   } catch (err) {
-    pgConnectFailed = true;
-    console.error('┌──────────────────────────────────────────────────────────────────┐');
-    console.error('│ [db] ERROR: DATABASE_URL is set but PostgreSQL connection failed.   │');
-    console.error('│ Falling back to the ephemeral file store — data WILL be lost on     │');
-    console.error('│ the next deploy/restart until this is fixed.                        │');
-    console.error('│ Error: ' + String(err.message).slice(0, 60).padEnd(60) + '│');
-    console.error('└──────────────────────────────────────────────────────────────────┘');
-    console.error('[db] Full connection error:', err.message);
+    console.error('[db] PostgreSQL connection failed:', err.message);
+    throw err;
   }
 }
 
-// Start PG init (non-blocking)
-initPostgres();
+// Everything that imports this file waits here until the saved data is in
+// memory. The server keeps several lists (donations, events, submitted
+// results, notices...) that are read once at startup. They used to be read
+// before the database had loaded, so they started out empty after every
+// deploy and the next save replaced the real list with the short one.
+//
+// If the database cannot be reached the server does not start. Running with
+// no data would lose whatever people submit; stopping lets Railway keep the
+// previous version online and try again.
+const CONNECT_ATTEMPTS = 6;
+for (let attempt = 1; ; attempt++) {
+  try { await initPostgres(); break; }
+  catch (err) {
+    if (attempt >= CONNECT_ATTEMPTS) {
+      console.error(`[db] Could not load the saved data after ${attempt} attempts. Stopping so nothing is lost or overwritten.`);
+      process.exit(1);
+    }
+    await new Promise(resolve => setTimeout(resolve, 3000));
+  }
+}
 
 export function getPersistenceStatus() {
   return {
     databaseUrlConfigured: !!process.env.DATABASE_URL,
     connected: pgReady,
-    connectFailed: pgConnectFailed,
+    connectFailed: false,
+    unsavedWrites: pendingPgWrites.size,
     mode: pgReady ? 'postgresql' : 'ephemeral-file',
     dataDir: DATA_DIR,
     keyCount: Object.keys(store).length,
@@ -131,26 +136,47 @@ function scheduleFlush() {
   }, 200);
 }
 
+let retryTimer = null;
+function retryLater() {
+  if (retryTimer) return;
+  retryTimer = setTimeout(async () => {
+    retryTimer = null;
+    const batch = [...pendingPgWrites];
+    pendingPgWrites.clear();
+    for (const [key, value] of batch) {
+      // A newer write to the same key wins.
+      if (pendingPgWrites.has(key)) continue;
+      if (value === '__DELETE__') { if (!(key in store)) await pgDel(key); } else await pgSet(key, store[key] ?? value);
+    }
+  }, 5000);
+  retryTimer.unref?.();
+}
+
 async function pgSet(key, value) {
-  if (!pgReady) {
-    if (process.env.DATABASE_URL && !pgConnectFailed) pendingPgWrites.set(key, value);
-    return;
-  }
+  if (!pgReady) return;
+  const json = JSON.stringify(value);
   try {
     await pgClient.query(
       `INSERT INTO boz_kv (key, value, updated_at) VALUES ($1, $2, NOW())
        ON CONFLICT (key) DO UPDATE SET value = $2, updated_at = NOW()`,
-      [key, JSON.stringify(value)]
+      [key, json]
     );
-  } catch (e) { console.warn('[db] pg set error:', e.message); }
+    pendingPgWrites.delete(key); // an older failed write no longer matters
+  } catch (e) {
+    console.warn('[db] save failed, will retry:', key, e.message);
+    pendingPgWrites.set(key, value);
+    retryLater();
+  }
 }
 
 async function pgDel(key) {
-  if (!pgReady) {
-    if (process.env.DATABASE_URL && !pgConnectFailed) pendingPgWrites.set(key, '__DELETE__');
-    return;
+  if (!pgReady) return;
+  try { await pgClient.query('DELETE FROM boz_kv WHERE key = $1', [key]); }
+  catch (e) {
+    console.warn('[db] delete failed, will retry:', key, e.message);
+    if (!(key in store)) pendingPgWrites.set(key, '__DELETE__');
+    retryLater();
   }
-  try { await pgClient.query('DELETE FROM boz_kv WHERE key = $1', [key]); } catch {}
 }
 
 // ── Public KV interface ───────────────────────────────────────────────────────
@@ -193,12 +219,17 @@ export const kv = {
   },
 };
 
+// Railway sends SIGTERM before replacing the server: finish saving first.
+process.once('SIGTERM', async () => {
+  try { if (pgClient) await Promise.race([pgClient.end(), new Promise(r => setTimeout(r, 8000))]); } catch {}
+  process.exit(0);
+});
+
 process.on('exit', () => {
   if (flushTimer) {
     clearTimeout(flushTimer);
     try { fs.writeFileSync(DB_PATH, JSON.stringify(store), 'utf8'); } catch {}
   }
-  if (pgClient) { try { pgClient.end(); } catch {} }
 });
 
 export default { store };
