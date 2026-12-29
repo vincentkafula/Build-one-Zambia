@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Play, Radio, Calendar, Clock, Eye, ExternalLink, Bell, Wifi } from 'lucide-react';
+import nationalAssemblyImg from '../../../assets/hero/national-assembly.webp';
 import { LiveStreamViewer } from '../../components/LiveStreamViewer';
 import { streamApi } from '../../lib/api';
 
@@ -136,7 +137,7 @@ export function LiveStreamingPage() {
             {upcoming.map((ev, i) => (
               <div key={ev.id} style={{ backgroundColor: '#007F3D', border: '1px solid rgba(255,255,255,0.16)', overflow: 'hidden' }}>
                 <div style={{ position: 'relative', height: '180px', overflow: 'hidden' }}>
-                  <img src={ev.thumbnailUrl || 'https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?w=600&h=340&fit=crop&auto=format'} alt={ev.title} style={{ width: '100%', height: '100%', objectFit: 'cover', filter: 'brightness(0.6)' }} />
+                  <img src={ev.thumbnailUrl || nationalAssemblyImg} alt={ev.title} style={{ width: '100%', height: '100%', objectFit: 'cover', filter: 'brightness(0.6)' }} />
                   {i === 0 && (
                     <div style={{ position: 'absolute', top: '12px', left: '12px', backgroundColor: '#dc2626', padding: '3px 10px', fontFamily: 'Oswald, sans-serif', fontSize: '10px', letterSpacing: '0.15em', color: '#fff' }}>
                       NEXT UP
