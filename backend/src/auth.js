@@ -100,9 +100,22 @@ export function requireAuth(req, res, next) {
   // permissions — re-check the live record on every request instead.
   // The env-based super_admin shortcut has no backing user record, so
   // this naturally doesn't apply to it.
-  const liveUser = getUser(payload.username);
-  if (liveUser && liveUser.active === false) {
-    return res.status(403).json({ error: 'Your account is pending admin approval.', pending: true });
+  const issuedAt = payload.iat || 0;
+  if (issuedAt <= (kv.get('security:revoked-before') || 0)) {
+    return res.status(401).json({ error: 'Your session has ended. Please sign in again.' });
+  }
+  const isEnvAdmin = ADMIN_PASSWORD && payload.username === ADMIN_USERNAME && payload.role === 'super_admin';
+  if (!isEnvAdmin) {
+    const liveUser = getUser(payload.username);
+    if (!liveUser) return res.status(401).json({ error: 'This account no longer exists.' });
+    if (liveUser.active === false) {
+      return res.status(403).json({ error: 'Your account is pending admin approval.', pending: true });
+    }
+    if (issuedAt * 1000 < Date.parse(liveUser.sessionsEndedAt || 0) - 1000) {
+      return res.status(401).json({ error: 'Your password was reset. Please sign in again.' });
+    }
+    // The current role, so a demotion takes effect immediately.
+    payload.role = liveUser.role;
   }
 
   req.user = payload;
@@ -171,6 +184,26 @@ export async function verifyStepUp(username, password) {
   return username === ADMIN_USERNAME && password === ADMIN_PASSWORD;
 }
 
+const PUBLISHED_DEFAULT_PASSWORD = 'TempPass@123';
+const TEMP_PASSWORD_TTL = 60 * 60 * 1000;
+
+// "Resend login details" can be requested by anyone who knows a username, so
+// it must not disturb the account. The emailed password works for an hour
+// alongside the old one, and only replaces it once it is used.
+export async function setTemporaryPassword(username, password) {
+  kv.set(`temp-password:${username}`, { hash: await hashPassword(password), expiresAt: Date.now() + TEMP_PASSWORD_TTL });
+}
+
+async function useTemporaryPassword(username, password) {
+  const temp = kv.get(`temp-password:${username}`);
+  if (!temp) return false;
+  if (Date.now() > temp.expiresAt) { kv.del(`temp-password:${username}`); return false; }
+  if (!await verifyPassword(password, temp.hash)) return false;
+  kv.set(`password:${username}`, temp.hash);
+  kv.del(`temp-password:${username}`);
+  return true;
+}
+
 export async function loginUser(username, password) {
   // Super-admin shortcut (env-based) — only active when ADMIN_PASSWORD is
   // explicitly configured; see warning above.
@@ -191,7 +224,12 @@ export async function loginUser(username, password) {
   const storedHash = kv.get(`password:${username}`);
   if (!storedHash) return null;
 
-  const valid = await verifyPassword(password, storedHash);
+  // Accounts created without a password used to get this one. This code is
+  // public, so it protects nothing: such accounts must set a new password
+  // through "Resend login details" or an administrator.
+  if (password === PUBLISHED_DEFAULT_PASSWORD) return null;
+
+  const valid = await verifyPassword(password, storedHash) || await useTemporaryPassword(username, password);
   if (!valid) return null;
 
   // Correct credentials, but the application hasn't been approved yet.
@@ -227,8 +265,11 @@ export async function registerUser(userData, password) {
   if (!userData.username) throw new Error('Username is required');
   if (!userData.role) throw new Error('Role is required');
 
-  const existing = kv.get(`user:${userData.username}`);
-  if (existing) throw new Error('Username already exists');
+  if (!password || String(password).length < 6) throw new Error('A password of at least 6 characters is required');
+
+  // The Railway-configured admin login must never be shadowed by an account.
+  const taken = kv.get(`user:${userData.username}`) || String(userData.username).toLowerCase() === ADMIN_USERNAME.toLowerCase();
+  if (taken) throw new Error('Username already exists');
 
   // Area lock: block creating (or approving an application into) a new
   // account for a role+area that's already at capacity. The area frees up
@@ -301,6 +342,7 @@ export async function changePassword(username, newPassword) {
   if (!user) throw new Error('User not found');
   const hash = await hashPassword(newPassword);
   kv.set(`password:${username}`, hash);
+  kv.del(`temp-password:${username}`);
   kv.set(`user:${username}`, { ...user, passwordChangedAt: new Date().toISOString() });
 }
 
@@ -323,7 +365,9 @@ export async function resetPassword(id, newPassword) {
   if (!username) throw new Error('User not found');
   const hash = await hashPassword(newPassword);
   kv.set(`password:${username}`, hash);
-  kv.set(`user:${username}`, { ...kv.get(`user:${username}`), passwordChangedAt: new Date().toISOString() });
+  const now = new Date().toISOString();
+  kv.del(`temp-password:${username}`);
+  kv.set(`user:${username}`, { ...kv.get(`user:${username}`), passwordChangedAt: now, sessionsEndedAt: now });
 }
 
 export function deleteUser(idOrUsername) {

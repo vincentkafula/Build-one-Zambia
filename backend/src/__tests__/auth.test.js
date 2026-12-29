@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createToken, requireAuth, requireRole } from '../auth.js';
+import { kv } from '../db.js';
 
 // Minimal mock of Express req/res — enough to exercise the middleware
 // without spinning up the real server.
@@ -30,6 +31,7 @@ test('requireAuth rejects an invalid/garbage token', () => {
 });
 
 test('requireAuth accepts a validly signed token and attaches req.user', () => {
+  kv.set('user:some_admin', { username: 'some_admin', role: 'admin', active: true });
   const token = createToken('some_admin', 'admin');
   const req = { headers: { authorization: `Bearer ${token}` } };
   const res = mockRes();
@@ -65,4 +67,17 @@ test('requireRole rejects when req.user is missing entirely (requireAuth must ru
   requireRole('admin', 'super_admin')(req, res, () => { nextCalled = true; });
   assert.equal(nextCalled, false);
   assert.equal(res.statusCode, 401);
+});
+
+test('requireAuth refuses deleted accounts and uses the current role', () => {
+  const run = (username, role) => {
+    const req = { headers: { authorization: `Bearer ${createToken(username, role)}` } };
+    const res = mockRes();
+    let ok = false;
+    requireAuth(req, res, () => { ok = true; });
+    return { ok, status: res.statusCode, role: req.user?.role };
+  };
+  assert.deepEqual(run('nobody_here', 'admin'), { ok: false, status: 401, role: undefined });
+  kv.set('user:demoted', { username: 'demoted', role: 'member', active: true });
+  assert.deepEqual(run('demoted', 'admin'), { ok: true, status: 200, role: 'member' });
 });

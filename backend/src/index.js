@@ -5,10 +5,12 @@
 import express from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
-import rateLimit from 'express-rate-limit';
+import rateLimit, { ipKeyGenerator } from 'express-rate-limit';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import fs from 'fs';
+import crypto from 'crypto';
+import { isIP } from 'net';
 
 import * as auth from './auth.js';
 import * as leadership from './leadership.js';
@@ -23,6 +25,8 @@ import * as results from './results.js';
 import * as shop from './shop.js';
 import * as cj from './cj.js';
 import { priceOrder } from './shopPricing.js';
+import * as access from './access.js';
+import * as security from './security.js';
 import { isGenuineNotification, paymentTarget } from './flutterwaveWebhook.js';
 import * as pastElections from './pastElections.js';
 import { listGeographies } from './geography.js';
@@ -80,6 +84,7 @@ app.use((err, req, res, next) => {
   next(err);
 });
 app.set('trust proxy', 1);
+app.use(security.refuseBlocked);
 
 // ─── Rate limiting ────────────────────────────────────────────────────────────
 // No rate limiting existed anywhere in this API before — every endpoint,
@@ -89,20 +94,55 @@ app.set('trust proxy', 1);
 // obvious brute-force and denial-of-service paths.
 app.use(rateLimit({
   windowMs: 15 * 60 * 1000,
-  max: 600,
+  // Mobile networks put many people behind one address, so reading pages is
+  // allowed far more often than sending something.
+  max: (req) => (['GET', 'HEAD', 'OPTIONS'].includes(req.method) ? 12_000 : 1_500),
+  keyGenerator: (req) => `${ipKeyGenerator(req.ip)}|${['GET', 'HEAD', 'OPTIONS'].includes(req.method) ? 'read' : 'write'}`,
   standardHeaders: true,
   legacyHeaders: false,
   message: { error: 'Too many requests — please slow down and try again shortly.' },
 }));
 
-const loginLimiter = rateLimit({
+const adminOnly = auth.requireRole(...access.ADMIN_ROLES);
+const staffOnly = auth.requireRole(...access.STAFF_ROLES);
+const notAllowed = (res, message) => res.status(403).json({ error: message });
+/** The full account behind a request (the Railway admin login has no record). */
+const accountOf = (req) => auth.getUser(req.user.username) || req.user;
+const isAdmin = (req) => access.ADMIN_ROLES.includes(req.user?.role);
+
+const limiter = (minutes, max, error) => rateLimit({ windowMs: minutes * 60 * 1000, max, standardHeaders: true, legacyHeaders: false, message: { error } });
+// Public forms. Generous, because a whole office or registration drive can
+// share one internet address.
+const formLimiter = limiter(60, 200, 'Too many submissions from this connection. Please try again later.');
+const contactLimiter = limiter(60, 60, 'Too many messages from this connection. Please try again later.');
+const codeLimiter = limiter(15, 150, 'Too many verification attempts. Please wait 15 minutes and try again.');
+const resendLoginLimiter = limiter(60, 50, 'Too many requests. Please try again in an hour.');
+const lookupLimiter = limiter(15, 600, 'Too many lookups. Please wait and try again.');
+
+/** At most `max` uses per key (an email, a phone, an account) in a window. */
+const useCounts = new Map();
+function overLimit(key, max, minutes) {
+  const now = Date.now();
+  if (useCounts.size > 5000) for (const [k, v] of useCounts) if (v.until < now) useCounts.delete(k);
+  const entry = useCounts.get(key);
+  if (!entry || entry.until < now) { useCounts.set(key, { count: 1, until: now + minutes * 60 * 1000 }); return false; }
+  return ++entry.count > max;
+}
+
+// Ten wrong passwords per account and address, so one person's mistakes (or an
+// attacker) do not lock out everyone else on the same mobile network. A second,
+// higher limit per address stops one password being tried on many accounts.
+const loginOptions = {
   windowMs: 15 * 60 * 1000,
-  max: 10,
   standardHeaders: true,
   legacyHeaders: false,
   skipSuccessfulRequests: true,
   message: { error: 'Too many login attempts. Please wait 15 minutes before trying again.' },
-});
+};
+const loginLimiter = [
+  rateLimit({ ...loginOptions, max: 10, keyGenerator: (req) => `${ipKeyGenerator(req.ip)}|${String(req.body?.username || req.body?.email || req.user?.username || '').trim().toLowerCase().slice(0, 100)}` }),
+  rateLimit({ ...loginOptions, max: 100 }),
+];
 
 // SECURITY: the registration-credentials-by-id endpoints below are
 // unauthenticated by design (an applicant has no login yet), and return a
@@ -113,7 +153,7 @@ const loginLimiter = rateLimit({
 // capped.
 const credentialsLookupLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
-  max: 20,
+  max: 60,
   standardHeaders: true,
   legacyHeaders: false,
   message: { error: 'Too many lookup attempts. Please wait before trying again.' },
@@ -259,16 +299,29 @@ autoSeedMayoralCandidates().catch(e => console.error('[auto-seed]', e.message));
 
 // ─── Health ───────────────────────────────────────────────────────────────────
 app.get(`${BASE}/health`, (req, res) => res.json({ name: 'Build One Zambia API', status: 'ok', server: 'node-express', version: '2.2.0', timestamp: new Date().toISOString(), persistence: getPersistenceStatus() }));
+{ const cleaned = registrations.removeStoredPasswords(); if (cleaned) console.log(`[security] Removed readable passwords from ${cleaned} stored application(s).`); }
 app.get('/ping', (req, res) => res.json({ status: 'ok', service: 'boz-backend', port: PORT, timestamp: new Date().toISOString() }));
 
 // ─── Auth ─────────────────────────────────────────────────────────────────────
+// A super admin account can only be created or changed by a super admin.
+const ONLY_SUPER = 'Only a super admin can create or change a super admin account.';
+function mayManage(req, ...accounts) {
+  return req.user.role === 'super_admin' || !accounts.some(a => a?.role === 'super_admin');
+}
+const findAccount = (idOrUsername) => auth.listUsers().find(u => u.id === idOrUsername || u.username === idOrUsername);
+
 app.post(`${BASE}/auth/login`, loginLimiter, async (req, res) => {
   try {
     const { username, password } = req.body;
     if (!username || !password) return res.status(400).json({ error: 'username and password required' });
     const user = await auth.loginUser(username, password);
-    if (!user) return res.status(401).json({ error: 'Invalid credentials' });
+    if (!user) {
+      security.recordEvent(req, 'login_failed', { actor: username, severity: 'warn' });
+      return res.status(401).json({ error: 'Invalid credentials' });
+    }
     const token = auth.createToken(user.username, user.role);
+    security.recordEvent(req, 'login_success', { actor: user.username, detail: user.role });
+    security.recordSession(req, user, 24 * 60 * 60 * 1000);
     const { id, username: uname, role, name, email, phone, scopeId, scopeName, scopeType, pollingStationId, pollingStationName, active, createdAt, lastLogin } = user;
     res.json({ token, user: { id, username: uname, role, name, email, phone, scopeId, scopeName, scopeType, pollingStationId, pollingStationName, active, createdAt, lastLogin } });
   } catch (err) { res.status(500).json({ error: err.message }); }
@@ -276,7 +329,7 @@ app.post(`${BASE}/auth/login`, loginLimiter, async (req, res) => {
 app.post(`${BASE}/auth/logout`, (req, res) => res.json({ success: true }));
 app.get(`${BASE}/auth/me`, auth.requireAuth, (req, res) => res.json({ user: auth.getUser(req.user.username) || { username: req.user.username, role: req.user.role } }));
 app.post(`${BASE}/auth/register`, auth.requireAuth, auth.requireRole('admin', 'super_admin'), async (req, res) => {
-  try { const { password, ...userData } = req.body; res.json({ user: await auth.registerUser(userData, password) }); } catch (err) { res.status(400).json({ error: err.message }); }
+  try { if (!mayManage(req, req.body)) return notAllowed(res, ONLY_SUPER); const { password, ...userData } = req.body; const user = await auth.registerUser(userData, password); security.recordEvent(req, 'user_created', { target: user.username, detail: user.role }); res.json({ user }); } catch (err) { res.status(400).json({ error: err.message }); }
 });
 app.get(`${BASE}/auth/users`, auth.requireAuth, auth.requireRole('admin', 'super_admin'), (req, res) => res.json({ users: auth.listUsers() }));
 
@@ -535,7 +588,7 @@ app.get(`${BASE}/chamber/cooperatives`, auth.requireAuth, (req, res) => {
   }
   const chamber = registrations.getChamber(fullUser.registrationId);
   if (!chamber) return res.status(404).json({ error: 'Chamber application not found.' });
-  res.json({ cooperatives: coopsInWard(chamber.ward), ward: chamber.ward });
+  res.json({ cooperatives: coopsInWard(chamber.ward).map(access.publicOrg), ward: chamber.ward });
 });
 app.get(`${BASE}/internship/cooperatives`, auth.requireAuth, (req, res) => {
   const fullUser = auth.getUser(req.user.username);
@@ -544,7 +597,7 @@ app.get(`${BASE}/internship/cooperatives`, auth.requireAuth, (req, res) => {
   }
   const intern = registrations.getIntern(fullUser.registrationId);
   if (!intern) return res.status(404).json({ error: 'Internship application not found.' });
-  res.json({ cooperatives: coopsInDistrict(intern.district), district: intern.district });
+  res.json({ cooperatives: coopsInDistrict(intern.district).map(access.publicOrg), district: intern.district });
 });
 // Real replacement for Internship's old hardcoded chamber mock — the
 // actual approved chamber in the intern's own district, if one exists.
@@ -556,7 +609,7 @@ app.get(`${BASE}/internship/chamber`, auth.requireAuth, (req, res) => {
   const intern = registrations.getIntern(fullUser.registrationId);
   if (!intern) return res.status(404).json({ error: 'Internship application not found.' });
   const chamber = registrations.listChambers({ status: 'approved' }).find(c => c.district === intern.district);
-  res.json({ chamber: chamber || null, district: intern.district });
+  res.json({ chamber: access.publicOrg(chamber), district: intern.district });
 });
 
 
@@ -584,7 +637,7 @@ app.post(`${BASE}/admin/ward-coordinator/:wardId`, auth.requireAuth, auth.requir
 // Always responds with the same generic message regardless of whether a
 // matching account was found, so this can't be used to check which
 // emails/usernames have accounts (account enumeration).
-app.post(`${BASE}/auth/resend-login`, loginLimiter, async (req, res) => {
+app.post(`${BASE}/auth/resend-login`, resendLoginLimiter, async (req, res) => {
   const { email, username } = req.body || {};
   const generic = { success: true, message: 'If an account matches those details, new login credentials have been emailed to the address on file.' };
   if (!email && !username) return res.status(400).json({ error: 'email or username is required' });
@@ -597,9 +650,13 @@ app.post(`${BASE}/auth/resend-login`, loginLimiter, async (req, res) => {
     );
     if (!match) return res.json(generic);
 
+    // Nothing to send without an address, and no flooding of one inbox.
+    if (!match.email || overLimit(`resend:${match.username}`, 3, 60)) return res.json(generic);
+
     const newPassword = generatePassword();
-    await auth.resetPassword(match.id, newPassword);
-    await sendCredentialsResetEmail(match, newPassword);
+    await auth.setTemporaryPassword(match.username, newPassword);
+    security.recordEvent(req, 'login_details_requested', { actor: match.username });
+    await sendCredentialsResetEmail(match, newPassword, { temporary: true });
     res.json(generic);
   } catch (err) {
     console.error('[resend-login] error:', err.message);
@@ -643,7 +700,7 @@ app.get(`${BASE}/news/posts`, (req, res) => {
   res.json({ posts: news.listPosts({ status, category: req.query.category, limit: parseInt(req.query.limit || '50', 10) }) });
 });
 app.get(`${BASE}/news/posts/stats`, auth.requireAuth, auth.requireRole('admin', 'super_admin'), (req, res) => res.json(news.getStats()));
-app.get(`${BASE}/news/posts/:id`, (req, res) => { const p = news.getPost(req.params.id); if (!p) return res.status(404).json({ error: 'Not found' }); res.json({ post: p }); });
+app.get(`${BASE}/news/posts/:id`, (req, res) => { const p = news.getPost(req.params.id); if (!p || (p.status && p.status !== 'published' && !access.ADMIN_ROLES.includes(signedInRole(req)))) return res.status(404).json({ error: 'Not found' }); res.json({ post: p }); });
 app.get(`${BASE}/news/posts/:id/image`, (req, res) => { const img = news.getPostImage(req.params.id); if (!img) return res.status(404).json({ error: 'No image' }); const [meta, b64] = img.split(','); res.setHeader('Content-Type', meta.replace('data:', '').replace(';base64', '')); res.send(Buffer.from(b64, 'base64')); });
 app.post(`${BASE}/news/posts`, auth.requireAuth, auth.requireRole('admin', 'super_admin'), (req, res) => res.json({ post: news.createPost(req.body, req.user.username) }));
 app.patch(`${BASE}/news/posts/:id`, auth.requireAuth, auth.requireRole('admin', 'super_admin'), (req, res) => { const p = news.updatePost(req.params.id, req.body); if (!p) return res.status(404).json({ error: 'Not found' }); res.json({ post: p }); });
@@ -658,7 +715,7 @@ app.delete(`${BASE}/news/posts/:id/hard`, auth.requireAuth, auth.requireRole('su
 
 // ─── Candidates ───────────────────────────────────────────────────────────────
 app.get(`${BASE}/candidates`, (req, res) => res.json({ candidates: candidates.listCandidates({ electionType: req.query.electionType, scopeId: req.query.scopeId, party: req.query.party, gender: req.query.gender }) }));
-app.get(`${BASE}/candidates/stats`, auth.requireAuth, (req, res) => res.json(candidates.getStats()));
+app.get(`${BASE}/candidates/stats`, auth.requireAuth, adminOnly, (req, res) => res.json(candidates.getStats()));
 app.get(`${BASE}/candidates/scope/:electionType/:scopeId`, (req, res) => res.json({ candidates: candidates.listCandidates({ electionType: req.params.electionType, scopeId: req.params.scopeId }) }));
 app.get(`${BASE}/candidates/seed`, auth.requireAuth, auth.requireRole('super_admin', 'admin'), (req, res) => res.json({ seeded: false }));
 app.post(`${BASE}/candidates/seed`, auth.requireAuth, auth.requireRole('super_admin', 'admin'), async (req, res) => { try { res.json({ success: true, seeded: await candidates.seedDefault() }); } catch (e) { res.status(500).json({ error: e.message }); } });
@@ -696,7 +753,25 @@ app.post(`${BASE}/shop/payments/:ref/confirm`, auth.requireAuth, auth.requireRol
 app.post(`${BASE}/shop/payments/:ref/fail`, auth.requireAuth, auth.requireRole('admin', 'super_admin'), (req, res) => { const p = shop.failPayment(req.params.ref, req.body.reason); if (!p) return res.status(404).json({ error: 'Not found' }); res.json({ success: true, payment: p }); });
 app.get(`${BASE}/shop/payments`, auth.requireAuth, auth.requireRole('admin', 'super_admin'), (req, res) => { const payments = shop.listPayments({ status: req.query.status, method: req.query.method }); res.json({ payments, count: payments.length }); });
 app.get(`${BASE}/shop/stats`, auth.requireAuth, auth.requireRole('admin', 'super_admin'), (req, res) => res.json(shop.getStats()));
-app.post(`${BASE}/orders`, (req, res) => { try { res.json({ success: true, message: 'Order received', order: shop.createOrder(priceOrder(req.body)) }); } catch (err) { res.status(400).json({ error: err.message }); } });
+// Orders belong to the account that placed them. Orders from before this was
+// recorded are matched by email, but only if the account already existed:
+// otherwise anyone could register with a customer's address and read them.
+function signedInUsername(req) {
+  const header = req.headers.authorization || '';
+  const payload = header.startsWith('Bearer ') ? auth.verifyToken(header.slice(7)) : null;
+  return payload?.username || null;
+}
+function signedInRole(req) {
+  const header = req.headers.authorization || '';
+  return header.startsWith('Bearer ') ? auth.verifyToken(header.slice(7))?.role : null;
+}
+function ownsOrder(user, order) {
+  if (!user || !order) return false;
+  if (order.placedBy) return order.placedBy === user.username;
+  return !!user.email && String(order.customerEmail || '').toLowerCase() === user.email.toLowerCase()
+    && Date.parse(order.submittedAt) >= Date.parse(user.createdAt || 0);
+}
+app.post(`${BASE}/orders`, formLimiter, (req, res) => { try { const order = shop.createOrder(priceOrder(req.body)); const placedBy = signedInUsername(req); res.json({ success: true, message: 'Order received', order: placedBy ? shop.updateOrder(order.id, { placedBy }) : order }); } catch (err) { res.status(400).json({ error: err.message }); } });
 app.get(`${BASE}/orders`, auth.requireAuth, auth.requireRole('admin', 'super_admin'), (req, res) => { const orders = shop.listOrders({ status: req.query.status }); res.json({ orders, count: orders.length }); });
 app.patch(`${BASE}/orders/:id/status`, auth.requireAuth, auth.requireRole('admin', 'super_admin'), (req, res) => { const o = shop.updateOrderStatus(req.params.id, req.body.status, req.body.paymentRef); if (!o) return res.status(404).json({ error: 'Not found' }); res.json({ success: true, order: o }); });
 // Admin-only, and deliberately did not exist before — the only way to
@@ -723,17 +798,22 @@ app.patch(`${BASE}/streams/:id/status`, auth.requireAuth, auth.requireRole('admi
 app.delete(`${BASE}/streams/:id`, auth.requireAuth, auth.requireRole('admin', 'super_admin'), (req, res) => { streams.deleteStream(req.params.id); res.json({ success: true }); });
 app.post(`${BASE}/streams/:id/view`, (req, res) => { streams.recordView(req.params.id); res.json({ success: true }); });
 app.get(`${BASE}/streams/:id/comments`, (req, res) => { const c = streams.listComments(req.params.id); res.json({ comments: c, count: c.length }); });
-app.post(`${BASE}/streams/:id/comments`, (req, res) => res.json({ success: true, comment: streams.postComment(req.params.id, req.body.name, req.body.message) }));
+app.post(`${BASE}/streams/:id/comments`, (req, res) => {
+  if (!streams.getStream(req.params.id)) return res.status(404).json({ error: 'Not found' });
+  if (typeof req.body?.message !== 'string' || !req.body.message.trim()) return res.status(400).json({ error: 'Please write a comment first.' });
+  if (overLimit(`comment:${req.ip}`, 20, 10)) return res.status(429).json({ error: 'You are commenting too quickly. Please wait a few minutes.' });
+  res.json({ success: true, comment: streams.postComment(req.params.id, String(req.body.name || ''), req.body.message) });
+});
 app.delete(`${BASE}/streams/:streamId/comments/:commentId`, auth.requireAuth, auth.requireRole('admin', 'super_admin'), (req, res) => { streams.deleteComment(req.params.streamId, req.params.commentId); res.json({ success: true }); });
 
 // ─── Register (legacy endpoints) ─────────────────────────────────────────────
-app.post(`${BASE}/register/member`, async (req, res) => { try { const registration = await registrations.registerMember(req.body); setImmediate(() => notifyNewApplication('member', registration)); res.json({ registration }); } catch (err) { res.status(400).json({ error: err.message }); } });
+app.post(`${BASE}/register/member`, formLimiter, async (req, res) => { try { const registration = await registrations.registerMember(access.applicantFields(req.body)); setImmediate(() => notifyNewApplication('member', registration)); res.json({ registration }); } catch (err) { res.status(400).json({ error: err.message }); } });
 app.get(`${BASE}/register/members`, auth.requireAuth, auth.requireRole('admin', 'super_admin'), (req, res) => res.json({ members: registrations.listMembers({ status: req.query.status }) }));
 app.get(`${BASE}/register/members/stats`, auth.requireAuth, auth.requireRole('admin', 'super_admin'), (req, res) => res.json(registrations.getMemberStats()));
 app.patch(`${BASE}/register/members/:id/status`, auth.requireAuth, auth.requireRole('admin', 'super_admin'), (req, res) => { const m = registrations.updateMemberStatus(req.params.id, req.body.status, req.body.note); if (!m) return res.status(404).json({ error: 'Not found' }); res.json({ member: m }); });
-app.post(`${BASE}/register/internship`, (req, res) => { try { const registration = registrations.registerIntern(req.body); setImmediate(() => notifyNewApplication('internship', registration)); res.json({ registration }); } catch (err) { res.status(400).json({ error: err.message }); } });
+app.post(`${BASE}/register/internship`, formLimiter, async (req, res) => { try { const registration = await registrations.registerIntern(access.applicantFields(req.body, { keep: ['membershipNumber'] })); setImmediate(() => notifyNewApplication('internship', registration)); res.json({ registration }); } catch (err) { res.status(400).json({ error: err.message }); } });
 app.get(`${BASE}/register/interns`, auth.requireAuth, auth.requireRole('admin', 'super_admin'), (req, res) => res.json({ interns: registrations.listInterns() }));
-app.post(`${BASE}/register/agent`, (req, res) => { try { const registration = registrations.registerAgent(req.body); setImmediate(() => notifyNewApplication('agent', registration)); res.json({ registration }); } catch (err) { res.status(400).json({ error: err.message }); } });
+app.post(`${BASE}/register/agent`, formLimiter, async (req, res) => { try { const registration = await registrations.registerAgent(access.applicantFields(req.body)); setImmediate(() => notifyNewApplication('agent', registration)); res.json({ registration }); } catch (err) { res.status(400).json({ error: err.message }); } });
 app.get(`${BASE}/register/agents`, auth.requireAuth, auth.requireRole('admin', 'super_admin'), (req, res) => res.json({ agents: registrations.listAgents() }));
 app.delete(`${BASE}/register/agent/:id`, auth.requireAuth, auth.requireRole('super_admin'), (req, res) => { const ok = registrations.deleteAgent(req.params.id); if (!ok) return res.status(404).json({ error: 'Agent registration not found' }); res.json({ success: true }); });
 
@@ -744,7 +824,7 @@ app.delete(`${BASE}/register/agent/:id`, auth.requireAuth, auth.requireRole('sup
 // meaning every application silently failed to reach the server and was
 // quietly queued in the applicant's own browser localStorage instead,
 // looking like a successful submission with nothing ever really submitted.
-app.post(`${BASE}/registrations/agent`, async (req, res) => {
+app.post(`${BASE}/registrations/agent`, formLimiter, async (req, res) => {
   try {
     const { role, scopeId, scopeName, dateOfBirth, nrcNumber, voterCardNumber, email, username, password } = req.body;
     if (!role || !scopeId) return res.status(400).json({ error: 'role and scopeId are required' });
@@ -794,8 +874,7 @@ app.post(`${BASE}/registrations/agent`, async (req, res) => {
       });
     }
 
-    const registration = registrations.registerAgent(req.body);
-    const withAccount = await registrations.createPendingAccount('agent', registration);
+    const withAccount = await registrations.registerAgent(access.applicantFields(req.body));
     setImmediate(() => notifyNewApplication('agent', withAccount));
     setImmediate(() => sendApplicantWelcomeEmail(withAccount, withAccount.roleLabel || withAccount.role));
     res.json({ registration: withAccount });
@@ -915,7 +994,7 @@ app.get(`${BASE}/registrations/agent/:id/credentials`, credentialsLookupLimiter,
   registrations.updateAgent(req.params.id, { pendingPassword: null });
   res.json({ success: true, credentials, activated: false });
 });
-app.post(`${BASE}/register/cooperative`, (req, res) => { try { const registration = registrations.registerCoop(req.body); setImmediate(() => notifyNewApplication('cooperative', registration)); res.json({ registration }); } catch (err) { res.status(400).json({ error: err.message }); } });
+app.post(`${BASE}/register/cooperative`, formLimiter, async (req, res) => { try { const registration = await registrations.registerCoop(access.applicantFields(req.body)); setImmediate(() => notifyNewApplication('cooperative', registration)); res.json({ registration }); } catch (err) { res.status(400).json({ error: err.message }); } });
 app.get(`${BASE}/register/coops`, auth.requireAuth, auth.requireRole('admin', 'super_admin'), (req, res) => res.json({ coops: registrations.listCoops ? registrations.listCoops() : [] }));
 
 // ─── Voter Register (authoritative ECZ registered-voter totals) ───────────────
@@ -924,7 +1003,7 @@ app.get(`${BASE}/register/coops`, auth.requireAuth, auth.requireRole('admin', 's
 // elections.js (which sum whatever agents submitted), these figures are read
 // straight from ECZ's own published totals, so they're correct regardless of
 // submission status.
-app.get(`${BASE}/voter-register/me`, auth.requireAuth, (req, res) => res.json(voterRegister.getTotalsForUser(req.user)));
+app.get(`${BASE}/voter-register/me`, auth.requireAuth, (req, res) => res.json(voterRegister.getTotalsForUser(accountOf(req))));
 app.get(`${BASE}/voter-register/national`, (req, res) => res.json({ level: 'national', ...voterRegister.getNational() }));
 app.get(`${BASE}/voter-register/:level/:id/children`, (req, res) => res.json({ children: voterRegister.getChildren(req.params.level, decodeURIComponent(req.params.id)) }));
 app.get(`${BASE}/voter-register/ward/:wardId/stations`, (req, res) => res.json({ stations: voterRegister.getStationsForWard(decodeURIComponent(req.params.wardId)) }));
@@ -932,7 +1011,7 @@ app.get(`${BASE}/voter-register/search/:level`, (req, res) => res.json({ results
 app.get(`${BASE}/voter-register/:level/:id`, (req, res) => { const rec = voterRegister.getByLevel(req.params.level, decodeURIComponent(req.params.id)); if (!rec) return res.status(404).json({ error: 'Not found in ECZ register' }); res.json(rec); });
 
 // ─── Elections (legacy) ───────────────────────────────────────────────────────
-app.post(`${BASE}/results/submit`, auth.requireAuth, auth.requireRole('admin', 'super_admin', 'agent'), (req, res) => res.json({ result: elections.submitResult(req.body, req.user.username) }));
+app.post(`${BASE}/results/submit`, auth.requireAuth, staffOnly, (req, res) => { if (!access.canActForStation(accountOf(req), req.body?.pollingStationId)) return notAllowed(res, 'You can only submit results for your own polling station.'); res.json({ result: elections.submitResult(req.body, req.user.username) }); });
 app.get(`${BASE}/results/station/:stationId/:category`, (req, res) => { const r = elections.getStationResult(req.params.stationId, req.params.category); if (!r) return res.status(404).json({ error: 'No results yet' }); res.json({ result: r }); });
 app.post(`${BASE}/results/verify/:stationId/:category`, auth.requireAuth, auth.requireRole('admin', 'super_admin'), (req, res) => { const r = elections.verifyResult(req.params.stationId, req.params.category, req.user.username); if (!r) return res.status(404).json({ error: 'Not found' }); res.json({ result: r }); });
 app.get(`${BASE}/results/aggregated/:category/:level/:id?`, (req, res) => res.json(elections.getAggregated(req.params.category, req.params.level, req.params.id)));
@@ -950,10 +1029,10 @@ app.delete(`${BASE}/press/:id`, auth.requireAuth, auth.requireRole('admin', 'sup
 
 // ─── Documents ────────────────────────────────────────────────────────────────
 app.get(`${BASE}/documents`, (req, res) => res.json({ documents: docs.listDocuments({ category: req.query.category, published: true }) }));
-app.get(`${BASE}/documents/stats`, auth.requireAuth, (req, res) => { try { const list = docs.list ? docs.list() : []; res.json({ total: list.length, byType: {} }); } catch (e) { res.json({ total: 0, byType: {} }); } });
+app.get(`${BASE}/documents/stats`, auth.requireAuth, adminOnly, (req, res) => { try { const list = docs.list ? docs.list() : []; res.json({ total: list.length, byType: {} }); } catch (e) { res.json({ total: 0, byType: {} }); } });
 app.get(`${BASE}/documents/:id/meta`, auth.requireAuth, (req, res) => res.json({ meta: { id: req.params.id, size: 0, pages: 1, mimeType: 'application/pdf' } }));
-app.get(`${BASE}/documents/:id`, (req, res) => { const d = docs.getDocument(req.params.id); if (!d) return res.status(404).json({ error: 'Not found' }); res.json({ document: d }); });
-app.get(`${BASE}/documents/:id/download`, (req, res) => { const d = docs.getDocument(req.params.id); if (!d) return res.status(404).json({ error: 'Not found' }); const file = docs.getDocumentFile(req.params.id); if (!file) return res.status(404).json({ error: 'No file' }); docs.incrementDownload(req.params.id); const [meta, b64] = file.split(','); res.setHeader('Content-Type', meta.replace('data:', '').replace(';base64', '')); res.setHeader('Content-Disposition', `attachment; filename="${d.fileName || d.title}.${d.fileType || 'pdf'}"`); res.send(Buffer.from(b64, 'base64')); });
+app.get(`${BASE}/documents/:id`, (req, res) => { const d = docs.getDocument(req.params.id); if (!d || d.published === false) return res.status(404).json({ error: 'Not found' }); res.json({ document: d }); });
+app.get(`${BASE}/documents/:id/download`, (req, res) => { const d = docs.getDocument(req.params.id); if (!d || d.published === false) return res.status(404).json({ error: 'Not found' }); const file = docs.getDocumentFile(req.params.id); if (!file) return res.status(404).json({ error: 'No file' }); docs.incrementDownload(req.params.id); const [meta, b64] = file.split(','); res.setHeader('Content-Type', meta.replace('data:', '').replace(';base64', '')); res.setHeader('Content-Disposition', `attachment; filename="${d.fileName || d.title}.${d.fileType || 'pdf'}"`); res.send(Buffer.from(b64, 'base64')); });
 app.post(`${BASE}/documents`, auth.requireAuth, auth.requireRole('admin', 'super_admin'), (req, res) => res.json({ document: docs.createDocument(req.body, req.user.username) }));
 app.patch(`${BASE}/documents/:id`, auth.requireAuth, auth.requireRole('admin', 'super_admin'), (req, res) => { const d = docs.updateDocument(req.params.id, req.body); if (!d) return res.status(404).json({ error: 'Not found' }); res.json({ document: d }); });
 app.delete(`${BASE}/documents/:id`, auth.requireAuth, auth.requireRole('admin', 'super_admin'), (req, res) => { docs.deleteDocument(req.params.id); res.json({ success: true }); });
@@ -996,7 +1075,7 @@ app.patch(`${BASE}/membership/my-profile`, auth.requireAuth, (req, res) => {
   if (!existing) return res.status(404).json({ error: 'Member record not found' });
 
   const patch = {};
-  for (const [key, value] of Object.entries(req.body || {})) {
+  for (const [key, value] of Object.entries(access.applicantFields(req.body))) {
     if (!MEMBER_SELF_EDIT_BLOCKED_FIELDS.has(key)) patch[key] = value;
   }
   if (Object.keys(patch).length === 0) {
@@ -1013,8 +1092,8 @@ app.get(`${BASE}/shop/my-orders`, auth.requireAuth, (req, res) => {
     return res.status(404).json({ error: 'No member profile linked to this account' });
   }
   const member = registrations.getMember(fullUser.registrationId);
-  if (!member?.email) return res.json({ orders: [], payments: [] });
-  const orders = shop.listOrders({ customerEmail: member.email });
+  if (!member) return res.json({ orders: [], payments: [] });
+  const orders = shop.listOrders().filter(o => ownsOrder(fullUser, o));
   const payments = shop.listPayments({ orderIds: orders.map(o => o.id) });
   res.json({ orders, payments });
 });
@@ -1027,9 +1106,8 @@ app.post(`${BASE}/shop/my-orders/:orderId/request-return`, auth.requireAuth, (re
   const member = registrations.getMember(fullUser.registrationId);
   const order = shop.getOrder(req.params.orderId);
   if (!order) return res.status(404).json({ error: 'Order not found' });
-  // A member can only request a return on their own order — match by
-  // email rather than trusting the orderId alone.
-  if (!member?.email || order.customerEmail.toLowerCase() !== member.email.toLowerCase()) {
+  // A member can only request a return on their own order.
+  if (!ownsOrder(fullUser, order)) {
     return res.status(403).json({ error: 'This order does not belong to your account' });
   }
   const { order: updated, error } = shop.requestReturn(req.params.orderId, req.body.reason);
@@ -1059,7 +1137,7 @@ function safeBuyer(user) {
   };
 }
 
-app.post(`${BASE}/shop/buyer/register`, async (req, res) => {
+app.post(`${BASE}/shop/buyer/register`, formLimiter, async (req, res) => {
   try {
     const { name, email, phone, password, addressLine1, addressLine2, city, province } = req.body;
     if (!name || !email || !phone || !password || !addressLine1 || !city || !province) {
@@ -1082,7 +1160,7 @@ app.post(`${BASE}/shop/buyer/register`, async (req, res) => {
   }
 });
 
-app.post(`${BASE}/shop/buyer/login`, async (req, res) => {
+app.post(`${BASE}/shop/buyer/login`, loginLimiter, async (req, res) => {
   try {
     const { email, password } = req.body;
     if (!email || !password) return res.status(400).json({ error: 'Email and password are required.' });
@@ -1117,8 +1195,7 @@ app.patch(`${BASE}/shop/buyer/me`, auth.requireAuth, requireBuyer, async (req, r
 
 app.get(`${BASE}/shop/buyer/orders`, auth.requireAuth, requireBuyer, (req, res) => {
   const user = auth.getUser(req.user.username);
-  if (!user?.email) return res.json({ orders: [], payments: [] });
-  const orders = shop.listOrders({ customerEmail: user.email });
+  const orders = shop.listOrders().filter(o => ownsOrder(user, o));
   const payments = shop.listPayments({ orderIds: orders.map(o => o.id) });
   res.json({ orders, payments });
 });
@@ -1127,7 +1204,7 @@ app.post(`${BASE}/shop/buyer/orders/:orderId/request-return`, auth.requireAuth, 
   const user = auth.getUser(req.user.username);
   const order = shop.getOrder(req.params.orderId);
   if (!order) return res.status(404).json({ error: 'Order not found' });
-  if (!user?.email || order.customerEmail.toLowerCase() !== user.email.toLowerCase()) {
+  if (!ownsOrder(user, order)) {
     return res.status(403).json({ error: 'This order does not belong to your account' });
   }
   const { order: updated, error } = shop.requestReturn(req.params.orderId, req.body.reason);
@@ -1135,8 +1212,22 @@ app.post(`${BASE}/shop/buyer/orders/:orderId/request-return`, auth.requireAuth, 
   res.json({ success: true, order: updated });
 });
 
-app.post(`${BASE}/membership/register`, async (req, res) => { try { const member = await registrations.registerMember(req.body); setImmediate(() => notifyNewApplication('member', member)); res.json({ member }); } catch (err) { res.status(400).json({ error: err.message }); } });
-app.get(`${BASE}/membership/me`, auth.requireAuth, (req, res) => { const m = registrations.getMemberByMembershipNumber(req.query.membershipNumber); if (!m) return res.status(404).json({ error: 'Member not found' }); res.json({ member: m }); });
+app.post(`${BASE}/membership/register`, formLimiter, async (req, res) => { try { const member = await registrations.registerMember(access.applicantFields(req.body)); setImmediate(() => notifyNewApplication('member', member)); res.json({ member }); } catch (err) { res.status(400).json({ error: err.message }); } });
+// Members see their own record; administrators may look anyone up.
+function ownMember(req) {
+  const user = auth.getUser(req.user.username);
+  return user?.registrationType === 'member' && user.registrationId ? registrations.getMember(user.registrationId) : null;
+}
+const mayOpenMember = (req, res, next) => {
+  if (isAdmin(req) || ownMember(req)?.id === req.params.id) return next();
+  return notAllowed(res, 'You can only open your own membership documents.');
+};
+app.get(`${BASE}/membership/me`, auth.requireAuth, (req, res) => {
+  const m = isAdmin(req) ? findMemberByEmailOrNumber({ number: req.query.membershipNumber || req.query.number, email: req.query.email }) : ownMember(req);
+  if (!m) return res.status(404).json({ error: 'Member not found' });
+  const { pendingPassword, ...member } = m;
+  res.json({ member });
+});
 app.get(`${BASE}/membership/members`, auth.requireAuth, auth.requireRole('admin', 'super_admin'), (req, res) => res.json({ members: registrations.listMembers() }));
 app.get(`${BASE}/membership/members/:id`, auth.requireAuth, auth.requireRole('admin', 'super_admin'), (req, res) => { const m = registrations.getMember(req.params.id); if (!m) return res.status(404).json({ error: 'Not found' }); res.json({ member: m }); });
 app.get(`${BASE}/membership/stats`, auth.requireAuth, auth.requireRole('admin', 'super_admin'), (req, res) => res.json(registrations.getMemberStats()));
@@ -1191,7 +1282,7 @@ app.post(`${BASE}/membership/members/:id/revoke-appointment`, auth.requireAuth, 
     res.status(500).json({ error: 'Failed to revoke appointment certificate', message: err.message });
   }
 });
-app.post(`${BASE}/membership/members/:id/link-order`, auth.requireAuth, (req, res) => { const member = registrations.updateMember(req.params.id, { orderId: req.body.orderId }); if (!member) return res.status(404).json({ error: 'Not found' }); res.json({ success: true, member }); });
+app.post(`${BASE}/membership/members/:id/link-order`, auth.requireAuth, adminOnly, (req, res) => { const member = registrations.updateMember(req.params.id, { orderId: req.body.orderId }); if (!member) return res.status(404).json({ error: 'Not found' }); res.json({ success: true, member }); });
 
 // ─── Membership certificates ────────────────────────────────────────────────
 const VERIFY_BASE_URL = process.env.VERIFY_BASE_URL || 'https://www.bozplans.org/verify';
@@ -1202,8 +1293,8 @@ function findMemberByEmailOrNumber(query) {
   return null;
 }
 
-app.get(`${BASE}/membership/certificate/membership`, (req, res) => {
-  const member = findMemberByEmailOrNumber(req.query);
+app.get(`${BASE}/membership/certificate/membership`, auth.requireAuth, (req, res) => {
+  const member = isAdmin(req) ? findMemberByEmailOrNumber(req.query) : ownMember(req);
   if (!member) return res.status(404).json({ error: 'Member not found' });
   if (!member.membershipNumber) {
     return res.status(403).json({ error: 'Membership is not active yet' });
@@ -1221,8 +1312,8 @@ app.get(`${BASE}/membership/certificate/membership`, (req, res) => {
   });
 });
 
-app.get(`${BASE}/membership/certificate/card`, (req, res) => {
-  const member = findMemberByEmailOrNumber(req.query);
+app.get(`${BASE}/membership/certificate/card`, auth.requireAuth, (req, res) => {
+  const member = isAdmin(req) ? findMemberByEmailOrNumber(req.query) : ownMember(req);
   if (!member) return res.status(404).json({ error: 'Member not found' });
   if (!member.membershipNumber) {
     return res.status(403).json({ error: 'Card is not issued yet — membership is not approved yet.' });
@@ -1238,8 +1329,8 @@ app.get(`${BASE}/membership/certificate/card`, (req, res) => {
   });
 });
 
-app.get(`${BASE}/membership/certificate/adoption`, (req, res) => {
-  const member = findMemberByEmailOrNumber(req.query);
+app.get(`${BASE}/membership/certificate/adoption`, auth.requireAuth, (req, res) => {
+  const member = isAdmin(req) ? findMemberByEmailOrNumber(req.query) : ownMember(req);
   if (!member) return res.status(404).json({ error: 'Member not found' });
   if (!member.adoptionGranted) {
     return res.status(403).json({ error: 'Not qualified yet — adoption has not been granted by the admin.' });
@@ -1263,8 +1354,8 @@ app.get(`${BASE}/membership/certificate/adoption`, (req, res) => {
   });
 });
 
-app.get(`${BASE}/membership/certificate/appointment`, (req, res) => {
-  const member = findMemberByEmailOrNumber(req.query);
+app.get(`${BASE}/membership/certificate/appointment`, auth.requireAuth, (req, res) => {
+  const member = isAdmin(req) ? findMemberByEmailOrNumber(req.query) : ownMember(req);
   if (!member) return res.status(404).json({ error: 'Member not found' });
   if (!member.appointmentGranted) {
     return res.status(403).json({ error: 'No active appointment — an appointment has not been granted by the admin.' });
@@ -1287,7 +1378,7 @@ app.get(`${BASE}/membership/certificate/appointment`, (req, res) => {
   });
 });
 
-app.get(`${BASE}/membership/members/:id/certificate.pdf`, auth.requireAuth, async (req, res) => {
+app.get(`${BASE}/membership/members/:id/certificate.pdf`, auth.requireAuth, mayOpenMember, async (req, res) => {
   try {
     const member = registrations.getMember(req.params.id);
     if (!member) return res.status(404).json({ error: 'Not found' });
@@ -1305,7 +1396,7 @@ app.get(`${BASE}/membership/members/:id/certificate.pdf`, auth.requireAuth, asyn
   }
 });
 
-app.get(`${BASE}/membership/members/:id/card.pdf`, auth.requireAuth, async (req, res) => {
+app.get(`${BASE}/membership/members/:id/card.pdf`, auth.requireAuth, mayOpenMember, async (req, res) => {
   try {
     const member = registrations.getMember(req.params.id);
     if (!member) return res.status(404).json({ error: 'Not found' });
@@ -1323,7 +1414,7 @@ app.get(`${BASE}/membership/members/:id/card.pdf`, auth.requireAuth, async (req,
   }
 });
 
-app.get(`${BASE}/membership/verify/:code`, (req, res) => {
+app.get(`${BASE}/membership/verify/:code`, lookupLimiter, (req, res) => {
   const code = req.params.code;
   // Membership numbers look like BOZ-YYYY-XXXXXX; adoption ones look like
   // BOZ-ADOPT-YYYY-XXXXXX; appointment ones look like BOZ-APPT-YYYY-XXXXXX.
@@ -1366,7 +1457,7 @@ app.get(`${BASE}/membership/verify/:code`, (req, res) => {
   }
   res.json({ valid: false });
 });
-app.get(`${BASE}/membership/members/:id/adoption-certificate.pdf`, auth.requireAuth, async (req, res) => {
+app.get(`${BASE}/membership/members/:id/adoption-certificate.pdf`, auth.requireAuth, mayOpenMember, async (req, res) => {
   try {
     const member = registrations.getMember(req.params.id);
     if (!member) return res.status(404).json({ error: 'Not found' });
@@ -1384,7 +1475,7 @@ app.get(`${BASE}/membership/members/:id/adoption-certificate.pdf`, auth.requireA
   }
 });
 
-app.get(`${BASE}/membership/members/:id/appointment-certificate.pdf`, auth.requireAuth, async (req, res) => {
+app.get(`${BASE}/membership/members/:id/appointment-certificate.pdf`, auth.requireAuth, mayOpenMember, async (req, res) => {
   try {
     const member = registrations.getMember(req.params.id);
     if (!member) return res.status(404).json({ error: 'Not found' });
@@ -1403,14 +1494,14 @@ app.get(`${BASE}/membership/members/:id/appointment-certificate.pdf`, auth.requi
 });
 
 // ─── Election Users ────────────────────────────────────────────────────────────
-app.post(`${BASE}/election-users`, auth.requireAuth, auth.requireRole('super_admin', 'admin'), async (req, res) => { try { const { password, ...userData } = req.body; res.json({ user: await auth.registerUser(userData, password || 'TempPass@123') }); } catch (err) { res.status(400).json({ error: err.message }); } });
-app.get(`${BASE}/election-users`, auth.requireAuth, auth.requireRole('super_admin', 'admin', 'national_manager'), (req, res) => res.json({ users: auth.listUsers() }));
+app.post(`${BASE}/election-users`, auth.requireAuth, auth.requireRole('super_admin', 'admin'), async (req, res) => { try { if (!mayManage(req, req.body)) return notAllowed(res, ONLY_SUPER); const { password, ...userData } = req.body; const user = await auth.registerUser(userData, password); security.recordEvent(req, 'user_created', { target: user.username, detail: user.role }); res.json({ user }); } catch (err) { res.status(400).json({ error: err.message }); } });
+app.get(`${BASE}/election-users`, auth.requireAuth, auth.requireRole('super_admin', 'admin', 'national_manager'), (req, res) => res.json({ users: isAdmin(req) ? auth.listUsers() : auth.listUsers().filter(u => access.STAFF_ROLES.includes(u.role)) }));
 app.get(`${BASE}/election-users/stats`, auth.requireAuth, auth.requireRole('super_admin', 'admin', 'national_manager'), (req, res) => { const users = auth.listUsers(); const byRole = {}; for (const u of users) { byRole[u.role] = (byRole[u.role] || 0) + 1; } const stats = { total: users.length, active: users.filter(u => u.active !== false).length, byRole }; res.json({ ...stats, stats }); });
 app.get(`${BASE}/election-users/:id`, auth.requireAuth, auth.requireRole('super_admin', 'admin', 'national_manager'), (req, res) => { const user = auth.listUsers().find(u => u.id === req.params.id); if (!user) return res.status(404).json({ error: 'Not found' }); res.json({ user }); });
-app.patch(`${BASE}/election-users/:id`, auth.requireAuth, auth.requireRole('super_admin', 'admin'), async (req, res) => { try { res.json({ user: await auth.updateUser(req.params.id, req.body) }); } catch (err) { res.status(400).json({ error: err.message }); } });
-app.post(`${BASE}/election-users/:id/reset-password`, auth.requireAuth, auth.requireRole('super_admin', 'admin'), async (req, res) => { try { const pw = req.body.password || req.body.newPassword; if (!pw) return res.status(400).json({ error: 'Password required' }); const user = auth.listUsers().find(u => u.id === req.params.id || u.username === req.params.id); if (!user) return res.status(404).json({ error: 'Not found' }); await auth.resetPassword(user.id, pw); res.json({ success: true }); } catch (err) { res.status(400).json({ error: err.message }); } });
-app.delete(`${BASE}/election-users/:id`, auth.requireAuth, auth.requireRole('super_admin'), (req, res) => { try { const user = auth.listUsers().find(u => u.id === req.params.id || u.username === req.params.id); if (!user) return res.status(404).json({ error: 'Not found' }); auth.deleteUser(user.id); res.json({ success: true }); } catch (err) { res.status(400).json({ error: err.message }); } });
-app.post(`${BASE}/election-users/bulk`, auth.requireAuth, auth.requireRole('super_admin', 'admin'), async (req, res) => { const { users = [] } = req.body; let created = 0, skipped = 0; const errors = []; for (const u of users) { try { const { password, ...userData } = u; await auth.registerUser(userData, password || 'TempPass@123'); created++; } catch (e) { if (e.message.includes('already exists')) skipped++; else errors.push(`${u.username}: ${e.message}`); } } res.json({ created, skipped, errors }); });
+app.patch(`${BASE}/election-users/:id`, auth.requireAuth, auth.requireRole('super_admin', 'admin'), async (req, res) => { try { if (!mayManage(req, req.body, findAccount(req.params.id))) return notAllowed(res, ONLY_SUPER); const user = await auth.updateUser(req.params.id, req.body); security.recordEvent(req, 'user_updated', { target: user.username, detail: Object.keys(req.body || {}).join(', ') }); res.json({ user }); } catch (err) { res.status(400).json({ error: err.message }); } });
+app.post(`${BASE}/election-users/:id/reset-password`, auth.requireAuth, auth.requireRole('super_admin', 'admin'), async (req, res) => { try { const pw = req.body.password || req.body.newPassword; if (!pw) return res.status(400).json({ error: 'Password required' }); const user = auth.listUsers().find(u => u.id === req.params.id || u.username === req.params.id); if (!user) return res.status(404).json({ error: 'Not found' }); if (!mayManage(req, user)) return notAllowed(res, ONLY_SUPER); if (String(pw).length < 8) return res.status(400).json({ error: 'Password must be at least 8 characters.' }); await auth.resetPassword(user.id, pw); security.recordEvent(req, 'password_reset', { target: user.username, severity: 'warn' }); res.json({ success: true }); } catch (err) { res.status(400).json({ error: err.message }); } });
+app.delete(`${BASE}/election-users/:id`, auth.requireAuth, auth.requireRole('super_admin'), (req, res) => { try { const user = auth.listUsers().find(u => u.id === req.params.id || u.username === req.params.id); if (!user) return res.status(404).json({ error: 'Not found' }); auth.deleteUser(user.id); security.recordEvent(req, 'user_deleted', { target: user.username, severity: 'warn' }); res.json({ success: true }); } catch (err) { res.status(400).json({ error: err.message }); } });
+app.post(`${BASE}/election-users/bulk`, auth.requireAuth, auth.requireRole('super_admin', 'admin'), async (req, res) => { const { users = [] } = req.body; let created = 0, skipped = 0; const errors = []; for (const u of users) { try { if (!mayManage(req, u)) throw new Error(ONLY_SUPER); const { password, ...userData } = u; if (!password || password.length < 8) throw new Error('needs a password of at least 8 characters'); await auth.registerUser(userData, password); created++; } catch (e) { if (e.message.includes('already exists')) skipped++; else errors.push(`${u.username}: ${e.message}`); } } res.json({ created, skipped, errors }); });
 
 // ─── Results Engine ────────────────────────────────────────────────────────────
 app.get(`${BASE}/results/dashboard`, (req, res) => res.json({ summary: results.getDashboard() }));
@@ -1510,7 +1601,7 @@ app.get(`${BASE}/results/coverage`, (req, res) => res.json({ stats: results.getC
 app.get(`${BASE}/results/heatmap/:electionType`, (req, res) => res.json({ heatmap: results.getHeatmap(req.params.electionType) }));
 app.get(`${BASE}/results/trend/:electionType`, (req, res) => res.json({ trend: results.getTrend(req.params.electionType, req.query.levelType, req.query.levelId ? decodeURIComponent(req.query.levelId) : undefined) }));
 app.get(`${BASE}/results/live-feed`, (req, res) => res.json({ feed: results.getLiveFeed(parseInt(req.query.limit || '20', 10), req.query.electionType) }));
-app.get(`${BASE}/results/compare/:electionType/:levelType/:levelId`, auth.requireAuth, (req, res) => {
+app.get(`${BASE}/results/compare/:electionType/:levelType/:levelId`, auth.requireAuth, staffOnly, (req, res) => {
   const { electionType, levelType } = req.params;
   const levelId = decodeURIComponent(req.params.levelId);
   const boz = results.getLevel(electionType, levelType, levelId);
@@ -1552,10 +1643,10 @@ function computeEczAgreement(electionType, levelType, levelId, eczFigures) {
   return { agreementPercent, hasDiscrepancy, bozStationsReporting: boz.stationsReporting };
 }
 
-app.get(`${BASE}/ecz/summary`, auth.requireAuth, (req, res) => { const f = eczStore.figures; const byElectionType = {}; const byLevelType = {}; f.forEach(x => { byElectionType[x.electionType] = (byElectionType[x.electionType]||0)+1; byLevelType[x.levelType] = (byLevelType[x.levelType]||0)+1; }); res.json({ summary: { total: f.length, byElectionType, byLevelType }, count: f.length }); });
-app.get(`${BASE}/ecz/comparisons`, auth.requireAuth, (req, res) => { let f = [...eczStore.figures]; if (req.query.electionType) f = f.filter(x => x.electionType === req.query.electionType); if (req.query.levelType) f = f.filter(x => x.levelType === req.query.levelType); if (req.query.flaggedOnly === 'true') f = f.filter(x => x.isFlagged); res.json({ comparisons: f, meta: { total: f.length, withDiscrepancy: f.filter(x => x.hasDiscrepancy).length, flagged: f.filter(x => x.isFlagged).length, fullyMatching: f.filter(x => !x.hasDiscrepancy).length } }); });
-app.get(`${BASE}/ecz/comparison/:electionType/:levelType/:levelId`, auth.requireAuth, (req, res) => { const fig = eczStore.figures.find(f => f.electionType === req.params.electionType && f.levelType === req.params.levelType && f.levelId === decodeURIComponent(req.params.levelId)); if (!fig) return res.status(404).json({ error: 'No ECZ comparison found' }); res.json({ comparison: fig }); });
-app.post(`${BASE}/ecz/bulk-save`, auth.requireAuth, (req, res) => {
+app.get(`${BASE}/ecz/summary`, auth.requireAuth, staffOnly, (req, res) => { const f = eczStore.figures; const byElectionType = {}; const byLevelType = {}; f.forEach(x => { byElectionType[x.electionType] = (byElectionType[x.electionType]||0)+1; byLevelType[x.levelType] = (byLevelType[x.levelType]||0)+1; }); res.json({ summary: { total: f.length, byElectionType, byLevelType }, count: f.length }); });
+app.get(`${BASE}/ecz/comparisons`, auth.requireAuth, staffOnly, (req, res) => { let f = [...eczStore.figures]; if (req.query.electionType) f = f.filter(x => x.electionType === req.query.electionType); if (req.query.levelType) f = f.filter(x => x.levelType === req.query.levelType); if (req.query.flaggedOnly === 'true') f = f.filter(x => x.isFlagged); res.json({ comparisons: f, meta: { total: f.length, withDiscrepancy: f.filter(x => x.hasDiscrepancy).length, flagged: f.filter(x => x.isFlagged).length, fullyMatching: f.filter(x => !x.hasDiscrepancy).length } }); });
+app.get(`${BASE}/ecz/comparison/:electionType/:levelType/:levelId`, auth.requireAuth, staffOnly, (req, res) => { const fig = eczStore.figures.find(f => f.electionType === req.params.electionType && f.levelType === req.params.levelType && f.levelId === decodeURIComponent(req.params.levelId)); if (!fig) return res.status(404).json({ error: 'No ECZ comparison found' }); res.json({ comparison: fig }); });
+app.post(`${BASE}/ecz/bulk-save`, auth.requireAuth, auth.requireRole(...access.NATIONAL_ROLES), (req, res) => {
   let saved = 0, failed = 0; const errors = [];
   (req.body.figures || []).forEach(f => {
     try {
@@ -1570,10 +1661,10 @@ app.post(`${BASE}/ecz/bulk-save`, auth.requireAuth, (req, res) => {
   saveEczFigures();
   res.json({ success: true, saved, failed, errors });
 });
-app.get(`${BASE}/ecz/discrepancy-analysis/:electionType/:levelType/:levelId`, auth.requireAuth, (req, res) => res.json({ electionType: req.params.electionType, candidates: [], summary: { totalDiff: 0, hasDiscrepancy: false } }));
+app.get(`${BASE}/ecz/discrepancy-analysis/:electionType/:levelType/:levelId`, auth.requireAuth, staffOnly, (req, res) => res.json({ electionType: req.params.electionType, candidates: [], summary: { totalDiff: 0, hasDiscrepancy: false } }));
 
 // ─── Voter Roll ───────────────────────────────────────────────────────────────
-app.get(`${BASE}/voter-roll`, auth.requireAuth, (req, res) => res.json({ meta: null }));
+app.get(`${BASE}/voter-roll`, auth.requireAuth, adminOnly, (req, res) => res.json({ meta: null }));
 app.delete(`${BASE}/voter-roll`, auth.requireAuth, auth.requireRole('super_admin'), (req, res) => res.json({ success: true, message: 'Voter roll cleared' }));
 // SECURITY: this used to match on `nrc === req.body.nrc` OR a loose
 // substring match on name alone, and returned the full matched voter
@@ -1586,7 +1677,8 @@ app.delete(`${BASE}/voter-roll`, auth.requireAuth, auth.requireRole('super_admin
 // (voterApi.verify) actually reads; the old {found, voter} shape meant
 // `valid` was always undefined on the client.
 app.post(`${BASE}/voter-roll/verify`, credentialsLookupLimiter, (req, res) => {
-  const { name, nrcId, voterNumber } = req.body || {};
+  const { nrcId, voterNumber } = req.body || {};
+  const name = req.body?.name || req.body?.fullName;
   const roll = kv.get('voter-roll:data') || [];
   if (roll.length === 0) {
     // No roll uploaded yet — don't block registration flows on this.
@@ -1599,8 +1691,8 @@ app.post(`${BASE}/voter-roll/verify`, credentialsLookupLimiter, (req, res) => {
   res.json({ valid: !!match, message: match ? 'Verified' : 'Voter not found in register. Please check the details and try again.' });
 });
 app.post(`${BASE}/voter/verify`, (req, res) => res.json({ valid: false, message: 'Voter not found. Please check the details and try again.' }));
-app.post(`${BASE}/voter/mark-voted`, auth.requireAuth, (req, res) => res.json({ success: true, voterNumber: req.body.voterNumber, markedAt: new Date().toISOString() }));
-app.get(`${BASE}/voter/stats/:pollingStationId`, auth.requireAuth, (req, res) => res.json({ stats: { pollingStationId: req.params.pollingStationId, totalRegistered: 0, totalVoted: 0, turnout: 0 } }));
+app.post(`${BASE}/voter/mark-voted`, auth.requireAuth, adminOnly, (req, res) => res.json({ success: true, voterNumber: req.body.voterNumber, markedAt: new Date().toISOString() }));
+app.get(`${BASE}/voter/stats/:pollingStationId`, auth.requireAuth, staffOnly, (req, res) => res.json({ stats: { pollingStationId: req.params.pollingStationId, totalRegistered: 0, totalVoted: 0, turnout: 0 } }));
 
 // ─── Data Entry ───────────────────────────────────────────────────────────────
 const dataEntryStore = { submissions: kv.get('data-entry:submissions') || [], eczFigures: kv.get('data-entry:ecz-figures') || [], auditLog: kv.get('data-entry:audit-log') || [] };
@@ -1638,19 +1730,17 @@ app.post(`${BASE}/data-entry/result`, auth.requireAuth, async (req, res) => {
       return res.status(400).json({ error: 'At least one photo of the official signed vote sheet is required before submitting.' });
     }
 
-    // Enforce: polling agents can only submit for their assigned station
-    const isAgent = ['polling_agent', 'agent', 'election_agent'].includes(req.user?.role || '');
-    if (isAgent) {
-      const user = auth.getUser(req.user.username);
-      const assignedStation = user?.pollingStationId || user?.scopeId || '';
-      const assignedName    = user?.pollingStationName || user?.scopeName || '';
-      if (assignedStation && assignedStation !== pollingStationId) {
-        return res.status(403).json({
-          error: `Access denied. You are assigned to "${assignedName}" and cannot submit results for a different polling station.`
-        });
-      }
+    // Agents submit for the station they are assigned to, and nobody else does.
+    const account = accountOf(req);
+    if (!access.canActForStation(account, pollingStationId)) {
+      return notAllowed(res, !access.AGENT_ROLES.includes(account.role) ? 'Only the polling agent for this station can submit its results.'
+        : access.stationOf(account) ? `Access denied. You are assigned to "${account.pollingStationName || account.scopeName || 'another station'}" and cannot submit results for a different polling station.`
+        : 'No polling station is assigned to your account yet. Please ask an administrator to assign one.');
     }
     const rawList = candidateVotes || candidateResults || rawCands || [];
+    if (![totalVotesCast, totalVotes, rejectedBallots, totalRejectedBallots, totalRejected].every(access.isCount) || !Array.isArray(rawList) || !rawList.every(c => access.isCount(c?.votes) && access.isCount(c?.voteCount))) {
+      return res.status(400).json({ error: 'Votes must be whole numbers, zero or more. Please check the figures.' });
+    }
     const normCandidates = rawList.map(c => ({ candidateId: c.candidateId || c.id || '', name: c.name || c.candidateName || '', party: c.party || c.partyName || '', votes: Number(c.votes || c.voteCount || 0) }));
 
     // Presidential runoff: only the two candidates declared for the runoff may
@@ -1666,7 +1756,8 @@ app.post(`${BASE}/data-entry/result`, auth.requireAuth, async (req, res) => {
 
     const totalVotesNum = normCandidates.reduce((s, c) => s + c.votes, 0) || Number(totalVotesCast || totalVotes || 0);
     const rejectedNum = Number(rejectedBallots || totalRejectedBallots || totalRejected || 0);
-    const registeredNum = Number(registeredVoters || 0);
+    // The ECZ register decides how many voters a station has, not the form.
+    const registeredNum = voterRegister.getStation(pollingStationId)?.registeredVoters || Number(registeredVoters || 0);
 
     // Reject outright if the submitted vote count exceeds registered voters
     // at this station — an agent should never be able to record more votes
@@ -1722,7 +1813,8 @@ app.post(`${BASE}/data-entry/result`, auth.requireAuth, async (req, res) => {
     // down every read, not just document lookups. One kv key per
     // submission keeps the hot path fast; documents are only fetched
     // when someone actually asks to see them (see GET route below).
-    kv.set(`data-entry:documents:${id}`, docList);
+    // A corrected result keeps its first id, so its photos must be saved there.
+    kv.set(`data-entry:documents:${submission.id}`, docList);
     // Write to results KV for immediate dashboard display. Round1 keeps the
     // original (unsuffixed) key for backward compatibility; runoff submissions
     // use a distinct key so they never overwrite the round-1 record.
@@ -1730,13 +1822,13 @@ app.post(`${BASE}/data-entry/result`, auth.requireAuth, async (req, res) => {
     const stationKey = electionRound === 'runoff'
       ? `boz:results:${category}:station:${pollingStationId}:runoff`
       : `boz:results:${category}:station:${pollingStationId}`;
-    kv.set(stationKey, { id, pollingStationId, pollingStationName, wardId, wardName, constituencyId, constituencyName, districtId, districtName, provinceId, provinceName, category, electionType, electionRound, candidateVotes: normCandidates, candidateResults: normCandidates, candidates: normCandidates, totalVotes: totalVotesNum, totalVotesCast: totalVotesNum, totalRejected: rejectedNum, rejectedBallots: rejectedNum, registeredVoters: registeredNum, status: 'pending', verified: false, verificationChain: submission.verificationChain, isOfficial: false, submittedBy: agentName || enteredBy || agentId || 'agent', submittedAt: now, updatedAt: now });
-    res.json({ success: true, message: 'Result submitted successfully', submission: { id, submittedAt: now, status: 'pending' } });
+    kv.set(stationKey, { id: submission.id, pollingStationId, pollingStationName, wardId, wardName, constituencyId, constituencyName, districtId, districtName, provinceId, provinceName, category, electionType, electionRound, candidateVotes: normCandidates, candidateResults: normCandidates, candidates: normCandidates, totalVotes: totalVotesNum, totalVotesCast: totalVotesNum, totalRejected: rejectedNum, rejectedBallots: rejectedNum, registeredVoters: registeredNum, status: 'pending', verified: false, verificationChain: submission.verificationChain, isOfficial: false, submittedBy: agentName || enteredBy || agentId || 'agent', submittedAt: now, updatedAt: now });
+    res.json({ success: true, message: 'Result submitted successfully', submission: { id: submission.id, submittedAt: now, status: 'pending' } });
   } catch (err) { res.status(500).json({ error: err.message }); }
 });
 app.get(`${BASE}/data-entry/turnout`, (req, res) => res.json({ stats: { totalStations: 0, reportingStations: dataEntryStore.submissions.length, totalVotesCast: 0 } }));
 app.get(`${BASE}/data-entry/result/:pollingStationId/:electionType`, (req, res) => { const round = req.query.round === 'runoff' ? 'runoff' : 'round1'; const sub = dataEntryStore.submissions.find(s => s.pollingStationId === decodeURIComponent(req.params.pollingStationId) && s.electionType === req.params.electionType && (s.electionRound || 'round1') === round); res.json({ submitted: !!sub, submittedAt: sub?.submittedAt, status: sub?.status, id: sub?.id, locked: sub ? (sub.locked !== false) : false }); });
-app.get(`${BASE}/data-entry/submissions/:id/documents`, auth.requireAuth, (req, res) => {
+app.get(`${BASE}/data-entry/submissions/:id/documents`, auth.requireAuth, staffOnly, (req, res) => {
   const documents = kv.get(`data-entry:documents:${req.params.id}`) || [];
   res.json({ documents });
 });
@@ -1756,7 +1848,7 @@ app.post(`${BASE}/data-entry/submissions/:id/unlock`, auth.requireAuth, auth.req
   saveDataEntry();
   res.json({ success: true, submission: dataEntryStore.submissions[idx] });
 });
-app.get(`${BASE}/data-entry/submissions`, auth.requireAuth, (req, res) => {
+app.get(`${BASE}/data-entry/submissions`, auth.requireAuth, staffOnly, (req, res) => {
   let subs = [...dataEntryStore.submissions];
   const { status, electionType, wardId, constituencyId, districtId, provinceId, pollingStationId, agentId } = req.query;
   if (status) subs = subs.filter(s => s.status === status);
@@ -1842,19 +1934,21 @@ app.post(`${BASE}/admin/reset-agents`, auth.requireAuth, auth.requireRole('super
   }
 });
 
-app.get(`${BASE}/data-entry/submissions/:id`, auth.requireAuth, (req, res) => { const sub = dataEntryStore.submissions.find(s => s.id === req.params.id); if (!sub) return res.status(404).json({ error: 'Not found' }); res.json({ submission: sub }); });
-app.patch(`${BASE}/data-entry/submissions/:id/status`, auth.requireAuth, (req, res) => { const idx = dataEntryStore.submissions.findIndex(s => s.id === req.params.id); if (idx < 0) return res.status(404).json({ error: 'Not found' }); const now = new Date().toISOString(); const updated = { ...dataEntryStore.submissions[idx], status: req.body.status, notes: req.body.notes, reviewedAt: now, reviewedBy: req.user?.username }; dataEntryStore.submissions[idx] = updated; saveDataEntry(); const category = updated.electionType === 'parliament' ? 'parliamentary' : updated.electionType; const key = `boz:results:${category}:station:${updated.pollingStationId}`; const existing = kv.get(key); if (existing) kv.set(key, { ...existing, status: req.body.status, verified: req.body.status === 'approved' || req.body.status === 'verified', verifiedBy: req.user?.username, updatedAt: now }); res.json({ success: true, submission: updated }); });
-app.get(`${BASE}/data-entry/stats`, auth.requireAuth, (req, res) => { const subs = dataEntryStore.submissions; res.json({ stats: { total: subs.length, pending: subs.filter(s => s.status === 'pending').length, approved: subs.filter(s => s.status === 'approved').length, rejected: subs.filter(s => s.status === 'rejected').length } }); });
+app.get(`${BASE}/data-entry/submissions/:id`, auth.requireAuth, staffOnly, (req, res) => { const sub = dataEntryStore.submissions.find(s => s.id === req.params.id); if (!sub) return res.status(404).json({ error: 'Not found' }); res.json({ submission: sub }); });
+app.patch(`${BASE}/data-entry/submissions/:id/status`, auth.requireAuth, staffOnly, (req, res) => { const idx = dataEntryStore.submissions.findIndex(s => s.id === req.params.id); if (idx < 0) return res.status(404).json({ error: 'Not found' }); if (!access.canReviewSubmission(accountOf(req), dataEntryStore.submissions[idx])) return notAllowed(res, 'This result is outside the area you manage.'); if (!['pending', 'approved', 'verified', 'rejected', 'queried'].includes(req.body?.status)) return res.status(400).json({ error: 'Unknown status' }); const now = new Date().toISOString(); const updated = { ...dataEntryStore.submissions[idx], status: req.body.status, notes: req.body.notes, reviewedAt: now, reviewedBy: req.user?.username }; dataEntryStore.submissions[idx] = updated; saveDataEntry(); const category = updated.electionType === 'parliament' ? 'parliamentary' : updated.electionType; const key = `boz:results:${category}:station:${updated.pollingStationId}`; const existing = kv.get(key); if (existing) kv.set(key, { ...existing, status: req.body.status, verified: req.body.status === 'approved' || req.body.status === 'verified', verifiedBy: req.user?.username, updatedAt: now }); res.json({ success: true, submission: updated }); });
+app.get(`${BASE}/data-entry/stats`, auth.requireAuth, staffOnly, (req, res) => { const subs = dataEntryStore.submissions; res.json({ stats: { total: subs.length, pending: subs.filter(s => s.status === 'pending').length, approved: subs.filter(s => s.status === 'approved').length, rejected: subs.filter(s => s.status === 'rejected').length } }); });
 
 // ─── Chain-of-custody verification (ward → constituency → district → province → national) ──
 // A polling-station submission only counts toward "Official Results" once it
 // has been approved sequentially at every level. Provisional results show
 // every submission regardless of where it sits in this chain.
 const VERIFICATION_LEVELS = ['ward', 'constituency', 'district', 'province', 'national'];
+// Newer accounts say provincial_manager, some older ones province_manager.
+const sameRole = (role) => (role === 'province_manager' ? 'provincial_manager' : role);
 const VERIFICATION_LEVEL_ROLE = { ward: 'ward_manager', constituency: 'constituency_manager', district: 'district_manager', province: 'provincial_manager', national: 'national_manager' };
 const VERIFICATION_LEVEL_SCOPE_FIELD = { ward: 'wardId', constituency: 'constituencyId', district: 'districtId', province: 'provinceId', national: null };
 
-app.patch(`${BASE}/data-entry/submissions/:id/verify-level`, auth.requireAuth, (req, res) => {
+app.patch(`${BASE}/data-entry/submissions/:id/verify-level`, auth.requireAuth, staffOnly, (req, res) => {
   const { level, decision, notes } = req.body || {};
   if (!VERIFICATION_LEVELS.includes(level)) {
     return res.status(400).json({ error: `level must be one of: ${VERIFICATION_LEVELS.join(', ')}` });
@@ -1870,7 +1964,7 @@ app.patch(`${BASE}/data-entry/submissions/:id/verify-level`, auth.requireAuth, (
   // Only the manager for this exact level (or an admin, as an override) may act here.
   const role = req.user.role;
   const isOverride = ['super_admin', 'admin'].includes(role);
-  if (!isOverride && role !== VERIFICATION_LEVEL_ROLE[level]) {
+  if (!isOverride && sameRole(role) !== VERIFICATION_LEVEL_ROLE[level]) {
     return res.status(403).json({ error: `Only a ${VERIFICATION_LEVEL_ROLE[level]} (or an admin) can verify at the ${level} level.` });
   }
 
@@ -1878,7 +1972,7 @@ app.patch(`${BASE}/data-entry/submissions/:id/verify-level`, auth.requireAuth, (
   const scopeField = VERIFICATION_LEVEL_SCOPE_FIELD[level];
   if (!isOverride && scopeField) {
     const user = auth.getUser(req.user.username);
-    if (user?.scopeId && sub[scopeField] && user.scopeId !== sub[scopeField]) {
+    if (!user?.scopeId || (sub[scopeField] && user.scopeId !== sub[scopeField])) {
       return res.status(403).json({ error: `This submission is outside your assigned ${level}.` });
     }
   }
@@ -1930,9 +2024,13 @@ app.patch(`${BASE}/data-entry/submissions/:id/verify-level`, auth.requireAuth, (
 // correctly-resolved by the entry page) is unique nationally, so it's
 // included in every match below to close that off. Harmless no-op for
 // ward/constituency/province, whose ids are already globally unique.
-app.post(`${BASE}/data-entry/ecz-figures`, auth.requireAuth, (req, res) => {
+app.post(`${BASE}/data-entry/ecz-figures`, auth.requireAuth, staffOnly, (req, res) => {
   const { levelType, levelId, levelName, electionType, candidates: rawC, figures, totalVotes, totalVotesCast, rejectedBallots, registeredVoters, enteredBy, source, notes, constituencyId, districtId, provinceId, constituencyName, districtName, provinceName } = req.body;
   if (!levelType || !levelId || !electionType) return res.status(400).json({ error: 'levelType, levelId, electionType required' });
+  // A constituency figure entered here can go straight onto the public results
+  // page, so only the person responsible for the area may enter it.
+  if (!access.canEnterFigures(accountOf(req), levelType, levelId)) return notAllowed(res, 'You can only enter figures for the area assigned to you.');
+  if (![totalVotes, totalVotesCast, rejectedBallots, registeredVoters].every(access.isCount) || !(figures || rawC || []).every(c => access.isCount(c?.votes))) return res.status(400).json({ error: 'Votes must be whole numbers, zero or more. Please check the figures.' });
   const idx = dataEntryStore.eczFigures.findIndex(f => f.levelType === levelType && f.levelId === levelId && f.electionType === electionType && (f.levelName || f.levelId) === (levelName || levelId));
   const figuresList = figures || rawC || [];
   const figure = {
@@ -2003,13 +2101,14 @@ app.post(`${BASE}/data-entry/ecz-figures`, auth.requireAuth, (req, res) => {
 
   res.json({ success: true, figure });
 });
-app.get(`${BASE}/data-entry/ecz-figures`, auth.requireAuth, (req, res) => { let figs = [...dataEntryStore.eczFigures]; const { electionType, levelType, constituencyId, districtId, provinceId, status } = req.query; if (electionType) figs = figs.filter(f => f.electionType === electionType); if (levelType) figs = figs.filter(f => f.levelType === levelType); if (constituencyId) figs = figs.filter(f => f.constituencyId === constituencyId); if (districtId) figs = figs.filter(f => f.districtId === districtId); if (provinceId) figs = figs.filter(f => f.provinceId === provinceId); if (status) figs = figs.filter(f => (f.status || 'pending') === status); res.json({ figures: figs, count: figs.length }); });
-app.get(`${BASE}/data-entry/ecz-figures/:levelType/:levelId/:electionType`, auth.requireAuth, (req, res) => { const levelName = req.query.levelName; const figure = dataEntryStore.eczFigures.find(f => f.levelType === req.params.levelType && f.levelId === decodeURIComponent(req.params.levelId) && f.electionType === req.params.electionType && (!levelName || (f.levelName || f.levelId) === levelName)); res.json({ exists: !!figure, figure: figure || null }); });
-app.patch(`${BASE}/data-entry/ecz-figures/:levelType/:levelId/:electionType/status`, auth.requireAuth, (req, res) => { const { status, notes, levelName } = req.body; const idx = dataEntryStore.eczFigures.findIndex(f => f.levelType === req.params.levelType && f.levelId === decodeURIComponent(req.params.levelId) && f.electionType === req.params.electionType && (!levelName || (f.levelName || f.levelId) === levelName)); if (idx < 0) return res.status(404).json({ error: 'Not found' }); if (!['approved', 'rejected', 'pending'].includes(status)) return res.status(400).json({ error: 'status must be approved, rejected, or pending' }); dataEntryStore.eczFigures[idx] = { ...dataEntryStore.eczFigures[idx], status, reviewNotes: notes, reviewedBy: req.user?.username, reviewedAt: new Date().toISOString() }; saveDataEntry(); res.json({ success: true, figure: dataEntryStore.eczFigures[idx] }); });
+app.get(`${BASE}/data-entry/ecz-figures`, auth.requireAuth, staffOnly, (req, res) => { let figs = [...dataEntryStore.eczFigures]; const { electionType, levelType, constituencyId, districtId, provinceId, status } = req.query; if (electionType) figs = figs.filter(f => f.electionType === electionType); if (levelType) figs = figs.filter(f => f.levelType === levelType); if (constituencyId) figs = figs.filter(f => f.constituencyId === constituencyId); if (districtId) figs = figs.filter(f => f.districtId === districtId); if (provinceId) figs = figs.filter(f => f.provinceId === provinceId); if (status) figs = figs.filter(f => (f.status || 'pending') === status); res.json({ figures: figs, count: figs.length }); });
+app.get(`${BASE}/data-entry/ecz-figures/:levelType/:levelId/:electionType`, auth.requireAuth, staffOnly, (req, res) => { const levelName = req.query.levelName; const figure = dataEntryStore.eczFigures.find(f => f.levelType === req.params.levelType && f.levelId === decodeURIComponent(req.params.levelId) && f.electionType === req.params.electionType && (!levelName || (f.levelName || f.levelId) === levelName)); res.json({ exists: !!figure, figure: figure || null }); });
+app.patch(`${BASE}/data-entry/ecz-figures/:levelType/:levelId/:electionType/status`, auth.requireAuth, (req, res) => { const { status, notes, levelName } = req.body; const idx = dataEntryStore.eczFigures.findIndex(f => f.levelType === req.params.levelType && f.levelId === decodeURIComponent(req.params.levelId) && f.electionType === req.params.electionType && (!levelName || (f.levelName || f.levelId) === levelName)); if (idx < 0) return res.status(404).json({ error: 'Not found' }); if (!access.canReviewFigures(accountOf(req), dataEntryStore.eczFigures[idx])) return notAllowed(res, 'These figures are outside the area you manage.'); if (!['approved', 'rejected', 'pending'].includes(status)) return res.status(400).json({ error: 'status must be approved, rejected, or pending' }); dataEntryStore.eczFigures[idx] = { ...dataEntryStore.eczFigures[idx], status, reviewNotes: notes, reviewedBy: req.user?.username, reviewedAt: new Date().toISOString() }; saveDataEntry(); res.json({ success: true, figure: dataEntryStore.eczFigures[idx] }); });
 app.delete(`${BASE}/data-entry/ecz-figures/:levelType/:levelId/:electionType`, auth.requireAuth, (req, res) => {
   const levelName = req.query.levelName;
   const { levelType, electionType } = req.params;
   const levelId = decodeURIComponent(req.params.levelId);
+  if (!access.canEnterFigures(accountOf(req), levelType, levelId)) return notAllowed(res, 'You can only delete figures for the area assigned to you.');
   const before = dataEntryStore.eczFigures.length;
   dataEntryStore.eczFigures = dataEntryStore.eczFigures.filter(f => !(f.levelType === levelType && f.levelId === levelId && f.electionType === electionType && (!levelName || (f.levelName || f.levelId) === levelName)));
   saveDataEntry();
@@ -2027,21 +2126,23 @@ app.delete(`${BASE}/data-entry/ecz-figures/:levelType/:levelId/:electionType`, a
 app.post(`${BASE}/voter-roll/upload`, auth.requireAuth, (req, res) => {
   const { pollingStationId, pollingStationName, wardId, wardName, constituencyId, constituencyName, districtId, districtName, provinceId, provinceName, records } = req.body;
   if (!pollingStationId || !Array.isArray(records)) return res.status(400).json({ error: 'pollingStationId and records[] are required' });
+  if (!access.canActForStation(accountOf(req), pollingStationId)) return notAllowed(res, 'You can only change the voter roll for your own polling station.');
   if (records.length > 50000) return res.status(400).json({ error: 'Roll too large — please split into smaller files (max 50,000 records per upload).' });
   const stationRecord = voterRoll.saveStationRoll({ pollingStationId, pollingStationName, wardId, wardName, constituencyId, constituencyName, districtId, districtName, provinceId, provinceName, records, uploadedBy: req.user?.username });
   res.json({ success: true, ...stationRecord });
 });
-app.get(`${BASE}/voter-roll/status/:pollingStationId`, auth.requireAuth, (req, res) => {
+app.get(`${BASE}/voter-roll/status/:pollingStationId`, auth.requireAuth, staffOnly, (req, res) => {
   res.json({ status: voterRoll.getStationRollStatus(decodeURIComponent(req.params.pollingStationId)) });
 });
-app.get(`${BASE}/voter-roll/search`, auth.requireAuth, (req, res) => {
+app.get(`${BASE}/voter-roll/search`, auth.requireAuth, staffOnly, (req, res) => {
   res.json(voterRoll.searchVoter({ voterId: req.query.voterId, nrc: req.query.nrc, name: req.query.name, pollingStationId: req.query.pollingStationId }));
 });
 app.delete(`${BASE}/voter-roll/:pollingStationId`, auth.requireAuth, (req, res) => {
+  if (!access.canActForStation(accountOf(req), decodeURIComponent(req.params.pollingStationId))) return notAllowed(res, 'You can only change the voter roll for your own polling station.');
   voterRoll.deleteStationRoll(decodeURIComponent(req.params.pollingStationId));
   res.json({ success: true });
 });
-app.get(`${BASE}/data-entry/audit-log`, auth.requireAuth, (req, res) => { const limit = parseInt(req.query.limit || '50', 10); res.json({ entries: dataEntryStore.auditLog.slice(-limit), count: dataEntryStore.auditLog.length }); });
+app.get(`${BASE}/data-entry/audit-log`, auth.requireAuth, adminOnly, (req, res) => { const limit = parseInt(req.query.limit || '50', 10); res.json({ entries: dataEntryStore.auditLog.slice(-limit), count: dataEntryStore.auditLog.length }); });
 
 // ─── Events ───────────────────────────────────────────────────────────────────
 const eventsStore = { events: kv.get('events') || [] };
@@ -2093,9 +2194,9 @@ app.delete(`${BASE}/music/:id`, auth.requireAuth, auth.requireRole('admin', 'sup
 app.get(`${BASE}/events`, (req, res) => { let evts = [...eventsStore.events]; if (req.query.status) evts = evts.filter(e => e.status === req.query.status); res.json({ events: evts, count: evts.length }); });
 app.get(`${BASE}/events/:id`, (req, res) => { const evt = eventsStore.events.find(e => e.id === req.params.id); if (!evt) return res.status(404).json({ error: 'Not found' }); res.json({ event: evt }); });
 app.get(`${BASE}/events/:id/photo`, (req, res) => { const photo = kv.get(`events:photo:${req.params.id}`); if (!photo) return res.status(404).json({ error: 'No photo' }); const [meta, b64] = photo.split(','); res.setHeader('Content-Type', meta.replace('data:', '').replace(';base64', '')); res.send(Buffer.from(b64, 'base64')); });
-app.post(`${BASE}/events`, auth.requireAuth, (req, res) => { const { imageDataUrl, ...rest } = req.body; const id = `evt-${Date.now()}`; const evt = { ...rest, id, createdAt: new Date().toISOString(), status: rest.status || 'upcoming', hasPhoto: !!imageDataUrl }; if (imageDataUrl) kv.set(`events:photo:${id}`, imageDataUrl); eventsStore.events.push(evt); saveEvents(); res.json({ event: evt }); });
-app.patch(`${BASE}/events/:id`, auth.requireAuth, (req, res) => { const idx = eventsStore.events.findIndex(e => e.id === req.params.id); if (idx < 0) return res.status(404).json({ error: 'Not found' }); const { imageDataUrl, ...rest } = req.body; if (imageDataUrl) kv.set(`events:photo:${req.params.id}`, imageDataUrl); eventsStore.events[idx] = { ...eventsStore.events[idx], ...rest, ...(imageDataUrl ? { hasPhoto: true } : {}), updatedAt: new Date().toISOString() }; saveEvents(); res.json({ event: eventsStore.events[idx] }); });
-app.delete(`${BASE}/events/:id`, auth.requireAuth, (req, res) => { eventsStore.events = eventsStore.events.filter(e => e.id !== req.params.id); kv.del && kv.del(`events:photo:${req.params.id}`); saveEvents(); res.json({ success: true }); });
+app.post(`${BASE}/events`, auth.requireAuth, adminOnly, (req, res) => { const { imageDataUrl, ...rest } = req.body; const id = `evt-${Date.now()}`; const evt = { ...rest, id, createdAt: new Date().toISOString(), status: rest.status || 'upcoming', hasPhoto: !!imageDataUrl }; if (imageDataUrl) kv.set(`events:photo:${id}`, imageDataUrl); eventsStore.events.push(evt); saveEvents(); res.json({ event: evt }); });
+app.patch(`${BASE}/events/:id`, auth.requireAuth, adminOnly, (req, res) => { const idx = eventsStore.events.findIndex(e => e.id === req.params.id); if (idx < 0) return res.status(404).json({ error: 'Not found' }); const { imageDataUrl, ...rest } = req.body; if (imageDataUrl) kv.set(`events:photo:${req.params.id}`, imageDataUrl); eventsStore.events[idx] = { ...eventsStore.events[idx], ...rest, ...(imageDataUrl ? { hasPhoto: true } : {}), updatedAt: new Date().toISOString() }; saveEvents(); res.json({ event: eventsStore.events[idx] }); });
+app.delete(`${BASE}/events/:id`, auth.requireAuth, adminOnly, (req, res) => { eventsStore.events = eventsStore.events.filter(e => e.id !== req.params.id); kv.del && kv.del(`events:photo:${req.params.id}`); saveEvents(); res.json({ success: true }); });
 
 // ─── Registrations (new /registrations/* routes) ─────────────────────────────
 // All four types (agent, member, cooperative, internship) now read and
@@ -2103,26 +2204,29 @@ app.delete(`${BASE}/events/:id`, auth.requireAuth, (req, res) => { eventsStore.e
 // the dedicated route blocks below and further down in this file.
 
 // Grant Login helper
-function generatePassword() { const chars = 'abcdefghjkmnpqrstuvwxyzABCDEFGHJKMNPQRSTUVWXYZ23456789!@#$'; let p = ''; for (let i = 0; i < 10; i++) p += chars[Math.floor(Math.random() * chars.length)]; return p; }
+function generatePassword() { const chars = 'abcdefghjkmnpqrstuvwxyzABCDEFGHJKMNPQRSTUVWXYZ23456789!@#$'; let p = ''; for (let i = 0; i < 12; i++) p += chars[crypto.randomInt(chars.length)]; return p; }
 const TYPE_ROLES = { agent: 'polling_agent', member: 'member', internship: 'internship', cooperative: 'cooperative', chamber: 'chamber', intlparty: 'intl_party' };
 
 // Sent by POST /auth/resend-login once new credentials have actually been
 // generated and saved — separate from sendApplicantWelcomeEmail (that one
 // only fires once, right at initial application submission).
-async function sendCredentialsResetEmail(user, newPassword) {
+async function sendCredentialsResetEmail(user, newPassword, { temporary = false } = {}) {
   if (!process.env.RESEND_API_KEY || !user.email) return;
   try {
     const html = `
       <div style="font-family:Arial,sans-serif;max-width:480px;margin:0 auto">
         <h2 style="color:#007A30">Your Login Details</h2>
-        <p>Hi ${user.name || 'there'},</p>
+        <p>Hi ${access.escapeHtml(user.name || 'there')},</p>
         <p>Here are your new Build One Zambia login details, as requested:</p>
         <div style="background:#f3f4f6;border-radius:8px;padding:16px;margin:16px 0">
           <p style="margin:0 0 10px"><span style="color:#6b7280;font-size:12px;text-transform:uppercase;letter-spacing:0.05em">Username</span><br><strong style="font-size:16px">${user.username}</strong></p>
           <p style="margin:0"><span style="color:#6b7280;font-size:12px;text-transform:uppercase;letter-spacing:0.05em">New Password</span><br><strong style="font-size:16px">${newPassword}</strong></p>
         </div>
-        <p style="color:#374151">Your previous password no longer works — please use this new one to log in.</p>
-        <p style="color:#6b7280;font-size:13px">If you didn't request this, please contact BOZ immediately.</p>
+        ${temporary
+          ? `<p style="color:#374151">This password works for one hour. Once you log in with it, it replaces your old one.</p>
+        <p style="color:#6b7280;font-size:13px">If you didn't request this, you can ignore this email. Your current password still works.</p>`
+          : `<p style="color:#374151">Your previous password no longer works. Please use this new one to log in.</p>
+        <p style="color:#6b7280;font-size:13px">If you didn't request this, please contact BOZ immediately.</p>`}
       </div>`;
     const r = await fetch('https://api.resend.com/emails', {
       method: 'POST',
@@ -2154,7 +2258,7 @@ async function sendApprovalNotificationEmail(reg) {
     const html = `
       <div style="font-family:Arial,sans-serif;max-width:480px;margin:0 auto">
         <h2 style="color:#007A30">Application Approved!</h2>
-        <p>Hi ${name},</p>
+        <p>Hi ${access.escapeHtml(name)},</p>
         <p>Your Build One Zambia application has been approved. You can now log in using the username and password you chose when you applied.</p>
         <div style="background:#f3f4f6;border-radius:8px;padding:16px;margin:16px 0">
           <p style="margin:0;color:#6b7280;font-size:12px;text-transform:uppercase;letter-spacing:0.05em">Your Username</p>
@@ -2183,8 +2287,8 @@ async function sendApplicantWelcomeEmail(reg, roleLabel) {
     const html = `
       <div style="font-family:Arial,sans-serif;max-width:480px;margin:0 auto">
         <h2 style="color:#007A30">Application Received</h2>
-        <p>Hi ${name},</p>
-        <p>Thank you for applying${roleLabel ? ` for <strong>${roleLabel}</strong>` : ''} with Build One Zambia. Your application is now awaiting admin review.</p>
+        <p>Hi ${access.escapeHtml(name)},</p>
+        <p>Thank you for applying${roleLabel ? ` for <strong>${access.escapeHtml(roleLabel)}</strong>` : ''} with Build One Zambia. Your application is now awaiting admin review.</p>
         <div style="background:#f3f4f6;border-radius:8px;padding:16px;margin:16px 0">
           <p style="margin:0 0 4px;color:#6b7280;font-size:12px;text-transform:uppercase;letter-spacing:0.05em">Your Username</p>
           <p style="margin:0;font-size:18px;font-weight:700;color:#111827">${reg.username}</p>
@@ -2218,11 +2322,11 @@ async function sendApplicantWelcomeEmail(reg, roleLabel) {
 
 function consolidatedRegRoutes(type, noun, api) {
   // api = { register, list, getOne, updateStatus, update }
-  app.post(`${BASE}/registrations/${type}`, async (req, res) => {
+  app.post(`${BASE}/registrations/${type}`, formLimiter, async (req, res) => {
     try {
-      const reg = await api.register(req.body);
+      const reg = await api.register(access.applicantFields(req.body, { keep: ['membershipNumber'] }));
       setImmediate(() => notifyNewApplication(type, reg));
-      res.json({ success: true, message: `${noun} registration submitted`, registration: reg });
+      res.json({ success: true, message: `${noun} registration submitted`, registration: reg, application: reg });
     } catch (err) { res.status(400).json({ error: err.message }); }
   });
 
@@ -2264,7 +2368,7 @@ function consolidatedRegRoutes(type, noun, api) {
     if (!existing) return res.status(404).json({ error: `${noun} application not found.` });
 
     const patch = {};
-    for (const [key, value] of Object.entries(req.body || {})) {
+    for (const [key, value] of Object.entries(access.applicantFields(req.body))) {
       if (!SELF_EDIT_BLOCKED_FIELDS.has(key)) patch[key] = value;
     }
     if (Object.keys(patch).length === 0) {
@@ -2352,7 +2456,7 @@ function consolidatedRegRoutes(type, noun, api) {
     res.json({ documents, documentsMeta: reg.documentsMeta || {}, hasDocuments: Object.keys(documents).length > 0 });
   });
 
-  app.get(`${BASE}/registrations/${type}/:id/credentials`, (req, res) => {
+  app.get(`${BASE}/registrations/${type}/:id/credentials`, credentialsLookupLimiter, (req, res) => {
     const reg = api.getOne(req.params.id);
     if (!reg) return res.status(404).json({ success: false, credentials: null, error: 'Registration not found' });
     if (!reg.loginGranted || !reg.username) {
@@ -2413,9 +2517,9 @@ consolidatedRegRoutes('intlparty', 'International Political Party', {
 // access, and managed for tier/adoption/certificates is the same record
 // throughout.
 
-app.post(`${BASE}/registrations/member`, async (req, res) => {
+app.post(`${BASE}/registrations/member`, formLimiter, async (req, res) => {
   try {
-    const reg = await registrations.registerMember(req.body);
+    const reg = await registrations.registerMember(access.applicantFields(req.body));
     setImmediate(() => notifyNewApplication('member', reg));
     res.json({ success: true, message: 'Member registration submitted', registration: reg });
   } catch (err) { res.status(400).json({ error: err.message }); }
@@ -2523,14 +2627,25 @@ app.get(`${BASE}/registrations/member/:id/credentials`, credentialsLookupLimiter
 });
 
 // Registration extras
-app.get(`${BASE}/registrations/stats`, auth.requireAuth, (req, res) => { const agents = registrations.listAgents({}); const members = registrations.listMembers({}); const interns = registrations.listInterns({}); const coops = registrations.listCoops ? registrations.listCoops({}) : []; const all = [...agents, ...members, ...interns, ...coops]; res.json({ stats: { total: all.length, agent: agents.length, member: members.length, internship: interns.length, cooperative: coops.length, pending: all.filter(r => r.status === 'pending').length, approved: all.filter(r => r.status === 'approved').length, rejected: all.filter(r => r.status === 'rejected').length } }); });
-app.get(`${BASE}/registrations/validate-membership`, auth.requireAuth, (req, res) => { const m = registrations.getMemberByMembershipNumber(req.query.number); if (!m) return res.json({ valid: false, error: 'Not found' }); res.json({ valid: true, fullName: `${m.firstName || ''} ${m.lastName || ''}`.trim(), membershipNumber: m.membershipNumber, status: m.status }); });
-app.post(`${BASE}/registrations/validate-memberships`, auth.requireAuth, (req, res) => { const { numbers = [] } = req.body; const results2 = {}; let invalidCount = 0; for (const num of numbers) { const m = registrations.getMemberByMembershipNumber(num); if (m) results2[num] = { valid: true, fullName: `${m.firstName || ''} ${m.lastName || ''}`.trim() }; else { results2[num] = { valid: false, error: 'Not found' }; invalidCount++; } } res.json({ results: results2, invalidCount }); });
+app.get(`${BASE}/registrations/stats`, auth.requireAuth, adminOnly, (req, res) => { const agents = registrations.listAgents({}); const members = registrations.listMembers({}); const interns = registrations.listInterns({}); const coops = registrations.listCoops ? registrations.listCoops({}) : []; const all = [...agents, ...members, ...interns, ...coops]; res.json({ stats: { total: all.length, agent: agents.length, member: members.length, internship: interns.length, cooperative: coops.length, pending: all.filter(r => r.status === 'pending').length, approved: all.filter(r => r.status === 'approved').length, rejected: all.filter(r => r.status === 'rejected').length } }); });
+// Used by the internship and cooperative application forms, where the applicant
+// has no login yet. Says no more than the public certificate check does.
+function checkMembership(number) {
+  const m = number ? registrations.getMemberByMembershipNumber(String(number).trim()) : null;
+  return m ? { valid: true, fullName: `${m.firstName || ''} ${m.lastName || ''}`.trim() || m.fullName || '' } : { valid: false, error: 'Not found' };
+}
+app.get(`${BASE}/registrations/validate-membership`, lookupLimiter, (req, res) => res.json(checkMembership(req.query.number)));
+app.post(`${BASE}/registrations/validate-memberships`, lookupLimiter, (req, res) => {
+  const numbers = Array.isArray(req.body?.numbers) ? req.body.numbers.slice(0, 50).map(String) : [];
+  const entries = numbers.map(n => [n, checkMembership(n)]);
+  const invalidNumbers = entries.filter(([, v]) => !v.valid).map(([n]) => n);
+  res.json({ results: Object.fromEntries(entries), invalidCount: invalidNumbers.length, invalidNumbers });
+});
 
 // ─── Donations ────────────────────────────────────────────────────────────────
 const donationStore = { donations: kv.get('donations') || [] };
 function saveDonations() { kv.set('donations', donationStore.donations); }
-app.post(`${BASE}/donations`, (req, res) => { const d = { ...req.body, id: `don-${Date.now()}`, status: 'pending', createdAt: new Date().toISOString() }; donationStore.donations.push(d); saveDonations(); res.json({ success: true, donation: d }); });
+app.post(`${BASE}/donations`, formLimiter, (req, res) => { const amount = Number(req.body?.amount); if (!Number.isFinite(amount) || amount <= 0 || amount > 100_000_000) return res.status(400).json({ error: 'Please enter a valid donation amount.' }); const details = Object.fromEntries(['name', 'email', 'phone', 'method', 'bank', 'bankHolder', 'bankRef', 'network', 'txRef', 'message'].filter(k => req.body[k] != null).map(k => [k, String(req.body[k]).slice(0, 500)])); const d = { ...details, amount, id: `don-${Date.now()}${crypto.randomInt(100, 1000)}`, status: 'pending', createdAt: new Date().toISOString() }; donationStore.donations.push(d); saveDonations(); res.json({ success: true, donation: d }); });
 
 // Card donations get verified against Flutterwave the same way shop card
 // payments do — the "Confirm Donation" button used to just flip a UI flag
@@ -2568,8 +2683,8 @@ app.post(`${BASE}/gateway/donation/verify-card`, async (req, res) => {
     res.status(500).json({ success: false, verified: false, error: err.message });
   }
 });
-app.get(`${BASE}/donations`, auth.requireAuth, (req, res) => { const donations = donationStore.donations; res.json({ donations, count: donations.length, stats: { total: donations.filter(d => d.status === 'completed').reduce((s, d) => s + (d.amount || 0), 0), count: donations.length } }); });
-app.patch(`${BASE}/donations/:id/status`, auth.requireAuth, (req, res) => { const idx = donationStore.donations.findIndex(d => d.id === req.params.id); if (idx < 0) return res.status(404).json({ error: 'Not found' }); donationStore.donations[idx] = { ...donationStore.donations[idx], status: req.body.status, updatedAt: new Date().toISOString() }; saveDonations(); res.json({ success: true, donation: donationStore.donations[idx] }); });
+app.get(`${BASE}/donations`, auth.requireAuth, adminOnly, (req, res) => { const donations = donationStore.donations; res.json({ donations, count: donations.length, stats: { total: donations.filter(d => d.status === 'completed').reduce((s, d) => s + (d.amount || 0), 0), count: donations.length } }); });
+app.patch(`${BASE}/donations/:id/status`, auth.requireAuth, adminOnly, (req, res) => { const idx = donationStore.donations.findIndex(d => d.id === req.params.id); if (idx < 0) return res.status(404).json({ error: 'Not found' }); donationStore.donations[idx] = { ...donationStore.donations[idx], status: req.body.status, updatedAt: new Date().toISOString() }; saveDonations(); res.json({ success: true, donation: donationStore.donations[idx] }); });
 
 // ─── Contact ──────────────────────────────────────────────────────────────────
 const contactStore = { messages: kv.get('contact') || [] };
@@ -2653,45 +2768,99 @@ async function confirmContactMessage(msg) {
   } catch (e) { console.error('[notify] Failed to send contact-form confirmation:', e.message); }
 }
 
-app.post(`${BASE}/contact`, (req, res) => {
-  const msg = { ...req.body, id: `msg-${Date.now()}`, read: false, createdAt: new Date().toISOString() };
+// Only BOZ's own published addresses: this used to email whatever address the
+// browser sent, so anyone could send mail from BOZ to any stranger.
+function isBozContact(email) {
+  const e = String(email || '').trim().toLowerCase();
+  if (!e) return false;
+  if (/^[^\s@]+@bozplans\.org$/.test(e)) return true;
+  return [...shadowStore.male, ...shadowStore.female, ...leadership.listLeaders()].some(p => String(p?.email || '').trim().toLowerCase() === e);
+}
+app.post(`${BASE}/contact`, contactLimiter, (req, res) => {
+  const fields = Object.fromEntries(Object.entries(req.body || {}).slice(0, 20).filter(([, v]) => ['string', 'number', 'boolean'].includes(typeof v)).map(([k, v]) => [k, String(v).slice(0, k === 'message' ? 5000 : 300)]));
+  if (!fields.message?.trim()) return res.status(400).json({ error: 'Please write a message.' });
+  if (!isBozContact(fields.ministerEmail)) delete fields.ministerEmail;
+  const msg = { ...fields, id: `msg-${Date.now()}`, read: false, createdAt: new Date().toISOString() };
   contactStore.messages.push(msg);
   saveContact();
   setImmediate(() => notifyContactMessage(msg));
-  setImmediate(() => confirmContactMessage(msg));
+  if (!overLimit(`contact:${String(msg.email || '').toLowerCase()}`, 3, 60)) setImmediate(() => confirmContactMessage(msg));
   res.json({ success: true, message: 'Message received' });
 });
-app.get(`${BASE}/contact`, auth.requireAuth, (req, res) => { const messages = contactStore.messages; res.json({ messages, count: messages.length, unread: messages.filter(m => !m.read).length }); });
-app.patch(`${BASE}/contact/:id/read`, auth.requireAuth, (req, res) => { const idx = contactStore.messages.findIndex(m => m.id === req.params.id); if (idx < 0) return res.status(404).json({ error: 'Not found' }); contactStore.messages[idx] = { ...contactStore.messages[idx], read: true }; saveContact(); res.json({ success: true }); });
+app.get(`${BASE}/contact`, auth.requireAuth, adminOnly, (req, res) => { const messages = contactStore.messages; res.json({ messages, count: messages.length, unread: messages.filter(m => !m.read).length }); });
+app.patch(`${BASE}/contact/:id/read`, auth.requireAuth, adminOnly, (req, res) => { const idx = contactStore.messages.findIndex(m => m.id === req.params.id); if (idx < 0) return res.status(404).json({ error: 'Not found' }); contactStore.messages[idx] = { ...contactStore.messages[idx], read: true }; saveContact(); res.json({ success: true }); });
 
 // ─── Chambers ─────────────────────────────────────────────────────────────────
 const chamberStore = { chambers: kv.get('chambers') || [] };
 function saveChambers() { kv.set('chambers', chamberStore.chambers); }
-app.get(`${BASE}/chambers`, (req, res) => res.json({ chambers: chamberStore.chambers, count: chamberStore.chambers.length }));
-app.get(`${BASE}/chambers/stats`, auth.requireAuth, (req, res) => res.json({ total: chamberStore.chambers.length, active: chamberStore.chambers.filter(c => c.active).length }));
-app.get(`${BASE}/chambers/amendments`, (req, res) => res.json({ amendments: kv.get('chambers:amendments') || [] }));
+app.get(`${BASE}/chambers`, auth.requireAuth, (req, res) => res.json({ chambers: chamberStore.chambers, count: chamberStore.chambers.length }));
+app.get(`${BASE}/chambers/stats`, auth.requireAuth, adminOnly, (req, res) => res.json({ success: true, stats: { total: chamberStore.chambers.length + registrations.listChambers({ status: 'approved' }).length, byType: {}, pendingAmendments: listAmendments().filter(a => a.status === 'pending').length } }));
+// Requests used to be answered "submitted" without being saved anywhere.
+const listAmendments = () => kv.get('chambers:amendments') || [];
+function ownChamber(req) {
+  const user = auth.getUser(req.user.username);
+  return user?.registrationType === 'chamber' && user.registrationId ? registrations.getChamber(user.registrationId) : null;
+}
+// What each request changes on the chamber's record once approved.
+const AMENDMENT_FIELD = { name: 'chamberName', location: 'address', description: 'description', contactEmail: 'email', contactPhone: 'contactPhone', website: 'website', memberBusinesses: 'memberBusinesses' };
+app.get(`${BASE}/chambers/amendments`, auth.requireAuth, (req, res) => {
+  const mine = isAdmin(req) ? null : ownChamber(req)?.id;
+  if (!isAdmin(req) && !mine) return res.json({ amendments: [], total: 0 });
+  const amendments = listAmendments().filter(a => (!mine || a.chamberId === mine) && (!req.query.chamberId || a.chamberId === req.query.chamberId) && (!req.query.status || a.status === req.query.status));
+  res.json({ amendments, total: amendments.length });
+});
 app.get(`${BASE}/chambers/ward/:wardId`, (req, res) => res.json({ chambers: [], wardId: req.params.wardId }));
 app.get(`${BASE}/chambers/:id`, auth.requireAuth, (req, res) => { const c = chamberStore.chambers.find(x => x.id === req.params.id); if (!c) return res.status(404).json({ error: 'Not found' }); res.json({ chamber: c }); });
-app.post(`${BASE}/chambers`, auth.requireAuth, (req, res) => { const c = { ...req.body, id: `ch-${Date.now()}`, createdAt: new Date().toISOString(), active: true }; chamberStore.chambers.push(c); saveChambers(); res.json({ chamber: c }); });
-app.patch(`${BASE}/chambers/:id`, auth.requireAuth, (req, res) => { const idx = chamberStore.chambers.findIndex(c => c.id === req.params.id); if (idx < 0) return res.status(404).json({ error: 'Not found' }); chamberStore.chambers[idx] = { ...chamberStore.chambers[idx], ...req.body, updatedAt: new Date().toISOString() }; saveChambers(); res.json({ chamber: chamberStore.chambers[idx] }); });
-app.delete(`${BASE}/chambers/:id`, auth.requireAuth, (req, res) => { chamberStore.chambers = chamberStore.chambers.filter(c => c.id !== req.params.id); saveChambers(); res.json({ success: true }); });
-app.post(`${BASE}/chambers/amendments`, auth.requireAuth, (req, res) => res.json({ amendment: { id: `amend-${Date.now()}`, ...req.body, status: 'pending', createdAt: new Date().toISOString(), createdBy: req.user?.username }, success: true }));
-app.patch(`${BASE}/chambers/amendments/:id/review`, auth.requireAuth, auth.requireRole('super_admin', 'admin'), (req, res) => res.json({ success: true, id: req.params.id, status: req.body.status }));
+app.post(`${BASE}/chambers`, auth.requireAuth, adminOnly, (req, res) => { const c = { ...req.body, id: `ch-${Date.now()}`, createdAt: new Date().toISOString(), active: true }; chamberStore.chambers.push(c); saveChambers(); res.json({ chamber: c }); });
+app.patch(`${BASE}/chambers/:id`, auth.requireAuth, adminOnly, (req, res) => { const idx = chamberStore.chambers.findIndex(c => c.id === req.params.id); if (idx < 0) return res.status(404).json({ error: 'Not found' }); chamberStore.chambers[idx] = { ...chamberStore.chambers[idx], ...req.body, updatedAt: new Date().toISOString() }; saveChambers(); res.json({ chamber: chamberStore.chambers[idx] }); });
+app.delete(`${BASE}/chambers/:id`, auth.requireAuth, adminOnly, (req, res) => { chamberStore.chambers = chamberStore.chambers.filter(c => c.id !== req.params.id); saveChambers(); res.json({ success: true }); });
+app.post(`${BASE}/chambers/amendments`, auth.requireAuth, (req, res) => {
+  const chamber = ownChamber(req);
+  if (!chamber) return notAllowed(res, 'No chamber application is linked to this account.');
+  const { field, fieldLabel, currentValue, proposedValue, reason } = req.body || {};
+  if (!AMENDMENT_FIELD[field] || !String(proposedValue || '').trim() || !String(reason || '').trim()) return res.status(400).json({ error: 'Please choose a field, and give the new value and a reason.' });
+  const text = v => String(v ?? '').slice(0, 2000);
+  const now = new Date().toISOString();
+  const amendment = { id: `amend-${Date.now()}`, chamberId: chamber.id, chamberName: chamber.chamberName || '', field, fieldLabel: text(fieldLabel || field), currentValue: text(currentValue), proposedValue: text(proposedValue).trim(), reason: text(reason), status: 'pending', submittedAt: now, createdAt: now, submittedBy: req.user.username };
+  kv.set('chambers:amendments', [amendment, ...listAmendments()]);
+  res.json({ success: true, amendment });
+});
+app.patch(`${BASE}/chambers/amendments/:id/review`, auth.requireAuth, adminOnly, (req, res) => {
+  const { decision, adminNote } = req.body || {};
+  if (!['approved', 'rejected'].includes(decision)) return res.status(400).json({ error: 'decision must be approved or rejected' });
+  const found = listAmendments().find(a => a.id === req.params.id);
+  if (!found) return res.status(404).json({ error: 'Not found' });
+  if (found.status !== 'pending') return res.status(409).json({ error: 'This request has already been reviewed.' });
+  const amendment = { ...found, status: decision, adminNote: String(adminNote || ''), reviewedBy: req.user.username, reviewedAt: new Date().toISOString() };
+  if (decision === 'approved') registrations.updateChamber(amendment.chamberId, { [AMENDMENT_FIELD[amendment.field]]: amendment.proposedValue });
+  kv.set('chambers:amendments', listAmendments().map(a => (a.id === amendment.id ? amendment : a)));
+  res.json({ success: true, amendment });
+});
 
 // ─── Security ─────────────────────────────────────────────────────────────────
-const secStore = { blockedIPs: kv.get('security:blocked-ips') || [], sessions: kv.get('security:sessions') || [] };
-function saveSec() { kv.set('security:blocked-ips', secStore.blockedIPs); kv.set('security:sessions', secStore.sessions); }
-app.get(`${BASE}/security/stats`, auth.requireAuth, auth.requireRole('super_admin', 'admin'), (req, res) => res.json({ blockedIPs: secStore.blockedIPs.length, activeSessions: secStore.sessions.length, failedLogins: kv.get('security:failed-logins') || 0 }));
-app.get(`${BASE}/security/sessions`, auth.requireAuth, auth.requireRole('super_admin', 'admin'), (req, res) => res.json({ sessions: secStore.sessions }));
-app.delete(`${BASE}/security/sessions/all`, auth.requireAuth, auth.requireRole('super_admin', 'admin'), (req, res) => { secStore.sessions = []; saveSec(); res.json({ success: true }); });
-app.get(`${BASE}/security/blocked-ips`, auth.requireAuth, auth.requireRole('super_admin', 'admin'), (req, res) => res.json({ blockedIPs: secStore.blockedIPs }));
-app.post(`${BASE}/security/block-ip`, auth.requireAuth, auth.requireRole('super_admin', 'admin'), (req, res) => { if (!req.body.ip) return res.status(400).json({ error: 'IP required' }); if (!secStore.blockedIPs.find(b => b.ip === req.body.ip)) { secStore.blockedIPs.push({ ip: req.body.ip, reason: req.body.reason, blockedAt: new Date().toISOString(), blockedBy: req.user?.username }); saveSec(); } res.json({ success: true }); });
-app.delete(`${BASE}/security/blocked-ips/:ip`, auth.requireAuth, auth.requireRole('super_admin', 'admin'), (req, res) => { secStore.blockedIPs = secStore.blockedIPs.filter(b => b.ip !== req.params.ip); saveSec(); res.json({ success: true }); });
-app.delete(`${BASE}/security/block-ip/:ip`, auth.requireAuth, auth.requireRole('super_admin', 'admin'), (req, res) => { secStore.blockedIPs = secStore.blockedIPs.filter(b => b.ip !== decodeURIComponent(req.params.ip)); saveSec(); res.json({ success: true }); });
-app.get(`${BASE}/security/audit-log`, auth.requireAuth, auth.requireRole('super_admin', 'admin'), (req, res) => res.json({ log: [], total: 0, page: 1, limit: parseInt(req.query.limit) || 50 }));
-app.post(`${BASE}/security/change-password`, auth.requireAuth, async (req, res) => { try { const { currentPassword, newPassword } = req.body; if (!currentPassword || !newPassword) return res.status(400).json({ error: 'Both passwords required' }); const storedHash = kv.get(`password:${req.user.username}`); const verified = await auth.verifyPassword(currentPassword, storedHash); if (!verified) return res.status(401).json({ error: 'Current password incorrect' }); await auth.changePassword(req.user.username, newPassword); res.json({ success: true }); } catch (e) { res.status(500).json({ error: e.message }); } });
-app.post(`${BASE}/security/deactivate-user`, auth.requireAuth, auth.requireRole('super_admin', 'admin'), async (req, res) => { try { await auth.updateUser(auth.getUser(req.body.username)?.id, { active: false }); res.json({ success: true }); } catch (e) { res.status(400).json({ error: e.message }); } });
-app.post(`${BASE}/security/unlock-account`, auth.requireAuth, auth.requireRole('super_admin', 'admin'), async (req, res) => { try { await auth.updateUser(auth.getUser(req.body.username)?.id, { active: true, lockedUntil: null }); res.json({ success: true }); } catch (e) { res.status(400).json({ error: e.message }); } });
+app.get(`${BASE}/security/stats`, auth.requireAuth, adminOnly, (req, res) => res.json({ success: true, stats: security.stats() }));
+app.get(`${BASE}/security/audit-log`, auth.requireAuth, adminOnly, (req, res) => res.json({ success: true, ...security.listEvents(req.query) }));
+app.get(`${BASE}/security/sessions`, auth.requireAuth, adminOnly, (req, res) => { const sessions = security.listSessions(); res.json({ success: true, sessions, count: sessions.length }); });
+app.delete(`${BASE}/security/sessions/all`, auth.requireAuth, auth.requireRole('super_admin'), (req, res) => {
+  security.revokeAllSessions();
+  security.recordEvent(req, 'all_sessions_ended', { severity: 'critical' });
+  res.json({ success: true, message: 'Everyone has been signed out, including you. Please sign in again.' });
+});
+app.get(`${BASE}/security/blocked-ips`, auth.requireAuth, adminOnly, (req, res) => { const blockedIPs = security.listBlocked(); res.json({ success: true, blockedIPs, count: blockedIPs.length }); });
+app.post(`${BASE}/security/block-ip`, auth.requireAuth, adminOnly, (req, res) => {
+  const ip = String(req.body?.ip || '').trim();
+  if (!isIP(ip)) return res.status(400).json({ error: 'Please enter a valid IP address.' });
+  if (ip === String(req.ip).replace(/^::ffff:/, '')) return res.status(400).json({ error: 'That is your own address. Blocking it would lock you out.' });
+  security.blockIp(ip, { reason: req.body.reason, hours: req.body.durationHours, by: req.user.username });
+  security.recordEvent(req, 'ip_blocked', { target: ip, detail: req.body.reason, severity: 'warn' });
+  res.json({ success: true, message: `${ip} has been blocked.` });
+});
+const unblock = (req, res) => { const ip = decodeURIComponent(req.params.ip); security.unblockIp(ip); security.recordEvent(req, 'ip_unblocked', { target: ip }); res.json({ success: true, message: `${ip} is no longer blocked.` }); };
+app.delete(`${BASE}/security/blocked-ips/:ip`, auth.requireAuth, adminOnly, unblock);
+app.delete(`${BASE}/security/block-ip/:ip`, auth.requireAuth, adminOnly, unblock);
+app.post(`${BASE}/security/change-password`, auth.requireAuth, loginLimiter, async (req, res) => { try { const { currentPassword, newPassword } = req.body; if (!currentPassword || !newPassword) return res.status(400).json({ error: 'Both passwords required' }); if (String(newPassword).length < 8) return res.status(400).json({ error: 'New password must be at least 8 characters.' }); const storedHash = kv.get(`password:${req.user.username}`); const verified = await auth.verifyPassword(currentPassword, storedHash); if (!verified) return res.status(401).json({ error: 'Current password incorrect' }); await auth.changePassword(req.user.username, newPassword); res.json({ success: true }); } catch (e) { res.status(500).json({ error: e.message }); } });
+app.post(`${BASE}/security/deactivate-user`, auth.requireAuth, auth.requireRole('super_admin', 'admin'), async (req, res) => { try { const target = auth.getUser(req.body.username); if (!target) return res.status(404).json({ error: 'No account with that username.' }); if (!mayManage(req, target)) return notAllowed(res, ONLY_SUPER); await auth.updateUser(target.id, { active: false }); security.recordEvent(req, 'deactivate_user', { target: target.username, severity: 'warn' }); res.json({ success: true, message: 'Done' }); } catch (e) { res.status(400).json({ error: e.message }); } });
+app.post(`${BASE}/security/unlock-account`, auth.requireAuth, auth.requireRole('super_admin', 'admin'), async (req, res) => { try { const target = auth.getUser(req.body.username); if (!target) return res.status(404).json({ error: 'No account with that username.' }); if (!mayManage(req, target)) return notAllowed(res, ONLY_SUPER); await auth.updateUser(target.id, { active: true, lockedUntil: null }); security.recordEvent(req, 'unlock_account', { target: target.username, severity: 'warn' }); res.json({ success: true, message: 'Done' }); } catch (e) { res.status(400).json({ error: e.message }); } });
 
 // ─── Shadow Cabinet ───────────────────────────────────────────────────────────
 const shadowStore = { male: kv.get('shadow:male') || [], female: kv.get('shadow:female') || [] };
@@ -2731,10 +2900,12 @@ function twilioAuthHeader() {
 }
 const twilioVerifyConfigured = () => !!(process.env.TWILIO_ACCOUNT_SID && process.env.TWILIO_AUTH_TOKEN && process.env.TWILIO_VERIFY_SERVICE_SID);
 
-app.post(`${BASE}/otp/send`, async (req, res) => {
+app.post(`${BASE}/otp/send`, codeLimiter, async (req, res) => {
   try {
     const { phone, email } = req.body;
     if (!phone && !email) return res.status(400).json({ error: 'Phone or email required' });
+    // Each code sent by SMS costs money, so one number cannot be sent dozens.
+    if (overLimit(`code:${String(phone || email).trim().toLowerCase()}`, 5, 15)) return res.status(429).json({ error: 'Too many codes requested. Please wait 15 minutes and try again.' });
 
     if (phone) {
       if (!twilioVerifyConfigured()) {
@@ -2772,8 +2943,8 @@ app.post(`${BASE}/otp/send`, async (req, res) => {
     // (Twilio Verify also offers an Email channel, but it requires its own
     // separate SendGrid sender setup, and Resend is already confirmed
     // working - no reason to duplicate a solved problem.)
-    const otp = Math.floor(100000 + Math.random() * 900000).toString();
-    setOtpEntry(email, { otp, expiresAt: Date.now() + 10 * 60 * 1000 });
+    const otp = String(crypto.randomInt(100000, 1000000));
+    setOtpEntry(String(email).trim().toLowerCase(), { attempts: 0, otp, expiresAt: Date.now() + 10 * 60 * 1000 });
     let sent = false;
     if (process.env.RESEND_API_KEY) {
       try {
@@ -2782,13 +2953,14 @@ app.post(`${BASE}/otp/send`, async (req, res) => {
         if (r.ok && data.id) sent = true;
       } catch (e) { console.error('[OTP] Resend error:', e.message); }
     }
-    if (!sent) console.log(`[OTP] Code for ${email}: ${otp}`);
-    const isDev = process.env.NODE_ENV !== 'production';
+    // Only on a developer's own computer, never on Railway.
+    const isDev = process.env.NODE_ENV !== 'production' && !IS_RAILWAY;
+    if (!sent) console.log(isDev ? `[OTP] Code for ${email}: ${otp}` : '[OTP] A code could not be emailed. Check RESEND_API_KEY.');
     res.json({ success: true, sent, channel: sent ? 'email' : null, message: sent ? 'OTP sent via email' : 'OTP generated', ...(isDev ? { otp } : {}) });
   } catch (e) { res.status(500).json({ error: e.message }); }
 });
 
-app.post(`${BASE}/otp/verify`, async (req, res) => {
+app.post(`${BASE}/otp/verify`, codeLimiter, async (req, res) => {
   const { phone, email, otp } = req.body;
 
   if (phone) {
@@ -2809,11 +2981,17 @@ app.post(`${BASE}/otp/verify`, async (req, res) => {
   }
 
   // Email path - unchanged, checks our own kv-stored code.
-  const stored = getOtpEntry(email);
+  const key = String(email || '').trim().toLowerCase();
+  const stored = getOtpEntry(key);
   if (!stored) return res.status(400).json({ error: 'No OTP found. Request a new one.' });
-  if (Date.now() > stored.expiresAt) { deleteOtpEntry(email); return res.status(400).json({ error: 'OTP expired' }); }
-  if (stored.otp !== otp) return res.status(400).json({ error: 'Invalid OTP' });
-  deleteOtpEntry(email);
+  if (Date.now() > stored.expiresAt) { deleteOtpEntry(key); return res.status(400).json({ error: 'OTP expired' }); }
+  if (stored.otp !== String(otp || '').trim()) {
+    const attempts = (stored.attempts || 0) + 1;
+    if (attempts >= 5) { deleteOtpEntry(key); return res.status(400).json({ error: 'Too many wrong codes. Please request a new one.' }); }
+    setOtpEntry(key, { ...stored, attempts });
+    return res.status(400).json({ error: 'Invalid OTP' });
+  }
+  deleteOtpEntry(key);
   res.json({ success: true, verified: true });
 });
 
@@ -2970,7 +3148,7 @@ async function sendReceiptEmail(kind, record) {
     const html = `
       <div style="font-family:Arial,sans-serif;max-width:480px;margin:0 auto">
         <h2 style="color:#007A30">${isDonation ? 'Thank you for your donation!' : 'Order Confirmed'}</h2>
-        <p>Hi ${name || 'there'},</p>
+        <p>Hi ${access.escapeHtml(name || 'there')},</p>
         <p>${isDonation
           ? `Your donation of <strong>K${Number(amount).toLocaleString()}</strong> has been received and confirmed.`
           : `Your order <strong>${record.id}</strong> for <strong>K${Number(amount).toLocaleString()}</strong> has been paid and confirmed.`}</p>
@@ -3181,10 +3359,10 @@ function formatRegLabel(k) { return k.replace(/([A-Z])/g, ' $1').replace(/^./, s
 async function notifyNewApplication(type, reg) {
   if (!process.env.RESEND_API_KEY) { console.warn(`[notify] RESEND_API_KEY not set, skipping application email for ${type}/${reg?.id}`); return; }
   try {
-    const skipKeys = new Set(['id', 'password', 'selfieDataUrl', 'selfie', 'documents', 'uploads', 'docs', 'documentsMeta']);
+    const skipKeys = new Set(['id', 'password', 'pin', 'confirmPassword', 'confirmPin', 'selfieDataUrl', 'selfie', 'documents', 'uploads', 'docs', 'documentsMeta']);
     const rows = Object.entries(reg)
       .filter(([k, v]) => !skipKeys.has(k) && v !== undefined && v !== null && v !== '')
-      .map(([k, v]) => `<tr><td style="padding:4px 8px;font-weight:600;border:1px solid #ddd;">${formatRegLabel(k)}</td><td style="padding:4px 8px;border:1px solid #ddd;">${typeof v === 'object' ? JSON.stringify(v) : String(v)}</td></tr>`)
+      .map(([k, v]) => `<tr><td style="padding:4px 8px;font-weight:600;border:1px solid #ddd;">${access.escapeHtml(formatRegLabel(k))}</td><td style="padding:4px 8px;border:1px solid #ddd;">${access.escapeHtml(typeof v === 'object' ? JSON.stringify(v) : v)}</td></tr>`)
       .join('');
 
     // Collect any uploaded documents/selfie as email attachments
@@ -3226,10 +3404,10 @@ app.post(`${BASE}/adoption-certs`, auth.requireAuth, auth.requireRole('super_adm
 
 // ─── Ballot scan ──────────────────────────────────────────────────────────────
 const _ballotSessions = [];
-app.get(`${BASE}/ballot-scan/agent/session`, auth.requireAuth, (req, res) => res.json({ session: _ballotSessions.find(s => s.agentUsername === req.user.username && s.status === 'active') || null }));
-app.post(`${BASE}/ballot-scan/agent/session`, auth.requireAuth, (req, res) => { const existing = _ballotSessions.find(s => s.agentUsername === req.user.username && s.status === 'active'); if (existing) return res.json({ session: existing }); const session = { id: `bsess-${Date.now()}`, agentUsername: req.user.username, ...req.body, status: 'active', scanned: 0, startedAt: new Date().toISOString() }; _ballotSessions.push(session); res.json({ session }); });
-app.get(`${BASE}/ballot-scan/sessions`, auth.requireAuth, (req, res) => res.json({ sessions: _ballotSessions }));
-app.get(`${BASE}/ballots/:id`, auth.requireAuth, (req, res) => res.json({ ballot: null, id: req.params.id }));
+app.get(`${BASE}/ballot-scan/agent/session`, auth.requireAuth, staffOnly, (req, res) => res.json({ session: _ballotSessions.find(s => s.agentUsername === req.user.username && s.status === 'active') || null }));
+app.post(`${BASE}/ballot-scan/agent/session`, auth.requireAuth, staffOnly, (req, res) => { const existing = _ballotSessions.find(s => s.agentUsername === req.user.username && s.status === 'active'); if (existing) return res.json({ session: existing }); const session = { id: `bsess-${Date.now()}`, agentUsername: req.user.username, ...req.body, status: 'active', scanned: 0, startedAt: new Date().toISOString() }; _ballotSessions.push(session); res.json({ session }); });
+app.get(`${BASE}/ballot-scan/sessions`, auth.requireAuth, staffOnly, (req, res) => res.json({ sessions: _ballotSessions }));
+app.get(`${BASE}/ballots/:id`, auth.requireAuth, staffOnly, (req, res) => res.json({ ballot: null, id: req.params.id }));
 
 // ─── Notices ──────────────────────────────────────────────────────────────────
 const noticesStore = kv.get('notices') || [];
@@ -3364,7 +3542,7 @@ app.post(`${BASE}/data-entry/bulk-patch-rejected`, auth.requireAuth, auth.requir
 
 // ─── 404 ──────────────────────────────────────────────────────────────────────
 app.use((req, res) => res.status(404).json({ error: `Route not found: ${req.method} ${req.path}` }));
-app.use((err, req, res, _next) => { console.error(err); res.status(500).json({ error: 'Internal server error', message: err.message }); });
+app.use((err, req, res, _next) => { console.error(err); res.status(500).json({ error: 'Internal server error' }); });
 
 // ─── Start ────────────────────────────────────────────────────────────────────
 app.listen(PORT, '0.0.0.0', () => {

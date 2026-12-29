@@ -295,6 +295,13 @@ export default function ManagerDashboard() {
   const totalConst      = provinceStats.reduce((s, p) => s + p.constituencies, 0);
   const totalDistricts  = provinceStats.reduce((s, p) => s + p.districts, 0);
 
+  // These screens use dark text, so they need a light panel on this dark page.
+  const LIGHT_SECTIONS = new Set<SectionKey>([
+    'election-users', 'candidates', 'leadership', 'news', 'press-statements', 'events', 'music', 'membership-admin',
+    'registrations', 'email', 'adoption-certs', 'appointment-certs', 'chamber-amendments', 'security-centre',
+    'results-approval', 'presidential-runoff', 'shadow-cabinet', 'shop', 'system-setup', 'voter-roll-upload',
+  ]);
+
   const ADMIN_ONLY_SECTIONS = new Set<SectionKey>([
     'system-setup', 'election-users', 'candidates', 'shadow-cabinet', 'shop', 'news', 'leadership',
     'membership-admin', 'registrations', 'press-statements', 'email', 'adoption-certs', 'appointment-certs',
@@ -608,7 +615,9 @@ export default function ManagerDashboard() {
       notifications={2}
     >
       <PersistenceStatusBanner />
-      {renderSection()}
+      {LIGHT_SECTIONS.has(active)
+        ? <div className="rounded-2xl p-4 sm:p-6" style={{ backgroundColor: '#F4F8F5', color: '#14251b' }}>{renderSection()}</div>
+        : renderSection()}
     </DashboardShell>
   );
 }

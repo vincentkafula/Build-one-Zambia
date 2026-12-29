@@ -8,7 +8,7 @@ import * as auth from './auth.js';
 
 function uid(prefix) { return `${prefix}_${Date.now().toString(36)}_${randomUUID().slice(0, 6)}`; }
 
-const TYPE_ROLE = { member: 'member', agent: 'polling_agent', cooperative: 'cooperative', chamber: 'chamber', intlparty: 'intl_party' };
+const TYPE_ROLE = { member: 'member', agent: 'polling_agent', cooperative: 'cooperative', chamber: 'chamber', intlparty: 'intl_party', internship: 'internship' };
 
 // The public application form (PollingAgentRegistration.tsx) is actually
 // unified across all 7 election-role tiers, not just polling agents, but
@@ -42,7 +42,12 @@ export const AGENT_FORM_TIER_TO_ROLE = {
 // only their PBKDF2 hashes (via auth.js) are persisted.
 export async function createPendingAccount(type, reg) {
   const { password, pin } = reg;
-  if (!password) return reg; // legacy/back-compat: no self-chosen password submitted
+  if (!password) {
+    // No self-chosen password: an administrator grants the login later. A
+    // username alone must not point at somebody else's account.
+    const { username: _u, pin: _p, ...rest } = reg;
+    return rest;
+  }
   const name = reg.fullName || reg.name || ((reg.firstName || '') + ' ' + (reg.lastName || '')).trim() || 'user';
   const safeName = name.toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 10) || 'user';
   const suffix = reg.id.replace(/[^a-z0-9]/g, '').slice(-4);
@@ -53,8 +58,10 @@ export async function createPendingAccount(type, reg) {
   // defensive in case createPendingAccount is ever called from elsewhere.
   const username = (reg.username && String(reg.username).trim()) || `${type}_${safeName}_${suffix}`;
   const role = (type === 'agent' && AGENT_FORM_TIER_TO_ROLE[reg.role]) || TYPE_ROLE[type] || 'member';
+  // Never attach an application to somebody else's account: approving it would
+  // switch that account on, or reset its password for the applicant.
+  if (auth.getUser(username)) throw new Error('That username is already taken. Please choose a different one.');
   try {
-    if (!auth.getUser(username)) {
       await auth.registerUser({
         username,
         role,
@@ -68,7 +75,6 @@ export async function createPendingAccount(type, reg) {
         registrationType: type,
       }, password);
       if (pin) await auth.setPin(username, pin);
-    }
   } catch (e) {
     console.error(`[registrations] failed to pre-create account for ${type}/${reg.id}:`, e.message);
     // Don't fail the whole application over this — but don't hide it
@@ -77,11 +83,12 @@ export async function createPendingAccount(type, reg) {
     // into confusing "account already exists" / "invalid credentials"
     // problems much later at approval time with no way to tell what
     // actually happened.
-    return { ...reg, accountCreationFailed: true, accountCreationError: e.message };
+    const { password: _p, pin: _pin, username: _u, ...rest } = reg;
+    return { ...rest, accountCreationFailed: true, accountCreationError: e.message };
   }
   // Strip plaintext credentials before the registration record itself gets
   // persisted — they now live only as hashes in auth.js's kv store.
-  const { password: _p, pin: _pin, ...rest } = reg;
+  const { password: _p, pin: _pin, confirmPassword: _cp, confirmPin: _cpin, ...rest } = reg;
   return { ...rest, username, accountPending: true };
 }
 
@@ -178,10 +185,10 @@ export function getMemberStats() {
 
 function getInternIndex() { return kv.get('boz:reg:intern:index') || []; }
 
-export function registerIntern(input) {
+export async function registerIntern(input) {
   const id = uid('int');
   const now = new Date().toISOString();
-  const reg = { id, ...input, status: 'pending', createdAt: now, updatedAt: now };
+  const reg = await createPendingAccount('internship', { ...input, id, status: 'pending', createdAt: now, updatedAt: now });
   kv.set(`boz:reg:intern:${id}`, reg);
   kv.set('boz:reg:intern:index', [...getInternIndex(), id]);
   return reg;
@@ -215,10 +222,12 @@ export function updateIntern(id, patch) {
 
 function getAgentIndex() { return kv.get('boz:reg:agent:index') || []; }
 
-export function registerAgent(input) {
+// The account is created first so the chosen password only ever exists as a
+// hash: this record is what administrators see, and must not contain it.
+export async function registerAgent(input) {
   const id = uid('agt');
   const now = new Date().toISOString();
-  const reg = { id, ...input, status: 'pending', createdAt: now, updatedAt: now };
+  const reg = await createPendingAccount('agent', { ...input, id, status: 'pending', createdAt: now, updatedAt: now });
   kv.set(`boz:reg:agent:${id}`, reg);
   kv.set('boz:reg:agent:index', [...getAgentIndex(), id]);
   return reg;
@@ -348,7 +357,7 @@ function getCoopIndex() { return kv.get('boz:reg:coop:index') || []; }
 export async function registerCoop(input) {
   const id = uid('coop');
   const now = new Date().toISOString();
-  let reg = { id, ...input, status: 'pending', createdAt: now, updatedAt: now };
+  let reg = { ...input, id, status: 'pending', createdAt: now, updatedAt: now };
   reg = await createPendingAccount('cooperative', reg);
   kv.set(`boz:reg:coop:${id}`, reg);
   kv.set('boz:reg:coop:index', [...getCoopIndex(), id]);
@@ -386,7 +395,7 @@ function getChamberIndex() { return kv.get('boz:reg:chamber:index') || []; }
 export async function registerChamber(input) {
   const id = uid('chamber');
   const now = new Date().toISOString();
-  let reg = { id, ...input, status: 'pending', createdAt: now, updatedAt: now };
+  let reg = { ...input, id, status: 'pending', createdAt: now, updatedAt: now };
   reg = await createPendingAccount('chamber', reg);
   kv.set(`boz:reg:chamber:${id}`, reg);
   kv.set('boz:reg:chamber:index', [...getChamberIndex(), id]);
@@ -428,7 +437,7 @@ function getIntlPartyIndex() { return kv.get('boz:reg:intlparty:index') || []; }
 export async function registerIntlParty(input) {
   const id = uid('intlparty');
   const now = new Date().toISOString();
-  let reg = { id, ...input, status: 'pending', createdAt: now, updatedAt: now };
+  let reg = { ...input, id, status: 'pending', createdAt: now, updatedAt: now };
   reg = await createPendingAccount('intlparty', reg);
   kv.set(`boz:reg:intlparty:${id}`, reg);
   kv.set('boz:reg:intlparty:index', [...getIntlPartyIndex(), id]);
@@ -457,4 +466,17 @@ export function updateIntlParty(id, patch) {
   const updated = { ...p, ...patch, updatedAt: new Date().toISOString() };
   kv.set(`boz:reg:intlparty:${id}`, updated);
   return updated;
+}
+
+/** Removes passwords and PINs that older versions stored in readable form. */
+export function removeStoredPasswords() {
+  let cleaned = 0;
+  for (const key of kv.getKeysByPrefix('boz:reg:')) {
+    const reg = kv.get(key);
+    if (!reg || Array.isArray(reg) || typeof reg !== 'object' || !('password' in reg || 'pin' in reg || 'confirmPassword' in reg || 'confirmPin' in reg)) continue;
+    const { password, pin, confirmPassword, confirmPin, ...rest } = reg;
+    kv.set(key, rest);
+    cleaned++;
+  }
+  return cleaned;
 }
