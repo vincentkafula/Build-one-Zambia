@@ -433,6 +433,8 @@ export function enrichOrderBody(body) {
     const priceNum = hit.p.priceNum; // same price the shop displays
     return {
       ...it,
+      // The name must match the item being priced, whatever the browser sent.
+      name: String(it.name || '').startsWith(hit.p.name) ? it.name : hit.p.name,
       source: 'cj',
       cjPid: hit.p.cjPid,
       cjVid: hit.v?.vid || null,

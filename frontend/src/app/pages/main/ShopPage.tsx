@@ -29,6 +29,8 @@ export const SHOP_COLORS = [
   { name: 'Red',    swatch: '#C81E3A' },
 ];
 
+// Changing a name or price? Change it in backend/src/shopPricing.js too: the
+// server prices every order itself and refuses totals that do not match.
 export const PRODUCTS: ShopItem[] = [
   { id: 1,  name: 'BOZ Campaign T-Shirt',         price: 'K150',  priceNum: 150,  tag: 'APPAREL',     desc: 'Branded with the party logo, slogan, and candidate\'s name. Available in all sizes.',            img: '/products/web/tshirt-gold.png',
     sizes: ['S', 'M', 'L', 'XL', 'XXL'],

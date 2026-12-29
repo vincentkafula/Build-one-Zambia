@@ -22,6 +22,7 @@ import * as docs from './documents.js';
 import * as results from './results.js';
 import * as shop from './shop.js';
 import * as cj from './cj.js';
+import { priceOrder } from './shopPricing.js';
 import * as pastElections from './pastElections.js';
 import { listGeographies } from './geography.js';
 import * as streams from './streams.js';
@@ -694,7 +695,7 @@ app.post(`${BASE}/shop/payments/:ref/confirm`, auth.requireAuth, auth.requireRol
 app.post(`${BASE}/shop/payments/:ref/fail`, auth.requireAuth, auth.requireRole('admin', 'super_admin'), (req, res) => { const p = shop.failPayment(req.params.ref, req.body.reason); if (!p) return res.status(404).json({ error: 'Not found' }); res.json({ success: true, payment: p }); });
 app.get(`${BASE}/shop/payments`, auth.requireAuth, auth.requireRole('admin', 'super_admin'), (req, res) => { const payments = shop.listPayments({ status: req.query.status, method: req.query.method }); res.json({ payments, count: payments.length }); });
 app.get(`${BASE}/shop/stats`, auth.requireAuth, auth.requireRole('admin', 'super_admin'), (req, res) => res.json(shop.getStats()));
-app.post(`${BASE}/orders`, (req, res) => { try { res.json({ success: true, message: 'Order received', order: shop.createOrder(cj.enrichOrderBody(req.body)) }); } catch (err) { res.status(400).json({ error: err.message }); } });
+app.post(`${BASE}/orders`, (req, res) => { try { res.json({ success: true, message: 'Order received', order: shop.createOrder(priceOrder(req.body)) }); } catch (err) { res.status(400).json({ error: err.message }); } });
 app.get(`${BASE}/orders`, auth.requireAuth, auth.requireRole('admin', 'super_admin'), (req, res) => { const orders = shop.listOrders({ status: req.query.status }); res.json({ orders, count: orders.length }); });
 app.patch(`${BASE}/orders/:id/status`, auth.requireAuth, auth.requireRole('admin', 'super_admin'), (req, res) => { const o = shop.updateOrderStatus(req.params.id, req.body.status, req.body.paymentRef); if (!o) return res.status(404).json({ error: 'Not found' }); res.json({ success: true, order: o }); });
 // Admin-only, and deliberately did not exist before — the only way to
