@@ -80,7 +80,7 @@ export default function MainHomePage() {
         <div
           role="dialog"
           aria-modal="true"
-          aria-label="Zambia Elections 2026"
+          aria-label="Zambia Elections 2031"
           className="boz-overlay fixed inset-0 z-[100] flex items-start justify-center p-4 pt-6 sm:pt-10 overflow-y-auto"
           style={{ backgroundColor: 'rgba(0,0,0,0.6)' }}
           onClick={dismissElectionPopup}
@@ -98,10 +98,10 @@ export default function MainHomePage() {
               >
                 ×
               </button>
-              <p className="text-white text-xs font-bold tracking-widest uppercase mb-2">Zambia Elections 2026</p>
+              <p className="text-white text-xs font-bold tracking-widest uppercase mb-2">Zambia Elections 2031</p>
               <p className="text-white text-base leading-relaxed">
-                Zambia goes to the polls on <strong>13 August 2026</strong>, electing the President, Members of
-                Parliament, Mayors/Council Chairpersons, and Councillors. See the results here, and be peaceful.
+                Zambia goes to the polls on <strong>14 August 2031</strong>, electing the President, Members of
+                Parliament, Mayors/Council Chairpersons, and Councillors. For now, see the 2026 results here, and be peaceful.
               </p>
             </div>
             <div className="flex gap-3 px-6 py-4">
@@ -118,7 +118,7 @@ export default function MainHomePage() {
                 className="flex-1 py-2.5 rounded-lg text-white font-semibold text-sm text-center transition-colors"
                 style={{ backgroundColor: '#007A30' }}
               >
-                See Results
+                See 2026 Results
               </Link>
             </div>
           </div>
@@ -154,7 +154,7 @@ export default function MainHomePage() {
                 }}
               >
                 {/* Spaces keep the headline readable as one sentence to search engines and screen readers */}
-                {['Lets Build', 'Zambia', 'Together'].map((line, i) => (
+                {['Let’s Build', 'Zambia', 'Together'].map((line, i) => (
                   <span key={line} className="boz-line">
                     <span style={{ '--d': 220 + i * 110 } as React.CSSProperties}>{line}{' '}</span>
                   </span>

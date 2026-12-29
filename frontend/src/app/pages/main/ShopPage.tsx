@@ -279,17 +279,6 @@ const BUY_YELLOW = '#FFD814';
 const BUY_YELLOW_HOVER = '#F7CA00';
 const CARD_BORDER = '#E3E6E6';
 
-// Deterministic "looks real" rating/review/discount/badge per product, derived
-// from its id so it's stable across renders instead of jumping around.
-function productMeta(id: number) {
-  const rating = Math.round((3.6 + ((id * 37) % 15) / 10) * 10) / 10; // 3.6–5.0
-  const reviews = 18 + ((id * 53) % 480);
-  const hasDiscount = id % 3 === 0;
-  const discountPct = 10 + ((id * 7) % 30);
-  const badge = id % 5 === 0 ? 'BESTSELLER' : id % 7 === 0 ? 'NEW' : null;
-  return { rating, reviews, hasDiscount, discountPct, badge };
-}
-
 function Stars({ rating }: { rating: number }) {
   return (
     <div style={{ display: 'flex', gap: '1px' }}>
@@ -335,9 +324,7 @@ function ProductCard({ product, cart, addedId, onAdd, onBuyNow }: { product: Pro
       return () => { document.body.style.overflow = prev; };
     }
   }, [showDetail]);
-  const meta = productMeta(product.id);
   const priceNum = product.priceNum;
-  const wasPrice = meta.hasDiscount ? Math.round(priceNum / (1 - meta.discountPct / 100)) : null;
 
   const activeColor = hasColors && selectedColor !== null ? product.colors![selectedColor] : null;
   const displayImg = activeColor?.img ?? product.img;
@@ -376,11 +363,6 @@ function ProductCard({ product, cart, addedId, onAdd, onBuyNow }: { product: Pro
       onMouseLeave={() => setHover(false)}
       style={{ background: '#fff', color: '#0F1111', width: '100%', display: 'flex', flexDirection: 'column', borderRadius: '8px', padding: '12px', position: 'relative', border: `1px solid ${CARD_BORDER}`, boxShadow: hover ? '0 14px 32px -6px rgba(0,0,0,0.35), 0 4px 10px rgba(0,0,0,0.12)' : '0 8px 20px -4px rgba(0,0,0,0.25), 0 2px 6px rgba(0,0,0,0.08)', transform: hover ? 'translateY(-6px)' : 'none', transition: 'box-shadow 0.45s var(--ease-out), transform 0.45s var(--ease-out)' }}
     >
-      {meta.badge && (
-        <div style={{ position: 'absolute', top: '8px', left: '8px', zIndex: 2, background: meta.badge === 'BESTSELLER' ? '#232F3E' : RED, color: '#fff', fontSize: '8.5px', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.04em', padding: '3px 6px', borderRadius: '2px' }}>
-          {meta.badge}
-        </div>
-      )}
       {inCartQty > 0 && (
         <div style={{ position: 'absolute', top: '8px', right: '8px', zIndex: 2, background: RED, color: '#fff', fontSize: '9px', fontFamily: 'Oswald, sans-serif', padding: '2px 6px', borderRadius: '10px' }}>
           ×{inCartQty}
@@ -425,10 +407,13 @@ function ProductCard({ product, cart, addedId, onAdd, onBuyNow }: { product: Pro
         View details
       </button>
 
-      <div style={{ display: 'flex', alignItems: 'center', gap: '5px', marginBottom: '6px' }}>
-        <Stars rating={meta.rating} />
-        <span style={{ fontSize: '10.5px', color: '#007185' }}>{meta.reviews.toLocaleString()}</span>
-      </div>
+      {/* Real customer reviews only: nothing is shown until a product has some */}
+      {product.rating !== undefined && !!product.reviewCount && (
+        <div style={{ display: 'flex', alignItems: 'center', gap: '5px', marginBottom: '6px' }}>
+          <Stars rating={product.rating} />
+          <span style={{ fontSize: '10.5px', color: '#007185' }}>{product.reviewCount.toLocaleString()}</span>
+        </div>
+      )}
 
       {hasColors && (
         <div style={{ marginBottom: '8px' }}>
@@ -480,13 +465,7 @@ function ProductCard({ product, cart, addedId, onAdd, onBuyNow }: { product: Pro
       )}
 
       <div style={{ marginBottom: '4px' }}>
-        {meta.hasDiscount && (
-          <span style={{ fontSize: '11px', color: RED, fontWeight: 700, marginRight: '6px' }}>-{meta.discountPct}%</span>
-        )}
         <span style={{ fontSize: '17px', fontWeight: 700, color: '#0F1111' }}>{product.price}</span>
-        {wasPrice && (
-          <span style={{ fontSize: '11px', color: '#565959', textDecoration: 'line-through', marginLeft: '6px' }}>K{wasPrice.toLocaleString()}</span>
-        )}
       </div>
       <p style={{ fontSize: '10px', color: '#007600', margin: '0 0 10px' }}>In stock</p>
 
@@ -509,8 +488,6 @@ function ProductCard({ product, cart, addedId, onAdd, onBuyNow }: { product: Pro
           onSelectColor={i => { setSelectedColor(i); setColorWarning(false); }}
           selectedSize={selectedSize}
           onSelectSize={s => { setSelectedSize(s); setSizeWarning(false); }}
-          meta={meta}
-          wasPrice={wasPrice}
           justAdded={justAdded}
           colorWarning={colorWarning}
           sizeWarning={sizeWarning}
@@ -526,7 +503,7 @@ function ProductCard({ product, cart, addedId, onAdd, onBuyNow }: { product: Pro
 }
 
 function ProductDetailModal({
-  product, activeColor, displayImg, showTint, selectedColor, onSelectColor, selectedSize, onSelectSize, wasPrice, justAdded, colorWarning, sizeWarning, onAdd, onAddProduct, onBuyNow, onClose,
+  product, activeColor, displayImg, showTint, selectedColor, onSelectColor, selectedSize, onSelectSize, justAdded, colorWarning, sizeWarning, onAdd, onAddProduct, onBuyNow, onClose,
 }: {
   product: Product;
   activeColor: { name: string; swatch: string; img?: string } | null;
@@ -536,8 +513,6 @@ function ProductDetailModal({
   onSelectColor: (i: number) => void;
   selectedSize: string | null;
   onSelectSize: (s: string) => void;
-  meta: ReturnType<typeof productMeta>;
-  wasPrice: number | null;
   justAdded: boolean;
   colorWarning: boolean;
   sizeWarning: boolean;
@@ -613,7 +588,6 @@ function ProductDetailModal({
 
         <div style={{ marginBottom: '14px' }}>
           <span style={{ fontSize: '24px', fontWeight: 700 }}>{product.price}</span>
-          {wasPrice && <span style={{ fontSize: '13px', color: '#565959', textDecoration: 'line-through', marginLeft: '10px' }}>K{wasPrice.toLocaleString()}</span>}
         </div>
 
         {/* Product information — only fields we actually have real data
@@ -719,7 +693,6 @@ function ProductDetailModal({
           <div style={{ border: `1px solid ${CARD_BORDER}`, borderRadius: '8px', padding: '18px', position: 'sticky', top: '18px' }}>
             <div style={{ marginBottom: '10px' }}>
               <span style={{ fontSize: '22px', fontWeight: 700 }}>{product.price}</span>
-              {wasPrice && <span style={{ fontSize: '12px', color: '#565959', textDecoration: 'line-through', marginLeft: '8px' }}>K{wasPrice.toLocaleString()}</span>}
             </div>
             <p style={{ fontSize: '13px', color: '#007600', fontWeight: 600, margin: '0 0 14px' }}>In stock</p>
 

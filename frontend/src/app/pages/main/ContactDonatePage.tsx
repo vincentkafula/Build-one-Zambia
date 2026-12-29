@@ -221,7 +221,7 @@ export function ContactDonatePage() {
                 </select>
                 <textarea rows={3} style={{ ...inp, resize: 'none' }} placeholder="Tell us more about yourself or your skills (optional)" />
                 <button type="submit" style={{ padding: '13px', backgroundColor: '#dc2626', color: '#fff', border: 'none', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.1em', fontSize: '14px', cursor: 'pointer' }}>
-                  JOIN THE MOVEMENT — VOTE 13 AUGUST 2026
+                  JOIN THE MOVEMENT — VOTE 14 AUGUST 2031
                 </button>
               </form>
             </div>

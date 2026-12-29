@@ -95,7 +95,7 @@ function TransportPanel() {
           <SectionLabel text="ZAMBIA FIRST" />
           <H2>Transport Infrastructure</H2>
           <p className="text-xs mb-5 px-3 py-2 inline-block" style={{ backgroundColor: 'rgba(220,38,38,0.12)', color: '#b91c1c', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.06em' }}>
-            ELECTION DATE: 13 AUGUST 2026
+            ELECTION DATE: 14 AUGUST 2031
           </p>
           <BodyText className="mb-4">
             On 14 August 2031, Zambians will elect a President, Members of the National Assembly, mayors, council chairs, and councillors. This is your opportunity to embrace real, lasting change.
