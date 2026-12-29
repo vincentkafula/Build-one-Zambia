@@ -9,7 +9,7 @@ export function PageLoader({ message = 'Loading…', variant = 'light' }: PageLo
     <div
       role="status"
       className={`min-h-screen flex flex-col items-center justify-center ${isDark ? '' : 'bg-background'}`}
-      style={isDark ? { backgroundColor: '#007A30' } : undefined}
+      style={isDark ? { backgroundColor: '#007F3D' } : undefined}
     >
       <div className="boz-loader flex flex-col items-center gap-5">
         <div className="boz-loader-bars" aria-hidden="true"><i /><i /><i /></div>

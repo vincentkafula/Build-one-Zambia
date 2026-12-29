@@ -215,7 +215,7 @@ export function ECZComparisonPanel({
             <a
               href="/ecz-entry"
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-white font-semibold transition"
-              style={{ background: '#007A30', fontSize: 12 }}
+              style={{ background: '#007F3D', fontSize: 12 }}
             >
               Enter / Update ECZ Figures →
             </a>

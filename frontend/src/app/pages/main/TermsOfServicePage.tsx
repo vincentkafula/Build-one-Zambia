@@ -91,18 +91,18 @@ You are granted a limited, non-transferable, revocable licence to access and use
 
 export function TermsOfServicePage() {
   return (
-    <div style={{ backgroundColor: '#F3FBF5', fontFamily: 'Open Sans, sans-serif', color: '#14402A' }}>
+    <div style={{ backgroundColor: '#fafafa', fontFamily: 'Open Sans, sans-serif', color: '#1a1a1a' }}>
 
       {/* Hero */}
-      <section style={{ background: 'linear-gradient(135deg, #F3FBF5 0%, #DFF4E6 60%, #FFF1E0 100%)', padding: 'clamp(64px, 8vw, 96px) 16px 72px' }}>
+      <section style={{ background: 'linear-gradient(135deg, #007F3D 0%, #007F3D 60%, #007F3D 100%)', padding: 'clamp(64px, 8vw, 96px) 16px 72px' }}>
         <div className="max-w-4xl mx-auto text-center">
-          <p style={{ fontFamily: 'Oswald, sans-serif', fontSize: '11px', letterSpacing: '0.25em', color: '#007A30', marginBottom: '12px' }}>
+          <p style={{ fontFamily: 'Oswald, sans-serif', fontSize: '11px', letterSpacing: '0.25em', color: 'var(--boz-cream)', marginBottom: '12px' }}>
             BUILD ONE ZAMBIA
           </p>
-          <h1 style={{ fontFamily: 'Oswald, sans-serif', fontSize: 'clamp(2rem, 5vw, 3.5rem)', color: '#14402A', letterSpacing: '0.03em', lineHeight: 1.1, marginBottom: '16px' }}>
+          <h1 style={{ fontFamily: 'Oswald, sans-serif', fontSize: 'clamp(2rem, 5vw, 3.5rem)', color: '#fff', letterSpacing: '0.03em', lineHeight: 1.1, marginBottom: '16px' }}>
             TERMS OF SERVICE
           </h1>
-          <p style={{ color: '#45604F', fontSize: '13px' }}>Last updated: 17 June 2026</p>
+          <p style={{ color: 'rgba(255,255,255,0.95)', fontSize: '13px' }}>Last updated: 17 June 2026</p>
         </div>
       </section>
 
@@ -119,17 +119,17 @@ export function TermsOfServicePage() {
         </p>
 
         <p style={{ fontSize: '14px', color: '#4b5563', lineHeight: 1.9, marginBottom: '24px' }}>
-          We may update or amend these Terms at any time. Continued use of the Sites after changes are posted constitutes your acceptance of the revised Terms. Questions or comments about the Sites should be directed to <a href="mailto:privacy@bozplans.org" style={{ color: '#007A30' }}>privacy@bozplans.org</a>.
+          We may update or amend these Terms at any time. Continued use of the Sites after changes are posted constitutes your acceptance of the revised Terms. Questions or comments about the Sites should be directed to <a href="mailto:privacy@bozplans.org" style={{ color: '#007F3D' }}>privacy@bozplans.org</a>.
         </p>
 
         {/* Sections */}
         <div className="space-y-8">
           {SECTIONS.map(section => (
             <div key={section.num}>
-              <h2 style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1rem', letterSpacing: '0.06em', color: '#007A30', marginBottom: '8px' }}>
+              <h2 style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1rem', letterSpacing: '0.06em', color: '#007F3D', marginBottom: '8px' }}>
                 {section.num}. {section.title.toUpperCase()}
               </h2>
-              <div style={{ width: '40px', height: '2px', backgroundColor: '#DC2626', marginBottom: '12px' }} />
+              <div style={{ width: '40px', height: '2px', backgroundColor: '#dc2626', marginBottom: '12px' }} />
               <p style={{ fontSize: '14px', color: '#374151', lineHeight: 1.9, whiteSpace: 'pre-line' }}>
                 {section.body}
               </p>
@@ -139,10 +139,10 @@ export function TermsOfServicePage() {
 
         {/* Footer note */}
         <div className="mt-12 pt-8 border-t border-gray-200 text-center">
-          <p style={{ fontSize: '12px', color: '#45604F', fontStyle: 'italic' }}>
+          <p style={{ fontSize: '12px', color: '#5f6673', fontStyle: 'italic' }}>
             Build One Zambia — Paid for and authorised by Build One Zambia, under the leadership of Vincent Kafula.
           </p>
-          <Link to="/" style={{ display: 'inline-block', marginTop: '16px', fontSize: '13px', color: '#007A30', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.08em' }}>
+          <Link to="/" style={{ display: 'inline-block', marginTop: '16px', fontSize: '13px', color: '#007F3D', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.08em' }}>
             ← RETURN TO HOME
           </Link>
         </div>

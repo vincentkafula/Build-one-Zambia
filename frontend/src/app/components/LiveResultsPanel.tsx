@@ -241,7 +241,7 @@ function ProvinceBreakdownBar({ coverage }: { coverage: CoverageStats }) {
         <XAxis type="number" tick={{ fontSize: 10 }} />
         <YAxis type="category" dataKey="name" tick={{ fontSize: 10 }} width={60} />
         <Tooltip />
-        <Bar dataKey="verified" fill="#007A30" stackId="a" name="Verified" />
+        <Bar dataKey="verified" fill="#007F3D" stackId="a" name="Verified" />
         <Bar dataKey="pending"  fill="#A84708" stackId="a" name="Pending" radius={[0, 4, 4, 0]} />
       </BarChart>
     </ResponsiveContainer>
@@ -427,7 +427,7 @@ export function LiveResultsPanel({
                 className="h-1.5 rounded-full transition-all"
                 style={{
                   width: `${Math.min(100, Math.max(2, ((365 - daysLeft) / 365) * 100))}%`,
-                  background: '#007A30',
+                  background: '#007F3D',
                 }}
               />
             </div>

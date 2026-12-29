@@ -28,18 +28,18 @@ import { toast } from 'sonner';
 type AdminTab = 'dashboard' | 'results' | 'verifications' | 'users' | 'audit' | 'sync' | 'notifications';
 
 const STATUS_COLORS: Record<string, string> = {
-  submitted: '#007A30',
+  submitted: '#007F3D',
   draft: '#f59e0b',
   verified: '#3b82f6',
   rejected: '#ef4444',
   pending: '#f59e0b',
-  signed: '#007A30',
-  completed: '#007A30',
+  signed: '#007F3D',
+  completed: '#007F3D',
   failed: '#ef4444',
   in_progress: '#3b82f6',
 };
 
-function StatCard({ icon: Icon, label, value, sub, color = '#007A30' }: {
+function StatCard({ icon: Icon, label, value, sub, color = '#007F3D' }: {
   icon: React.ElementType; label: string; value: string | number; sub?: string; color?: string;
 }) {
   return (
@@ -305,7 +305,7 @@ export default function AdminPage() {
           {activeTab === 'dashboard' && (
             <div className="space-y-6">
               <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-                <StatCard icon={Database} label="Total Results" value={resultStats?.total ?? 0} sub="Across all stations" color="#007A30" />
+                <StatCard icon={Database} label="Total Results" value={resultStats?.total ?? 0} sub="Across all stations" color="#007F3D" />
                 <StatCard icon={ClipboardCheck} label="Verifications" value={verifStats?.total ?? 0} sub={`${verifStats?.completionRate ?? 0}% complete`} color="#1D4ED8" />
                 <StatCard icon={AlertTriangle} label="Discrepancies" value={verifStats?.withDiscrepancies ?? 0} sub="Requires review" color="#A84708" />
                 <StatCard icon={RefreshCw} label="Sync Queue" value={syncStats?.pending ?? 0} sub={`${syncStats?.completed ?? 0} completed`} color="#6D28D9" />
@@ -343,7 +343,7 @@ export default function AdminPage() {
                         <XAxis dataKey="name" tick={{ fill: '#9ca3af', fontSize: 12 }} />
                         <YAxis tick={{ fill: '#9ca3af', fontSize: 12 }} />
                         <Tooltip contentStyle={{ backgroundColor: '#ffffff', border: '1px solid #CBE6D4', borderRadius: '8px', color: '#14402A' }} />
-                        <Bar dataKey="value" fill="#007A30" radius={[4, 4, 0, 0]} />
+                        <Bar dataKey="value" fill="#007F3D" radius={[4, 4, 0, 0]} />
                       </BarChart>
                     </ResponsiveContainer>
                   ) : (
@@ -384,9 +384,9 @@ export default function AdminPage() {
               {/* System info */}
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 {[
-                  { label: 'Database', value: 'IndexedDB v1', icon: Server, color: '#007A30', sub: '8 object stores' },
-                  { label: 'Auth System', value: 'Session-based', icon: Lock, color: '#007A30', sub: '8-hour sessions' },
-                  { label: 'Sync Status', value: syncStats?.lastSyncAt ? 'Active' : 'Idle', icon: Globe, color: '#007A30', sub: syncStats?.lastSyncAt ? `Last: ${new Date(syncStats.lastSyncAt).toLocaleTimeString()}` : 'Never synced' },
+                  { label: 'Database', value: 'IndexedDB v1', icon: Server, color: '#007F3D', sub: '8 object stores' },
+                  { label: 'Auth System', value: 'Session-based', icon: Lock, color: '#007F3D', sub: '8-hour sessions' },
+                  { label: 'Sync Status', value: syncStats?.lastSyncAt ? 'Active' : 'Idle', icon: Globe, color: '#007F3D', sub: syncStats?.lastSyncAt ? `Last: ${new Date(syncStats.lastSyncAt).toLocaleTimeString()}` : 'Never synced' },
                 ].map((info) => (
                   <div key={info.label} className="bg-white border border-[#CBE6D4] rounded-xl p-4 flex items-center gap-4">
                     <div className="w-10 h-10 rounded-lg flex items-center justify-center" style={{ backgroundColor: `${info.color}20` }}>
@@ -566,7 +566,7 @@ export default function AdminPage() {
               {syncStats && (
                 <div className="grid grid-cols-3 gap-4">
                   <StatCard icon={Clock} label="Pending" value={syncStats.pending} color="#A84708" />
-                  <StatCard icon={CheckCircle2} label="Completed" value={syncStats.completed} color="#007A30" />
+                  <StatCard icon={CheckCircle2} label="Completed" value={syncStats.completed} color="#007F3D" />
                   <StatCard icon={XCircle} label="Failed" value={syncStats.failed} color="#B91C1C" />
                 </div>
               )}

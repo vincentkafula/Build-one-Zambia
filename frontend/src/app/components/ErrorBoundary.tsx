@@ -64,7 +64,7 @@ export class ErrorBoundary extends React.Component<Props, State> {
               </button>
               <a
                 href="/"
-                className="flex items-center gap-2 bg-gray-800 hover:bg-gray-700 text-gray-500 px-5 py-2.5 rounded-lg transition"
+                className="flex items-center gap-2 bg-[#007036] hover:bg-[#007036] text-gray-300 px-5 py-2.5 rounded-lg transition"
               >
                 <Home className="w-4 h-4" />
                 Go Home

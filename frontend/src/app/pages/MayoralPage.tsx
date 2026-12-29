@@ -135,7 +135,7 @@ function LiveMayoralPage() {
       <div className="max-w-7xl mx-auto px-4 py-8">
         <ResultsStatusBar title="Mayoral" stage={resultStage} onStageChange={setResultStage} />
         <div className="mb-8">
-          <h1 className="text-3xl font-bold bg-gradient-to-r from-[#007A30] to-[#007A30] bg-clip-text text-transparent mb-2">
+          <h1 className="text-3xl font-bold bg-gradient-to-r from-[#007F3D] to-[#007F3D] bg-clip-text text-transparent mb-2">
             Mayoral & Council Chairperson Elections
           </h1>
           <div className="flex items-center gap-2 flex-wrap">
@@ -188,7 +188,7 @@ function LiveMayoralPage() {
                 (() => {
                   const winner = currentDistrict.mayoralCandidates[0];
                   return (
-                    <div className="rounded-2xl border-2 p-8 text-center" style={{ borderColor: '#007A30', background: 'linear-gradient(135deg, #007A30 0%, #1A8F4A 100%)' }}>
+                    <div className="rounded-2xl border-2 p-8 text-center" style={{ borderColor: '#0ea5e9', background: 'linear-gradient(135deg, #0ea5e9 0%, #0369a1 100%)' }}>
                       <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/20 text-white text-xs font-bold uppercase tracking-wide mb-4">
                         <Award className="w-3.5 h-3.5" />
                         Elected Unopposed
@@ -226,7 +226,7 @@ function LiveMayoralPage() {
                       <button
                         onClick={() => setShowAllCandidates(v => !v)}
                         className="text-xs px-3 py-1 rounded-full border transition-colors"
-                        style={{ borderColor: '#007A30', color: showAllCandidates ? '#fff' : '#0ea5e9', background: showAllCandidates ? '#0ea5e9' : 'transparent' }}
+                        style={{ borderColor: '#0ea5e9', color: showAllCandidates ? '#fff' : '#0ea5e9', background: showAllCandidates ? '#0ea5e9' : 'transparent' }}
                       >
                         {showAllCandidates ? 'Show Top 4' : 'View Full Results'}
                       </button>
@@ -238,7 +238,7 @@ function LiveMayoralPage() {
                   <button
                     onClick={() => setShowAllCandidates(true)}
                     className="w-full py-3 rounded-xl border-2 border-dashed text-sm font-semibold transition-colors"
-                    style={{ borderColor: '#007A30', color: '#007A30' }}
+                    style={{ borderColor: '#0ea5e9', color: '#0ea5e9' }}
                   >
                     View Full Results — {sorted.length - 4} more candidate{sorted.length - 4 !== 1 ? 's' : ''}
                   </button>
@@ -370,7 +370,7 @@ function LiveMayoralPage() {
                 <div key={station.id} className="bg-card border border-border rounded-lg p-4">
                   <div className="flex items-start justify-between mb-3">
                     <div className="flex items-center gap-2">
-                      <MapPin className="w-4 h-4 text-[#007A30]" />
+                      <MapPin className="w-4 h-4 text-[#007F3D]" />
                       <h3 className="font-semibold text-foreground">{station.name}</h3>
                     </div>
                     {station.timestamp && (

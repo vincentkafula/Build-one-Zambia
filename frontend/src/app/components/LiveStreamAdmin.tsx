@@ -43,7 +43,7 @@ const lbl: React.CSSProperties = {
 
 function StatusPill({ status }: { status: LiveStream['status'] }) {
   const map: Record<string, { bg: string; color: string }> = {
-    scheduled: { bg: '#007A3020', color: '#60a5fa' },
+    scheduled: { bg: '#007F3D20', color: '#60a5fa' },
     live: { bg: '#dc262620', color: '#f87171' },
     ended: { bg: '#37415120', color: '#6b7280' },
     cancelled: { bg: '#37415120', color: '#4b5563' },
@@ -148,7 +148,7 @@ function StreamForm({ initial, onSave, onCancel }: {
         </div>
         <div style={{ gridColumn: '1 / -1', display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '16px' }}>
           <input type="checkbox" id="featured" checked={form.featured} onChange={e => set('featured', e.target.checked)} style={{ accentColor: '#dc2626', width: '16px', height: '16px' }} />
-          <label htmlFor="featured" style={{ ...lbl, marginBottom: 0, cursor: 'pointer', color: '#007A30' }}>
+          <label htmlFor="featured" style={{ ...lbl, marginBottom: 0, cursor: 'pointer', color: '#007F3D' }}>
             FEATURE THIS STREAM (shown first on homepage)
           </label>
         </div>
@@ -250,7 +250,7 @@ export function LiveStreamAdmin() {
 
       {/* Alerts */}
       {actionOk && (
-        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', background: '#ffffff', border: '1px solid #CBE6D4', padding: '10px 14px', marginBottom: '16px', color: '#007A30', fontSize: '13px' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', background: '#ffffff', border: '1px solid #CBE6D4', padding: '10px 14px', marginBottom: '16px', color: '#007F3D', fontSize: '13px' }}>
           <Check size={14} /> {actionOk}
         </div>
       )}

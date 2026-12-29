@@ -273,8 +273,8 @@ const CATEGORIES = ['ALL', 'APPAREL', 'ACCESSORIES', 'HOMEWARE', 'STATIONERY', '
 
 const PAPER = '#F0EAD6';
 const PAPER_DIM = '#E4DCC1';
-const LINE_ON_PAPER = '#CBE6D4';
-const INK = '#14402A';
+const LINE_ON_PAPER = '#D8CDA9';
+const INK = '#181C12';
 const RED = '#dc2626';
 const RED_DARK = '#98281A';
 const CANVAS = '#DE8A2A';
@@ -282,8 +282,8 @@ const CANVAS = '#DE8A2A';
 type Product = ShopItem;
 
 const STAR_COLOR = '#FFA41C';
-const BUY_COLOR = '#007A30';
-const BUY_COLOR_HOVER = '#006428';
+const BUY_YELLOW = '#FFD814';
+const BUY_YELLOW_HOVER = '#F7CA00';
 const CARD_BORDER = '#E3E6E6';
 
 function Stars({ rating }: { rating: number }) {
@@ -368,17 +368,17 @@ function ProductCard({ product, cart, addedId, onAdd, onBuyNow }: { product: Pro
     <div
       onMouseEnter={() => setHover(true)}
       onMouseLeave={() => setHover(false)}
-      style={{ background: '#fff', color: '#0F1111', width: '100%', display: 'flex', flexDirection: 'column', borderRadius: '8px', padding: '12px', position: 'relative', border: `1px solid ${CARD_BORDER}`, boxShadow: hover ? '0 14px 32px -6px rgba(0,80,32,0.16), 0 4px 10px rgba(0,0,0,0.12)' : '0 8px 20px -4px rgba(0,80,32,0.16), 0 2px 6px rgba(0,0,0,0.08)', transform: hover ? 'translateY(-6px)' : 'none', transition: 'box-shadow 0.45s var(--ease-out), transform 0.45s var(--ease-out)' }}
+      style={{ background: '#fff', color: '#0F1111', width: '100%', display: 'flex', flexDirection: 'column', borderRadius: '8px', padding: '12px', position: 'relative', border: `1px solid ${CARD_BORDER}`, boxShadow: hover ? '0 14px 32px -6px rgba(0,0,0,0.35), 0 4px 10px rgba(0,0,0,0.12)' : '0 8px 20px -4px rgba(0,0,0,0.25), 0 2px 6px rgba(0,0,0,0.08)', transform: hover ? 'translateY(-6px)' : 'none', transition: 'box-shadow 0.45s var(--ease-out), transform 0.45s var(--ease-out)' }}
     >
       {inCartQty > 0 && (
-        <div style={{ position: 'absolute', top: '8px', right: '8px', zIndex: 2, background: '#DC2626', color: '#fff', fontSize: '9px', fontFamily: 'Oswald, sans-serif', padding: '2px 6px', borderRadius: '10px' }}>
+        <div style={{ position: 'absolute', top: '8px', right: '8px', zIndex: 2, background: RED, color: '#fff', fontSize: '9px', fontFamily: 'Oswald, sans-serif', padding: '2px 6px', borderRadius: '10px' }}>
           ×{inCartQty}
         </div>
       )}
 
       <div
         onClick={() => setShowDetail(true)}
-        style={{ height: '130px', borderRadius: '4px', overflow: 'hidden', marginBottom: '10px', background: '#F3FBF5', display: 'flex', alignItems: 'center', justifyContent: 'center', position: 'relative', cursor: 'pointer' }}
+        style={{ height: '130px', borderRadius: '4px', overflow: 'hidden', marginBottom: '10px', background: '#FAFAFA', display: 'flex', alignItems: 'center', justifyContent: 'center', position: 'relative', cursor: 'pointer' }}
       >
         <img
           src={displayImg} alt={product.name} loading="lazy" decoding="async"
@@ -404,12 +404,12 @@ function ProductCard({ product, cart, addedId, onAdd, onBuyNow }: { product: Pro
         {product.name}
       </p>
       <p style={{ fontSize: '10px', color: '#565959', margin: '0 0 4px', fontFamily: 'Open Sans, sans-serif' }}>
-        Brand: <span style={{ color: '#007A30' }}>Build One Zambia</span>
+        Brand: <span style={{ color: '#007185' }}>Build One Zambia</span>
       </p>
       <button
         type="button"
         onClick={() => setShowDetail(true)}
-        style={{ alignSelf: 'flex-start', background: 'none', border: 'none', padding: 0, margin: '0 0 6px', fontSize: '10px', color: '#007A30', cursor: 'pointer', textDecoration: 'underline', fontFamily: 'Open Sans, sans-serif' }}
+        style={{ alignSelf: 'flex-start', background: 'none', border: 'none', padding: 0, margin: '0 0 6px', fontSize: '10px', color: '#007185', cursor: 'pointer', textDecoration: 'underline', fontFamily: 'Open Sans, sans-serif' }}
       >
         View details
       </button>
@@ -418,7 +418,7 @@ function ProductCard({ product, cart, addedId, onAdd, onBuyNow }: { product: Pro
       {product.rating !== undefined && !!product.reviewCount && (
         <div style={{ display: 'flex', alignItems: 'center', gap: '5px', marginBottom: '6px' }}>
           <Stars rating={product.rating} />
-          <span style={{ fontSize: '10.5px', color: '#007A30' }}>{product.reviewCount.toLocaleString()}</span>
+          <span style={{ fontSize: '10.5px', color: '#007185' }}>{product.reviewCount.toLocaleString()}</span>
         </div>
       )}
 
@@ -435,7 +435,7 @@ function ProductCard({ product, cart, addedId, onAdd, onBuyNow }: { product: Pro
                 style={{
                   width: '18px', height: '18px', borderRadius: '50%', background: c.swatch, cursor: 'pointer',
                   border: selectedColor === i ? '2px solid #0F1111' : '1px solid rgba(0,0,0,0.2)',
-                  outline: selectedColor === i ? `2px solid ${BUY_COLOR}` : 'none', outlineOffset: '1px',
+                  outline: selectedColor === i ? `2px solid ${BUY_YELLOW}` : 'none', outlineOffset: '1px',
                   padding: 0, flexShrink: 0,
                 }}
               />
@@ -457,8 +457,8 @@ function ProductCard({ product, cart, addedId, onAdd, onBuyNow }: { product: Pro
                 onClick={() => { setSelectedSize(s); setSizeWarning(false); }}
                 style={{
                   minWidth: '24px', height: '22px', padding: '0 4px', borderRadius: '4px', fontSize: '10px', cursor: 'pointer',
-                  background: selectedSize === s ? '#007A30' : '#fff', color: selectedSize === s ? '#fff' : '#0F1111',
-                  border: selectedSize === s ? '1px solid #CBE6D4' : `1px solid ${CARD_BORDER}`,
+                  background: selectedSize === s ? '#007F3D' : '#fff', color: selectedSize === s ? '#fff' : '#0F1111',
+                  border: selectedSize === s ? '1px solid #0F1111' : `1px solid ${CARD_BORDER}`,
                 }}
               >
                 {s}
@@ -478,9 +478,9 @@ function ProductCard({ product, cart, addedId, onAdd, onBuyNow }: { product: Pro
 
       <button
         onClick={handleAdd}
-        style={{ width: '100%', marginTop: 'auto', background: justAdded ? '#A84708' : BUY_COLOR, color: '#fff', border: `1px solid ${justAdded ? '#007A30' : '#007A30'}`, borderRadius: '20px', padding: '9px 0', fontSize: '12px', fontWeight: 600, letterSpacing: '0.01em', cursor: 'pointer', fontFamily: 'Open Sans, sans-serif', transition: 'background 0.15s ease' }}
-        onMouseEnter={e => { if (!justAdded) (e.currentTarget as HTMLElement).style.background = BUY_COLOR_HOVER; }}
-        onMouseLeave={e => { if (!justAdded) (e.currentTarget as HTMLElement).style.background = BUY_COLOR; }}
+        style={{ width: '100%', marginTop: 'auto', background: justAdded ? '#007F3D' : BUY_YELLOW, color: justAdded ? '#fff' : '#0F1111', border: `1px solid ${justAdded ? '#007F3D' : '#FCD200'}`, borderRadius: '20px', padding: '9px 0', fontSize: '12px', fontWeight: 600, letterSpacing: '0.01em', cursor: 'pointer', fontFamily: 'Open Sans, sans-serif', transition: 'background 0.15s ease' }}
+        onMouseEnter={e => { if (!justAdded) (e.currentTarget as HTMLElement).style.background = BUY_YELLOW_HOVER; }}
+        onMouseLeave={e => { if (!justAdded) (e.currentTarget as HTMLElement).style.background = BUY_YELLOW; }}
       >
         {justAdded ? '✓ Added to cart' : 'Add to Cart'}
       </button>
@@ -655,7 +655,7 @@ function ProductDetailModal({
                   style={{
                     width: '30px', height: '30px', borderRadius: '50%', background: c.swatch, cursor: 'pointer',
                     border: selectedColor === i ? '2px solid #0F1111' : '1px solid rgba(0,0,0,0.2)',
-                    outline: selectedColor === i ? `2px solid ${BUY_COLOR}` : 'none', outlineOffset: '2px',
+                    outline: selectedColor === i ? `2px solid ${BUY_YELLOW}` : 'none', outlineOffset: '2px',
                     padding: 0, flexShrink: 0,
                   }}
                 />
@@ -678,8 +678,8 @@ function ProductDetailModal({
                   onClick={() => onSelectSize(s)}
                   style={{
                     minWidth: '42px', height: '38px', padding: '0 10px', borderRadius: '6px', fontSize: '13px', cursor: 'pointer', fontWeight: 500,
-                    background: selectedSize === s ? '#007A30' : '#fff', color: selectedSize === s ? '#fff' : '#0F1111',
-                    border: selectedSize === s ? '1px solid #CBE6D4' : `1px solid ${CARD_BORDER}`,
+                    background: selectedSize === s ? '#007F3D' : '#fff', color: selectedSize === s ? '#fff' : '#0F1111',
+                    border: selectedSize === s ? '1px solid #0F1111' : `1px solid ${CARD_BORDER}`,
                   }}
                 >
                   {s}
@@ -714,7 +714,7 @@ function ProductDetailModal({
 
             <button
               onClick={() => { for (let i = 0; i < qty; i++) onAdd(); }}
-              style={{ width: '100%', background: justAdded ? '#A84708' : BUY_COLOR, color: '#fff', border: `1px solid ${justAdded ? '#007A30' : '#007A30'}`, borderRadius: '20px', padding: '10px 0', fontSize: '13.5px', fontWeight: 600, cursor: 'pointer', fontFamily: 'Open Sans, sans-serif', marginBottom: '10px' }}
+              style={{ width: '100%', background: justAdded ? '#007F3D' : BUY_YELLOW, color: justAdded ? '#fff' : '#0F1111', border: `1px solid ${justAdded ? '#007F3D' : '#FCD200'}`, borderRadius: '20px', padding: '10px 0', fontSize: '13.5px', fontWeight: 600, cursor: 'pointer', fontFamily: 'Open Sans, sans-serif', marginBottom: '10px' }}
             >
               {justAdded ? '✓ Added to cart' : 'Add to Basket'}
             </button>
@@ -731,7 +731,7 @@ function ProductDetailModal({
 
             <div style={{ borderTop: `1px solid ${CARD_BORDER}`, paddingTop: '12px', display: 'flex', flexDirection: 'column', gap: '6px' }}>
               <p style={{ fontSize: '12px', color: '#565959', margin: 0 }}>Shipper / Seller <span style={{ color: '#0F1111' }}>Build One Zambia</span></p>
-              <p style={{ fontSize: '12px', color: '#565959', margin: 0 }}>Payment <span style={{ color: '#007A30' }}>Secure transaction</span></p>
+              <p style={{ fontSize: '12px', color: '#565959', margin: 0 }}>Payment <span style={{ color: '#007185' }}>Secure transaction</span></p>
             </div>
           </div>
         </div>
@@ -761,7 +761,7 @@ function ProductDetailModal({
             <p style={{ fontSize: '16px', fontWeight: 700, color: '#0F1111', margin: '10px 0 12px' }}>Total price: K{bundleTotal.toLocaleString()}</p>
             <button
               onClick={() => { onAdd(); bundleExtras.forEach(p => onAddProduct(p)); }}
-              style={{ background: BUY_COLOR, color: '#ffffff', border: '1px solid #007A30', borderRadius: '20px', padding: '9px 20px', fontSize: '13px', fontWeight: 600, cursor: 'pointer', fontFamily: 'Open Sans, sans-serif' }}
+              style={{ background: BUY_YELLOW, color: '#0F1111', border: '1px solid #FCD200', borderRadius: '20px', padding: '9px 20px', fontSize: '13px', fontWeight: 600, cursor: 'pointer', fontFamily: 'Open Sans, sans-serif' }}
             >
               Add all {1 + bundleExtras.length} to Cart
             </button>
@@ -965,7 +965,7 @@ export function ShopPage() {
   const isSearching = search.trim().length > 0;
 
   return (
-    <div style={{ backgroundColor: '#F3FBF5', fontFamily: 'Open Sans, sans-serif', color: '#14402A', position: 'relative' }}>
+    <div style={{ backgroundColor: '#007F3D', fontFamily: 'Open Sans, sans-serif', color: INK, position: 'relative' }}>
       <style>{`
         /* Clips the sides only, so card shadows and hover lift aren't cut off */
         .boz-row-mask { overflow-x: clip; overflow-clip-margin: 6px; padding: 10px 0; }
@@ -979,10 +979,10 @@ export function ShopPage() {
       <div className="boz-shop-content">
 
       {/* Account bar */}
-      <div style={{ backgroundColor: '#ffffff', padding: '7px clamp(16px,4vw,48px)', display: 'flex', justifyContent: 'flex-end' }}>
+      <div style={{ backgroundColor: '#007F3D', padding: '7px clamp(16px,4vw,48px)', display: 'flex', justifyContent: 'flex-end' }}>
         <button
           onClick={() => (buyer ? navigate('/shop/account') : setShowAuth(true))}
-          style={{ background: 'none', border: 'none', color: '#A84708', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '6px', fontFamily: 'Oswald, sans-serif', fontSize: '11px', letterSpacing: '0.06em', padding: '2px 0' }}
+          style={{ background: 'none', border: 'none', color: '#F0EAD6', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '6px', fontFamily: 'Oswald, sans-serif', fontSize: '11px', letterSpacing: '0.06em', padding: '2px 0' }}
         >
           <User style={{ width: '13px', height: '13px' }} />
           {buyer ? `MY ACCOUNT — ${buyer.name.split(' ')[0]}` : 'SIGN IN / REGISTER'}
@@ -1005,7 +1005,7 @@ export function ShopPage() {
           onClick={openCheckout}
           key={cartCount}
           className="boz-cart-pop"
-          style={{ position: 'fixed', top: '92px', right: '16px', zIndex: 200, borderRadius: '6px', display: 'flex', alignItems: 'center', gap: '10px', backgroundColor: '#DC2626', color: '#fff', border: 'none', padding: '14px 24px', cursor: 'pointer', fontFamily: 'Oswald, sans-serif', fontSize: '13px', letterSpacing: '0.1em', boxShadow: '0 8px 32px rgba(220,38,38,0.45)' }}
+          style={{ position: 'fixed', top: '92px', right: '16px', zIndex: 200, borderRadius: '6px', display: 'flex', alignItems: 'center', gap: '10px', backgroundColor: RED, color: '#fff', border: 'none', padding: '14px 24px', cursor: 'pointer', fontFamily: 'Oswald, sans-serif', fontSize: '13px', letterSpacing: '0.1em', boxShadow: '0 8px 32px rgba(220,38,38,0.45)' }}
         >
           <ShoppingCart style={{ width: '18px', height: '18px' }} />
           VIEW CART ({cartCount}) — K{cart.reduce((s, i) => s + i.priceNum * i.qty, 0).toLocaleString()}
@@ -1034,7 +1034,7 @@ export function ShopPage() {
         <div style={{ position: 'relative', zIndex: 2, height: '100%', display: 'flex', alignItems: 'center', padding: '0 clamp(18px, 4vw, 56px)' }}>
           <div>
             {/* One heading, two lines; re-keyed so each message rises into place */}
-            <h1 key={heroIndex} style={{ fontFamily: 'Oswald, sans-serif', fontWeight: 700, color: '#A84708', fontSize: 'clamp(1.3rem, 3.6vw, 2.3rem)', lineHeight: 1.05, letterSpacing: '0.01em', margin: '0 0 12px' }}>
+            <h1 key={heroIndex} style={{ fontFamily: 'Oswald, sans-serif', fontWeight: 700, color: '#B45309', fontSize: 'clamp(1.3rem, 3.6vw, 2.3rem)', lineHeight: 1.05, letterSpacing: '0.01em', margin: '0 0 12px' }}>
               {[HERO_SLIDES[heroIndex].line1, HERO_SLIDES[heroIndex].line2].map((line, i) => (
                 <span key={line} className="boz-line"><span style={{ '--d': i * 90 } as React.CSSProperties}>{line}{' '}</span></span>
               ))}
@@ -1042,7 +1042,7 @@ export function ShopPage() {
             <button
               onClick={() => document.getElementById('boz-shop-rows')?.scrollIntoView({ behavior: 'smooth' })}
               className="boz-cta"
-              style={{ background: '#A84708', color: '#fff', border: 'none', borderRadius: '999px', padding: 'clamp(7px,1vh,10px) clamp(16px,3vw,24px)', fontFamily: 'Oswald, sans-serif', fontWeight: 600, fontSize: 'clamp(11px,1.4vw,13px)', letterSpacing: '0.04em', cursor: 'pointer' }}
+              style={{ background: '#B45309', color: '#fff', border: 'none', borderRadius: '999px', padding: 'clamp(7px,1vh,10px) clamp(16px,3vw,24px)', fontFamily: 'Oswald, sans-serif', fontWeight: 600, fontSize: 'clamp(11px,1.4vw,13px)', letterSpacing: '0.04em', cursor: 'pointer' }}
             >
               Shop now
             </button>
@@ -1066,7 +1066,7 @@ export function ShopPage() {
         `}</style>
 
         {/* chevrons */}
-        <button onClick={heroPrev} aria-label="Previous" style={{ position: 'absolute', left: '10px', top: '50%', transform: 'translateY(-50%)', background: 'none', border: 'none', color: '#5f6b64', cursor: 'pointer', zIndex: 3, padding: '6px' }}>
+        <button onClick={heroPrev} aria-label="Previous" style={{ position: 'absolute', left: '10px', top: '50%', transform: 'translateY(-50%)', background: 'none', border: 'none', color: '#9ca3af', cursor: 'pointer', zIndex: 3, padding: '6px' }}>
           <ChevronLeft style={{ width: '20px', height: '20px' }} />
         </button>
         <button onClick={heroNext} aria-label="Next" style={{ position: 'absolute', right: '10px', top: '50%', transform: 'translateY(-50%)', background: 'none', border: 'none', color: 'rgba(255,255,255,0.85)', cursor: 'pointer', zIndex: 3, padding: '6px' }}>
@@ -1075,11 +1075,11 @@ export function ShopPage() {
       </section>
 
       {/* Campaign fund banner */}
-      <section style={{ backgroundColor: '#E3F4E9', borderBottom: '1px solid #CBE6D4', padding: '16px' }}>
+      <section style={{ backgroundColor: '#007F3D', borderBottom: '1px solid rgba(255,255,255,0.15)', padding: '16px' }}>
         <div style={{ maxWidth: '900px', margin: '0 auto', display: 'flex', alignItems: 'center', gap: '12px', justifyContent: 'center', flexWrap: 'wrap', textAlign: 'center' }}>
-          <ShoppingBag style={{ width: '16px', height: '16px', color: '#A84708', flexShrink: 0 }} />
-          <p style={{ fontFamily: 'Oswald, sans-serif', fontSize: '12px', letterSpacing: '0.08em', color: '#14402A', margin: 0 }}>
-            ALL PROCEEDS FROM SHOP SALES GO DIRECTLY TO THE <span style={{ color: '#A84708' }}>BUILD ONE ZAMBIA CAMPAIGN FUND</span>
+          <ShoppingBag style={{ width: '16px', height: '16px', color: '#F4C066', flexShrink: 0 }} />
+          <p style={{ fontFamily: 'Oswald, sans-serif', fontSize: '12px', letterSpacing: '0.08em', color: '#fff', margin: 0 }}>
+            ALL PROCEEDS FROM SHOP SALES GO DIRECTLY TO THE <span style={{ color: '#F4C066' }}>BUILD ONE ZAMBIA CAMPAIGN FUND</span>
           </p>
         </div>
       </section>
@@ -1099,7 +1099,7 @@ export function ShopPage() {
         {isSearching ? (
           <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '0 16px' }}>
             {searchFiltered.length === 0 ? (
-              <div style={{ textAlign: 'center', padding: '80px 0', color: '#98281A' }}>
+              <div style={{ textAlign: 'center', padding: '80px 0', color: RED_DARK }}>
                 <p style={{ fontFamily: 'Oswald, sans-serif', letterSpacing: '0.08em', fontSize: '1.1rem' }}>No items match your search.</p>
               </div>
             ) : (
@@ -1125,7 +1125,7 @@ export function ShopPage() {
               );
             })}
             {cjRows.length > 0 && (
-              <h2 style={{ fontFamily: 'Oswald, sans-serif', letterSpacing: '0.08em', color: '#A84708', textAlign: 'center', fontSize: '1.35rem', margin: '36px 0 14px' }}>
+              <h2 style={{ fontFamily: 'Oswald, sans-serif', letterSpacing: '0.08em', color: '#F0EAD6', textAlign: 'center', fontSize: '1.35rem', margin: '36px 0 14px' }}>
                 MORE FROM THE BOZ STORE
               </h2>
             )}

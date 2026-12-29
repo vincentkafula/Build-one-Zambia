@@ -13,9 +13,9 @@
   --t-base: 320ms;
   --t-slow: 900ms;
 
-  /* Accents that stay readable on the light backgrounds */
-  --boz-gold: #a84708;
-  --boz-cream: #007a30;
+  /* Text accents that stay readable on the brand green */
+  --boz-gold: #ffdc66;
+  --boz-cream: #fff6e0;
 }
 
 /* ── Scroll progress ─────────────────────────────────────────────────────── */
@@ -30,7 +30,7 @@
     height: 3px;
     z-index: 60;
     pointer-events: none;
-    background: linear-gradient(90deg, #dc2626, #f47920 60%, #ffc947);
+    background: linear-gradient(90deg, #dc2626, #f47920 60%, var(--boz-gold));
     transform-origin: 0 50%;
     animation: boz-progress linear both;
     animation-timeline: scroll(root block);
@@ -48,7 +48,7 @@
   animation: boz-wipe 900ms var(--ease-in-out) both;
 }
 .boz-wipe i:nth-child(1) { background: #dc2626; }
-.boz-wipe i:nth-child(2) { background: #007a30; animation-delay: 70ms; }
+.boz-wipe i:nth-child(2) { background: #111111; animation-delay: 70ms; }
 .boz-wipe i:nth-child(3) { background: #f47920; animation-delay: 140ms; }
 @keyframes boz-wipe {
   0% { transform: translateX(-101%); }
@@ -69,7 +69,7 @@
   animation: boz-build 1.3s var(--ease-in-out) infinite alternate both;
 }
 .boz-loader-bars i:nth-child(1) { background: #dc2626; }
-.boz-loader-bars i:nth-child(2) { background: #007a30; animation-delay: 160ms; }
+.boz-loader-bars i:nth-child(2) { background: #111111; animation-delay: 160ms; }
 .boz-loader-bars i:nth-child(3) { background: #f47920; animation-delay: 320ms; }
 @keyframes boz-build { from { transform: scaleY(0.18); } to { transform: scaleY(1); } }
 @keyframes boz-fade { from { opacity: 0; } }
@@ -96,7 +96,7 @@
 .boz-cta svg { transition: translate var(--t-base) var(--ease-out); }
 .boz-cta:active { scale: 0.97; }
 @media (hover: hover) {
-  .boz-cta:hover { box-shadow: 0 14px 30px -12px rgb(0 80 32 / 0.35); }
+  .boz-cta:hover { box-shadow: 0 14px 30px -10px rgb(0 0 0 / 0.45); }
   .boz-cta:hover::after { transform: translateX(110%); transition: transform 750ms var(--ease-out); }
   .boz-cta:hover svg { translate: 5px 0; }
 }
@@ -205,7 +205,7 @@ button:not(:disabled):active,
   transform: scaleY(0);
   transition: transform 300ms var(--ease-out);
 }
-.boz-drop > a:hover, .boz-drop > a:focus-visible { background-color: #e3f4e9; }
+.boz-drop > a:hover, .boz-drop > a:focus-visible { background-color: rgb(255 255 255 / 0.08); }
 .boz-drop > a:hover::before, .boz-drop > a:focus-visible::before { transform: scaleY(1); }
 
 /* Height animation without measuring anything */
@@ -228,12 +228,12 @@ button:not(:disabled):active,
 .boz-hero-light { position: absolute; border-radius: 50%; pointer-events: none; z-index: -1; will-change: transform; }
 .boz-hero-light.a {
   width: 70vmax; height: 70vmax; left: -28vmax; top: -34vmax;
-  background: radial-gradient(closest-side, rgb(38 176 88 / 0.22), transparent);
+  background: radial-gradient(closest-side, rgb(38 176 88 / 0.55), transparent);
   animation: boz-drift-a 22s ease-in-out infinite alternate;
 }
 .boz-hero-light.b {
   width: 60vmax; height: 60vmax; right: -18vmax; bottom: -30vmax;
-  background: radial-gradient(closest-side, rgb(244 121 32 / 0.22), transparent);
+  background: radial-gradient(closest-side, rgb(244 121 32 / 0.34), transparent);
   animation: boz-drift-b 27s ease-in-out infinite alternate;
 }
 @keyframes boz-drift-a { to { transform: translate(16vmax, 12vmax) scale(1.15); } }
@@ -260,7 +260,7 @@ button:not(:disabled):active,
   width: calc(480px * var(--s)); height: calc(480px * var(--s));
   margin-left: calc(-240px * var(--s));
   border-radius: 50%;
-  background: #f47920;
+  background: #c41a1a;
   animation: boz-disc 1200ms 150ms var(--ease-out) both;
 }
 @keyframes boz-disc { from { transform: scale(0); } }
@@ -309,10 +309,10 @@ button:not(:disabled):active,
   content: '';
   width: 8px; height: 8px;
   border-radius: 99px;
-  background: rgb(0 122 48 / 0.35);
+  background: rgb(255 255 255 / 0.5);
   transition: transform 350ms var(--ease-out), background-color 200ms ease;
 }
-.boz-dot[data-on='true']::before { background: #007a30; transform: scaleX(2.2); }
+.boz-dot[data-on='true']::before { background: #fff; transform: scaleX(2.2); }
 
 .boz-badge { animation: boz-badge 900ms 1000ms var(--ease-out) both; }
 @keyframes boz-badge { from { opacity: 0; transform: translateX(-34px); } }

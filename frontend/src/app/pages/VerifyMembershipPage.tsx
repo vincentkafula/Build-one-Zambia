@@ -27,7 +27,7 @@ export default function VerifyMembershipPage() {
   return (
     <div style={{ minHeight: '70vh', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '24px', background: '#f9fafb' }}>
       <div style={{ maxWidth: '420px', width: '100%', borderRadius: '16px', border: '1px solid #e5e7eb', background: '#fff', overflow: 'hidden', boxShadow: '0 4px 20px rgba(0,0,0,0.06)' }}>
-        <div style={{ background: '#F3FBF5', padding: '20px 24px', color: '#14402A' }}>
+        <div style={{ background: 'linear-gradient(135deg, #007F3D, #ea580c)', padding: '20px 24px', color: '#fff' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
             <Shield size={22} />
             <span style={{ fontWeight: 700 }}>Build One Zambia</span>
@@ -40,7 +40,7 @@ export default function VerifyMembershipPage() {
 
           {!state.loading && state.result?.valid && (
             <div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#007A30', fontWeight: 700, marginBottom: '16px' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#007F3D', fontWeight: 700, marginBottom: '16px' }}>
                 <CheckCircle size={20} /> Verified member
               </div>
               <dl style={{ fontSize: '14px', display: 'grid', rowGap: '8px' }}>

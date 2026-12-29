@@ -2,8 +2,8 @@ import { useState, useEffect } from 'react';
 import { Shield, Search, CheckCircle, XCircle, ChevronDown, Loader, AlertCircle } from 'lucide-react';
 import { membershipApi, Member } from '../lib/api';
 
-const GREEN = '#007A30';
-const ORANGE = '#C2570C';
+const NAVY = '#1e2d4a';
+const GOLD = '#c9a84c';
 
 type AppointmentLevel = 'national' | 'provincial' | 'district' | 'constituency' | 'ward';
 
@@ -132,11 +132,11 @@ export function AppointmentCertAdmin() {
     <div style={{ padding: '0 0 40px' }}>
       {/* Header */}
       <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '28px' }}>
-        <div style={{ width: '44px', height: '44px', borderRadius: '10px', backgroundColor: `${ORANGE}20`, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-          <Shield size={22} color={ORANGE} />
+        <div style={{ width: '44px', height: '44px', borderRadius: '10px', backgroundColor: `${GOLD}20`, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+          <Shield size={22} color={GOLD} />
         </div>
         <div>
-          <h2 style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.4rem', color: GREEN, margin: 0, letterSpacing: '0.06em' }}>APPOINTMENT CERTIFICATES</h2>
+          <h2 style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.4rem', color: NAVY, margin: 0, letterSpacing: '0.06em' }}>APPOINTMENT CERTIFICATES</h2>
           <p style={{ color: '#6b7280', fontSize: '13px', margin: '2px 0 0' }}>Appoint members to national, provincial, district, constituency, or ward party offices</p>
         </div>
       </div>
@@ -147,8 +147,8 @@ export function AppointmentCertAdmin() {
           <button key={t} onClick={() => setTab(t)} style={{
             padding: '10px 24px', border: 'none', background: 'none', cursor: 'pointer',
             fontFamily: 'Oswald, sans-serif', fontSize: '13px', letterSpacing: '0.08em',
-            color: tab === t ? GREEN : '#5f6b64',
-            borderBottom: tab === t ? `2px solid ${ORANGE}` : '2px solid transparent',
+            color: tab === t ? NAVY : '#9ca3af',
+            borderBottom: tab === t ? `2px solid ${GOLD}` : '2px solid transparent',
             marginBottom: '-2px', textTransform: 'uppercase',
           }}>
             {t === 'grant' ? 'Grant Certificate' : 'Appointed Members'}
@@ -160,26 +160,26 @@ export function AppointmentCertAdmin() {
       {tab === 'grant' && (
         <div style={{ maxWidth: '720px' }}>
           <div style={{ padding: '14px 18px', backgroundColor: '#fffbeb', border: '1px solid #fde68a', borderRadius: '10px', marginBottom: '24px', display: 'flex', gap: '10px' }}>
-            <AlertCircle size={18} color="#C2570C" style={{ flexShrink: 0, marginTop: '1px' }} />
+            <AlertCircle size={18} color="#d97706" style={{ flexShrink: 0, marginTop: '1px' }} />
             <p style={{ margin: 0, fontSize: '13px', color: '#92400e', lineHeight: 1.6 }}>
               Appointment certificates recognise a member holding a party office — e.g. District, Constituency, or Ward Chairperson — separate from election candidacy (Adoption Certificates).
             </p>
           </div>
 
           <div style={{ marginBottom: '24px' }}>
-            <label style={{ display: 'block', fontSize: '12px', fontWeight: 600, color: GREEN, marginBottom: '8px', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
+            <label style={{ display: 'block', fontSize: '12px', fontWeight: 600, color: NAVY, marginBottom: '8px', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
               Step 1 — Find Member
             </label>
             <form onSubmit={handleSearch} style={{ display: 'flex', gap: '10px' }}>
               <div style={{ position: 'relative', flex: 1 }}>
-                <Search size={16} style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', color: '#5f6b64' }} />
+                <Search size={16} style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', color: '#9ca3af' }} />
                 <input
                   value={searchQ} onChange={e => setSearchQ(e.target.value)}
                   placeholder="Search by name, email, or membership number…"
                   style={{ width: '100%', padding: '10px 12px 10px 36px', border: '1px solid #d1d5db', borderRadius: '8px', fontSize: '14px', outline: 'none', boxSizing: 'border-box' }}
                 />
               </div>
-              <button type="submit" disabled={searching} style={{ padding: '10px 20px', backgroundColor: GREEN, color: '#fff', border: 'none', borderRadius: '8px', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.08em', fontSize: '13px', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '6px' }}>
+              <button type="submit" disabled={searching} style={{ padding: '10px 20px', backgroundColor: '#007F3D', color: '#fff', border: 'none', borderRadius: '8px', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.08em', fontSize: '13px', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '6px' }}>
                 {searching ? <Loader size={14} /> : <Search size={14} />} SEARCH
               </button>
             </form>
@@ -189,11 +189,11 @@ export function AppointmentCertAdmin() {
           {found && (
             <div style={{ padding: '16px 20px', backgroundColor: '#f0fdf4', border: '1px solid #86efac', borderRadius: '10px', marginBottom: '24px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
               <div>
-                <p style={{ fontWeight: 700, color: GREEN, margin: '0 0 4px', fontSize: '15px' }}>{found.firstName} {found.lastName}</p>
+                <p style={{ fontWeight: 700, color: NAVY, margin: '0 0 4px', fontSize: '15px' }}>{found.firstName} {found.lastName}</p>
                 <p style={{ color: '#6b7280', fontSize: '12px', margin: 0 }}>{found.membershipNumber} · {found.province} · Status: <strong style={{ color: found.status === 'active' ? '#16a34a' : '#dc2626' }}>{found.status.toUpperCase()}</strong></p>
-                {found.appointmentGranted && <p style={{ color: '#C2570C', fontSize: '12px', marginTop: '4px' }}>⚠ Already has an active appointment — granting again will replace it.</p>}
+                {found.appointmentGranted && <p style={{ color: '#d97706', fontSize: '12px', marginTop: '4px' }}>⚠ Already has an active appointment — granting again will replace it.</p>}
               </div>
-              <button onClick={() => { setFound(null); setSearchQ(''); }} style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#5f6b64', padding: '4px' }}>
+              <button onClick={() => { setFound(null); setSearchQ(''); }} style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#9ca3af', padding: '4px' }}>
                 <XCircle size={18} />
               </button>
             </div>
@@ -201,7 +201,7 @@ export function AppointmentCertAdmin() {
 
           {found && (
             <form onSubmit={handleGrant}>
-              <p style={{ fontSize: '12px', fontWeight: 600, color: GREEN, textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '16px' }}>
+              <p style={{ fontSize: '12px', fontWeight: 600, color: NAVY, textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '16px' }}>
                 Step 2 — Appointment Details
               </p>
 
@@ -240,7 +240,7 @@ export function AppointmentCertAdmin() {
                       style={{ width: '100%', padding: '9px 36px 9px 12px', border: '1px solid #d1d5db', borderRadius: '7px', fontSize: '14px', outline: 'none', appearance: 'none', backgroundColor: '#fff', boxSizing: 'border-box' }}>
                       {LEVELS.map(l => <option key={l.value} value={l.value}>{l.label}</option>)}
                     </select>
-                    <ChevronDown size={16} style={{ position: 'absolute', right: '10px', top: '50%', transform: 'translateY(-50%)', color: '#5f6b64', pointerEvents: 'none' }} />
+                    <ChevronDown size={16} style={{ position: 'absolute', right: '10px', top: '50%', transform: 'translateY(-50%)', color: '#9ca3af', pointerEvents: 'none' }} />
                   </div>
                 </div>
 
@@ -259,7 +259,7 @@ export function AppointmentCertAdmin() {
                         <option value="">Select Province</option>
                         {ZAMBIA_PROVINCES.map(p => <option key={p} value={p}>{p}</option>)}
                       </select>
-                      <ChevronDown size={16} style={{ position: 'absolute', right: '10px', top: '50%', transform: 'translateY(-50%)', color: '#5f6b64', pointerEvents: 'none' }} />
+                      <ChevronDown size={16} style={{ position: 'absolute', right: '10px', top: '50%', transform: 'translateY(-50%)', color: '#9ca3af', pointerEvents: 'none' }} />
                     </div>
                   </div>
                 )}
@@ -300,7 +300,7 @@ export function AppointmentCertAdmin() {
               )}
 
               <button type="submit" disabled={granting} style={{
-                padding: '12px 32px', backgroundColor: ORANGE, color: '#ffffff', border: 'none', borderRadius: '8px',
+                padding: '12px 32px', backgroundColor: GOLD, color: '#0a1628', border: 'none', borderRadius: '8px',
                 fontFamily: 'Oswald, sans-serif', letterSpacing: '0.1em', fontSize: '14px', cursor: granting ? 'not-allowed' : 'pointer',
                 display: 'inline-flex', alignItems: 'center', gap: '8px', opacity: granting ? 0.7 : 1,
               }}>
@@ -312,7 +312,7 @@ export function AppointmentCertAdmin() {
           {grantMsg && (
             <div style={{ padding: '14px 18px', backgroundColor: '#f0fdf4', border: '1px solid #86efac', borderRadius: '10px', marginTop: '20px', display: 'flex', gap: '10px', alignItems: 'center' }}>
               <CheckCircle size={18} color="#16a34a" />
-              <p style={{ color: '#166534', fontSize: '14px', margin: 0 }}>{grantMsg}</p>
+              <p style={{ color: '#007F3D', fontSize: '14px', margin: 0 }}>{grantMsg}</p>
             </div>
           )}
         </div>
@@ -325,15 +325,15 @@ export function AppointmentCertAdmin() {
             <p style={{ color: '#6b7280', fontSize: '13px', margin: 0 }}>
               {listLoading ? 'Loading…' : `${members.length} member${members.length !== 1 ? 's' : ''} with appointment certificates`}
             </p>
-            <button onClick={loadList} style={{ padding: '7px 16px', border: '1px solid #e5e7eb', backgroundColor: '#fff', borderRadius: '7px', fontSize: '12px', cursor: 'pointer', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.06em', color: GREEN }}>
+            <button onClick={loadList} style={{ padding: '7px 16px', border: '1px solid #e5e7eb', backgroundColor: '#fff', borderRadius: '7px', fontSize: '12px', cursor: 'pointer', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.06em', color: NAVY }}>
               REFRESH
             </button>
           </div>
 
           {listLoading ? (
-            <div style={{ textAlign: 'center', padding: '48px', color: '#5f6b64' }}><Loader size={24} /></div>
+            <div style={{ textAlign: 'center', padding: '48px', color: '#9ca3af' }}><Loader size={24} /></div>
           ) : members.length === 0 ? (
-            <div style={{ textAlign: 'center', padding: '48px', color: '#5f6b64', border: '2px dashed #e5e7eb', borderRadius: '12px' }}>
+            <div style={{ textAlign: 'center', padding: '48px', color: '#9ca3af', border: '2px dashed #e5e7eb', borderRadius: '12px' }}>
               <Shield size={32} style={{ marginBottom: '12px', opacity: 0.3 }} />
               <p style={{ margin: 0 }}>No appointment certificates granted yet.</p>
             </div>
@@ -343,8 +343,8 @@ export function AppointmentCertAdmin() {
                 <div key={m.id} style={{ padding: '16px 20px', border: '1px solid #e5e7eb', borderRadius: '10px', backgroundColor: '#fff', display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '16px' }}>
                   <div>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '6px' }}>
-                      <p style={{ fontWeight: 700, color: GREEN, margin: 0, fontSize: '15px' }}>{m.firstName} {m.lastName}</p>
-                      <span style={{ padding: '2px 10px', backgroundColor: `${ORANGE}22`, color: '#A84708', borderRadius: '20px', fontSize: '11px', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.06em' }}>
+                      <p style={{ fontWeight: 700, color: NAVY, margin: 0, fontSize: '15px' }}>{m.firstName} {m.lastName}</p>
+                      <span style={{ padding: '2px 10px', backgroundColor: `${GOLD}22`, color: '#78450a', borderRadius: '20px', fontSize: '11px', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.06em' }}>
                         {m.appointmentPosition || '—'}
                       </span>
                     </div>
@@ -355,7 +355,7 @@ export function AppointmentCertAdmin() {
                       {m.appointmentTermYears ? `${m.appointmentTermYears}-year term` : ''} · {[m.appointmentDistrict, m.appointmentConstituency, m.appointmentWard, m.appointmentProvince].filter(Boolean).join(', ') || m.province}
                     </p>
                     {m.appointmentGrantedBy && (
-                      <p style={{ color: '#5f6b64', fontSize: '11px', marginTop: '3px' }}>
+                      <p style={{ color: '#9ca3af', fontSize: '11px', marginTop: '3px' }}>
                         Granted by: {m.appointmentGrantedBy} ({m.appointmentGrantedByTitle || 'National Secretary'})
                       </p>
                     )}

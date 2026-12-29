@@ -72,7 +72,7 @@ function candidateMeta(list: Candidate[], candidateId: string) {
 }
 
 function statusBadge(status: string) {
-  if (status === 'approved') return { label: 'Approved', color: '#007A30', bg: 'rgba(22,163,74,0.1)', Icon: CheckCircle2 };
+  if (status === 'approved') return { label: 'Approved', color: '#007F3D', bg: 'rgba(22,163,74,0.1)', Icon: CheckCircle2 };
   if (status === 'rejected') return { label: 'Not Approved', color: '#dc2626', bg: 'rgba(220,38,38,0.1)', Icon: XCircle };
   return { label: 'Pending Review', color: '#f59e0b', bg: 'rgba(245,158,11,0.1)', Icon: Clock };
 }
@@ -201,9 +201,9 @@ export function ConstituencyManagerFiguresPage() {
               className="px-3 py-2 rounded-xl text-sm transition-all"
               style={{
                 fontFamily: 'Oswald, sans-serif', letterSpacing: '0.03em',
-                background: electionType === opt.value ? '#007A30' : '#E3F4E9',
+                background: electionType === opt.value ? '#007F3D' : '#E3F4E9',
                 color: electionType === opt.value ? '#fff' : '#45604F',
-                border: `1px solid ${electionType === opt.value ? '#007A30' : 'rgba(255,255,255,0.1)'}`,
+                border: `1px solid ${electionType === opt.value ? '#007F3D' : 'rgba(255,255,255,0.1)'}`,
               }}
             >
               {opt.label}
@@ -219,8 +219,8 @@ export function ConstituencyManagerFiguresPage() {
 
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
         {[
-          { label: 'Constituencies Submitted', value: `${stats.total}/${constituencies.length || stats.total}`, color: '#007A30' },
-          { label: 'Approved', value: stats.approved, color: '#007A30' },
+          { label: 'Constituencies Submitted', value: `${stats.total}/${constituencies.length || stats.total}`, color: '#007F3D' },
+          { label: 'Approved', value: stats.approved, color: '#007F3D' },
           { label: 'Pending Review', value: stats.pending, color: '#f59e0b' },
           { label: 'Not Approved', value: stats.rejected, color: '#dc2626' },
         ].map(s => (
@@ -239,7 +239,7 @@ export function ConstituencyManagerFiguresPage() {
 
       <div className="rounded-2xl p-6" style={{ backgroundColor: '#ffffff', border: '1px solid #CBE6D4' }}>
         <h2 className="mb-1" style={{ color: '#14402A', fontFamily: 'Oswald, sans-serif', fontSize: '1.05rem' }}>
-          <MapPin className="inline w-5 h-5 mr-2" style={{ color: '#007A30' }} />
+          <MapPin className="inline w-5 h-5 mr-2" style={{ color: '#007F3D' }} />
           Select a Constituency
         </h2>
         <p style={{ color: '#45604F', fontSize: '0.78rem', marginBottom: 14 }}>
@@ -315,7 +315,7 @@ export function ConstituencyManagerFiguresPage() {
                 </div>
                 <div>
                   <p style={{ color: '#45604F', fontSize: '0.68rem', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.08em' }}>VOTER TURNOUT</p>
-                  <p style={{ color: '#007A30', fontSize: '0.9rem', marginTop: 2, fontFamily: 'Oswald, sans-serif' }}>{turnout !== null ? `${turnout.toFixed(1)}%` : '—'}</p>
+                  <p style={{ color: '#007F3D', fontSize: '0.9rem', marginTop: 2, fontFamily: 'Oswald, sans-serif' }}>{turnout !== null ? `${turnout.toFixed(1)}%` : '—'}</p>
                 </div>
                 <div>
                   <p style={{ color: '#45604F', fontSize: '0.68rem', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.08em' }}>REJECTED BALLOTS</p>
@@ -355,9 +355,9 @@ export function ConstituencyManagerFiguresPage() {
                   <button onClick={() => handleDecision('approved')} disabled={actioning}
                     className="flex items-center gap-2 px-4 py-2 rounded-xl text-sm"
                     style={{
-                      background: selected.status === 'approved' ? 'rgba(22,163,74,0.15)' : '#007A30',
-                      color: selected.status === 'approved' ? '#007A30' : '#14402A',
-                      border: selected.status === 'approved' ? '1px solid #007A3055' : 'none',
+                      background: selected.status === 'approved' ? 'rgba(22,163,74,0.15)' : '#007F3D',
+                      color: selected.status === 'approved' ? '#007F3D' : '#14402A',
+                      border: selected.status === 'approved' ? '1px solid #007F3D55' : 'none',
                       fontFamily: 'Oswald, sans-serif', letterSpacing: '0.03em',
                     }}>
                     <CheckCircle2 size={15} />
@@ -392,7 +392,7 @@ export function ConstituencyManagerFiguresPage() {
       )}
       {stats.pending === 0 && stats.total > 0 && (
         <div className="flex items-start gap-3 px-4 py-3 rounded-xl" style={{ backgroundColor: 'rgba(22,163,74,0.08)', border: '1px solid rgba(22,163,74,0.2)' }}>
-          <ShieldCheck size={16} style={{ color: '#007A30', marginTop: 2, flexShrink: 0 }} />
+          <ShieldCheck size={16} style={{ color: '#007F3D', marginTop: 2, flexShrink: 0 }} />
           <p style={{ color: '#45604F', fontSize: '0.8rem', lineHeight: 1.5 }}>
             All constituency manager figures reviewed. You can now enter the ECZ Announced Figures for {districtName}.
           </p>
@@ -401,7 +401,7 @@ export function ConstituencyManagerFiguresPage() {
 
       {stats.approved > 0 && (
         <div className="rounded-2xl p-5" style={{ backgroundColor: '#ffffff', border: '1px solid rgba(22,163,74,0.25)' }}>
-          <p className="mb-3 text-xs" style={{ fontFamily: 'Oswald, sans-serif', letterSpacing: '0.12em', color: '#007A30' }}>
+          <p className="mb-3 text-xs" style={{ fontFamily: 'Oswald, sans-serif', letterSpacing: '0.12em', color: '#007F3D' }}>
             APPROVED CONSTITUENCY TOTALS — {districtName.toUpperCase()}
           </p>
           <div className="space-y-2">
@@ -429,7 +429,7 @@ export function ConstituencyManagerFiguresPage() {
             </div>
             <div>
               <p style={{ color: '#45604F', fontSize: '0.68rem', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.08em' }}>TOTAL VOTES CAST</p>
-              <p style={{ color: '#007A30', fontSize: '1rem', marginTop: 2, fontFamily: 'Oswald, sans-serif' }}>{approvedTotals.totalVotesCast.toLocaleString()}</p>
+              <p style={{ color: '#007F3D', fontSize: '1rem', marginTop: 2, fontFamily: 'Oswald, sans-serif' }}>{approvedTotals.totalVotesCast.toLocaleString()}</p>
             </div>
             <div>
               <p style={{ color: '#45604F', fontSize: '0.68rem', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.08em' }}>CONSTITUENCIES APPROVED</p>

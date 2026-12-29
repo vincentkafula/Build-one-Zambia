@@ -101,8 +101,8 @@ interface Stats {
 
 const NAVY = '#14402A';
 const DARK = '#1a2d45';
-const ACCENT = '#007A30';
-const GREEN = '#007A30';
+const ACCENT = '#007F3D';
+const GREEN = '#007F3D';
 const AMBER = '#f59e0b';
 const RED = '#ef4444';
 const GOLD = '#A84708';
@@ -311,8 +311,8 @@ function ScannerAnimation({ active }: { active: boolean }) {
         ))}
       </div>
       <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '4px' }}>
-        <ScanLine size={28} color={active ? '#007A30' : '#007A30'} />
-        <p style={{ fontFamily: 'Oswald, sans-serif', fontSize: '10px', letterSpacing: '0.12em', color: active ? '#007A30' : '#45604F', margin: 0 }}>
+        <ScanLine size={28} color={active ? '#007F3D' : '#007F3D'} />
+        <p style={{ fontFamily: 'Oswald, sans-serif', fontSize: '10px', letterSpacing: '0.12em', color: active ? '#007F3D' : '#45604F', margin: 0 }}>
           {active ? 'SCANNING…' : 'READY'}
         </p>
       </div>
@@ -358,7 +358,7 @@ export function BallotScanSystem() {
       {/* Header */}
       <div style={{ padding: '20px 28px', borderBottom: '1px solid #CBE6D4', display: 'flex', alignItems: 'center', gap: '14px', background: '#F3FBF5' }}>
         <div style={{ width: '44px', height: '44px', backgroundColor: `${ACCENT}20`, borderRadius: '10px', display: 'flex', alignItems: 'center', justifyContent: 'center', border: `1px solid ${ACCENT}40` }}>
-          <ScanLine size={22} color={'#007A30'} />
+          <ScanLine size={22} color={'#007F3D'} />
         </div>
         <div>
           <h2 style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.3rem', margin: 0, letterSpacing: '0.1em', color: '#14402A' }}>
@@ -369,8 +369,8 @@ export function BallotScanSystem() {
           </p>
         </div>
         <div style={{ marginLeft: 'auto', display: 'flex', alignItems: 'center', gap: '8px' }}>
-          <div style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: '#007A30', boxShadow: `0 0 6px ${GREEN}` }} />
-          <span style={{ fontSize: '11px', color: '#007A30', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.08em' }}>SYSTEM ONLINE</span>
+          <div style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: '#007F3D', boxShadow: `0 0 6px ${GREEN}` }} />
+          <span style={{ fontSize: '11px', color: '#007F3D', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.08em' }}>SYSTEM ONLINE</span>
         </div>
       </div>
 
@@ -379,7 +379,7 @@ export function BallotScanSystem() {
         {TABS.map(t => (
           <button key={t.key} onClick={() => setTab(t.key)} style={{
             padding: '12px 16px', border: 'none', background: 'none', cursor: 'pointer',
-            color: tab === t.key ? '#007A30' : '#45604F',
+            color: tab === t.key ? '#007F3D' : '#45604F',
             borderBottom: tab === t.key ? `2px solid ${ACCENT}` : '2px solid transparent',
             fontFamily: 'Oswald, sans-serif', fontSize: '12px', letterSpacing: '0.08em',
             display: 'flex', alignItems: 'center', gap: '6px', whiteSpace: 'nowrap',
@@ -425,10 +425,10 @@ function DashboardTab({ stats, onRefresh }: { stats: Stats | null; onRefresh: ()
       </div>
 
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))', gap: '14px', marginBottom: '28px' }}>
-        <StatCard label="TOTAL SESSIONS" value={stats?.totalSessions ?? 0} color={'#007A30'} />
-        <StatCard label="OPEN POLLS" value={stats?.openSessions ?? 0} color={'#007A30'} />
+        <StatCard label="TOTAL SESSIONS" value={stats?.totalSessions ?? 0} color={'#007F3D'} />
+        <StatCard label="OPEN POLLS" value={stats?.openSessions ?? 0} color={'#007F3D'} />
         <StatCard label="CLOSED" value={stats?.closedSessions ?? 0} color={'#A84708'} />
-        <StatCard label="TRANSMITTED" value={stats?.transmittedSessions ?? 0} color={'#007A30'} />
+        <StatCard label="TRANSMITTED" value={stats?.transmittedSessions ?? 0} color={'#007F3D'} />
         <StatCard label="TOTAL BALLOTS" value={stats?.totalBallots ?? 0} color={'#A84708'} sub="processed" />
       </div>
 
@@ -477,16 +477,16 @@ function OpenSessionCard({ session }: { session: ScanSession }) {
     <div style={{ padding: '14px 18px', backgroundColor: '#ffffff', border: `1px solid ${GREEN}30`, borderRadius: '10px', borderLeft: `3px solid ${GREEN}`, display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '16px' }}>
       <div>
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '4px' }}>
-          <div style={{ width: '7px', height: '7px', borderRadius: '50%', backgroundColor: '#007A30', animation: 'pulse 2s infinite' }} />
+          <div style={{ width: '7px', height: '7px', borderRadius: '50%', backgroundColor: '#007F3D', animation: 'pulse 2s infinite' }} />
           <p style={{ fontFamily: 'Oswald, sans-serif', fontSize: '14px', color: '#14402A', margin: 0 }}>{session.pollingStationName}</p>
-          <Badge text={session.electionType} color={'#007A30'} />
+          <Badge text={session.electionType} color={'#007F3D'} />
         </div>
         <p style={{ color: '#45604F', fontSize: '11px', margin: 0 }}>
           {session.ballotsScanned} ballots scanned · {turnout}% turnout · Operator: {session.operatorName}
         </p>
       </div>
       <div style={{ textAlign: 'right' }}>
-        <p style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.3rem', color: '#007A30', margin: 0 }}>{session.ballotsScanned}</p>
+        <p style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.3rem', color: '#007F3D', margin: 0 }}>{session.ballotsScanned}</p>
         <p style={{ fontSize: '10px', color: '#45604F', margin: 0 }}>BALLOTS</p>
       </div>
       <style>{`@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}`}</style>
@@ -559,7 +559,7 @@ function TemplatesTab({ onRefresh }: { onRefresh: () => void }) {
           <h3 style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1rem', color: '#14402A', margin: '0 0 4px', letterSpacing: '0.08em' }}>BALLOT TEMPLATES</h3>
           <p style={{ color: '#45604F', fontSize: '12px', margin: 0 }}>Define candidate lists and mark regions for each election</p>
         </div>
-        <button onClick={() => setShowCreate(v => !v)} style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '9px 18px', backgroundColor: '#007A30', color: '#fff', border: 'none', borderRadius: '8px', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.08em', fontSize: '13px', cursor: 'pointer' }}>
+        <button onClick={() => setShowCreate(v => !v)} style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '9px 18px', backgroundColor: '#007F3D', color: '#fff', border: 'none', borderRadius: '8px', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.08em', fontSize: '13px', cursor: 'pointer' }}>
           <Plus size={15} /> NEW TEMPLATE
         </button>
       </div>
@@ -567,7 +567,7 @@ function TemplatesTab({ onRefresh }: { onRefresh: () => void }) {
       {/* Create form */}
       {showCreate && (
         <div style={{ padding: '20px', backgroundColor: '#ffffff', border: `1px solid ${ACCENT}30`, borderRadius: '10px', marginBottom: '20px' }}>
-          <h4 style={{ fontFamily: 'Oswald, sans-serif', letterSpacing: '0.08em', color: '#007A30', margin: '0 0 16px' }}>CREATE BALLOT TEMPLATE</h4>
+          <h4 style={{ fontFamily: 'Oswald, sans-serif', letterSpacing: '0.08em', color: '#007F3D', margin: '0 0 16px' }}>CREATE BALLOT TEMPLATE</h4>
           <form onSubmit={handleCreate}>
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '14px', marginBottom: '16px' }}>
               <div>
@@ -608,7 +608,7 @@ function TemplatesTab({ onRefresh }: { onRefresh: () => void }) {
             </button>
 
             {err && <p style={{ color: '#B91C1C', fontSize: '12px', marginBottom: '10px' }}>{err}</p>}
-            <button type="submit" disabled={saving} style={{ padding: '10px 24px', backgroundColor: '#007A30', color: '#fff', border: 'none', borderRadius: '8px', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.08em', fontSize: '13px', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '7px' }}>
+            <button type="submit" disabled={saving} style={{ padding: '10px 24px', backgroundColor: '#007F3D', color: '#fff', border: 'none', borderRadius: '8px', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.08em', fontSize: '13px', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '7px' }}>
               {saving ? <Loader size={14} /> : <FileCheck size={14} />} CREATE TEMPLATE
             </button>
           </form>
@@ -629,9 +629,9 @@ function TemplatesTab({ onRefresh }: { onRefresh: () => void }) {
                 <div style={{ padding: '14px 18px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '12px' }}>
                   <div>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '4px' }}>
-                      <Badge text={t.electionType} color={'#007A30'} />
+                      <Badge text={t.electionType} color={'#007F3D'} />
                       <Badge text={String(t.electionYear)} color={'#A84708'} />
-                      {t.constituencyName && <Badge text={t.constituencyName} color={'#007A30'} />}
+                      {t.constituencyName && <Badge text={t.constituencyName} color={'#007F3D'} />}
                     </div>
                     <p style={{ color: '#45604F', fontSize: '11px', margin: 0 }}>{t.candidates?.length ?? 0} candidates · Created by {t.createdBy} · {new Date(t.createdAt).toLocaleDateString()}</p>
                   </div>
@@ -754,10 +754,10 @@ function SessionsTab({ onRefresh, onOpenScanner }: { onRefresh: () => void; onOp
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
         <h3 style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1rem', color: '#14402A', margin: 0, letterSpacing: '0.08em' }}>POLL SESSIONS</h3>
         <div style={{ display: 'flex', gap: '8px' }}>
-          <button onClick={onOpenScanner} style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '9px 16px', backgroundColor: `${GREEN}20`, border: `1px solid ${GREEN}40`, borderRadius: '8px', color: '#007A30', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.07em', fontSize: '12px', cursor: 'pointer' }}>
+          <button onClick={onOpenScanner} style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '9px 16px', backgroundColor: `${GREEN}20`, border: `1px solid ${GREEN}40`, borderRadius: '8px', color: '#007F3D', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.07em', fontSize: '12px', cursor: 'pointer' }}>
             <ScanLine size={14} /> OPEN SCANNER
           </button>
-          <button onClick={() => setShowCreate(v => !v)} style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '9px 16px', backgroundColor: '#007A30', color: '#fff', border: 'none', borderRadius: '8px', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.07em', fontSize: '12px', cursor: 'pointer' }}>
+          <button onClick={() => setShowCreate(v => !v)} style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '9px 16px', backgroundColor: '#007F3D', color: '#fff', border: 'none', borderRadius: '8px', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.07em', fontSize: '12px', cursor: 'pointer' }}>
             <Unlock size={14} /> OPEN NEW SESSION
           </button>
         </div>
@@ -765,7 +765,7 @@ function SessionsTab({ onRefresh, onOpenScanner }: { onRefresh: () => void; onOp
 
       {showCreate && (
         <div style={{ padding: '20px', backgroundColor: '#ffffff', border: `1px solid ${GREEN}30`, borderRadius: '10px', marginBottom: '20px' }}>
-          <h4 style={{ fontFamily: 'Oswald, sans-serif', color: '#007A30', margin: '0 0 16px', letterSpacing: '0.08em' }}>OPEN POLL SESSION</h4>
+          <h4 style={{ fontFamily: 'Oswald, sans-serif', color: '#007F3D', margin: '0 0 16px', letterSpacing: '0.08em' }}>OPEN POLL SESSION</h4>
           <form onSubmit={handleOpen}>
             <div style={{ marginBottom: '10px' }}>
               <label style={{ display: 'block', fontSize: '11px', color: '#45604F', marginBottom: '5px', letterSpacing: '0.06em' }}>BALLOT TEMPLATE *</label>
@@ -786,7 +786,7 @@ function SessionsTab({ onRefresh, onOpenScanner }: { onRefresh: () => void; onOp
               {input('SUPERVISOR NAME', supervisorName, setSupervisorName, 'Supervisor / presiding officer')}
             </div>
             {err && <p style={{ color: '#B91C1C', fontSize: '12px', marginBottom: '10px' }}>{err}</p>}
-            <button type="submit" disabled={saving} style={{ padding: '10px 24px', backgroundColor: '#007A30', color: '#fff', border: 'none', borderRadius: '8px', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.08em', fontSize: '13px', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '7px' }}>
+            <button type="submit" disabled={saving} style={{ padding: '10px 24px', backgroundColor: '#007F3D', color: '#fff', border: 'none', borderRadius: '8px', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.08em', fontSize: '13px', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '7px' }}>
               {saving ? <Loader size={14} /> : <Unlock size={14} />} OPEN SESSION
             </button>
           </form>
@@ -813,7 +813,7 @@ function SessionsTab({ onRefresh, onOpenScanner }: { onRefresh: () => void; onOp
                     <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '5px' }}>
                       <p style={{ fontFamily: 'Oswald, sans-serif', fontSize: '14px', color: '#14402A', margin: 0 }}>{s.pollingStationName}</p>
                       <Badge text={s.status} color={STATUS_COLORS[s.status]} />
-                      <Badge text={s.electionType} color={'#007A30'} />
+                      <Badge text={s.electionType} color={'#007F3D'} />
                     </div>
                     <p style={{ color: '#45604F', fontSize: '11px', margin: 0 }}>
                       {s.ballotsScanned} scanned · {s.validBallots} valid · {s.rejectedBallots} rejected · {s.blankBallots} blank
@@ -829,19 +829,19 @@ function SessionsTab({ onRefresh, onOpenScanner }: { onRefresh: () => void; onOp
                       </button>
                     )}
                     {(s.status === 'closed' || s.status === 'transmitted') && (
-                      <button onClick={() => handleReport(s)} disabled={reportLoading} style={{ padding: '6px 12px', backgroundColor: `${ACCENT}20`, border: `1px solid ${ACCENT}40`, borderRadius: '6px', color: '#007A30', fontSize: '11px', cursor: 'pointer', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.06em', display: 'flex', alignItems: 'center', gap: '4px' }}>
+                      <button onClick={() => handleReport(s)} disabled={reportLoading} style={{ padding: '6px 12px', backgroundColor: `${ACCENT}20`, border: `1px solid ${ACCENT}40`, borderRadius: '6px', color: '#007F3D', fontSize: '11px', cursor: 'pointer', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.06em', display: 'flex', alignItems: 'center', gap: '4px' }}>
                         <FileCheck size={11} /> REPORT
                       </button>
                     )}
                     {s.status === 'closed' && s.reportHash && (
-                      <button onClick={() => handleTransmit(s)} style={{ padding: '6px 12px', backgroundColor: `${GREEN}20`, border: `1px solid ${GREEN}40`, borderRadius: '6px', color: '#007A30', fontSize: '11px', cursor: 'pointer', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.06em', display: 'flex', alignItems: 'center', gap: '4px' }}>
+                      <button onClick={() => handleTransmit(s)} style={{ padding: '6px 12px', backgroundColor: `${GREEN}20`, border: `1px solid ${GREEN}40`, borderRadius: '6px', color: '#007F3D', fontSize: '11px', cursor: 'pointer', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.06em', display: 'flex', alignItems: 'center', gap: '4px' }}>
                         <Send size={11} /> TRANSMIT
                       </button>
                     )}
                     {s.reportHash && (
                       <div style={{ padding: '5px 10px', backgroundColor: '#ffffff', border: '1px solid #CBE6D4', borderRadius: '6px', display: 'flex', alignItems: 'center', gap: '5px' }}>
-                        <Shield size={11} color={'#007A30'} />
-                        <span style={{ fontSize: '9px', fontFamily: 'monospace', color: '#007A30' }}>{s.reportHash.slice(0, 12)}…</span>
+                        <Shield size={11} color={'#007F3D'} />
+                        <span style={{ fontSize: '9px', fontFamily: 'monospace', color: '#007F3D' }}>{s.reportHash.slice(0, 12)}…</span>
                       </div>
                     )}
                   </div>
@@ -912,12 +912,12 @@ function ReportModal({ report, session, onClose, onTransmit }: {
 
           <div style={{ padding: '8px 14px', backgroundColor: '#E3F4E9', border: '1px solid #bfdbfe', borderRadius: '8px', marginBottom: '20px', display: 'flex', gap: '16px' }}>
             <div>
-              <p style={{ fontSize: '10px', color: '#007A30', margin: '0 0 2px', letterSpacing: '0.06em' }}>TURNOUT</p>
+              <p style={{ fontSize: '10px', color: '#007F3D', margin: '0 0 2px', letterSpacing: '0.06em' }}>TURNOUT</p>
               <p style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.5rem', color: NAVY, margin: 0 }}>{report.turnoutPercentage}%</p>
             </div>
             {report.winner && (
               <div style={{ borderLeft: '1px solid #bfdbfe', paddingLeft: '16px' }}>
-                <p style={{ fontSize: '10px', color: '#007A30', margin: '0 0 2px', letterSpacing: '0.06em' }}>LEADING CANDIDATE</p>
+                <p style={{ fontSize: '10px', color: '#007F3D', margin: '0 0 2px', letterSpacing: '0.06em' }}>LEADING CANDIDATE</p>
                 <p style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.1rem', color: NAVY, margin: 0 }}>{report.winner.name}</p>
               </div>
             )}
@@ -966,11 +966,11 @@ function ReportModal({ report, session, onClose, onTransmit }: {
             <Printer size={14} /> PRINT
           </button>
           {session.status === 'closed' && (
-            <button onClick={() => { onTransmit(); onClose(); }} style={{ padding: '8px 18px', backgroundColor: '#007A30', color: '#fff', border: 'none', borderRadius: '7px', fontSize: '13px', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '6px', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.06em' }}>
+            <button onClick={() => { onTransmit(); onClose(); }} style={{ padding: '8px 18px', backgroundColor: '#007F3D', color: '#fff', border: 'none', borderRadius: '7px', fontSize: '13px', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '6px', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.06em' }}>
               <Send size={14} /> TRANSMIT RESULTS
             </button>
           )}
-          <button onClick={onClose} style={{ padding: '8px 18px', backgroundColor: '#007A30', color: '#fff', border: 'none', borderRadius: '7px', fontSize: '13px', cursor: 'pointer' }}>
+          <button onClick={onClose} style={{ padding: '8px 18px', backgroundColor: '#007F3D', color: '#fff', border: 'none', borderRadius: '7px', fontSize: '13px', cursor: 'pointer' }}>
             Close
           </button>
         </div>
@@ -1082,8 +1082,8 @@ function ScannerTab({ onRefresh }: { onRefresh: () => void }) {
         {session && (
           <div style={{ padding: '12px 14px', backgroundColor: `${GREEN}15`, border: `1px solid ${GREEN}30`, borderRadius: '8px', marginBottom: '16px', fontSize: '12px' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <span style={{ color: '#007A30', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.06em' }}>SESSION OPEN</span>
-              <span style={{ color: '#45604F' }}>Ballots: <strong style={{ color: '#14402A' }}>{session.ballotsScanned}</strong> · Turnout: <strong style={{ color: '#007A30' }}>{turnout}%</strong></span>
+              <span style={{ color: '#007F3D', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.06em' }}>SESSION OPEN</span>
+              <span style={{ color: '#45604F' }}>Ballots: <strong style={{ color: '#14402A' }}>{session.ballotsScanned}</strong> · Turnout: <strong style={{ color: '#007F3D' }}>{turnout}%</strong></span>
             </div>
           </div>
         )}
@@ -1117,7 +1117,7 @@ function ScannerTab({ onRefresh }: { onRefresh: () => void }) {
           <div style={{ marginBottom: '14px' }}>
             <label style={{ display: 'flex', justifyContent: 'space-between', fontSize: '11px', color: '#45604F', marginBottom: '6px', letterSpacing: '0.06em' }}>
               <span>MARK CONFIDENCE</span>
-              <span style={{ color: confidence >= 80 ? '#007A30' : confidence >= 60 ? '#A84708' : '#B91C1C' }}>{confidence}%</span>
+              <span style={{ color: confidence >= 80 ? '#007F3D' : confidence >= 60 ? '#A84708' : '#B91C1C' }}>{confidence}%</span>
             </label>
             <input type="range" min={30} max={100} value={confidence} onChange={e => setConfidence(parseInt(e.target.value))}
               style={{ width: '100%', accentColor: confidence >= 80 ? GREEN : confidence >= 60 ? AMBER : RED }} />
@@ -1142,7 +1142,7 @@ function ScannerTab({ onRefresh }: { onRefresh: () => void }) {
               <button onClick={() => fileRef.current?.click()} style={{ padding: '7px 14px', backgroundColor: '#E3F4E9', border: '1px solid #CBE6D4', borderRadius: '6px', color: '#45604F', fontSize: '11px', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '5px' }}>
                 <Download size={12} style={{ transform: 'rotate(180deg)' }} /> Upload scan
               </button>
-              {imageB64 && <span style={{ fontSize: '11px', color: '#007A30' }}>✓ Image loaded</span>}
+              {imageB64 && <span style={{ fontSize: '11px', color: '#007F3D' }}>✓ Image loaded</span>}
             </div>
             <input ref={fileRef} type="file" accept="image/*" onChange={handleImageUpload} style={{ display: 'none' }} />
           </div>
@@ -1150,7 +1150,7 @@ function ScannerTab({ onRefresh }: { onRefresh: () => void }) {
 
         {/* SCAN button */}
         <button onClick={handleScan} disabled={!selectedId || scanning} style={{
-          width: '100%', padding: '14px', backgroundColor: scanning ? '#007A30' : '#007A30',
+          width: '100%', padding: '14px', backgroundColor: scanning ? '#007F3D' : '#007F3D',
           border: `2px solid ${scanning ? ACCENT : ACCENT}`, borderRadius: '10px',
           color: '#fff', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.14em', fontSize: '15px',
           cursor: scanning || !selectedId ? 'not-allowed' : 'pointer', opacity: !selectedId ? 0.4 : 1,
@@ -1162,8 +1162,8 @@ function ScannerTab({ onRefresh }: { onRefresh: () => void }) {
 
         {scanResult && (
           <div style={{ marginTop: '12px', padding: '10px 14px', backgroundColor: `${GREEN}15`, border: `1px solid ${GREEN}40`, borderRadius: '8px', display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <CheckCircle2 size={16} color={'#007A30'} />
-            <p style={{ color: '#007A30', fontSize: '12px', margin: 0, fontFamily: 'Oswald, sans-serif' }}>
+            <CheckCircle2 size={16} color={'#007F3D'} />
+            <p style={{ color: '#007F3D', fontSize: '12px', margin: 0, fontFamily: 'Oswald, sans-serif' }}>
               BALLOT #{scanResult.seq} PROCESSED · ID: {scanResult.id.slice(0, 12)}
             </p>
           </div>
@@ -1271,11 +1271,11 @@ function AuditTab() {
           <p style={{ color: '#45604F', fontSize: '11px', margin: 0 }}>SHA-256 hash chain — every action is logged and chained</p>
         </div>
         <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
-          <button onClick={verifyChain} style={{ padding: '7px 14px', backgroundColor: `${ACCENT}20`, border: `1px solid ${ACCENT}40`, borderRadius: '7px', color: '#007A30', fontSize: '12px', cursor: 'pointer', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.06em', display: 'flex', alignItems: 'center', gap: '5px' }}>
+          <button onClick={verifyChain} style={{ padding: '7px 14px', backgroundColor: `${ACCENT}20`, border: `1px solid ${ACCENT}40`, borderRadius: '7px', color: '#007F3D', fontSize: '12px', cursor: 'pointer', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.06em', display: 'flex', alignItems: 'center', gap: '5px' }}>
             <Shield size={13} /> VERIFY CHAIN
           </button>
           {verified !== null && (
-            <Badge text={verified ? 'CHAIN INTACT' : 'CHAIN BROKEN'} color={verified ? '#007A30' : '#B91C1C'} />
+            <Badge text={verified ? 'CHAIN INTACT' : 'CHAIN BROKEN'} color={verified ? '#007F3D' : '#B91C1C'} />
           )}
           <button onClick={load} style={{ padding: '7px 14px', backgroundColor: '#ffffff', border: '1px solid #CBE6D4', borderRadius: '7px', color: '#45604F', fontSize: '12px', cursor: 'pointer' }}>
             <RefreshCw size={13} />
@@ -1324,12 +1324,12 @@ function AuditTab() {
 function HelpTab() {
   const steps = [
     {
-      icon: <FileCheck size={20} color={'#007A30'} />,
+      icon: <FileCheck size={20} color={'#007F3D'} />,
       title: '1. Create Ballot Template',
       body: 'Go to Ballot Templates and create a template for each election type. Enter all candidate names and party details. Each candidate is assigned a numbered box position matching the printed ballot paper.',
     },
     {
-      icon: <Unlock size={20} color={'#007A30'} />,
+      icon: <Unlock size={20} color={'#007F3D'} />,
       title: '2. Open Poll Session',
       body: 'Go to Poll Sessions and open a new session for each polling station. Select the matching ballot template, enter station details, operator name, and registered voter count. The session starts in OPEN state.',
     },
@@ -1349,12 +1349,12 @@ function HelpTab() {
       body: 'At poll close, click CLOSE POLL on the session. The session moves to CLOSED state — no further ballots can be processed. A supervisor name can be recorded at this stage.',
     },
     {
-      icon: <Shield size={20} color={'#007A30'} />,
+      icon: <Shield size={20} color={'#007F3D'} />,
       title: '6. Generate Signed Report',
       body: 'Click REPORT on any closed session to generate the official Results Report. The report is digitally signed with a SHA-256 hash. Print a copy for the physical record and have it signed by the presiding officer.',
     },
     {
-      icon: <Send size={20} color={'#007A30'} />,
+      icon: <Send size={20} color={'#007F3D'} />,
       title: '7. Transmit Results',
       body: 'Once the report is signed, click TRANSMIT RESULTS to mark the session as transmitted to the central collation centre. This is the final step and cannot be undone.',
     },
@@ -1393,7 +1393,7 @@ function HelpTab() {
       </div>
 
       <div style={{ marginTop: '20px', padding: '16px 18px', backgroundColor: '#ffffff', border: '1px solid #CBE6D4', borderRadius: '10px' }}>
-        <p style={{ fontFamily: 'Oswald, sans-serif', fontSize: '12px', color: '#007A30', margin: '0 0 8px', letterSpacing: '0.08em' }}>DS300 SCANNER SPECIFICATIONS (ES&S)</p>
+        <p style={{ fontFamily: 'Oswald, sans-serif', fontSize: '12px', color: '#007F3D', margin: '0 0 8px', letterSpacing: '0.08em' }}>DS300 SCANNER SPECIFICATIONS (ES&S)</p>
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px', fontSize: '11px', color: '#45604F' }}>
           {[
             ['Speed', 'Up to 300 ballots/hour'],

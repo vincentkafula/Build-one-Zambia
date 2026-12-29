@@ -10,7 +10,7 @@ export function ComingSoonPage({ title, subtitle }: ComingSoonPageProps) {
   return (
     <div
       className="min-h-screen flex flex-col items-center justify-center px-4 text-center"
-      style={{ backgroundColor: '#F3FBF5', fontFamily: 'Open Sans, sans-serif' }}
+      style={{ backgroundColor: '#007F3D', fontFamily: 'Open Sans, sans-serif' }}
     >
       <div className="max-w-lg mx-auto">
         <div
@@ -33,7 +33,7 @@ export function ComingSoonPage({ title, subtitle }: ComingSoonPageProps) {
             fontFamily: 'Oswald, sans-serif',
             fontSize: 'clamp(2rem, 5vw, 3.5rem)',
             letterSpacing: '0.03em',
-            color: '#14402A',
+            color: '#ffffff',
             lineHeight: 1.1,
           }}
         >
@@ -42,7 +42,7 @@ export function ComingSoonPage({ title, subtitle }: ComingSoonPageProps) {
 
         <p
           className="mb-4"
-          style={{ color: '#007A30', fontSize: '1rem', lineHeight: 1.8 }}
+          style={{ color: '#9ca3af', fontSize: '1rem', lineHeight: 1.8 }}
         >
           {subtitle}
         </p>
@@ -62,7 +62,7 @@ export function ComingSoonPage({ title, subtitle }: ComingSoonPageProps) {
               fontFamily: 'Oswald, sans-serif',
               fontSize: '13px',
               letterSpacing: '0.1em',
-              backgroundColor: '#DC2626',
+              backgroundColor: '#dc2626',
               textDecoration: 'none',
             }}
             onMouseEnter={e => (e.currentTarget as HTMLElement).style.backgroundColor = '#b91c1c'}
@@ -78,12 +78,12 @@ export function ComingSoonPage({ title, subtitle }: ComingSoonPageProps) {
               fontFamily: 'Oswald, sans-serif',
               fontSize: '13px',
               letterSpacing: '0.1em',
-              color: '#45604F',
-              border: '1px solid #CBE6D4',
+              color: '#d1d5db',
+              border: '1px solid #333',
               textDecoration: 'none',
             }}
             onMouseEnter={e => (e.currentTarget as HTMLElement).style.borderColor = '#dc2626'}
-            onMouseLeave={e => (e.currentTarget as HTMLElement).style.borderColor = '#7CC596'}
+            onMouseLeave={e => (e.currentTarget as HTMLElement).style.borderColor = '#333'}
           >
             <ArrowLeft className="w-4 h-4" />
             GET IN TOUCH

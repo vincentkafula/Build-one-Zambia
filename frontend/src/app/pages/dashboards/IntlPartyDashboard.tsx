@@ -5,7 +5,7 @@ import {
 import { DashboardShell, DashCard } from '../../components/DashboardShell';
 import { securityApi } from '../../lib/api';
 
-const A = '#007A30';
+const A = '#007F3D';
 const NAVY = '#14402A';
 
 type SectionKey = 'overview' | 'party-details' | 'security' | 'address-book';
@@ -77,7 +77,7 @@ export default function IntlPartyDashboard() {
           <div className="space-y-6">
             <div className="rounded-2xl p-6" style={{ background: `linear-gradient(135deg, ${A}18, ${A}06)`, border: `1px solid ${A}30` }}>
               <div className="flex items-center gap-4">
-                <div className="w-12 h-12 rounded-full flex items-center justify-center text-white font-bold text-lg" style={{ background: '#007A30' }}>
+                <div className="w-12 h-12 rounded-full flex items-center justify-center text-white font-bold text-lg" style={{ background: '#007F3D' }}>
                   {party.name.charAt(0).toUpperCase() || 'P'}
                 </div>
                 <div>
@@ -157,8 +157,8 @@ export default function IntlPartyDashboard() {
                       value={value} onChange={e => onChange(e.target.value)} />
                   </div>
                 ))}
-                {pwMsg && <p className="text-sm" style={{ color: pwMsg.type === 'success' ? '#007A30' : '#dc2626' }}>{pwMsg.text}</p>}
-                <button onClick={submitPasswordChange} disabled={pwSaving} className="px-5 py-2 rounded-lg text-white text-sm" style={{ background: '#007A30', opacity: pwSaving ? 0.6 : 1 }}>
+                {pwMsg && <p className="text-sm" style={{ color: pwMsg.type === 'success' ? '#007F3D' : '#dc2626' }}>{pwMsg.text}</p>}
+                <button onClick={submitPasswordChange} disabled={pwSaving} className="px-5 py-2 rounded-lg text-white text-sm" style={{ background: '#007F3D', opacity: pwSaving ? 0.6 : 1 }}>
                   {pwSaving ? 'Updating…' : 'Update Password'}
                 </button>
               </div>

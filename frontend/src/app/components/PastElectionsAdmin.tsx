@@ -7,7 +7,7 @@ import {
 } from '../lib/api';
 import { KNOWN_ZAMBIAN_ELECTIONS, TYPE_LABELS, electionId } from '../data/pastElections';
 
-const A = '#007A30';
+const A = '#007F3D';
 const card: React.CSSProperties = { backgroundColor: '#ffffff', border: '1px solid #CBE6D4', borderRadius: 16 };
 const input: React.CSSProperties = { background: '#E3F4E9', border: '1px solid #CBE6D4', color: '#14402A', borderRadius: 10, padding: '8px 12px', fontSize: '0.85rem', width: '100%' };
 const label: React.CSSProperties = { color: '#45604F', fontSize: '0.72rem', letterSpacing: '0.06em', marginBottom: 4, display: 'block' };
@@ -219,7 +219,7 @@ function Editor({ initial, onBack }: { initial: Draft; onBack: () => void }) {
 
       <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
         <h2 style={{ ...H, fontSize: '1.35rem' }}>{d.title || (d.year ? `${d.year} ${TYPE_LABELS[d.type]}` : 'New election')}</h2>
-        <span className="px-3 py-1 rounded-full text-xs" style={{ background: d.published ? '#007A30' : '#E3F4E9', color: '#fff' }}>
+        <span className="px-3 py-1 rounded-full text-xs" style={{ background: d.published ? '#007F3D' : '#E3F4E9', color: '#fff' }}>
           {d.published ? 'PUBLISHED' : d.id ? 'DRAFT' : 'NOT SAVED'}
         </span>
       </div>
@@ -339,7 +339,7 @@ function Editor({ initial, onBack }: { initial: Draft; onBack: () => void }) {
           <Save size={15} /> Save draft
         </button>
         <button disabled={busy} onClick={() => save(!d.published)} className="flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm"
-          style={{ background: d.published ? '#A84708' : '#fff', color: d.published ? '#fff' : '#007A30', fontWeight: 600 }}>
+          style={{ background: d.published ? '#A84708' : '#fff', color: d.published ? '#fff' : '#007F3D', fontWeight: 600 }}>
           {d.published ? <><EyeOff size={15} /> Unpublish</> : <><Eye size={15} /> Save &amp; publish</>}
         </button>
         {d.id && d.published && (
@@ -434,7 +434,7 @@ export function PastElectionsAdmin() {
               </span>
             </span>
             <span className="px-2.5 py-1 rounded-full text-[10px]" style={{
-              background: r.s?.published ? '#007A30' : r.s ? '#FFF1E0' : '#E3F4E9', color: r.s?.published ? '#fff' : r.s ? '#A84708' : '#45604F', letterSpacing: '0.06em',
+              background: r.s?.published ? '#007F3D' : r.s ? '#FFF1E0' : '#E3F4E9', color: r.s?.published ? '#fff' : r.s ? '#A84708' : '#45604F', letterSpacing: '0.06em',
             }}>
               {r.s?.published ? 'PUBLISHED' : r.s ? 'DRAFT' : 'EMPTY'}
             </span>

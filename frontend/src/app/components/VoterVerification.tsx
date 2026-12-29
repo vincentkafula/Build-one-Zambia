@@ -98,13 +98,13 @@ const STATUS_CONFIG: Record<VerificationStatus, {
   badgeBg: string;
 }> = {
   registered_here: {
-    icon: <CheckCircle2 size={40} color="#007A30" />,
+    icon: <CheckCircle2 size={40} color="#007F3D" />,
     bg: 'rgba(16,185,129,0.07)',
-    border: '#007A30',
-    titleColor: '#007A30',
+    border: '#007F3D',
+    titleColor: '#007F3D',
     title: 'CLEARED TO VOTE',
     badgeText: 'REGISTERED HERE',
-    badgeBg: '#007A30',
+    badgeBg: '#007F3D',
   },
   not_registered: {
     icon: <XCircle size={40} color="#B91C1C" />,
@@ -244,7 +244,7 @@ function ResultCard({ result, onMarkVoted, marking }: {
           disabled={marking}
           className="w-full flex items-center justify-center gap-2 py-3 rounded-xl text-white transition-all"
           style={{
-            background: marking ? 'rgba(16,185,129,0.4)' : '#007A30',
+            background: marking ? 'rgba(16,185,129,0.4)' : '#007F3D',
             fontFamily: 'Oswald, sans-serif',
             letterSpacing: '0.08em',
             fontSize: '0.95rem',
@@ -260,7 +260,7 @@ function ResultCard({ result, onMarkVoted, marking }: {
 
 // ─── Main component ───────────────────────────────────────────────────────────
 
-export function VoterVerification({ pollingStationId, pollingStationName, agentName, accentColor = '#007A30' }: VoterVerificationProps) {
+export function VoterVerification({ pollingStationId, pollingStationName, agentName, accentColor = '#007F3D' }: VoterVerificationProps) {
   const [cardNumber, setCardNumber] = useState('');
   const [loading, setLoading] = useState(false);
   const [marking, setMarking] = useState(false);
@@ -341,7 +341,7 @@ export function VoterVerification({ pollingStationId, pollingStationName, agentN
   }
 
   const STATUS_HISTORY_COLORS: Record<string, string> = {
-    registered_here: '#007A30',
+    registered_here: '#007F3D',
     not_registered: '#ef4444',
     registered_different_station: '#f59e0b',
     already_voted: '#C2570C',
@@ -353,7 +353,7 @@ export function VoterVerification({ pollingStationId, pollingStationName, agentN
       <div className="mb-6">
         <div className="flex items-center gap-3 mb-1">
           <div className="w-9 h-9 rounded-xl flex items-center justify-center" style={{ background: accentColor }}>
-            <ShieldCheck size={18} color="#007A30" />
+            <ShieldCheck size={18} color="#007F3D" />
           </div>
           <h2 style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.4rem', letterSpacing: '0.04em', color: '#14402A' }}>
             Voter Card Verification
@@ -368,7 +368,7 @@ export function VoterVerification({ pollingStationId, pollingStationName, agentN
       {stats && (
         <div className="grid grid-cols-4 gap-3 mb-6">
           <StatPill label="REGISTERED" value={stats.registered.toLocaleString()} color={accentColor} />
-          <StatPill label="VOTED" value={stats.voted.toLocaleString()} color="#007A30" />
+          <StatPill label="VOTED" value={stats.voted.toLocaleString()} color="#007F3D" />
           <StatPill label="REMAINING" value={stats.remaining.toLocaleString()} color="#A84708" />
           <StatPill label="TURNOUT" value={`${stats.turnoutPercent}%`} color="#A84708" />
         </div>
@@ -376,9 +376,9 @@ export function VoterVerification({ pollingStationId, pollingStationName, agentN
 
       {/* Marked success flash */}
       {markedSuccess && (
-        <div className="flex items-center gap-3 px-4 py-3 rounded-xl mb-4" style={{ backgroundColor: 'rgba(16,185,129,0.12)', border: '1px solid #007A30' }}>
-          <CheckCircle2 size={18} color="#007A30" />
-          <p style={{ color: '#007A30', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.05em', fontSize: '0.9rem' }}>
+        <div className="flex items-center gap-3 px-4 py-3 rounded-xl mb-4" style={{ backgroundColor: 'rgba(16,185,129,0.12)', border: '1px solid #007F3D' }}>
+          <CheckCircle2 size={18} color="#007F3D" />
+          <p style={{ color: '#007F3D', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.05em', fontSize: '0.9rem' }}>
             BALLOT ISSUED — Voter marked as voted successfully.
           </p>
         </div>
@@ -462,7 +462,7 @@ export function VoterVerification({ pollingStationId, pollingStationName, agentN
           <div className="rounded-xl overflow-hidden" style={{ border: '1px solid #CBE6D4' }}>
             {history.map((h, i) => (
               <div key={i} className="flex items-center gap-3 px-4 py-2.5" style={{ borderBottom: i < history.length - 1 ? '1px solid #CBE6D4' : 'none', backgroundColor: i % 2 === 0 ? '#ffffff' : 'transparent' }}>
-                <div className="w-2 h-2 rounded-full shrink-0" style={{ background: STATUS_HISTORY_COLORS[h.status] || '#007A30' }} />
+                <div className="w-2 h-2 rounded-full shrink-0" style={{ background: STATUS_HISTORY_COLORS[h.status] || '#007F3D' }} />
                 <p className="flex-1 text-xs" style={{ color: '#45604F', fontFamily: 'monospace' }}>{h.card}</p>
                 <p className="text-xs" style={{ color: '#45604F' }}>{h.name}</p>
                 <p className="text-xs shrink-0" style={{ color: '#45604F' }}>{h.time}</p>
@@ -477,10 +477,10 @@ export function VoterVerification({ pollingStationId, pollingStationName, agentN
         <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-4">
           {[
             {
-              icon: <CheckCircle2 size={18} color="#007A30" />,
+              icon: <CheckCircle2 size={18} color="#007F3D" />,
               title: 'Registered Here',
               desc: 'Voter is on the register for this polling station. You may issue a ballot and click "Mark as Voted".',
-              color: '#007A30',
+              color: '#007F3D',
             },
             {
               icon: <XCircle size={18} color="#B91C1C" />,

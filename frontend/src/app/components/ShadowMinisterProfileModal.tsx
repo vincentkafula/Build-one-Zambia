@@ -4,8 +4,8 @@ import type { ShadowMember } from '../lib/api';
 import { shadowCabinetApi } from '../lib/api';
 import { ShadowMinisterContactModal } from './ShadowMinisterContactModal';
 
-const O = '#C2570C';
-const NAVY = '#14402A';
+const O = '#f97316';
+const NAVY = '#1e2d4a';
 
 interface Props {
   member: ShadowMember;
@@ -35,7 +35,7 @@ export function ShadowMinisterProfileModal({ member, onClose }: Props) {
           <div className="overflow-y-auto">
             <div className="grid grid-cols-1 sm:grid-cols-[220px_1fr]">
               {/* Photo */}
-              <div className="relative" style={{ backgroundColor: '#ffffff', minHeight: '220px' }}>
+              <div className="relative" style={{ backgroundColor: '#007F3D', minHeight: '220px' }}>
                 {!imgError ? (
                   <img
                     src={shadowCabinetApi.photoUrl(member.id, member.gender)}
@@ -45,7 +45,7 @@ export function ShadowMinisterProfileModal({ member, onClose }: Props) {
                     style={{ position: 'absolute', inset: 0 }}
                   />
                 ) : (
-                  <div className="w-full h-full flex items-center justify-center" style={{ position: 'absolute', inset: 0, color: '#45604F' }}>
+                  <div className="w-full h-full flex items-center justify-center" style={{ position: 'absolute', inset: 0, color: 'rgba(255,255,255,0.3)' }}>
                     <span style={{ fontFamily: 'Oswald, sans-serif', fontSize: '2.5rem' }}>{member.name.charAt(0)}</span>
                   </div>
                 )}
@@ -60,7 +60,7 @@ export function ShadowMinisterProfileModal({ member, onClose }: Props) {
                 )}
                 <h2 style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.4rem', letterSpacing: '0.02em', color: NAVY, marginBottom: 4 }}>{member.name}</h2>
                 <p className="text-sm mb-1" style={{ color: O, fontFamily: 'Oswald, sans-serif', letterSpacing: '0.02em' }}>{member.role}</p>
-                {member.credentials && <p className="text-xs mb-4" style={{ color: '#5f6b64' }}>{member.credentials}</p>}
+                {member.credentials && <p className="text-xs mb-4" style={{ color: '#9ca3af' }}>{member.credentials}</p>}
 
                 {member.headline && (
                   <p className="text-sm mb-4" style={{ color: '#374151', lineHeight: 1.6, fontStyle: 'italic' }}>{member.headline}</p>
@@ -74,7 +74,7 @@ export function ShadowMinisterProfileModal({ member, onClose }: Props) {
                     <Quote size={16} style={{ color: O, flexShrink: 0, marginTop: 2 }} />
                     <div>
                       <p className="text-sm" style={{ color: '#374151', fontStyle: 'italic', lineHeight: 1.6 }}>{member.quote}</p>
-                      {member.signature && <p className="text-xs mt-2" style={{ color: '#5f6b64' }}>— {member.signature}</p>}
+                      {member.signature && <p className="text-xs mt-2" style={{ color: '#9ca3af' }}>— {member.signature}</p>}
                     </div>
                   </div>
                 )}
@@ -86,7 +86,7 @@ export function ShadowMinisterProfileModal({ member, onClose }: Props) {
                 <button
                   onClick={() => setContacting(true)}
                   className="mt-6 flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm text-white"
-                  style={{ backgroundColor: '#C2570C', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.06em' }}
+                  style={{ backgroundColor: O, fontFamily: 'Oswald, sans-serif', letterSpacing: '0.06em' }}
                 >
                   <Mail size={15} /> SEND A MESSAGE
                 </button>

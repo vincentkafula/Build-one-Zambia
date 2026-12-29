@@ -2,14 +2,14 @@ import { useState, useEffect } from 'react';
 import { FileText, Download, Search, Filter, Calendar, ChevronDown, ExternalLink, Newspaper } from 'lucide-react';
 import { pressApi, PressStatement, PressType } from '../../lib/api';
 
-const O    = '#C2570C';
-const NAVY = '#14402A';
+const O    = '#d97706';
+const NAVY = '#1e2d4a';
 
 const TYPE_CFG: Record<PressType, { label: string; color: string; bg: string }> = {
-  'press-release':   { label: 'Press Release',   color: '#007A30', bg: '#E3F4E9' },
-  'letter':          { label: 'Letter',           color: '#A84708', bg: '#FFF1E0' },
-  'media-statement': { label: 'Media Statement',  color: '#007A30', bg: '#E3F4E9' },
-  'communique':      { label: 'Communiqué',       color: '#007A30', bg: '#F3FBF5' },
+  'press-release':   { label: 'Press Release',   color: '#1d4ed8', bg: '#eff6ff' },
+  'letter':          { label: 'Letter',           color: '#7c3aed', bg: '#f5f3ff' },
+  'media-statement': { label: 'Media Statement',  color: '#0369a1', bg: '#e0f2fe' },
+  'communique':      { label: 'Communiqué',       color: '#047857', bg: '#ecfdf5' },
 };
 
 const TYPE_OPTIONS: { value: PressType | 'all'; label: string }[] = [
@@ -72,7 +72,7 @@ function StatementCard({ doc }: { doc: PressStatement }) {
   return (
     <div className="bg-white rounded-2xl border border-gray-200 overflow-hidden shadow-sm hover:shadow-md transition-shadow">
       {/* Header stripe */}
-      <div className="h-1" style={{ background: '#C2570C' }} />
+      <div className="h-1" style={{ background: `linear-gradient(90deg, ${O}, #007F3D)` }} />
 
       <div className="p-6">
         <div className="flex items-start justify-between gap-4 mb-3">
@@ -114,7 +114,7 @@ function StatementCard({ doc }: { doc: PressStatement }) {
             onClick={handleDownload}
             disabled={downloading}
             className="flex items-center gap-1.5 px-4 py-2 rounded-lg text-white text-sm font-semibold transition-opacity disabled:opacity-60"
-            style={{ background: '#C2570C' }}
+            style={{ background: O }}
           >
             <Download size={14} />
             {downloading ? 'Loading…' : 'Download PDF'}
@@ -186,18 +186,18 @@ export function PressStatementsPage() {
   });
 
   return (
-    <div style={{ backgroundColor: '#F3FBF5', minHeight: '100vh' }}>
+    <div style={{ backgroundColor: '#f8f7f4', minHeight: '100vh' }}>
 
       {/* Hero */}
-      <div style={{ background: '#F3FBF5' }} className="pt-24 pb-16 px-4">
+      <div style={{ background: `linear-gradient(135deg, #007F3D 0%, #007F3D 60%, #007F3D 100%)` }} className="pt-24 pb-16 px-4">
         <div className="max-w-5xl mx-auto text-center">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full mb-5 text-sm font-semibold" style={{ background: 'rgba(217,119,6,0.15)', border: '1px solid rgba(217,119,6,0.5)', color: '#A84708' }}>
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full mb-5 text-sm font-semibold" style={{ background: 'rgba(217,119,6,0.15)', border: '1px solid rgba(217,119,6,0.5)', color: 'var(--boz-gold)' }}>
             <Newspaper size={14} /> Official Communications
           </div>
-          <h1 style={{ fontFamily: 'Oswald, sans-serif', fontSize: 'clamp(2rem,5vw,3.5rem)', letterSpacing: '0.04em', color: '#14402A' }}>
+          <h1 style={{ fontFamily: 'Oswald, sans-serif', fontSize: 'clamp(2rem,5vw,3.5rem)', letterSpacing: '0.04em', color: '#fff' }}>
             PRESS STATEMENTS
           </h1>
-          <p className="mt-3 text-lg max-w-2xl mx-auto" style={{ color: '#45604F' }}>
+          <p className="mt-3 text-lg max-w-2xl mx-auto" style={{ color: 'rgba(255,255,255,0.95)' }}>
             Official press releases, open letters, and media statements from Build One Zambia
           </p>
         </div>
@@ -257,9 +257,9 @@ export function PressStatementsPage() {
               onClick={() => setSelectedType(o.value as PressType | 'all')}
               className="text-xs px-3 py-1.5 rounded-full font-medium transition-colors border"
               style={{
-                background: selectedType === o.value ? '#007A30' : '#fff',
+                background: selectedType === o.value ? '#007F3D' : '#fff',
                 color: selectedType === o.value ? '#fff' : '#6b7280',
-                borderColor: selectedType === o.value ? '#CBE6D4' : '#d1d5db',
+                borderColor: selectedType === o.value ? NAVY : '#d1d5db',
               }}
             >
               {o.label}

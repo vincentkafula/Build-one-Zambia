@@ -17,12 +17,12 @@ import { useNavigate, Link } from 'react-router';
 import { Mail, Lock, Eye, EyeOff, ArrowRight, ShieldCheck, Users, BarChart3, Loader2, AlertCircle } from 'lucide-react';
 import { authApi, setToken } from '../lib/api';
 
-const GREEN = '#007A30';
-const GREEN_DARK = '#007A30';
+const GREEN = '#007F3D';
+const GREEN_DARK = '#007F3D';
 // Sampled directly from the reference design's right panel — a vivid,
 // saturated orange, not a darkened/browned-down version of it.
-const ORANGE = '#A84708';
-const ORANGE_DARK = '#9A3F07';
+const ORANGE = '#C2570C';
+const ORANGE_DARK = '#C2570C';
 
 // Where each backend role lands. Every dashboard-facing role in the system
 // must resolve to something here — if a role isn't listed, the person sees
@@ -110,17 +110,17 @@ export default function DashboardLogin() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center p-4" style={{ background: '#F3FBF5' }}>
+    <div className="min-h-screen flex items-center justify-center p-4" style={{ background: `linear-gradient(160deg, ${ORANGE} 0%, ${ORANGE_DARK} 100%)` }}>
       <div
         className="w-full max-w-5xl grid grid-cols-1 lg:grid-cols-2 overflow-hidden"
-        style={{ borderRadius: '24px', boxShadow: '0 30px 80px -20px rgba(0,80,32,0.16)', minHeight: '640px' }}
+        style={{ borderRadius: '24px', boxShadow: '0 30px 80px -20px rgba(0,0,0,0.6)', minHeight: '640px' }}
       >
         {/* Left — brand panel */}
-        <div className="relative hidden lg:flex flex-col p-10 overflow-hidden" style={{ background: '#F3FBF5' }}>
+        <div className="relative hidden lg:flex flex-col p-10 overflow-hidden" style={{ background: `linear-gradient(160deg, ${GREEN} 0%, ${GREEN_DARK} 100%)` }}>
           {/* dotted world-map texture */}
           <svg className="absolute inset-0 w-full h-full opacity-[0.12] pointer-events-none" preserveAspectRatio="xMidYMid slice">
             <pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse">
-              <circle cx="2" cy="2" r="1.4" fill="#007A30" />
+              <circle cx="2" cy="2" r="1.4" fill="#ffffff" />
             </pattern>
             <rect width="100%" height="100%" fill="url(#dots)" />
           </svg>
@@ -128,32 +128,32 @@ export default function DashboardLogin() {
           <div className="relative z-10 flex flex-col h-full">
             <div className="flex flex-col items-center text-center mb-8">
               <img src="/logo-boz.png" alt="Build One Zambia" className="w-24 h-24 object-contain mb-6" style={{ filter: 'drop-shadow(0 8px 20px rgba(0,0,0,0.35))' }} />
-              <h1 style={{ fontFamily: 'Oswald, sans-serif', fontSize: '2.2rem', letterSpacing: '0.02em', color: '#14402A' }}>
-                BOZ <span style={{ color: '#A84708' }}>PORTAL</span>
+              <h1 style={{ fontFamily: 'Oswald, sans-serif', fontSize: '2.2rem', letterSpacing: '0.02em', color: '#ffffff' }}>
+                BOZ <span style={{ color: 'var(--boz-gold)' }}>PORTAL</span>
               </h1>
-              <p className="text-sm mt-2 max-w-xs" style={{ color: '#45604F' }}>
+              <p className="text-sm mt-2 max-w-xs" style={{ color: 'rgba(255,255,255,0.95)' }}>
                 Your gateway to membership, elections, cooperative data &amp; more.
               </p>
             </div>
 
-            <div className="h-px w-full mb-8" style={{ backgroundColor: '#E3F4E9' }} />
+            <div className="h-px w-full mb-8" style={{ backgroundColor: 'rgba(255,255,255,0.2)' }} />
 
             <div className="flex flex-col gap-6">
               {FEATURES.map(f => (
                 <div key={f.title} className="flex items-start gap-4">
-                  <div className="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0" style={{ backgroundColor: '#E3F4E9' }}>
-                    <f.icon className="w-5 h-5" style={{ color: '#14402A' }} />
+                  <div className="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0" style={{ backgroundColor: 'rgba(255,255,255,0.14)' }}>
+                    <f.icon className="w-5 h-5" style={{ color: '#ffffff' }} />
                   </div>
                   <div>
-                    <p className="text-sm font-semibold mb-0.5" style={{ color: '#14402A' }}>{f.title}</p>
-                    <p className="text-xs leading-relaxed" style={{ color: '#45604F' }}>{f.text}</p>
+                    <p className="text-sm font-semibold mb-0.5" style={{ color: '#ffffff' }}>{f.title}</p>
+                    <p className="text-xs leading-relaxed" style={{ color: 'rgba(255,255,255,0.95)' }}>{f.text}</p>
                   </div>
                 </div>
               ))}
             </div>
 
             <div className="mt-auto pt-8 flex justify-center opacity-70">
-              <svg viewBox="0 0 260 100" className="w-56" fill="none" stroke="#007A30" strokeWidth="1.2">
+              <svg viewBox="0 0 260 100" className="w-56" fill="none" stroke="#ffffff" strokeWidth="1.2">
                 <rect x="30" y="30" width="80" height="60" />
                 <rect x="115" y="15" width="55" height="75" />
                 <rect x="175" y="40" width="60" height="50" />
@@ -167,21 +167,21 @@ export default function DashboardLogin() {
         </div>
 
         {/* Right — login form */}
-        <div className="flex flex-col justify-center px-6 py-12 sm:px-14" style={{ background: 'linear-gradient(135deg, #F3FBF5 0%, #DFF4E6 60%, #FFF1E0 100%)' }}>
+        <div className="flex flex-col justify-center px-6 py-12 sm:px-14" style={{ background: `linear-gradient(200deg, ${ORANGE} 0%, ${ORANGE_DARK} 100%)` }}>
           <div className="w-full max-w-sm mx-auto">
             <div className="flex flex-col items-center text-center mb-8">
-              <div className="w-14 h-14 rounded-full flex items-center justify-center mb-4" style={{ backgroundColor: '#E3F4E9' }}>
-                <Lock className="w-6 h-6" style={{ color: '#14402A' }} />
+              <div className="w-14 h-14 rounded-full flex items-center justify-center mb-4" style={{ backgroundColor: 'rgba(0,0,0,0.2)' }}>
+                <Lock className="w-6 h-6" style={{ color: '#fff' }} />
               </div>
-              <h2 style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.5rem', color: '#14402A' }}>Welcome Back</h2>
-              <p className="text-sm mt-1" style={{ color: '#45604F' }}>Sign in to access your dashboard</p>
+              <h2 style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.5rem', color: '#fff' }}>Welcome Back</h2>
+              <p className="text-sm mt-1" style={{ color: 'rgba(255,255,255,0.95)' }}>Sign in to access your dashboard</p>
             </div>
 
             <form onSubmit={handleSubmit} className="space-y-5">
               <div>
-                <label className="block text-xs font-medium mb-1.5" style={{ color: '#45604F' }}>Email or Username</label>
+                <label className="block text-xs font-medium mb-1.5" style={{ color: 'rgba(255,255,255,0.95)' }}>Email or Username</label>
                 <div className="relative">
-                  <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4" style={{ color: '#45604F' }} />
+                  <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4" style={{ color: 'rgba(255,255,255,0.95)' }} />
                   <input
                     type="text"
                     value={email}
@@ -189,17 +189,17 @@ export default function DashboardLogin() {
                     placeholder="youremail@example.com or username"
                     autoComplete="username"
                     className="w-full pl-10 pr-4 py-3 rounded-lg text-sm"
-                    style={{ backgroundColor: '#E3F4E9', border: '1px solid #CBE6D4', color: '#14402A', outline: 'none' }}
-                    onFocus={e => { e.currentTarget.style.borderColor = '#7CC596'; e.currentTarget.style.boxShadow = '0 0 0 3px rgba(255,255,255,0.25)'; }}
-                    onBlur={e => { e.currentTarget.style.borderColor = '#7CC596'; e.currentTarget.style.boxShadow = 'none'; }}
+                    style={{ backgroundColor: 'rgba(255,255,255,0.12)', border: '1px solid rgba(255,255,255,0.35)', color: '#fff', outline: 'none' }}
+                    onFocus={e => { e.currentTarget.style.borderColor = '#ffffff'; e.currentTarget.style.boxShadow = '0 0 0 3px rgba(255,255,255,0.25)'; }}
+                    onBlur={e => { e.currentTarget.style.borderColor = 'rgba(255,255,255,0.35)'; e.currentTarget.style.boxShadow = 'none'; }}
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-medium mb-1.5" style={{ color: '#45604F' }}>Password</label>
+                <label className="block text-xs font-medium mb-1.5" style={{ color: 'rgba(255,255,255,0.95)' }}>Password</label>
                 <div className="relative">
-                  <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4" style={{ color: '#45604F' }} />
+                  <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4" style={{ color: 'rgba(255,255,255,0.95)' }} />
                   <input
                     type={showPassword ? 'text' : 'password'}
                     value={password}
@@ -207,26 +207,26 @@ export default function DashboardLogin() {
                     placeholder="Enter your password"
                     autoComplete="current-password"
                     className="w-full pl-10 pr-11 py-3 rounded-lg text-sm"
-                    style={{ backgroundColor: '#E3F4E9', border: '1px solid #CBE6D4', color: '#14402A', outline: 'none' }}
-                    onFocus={e => { e.currentTarget.style.borderColor = '#7CC596'; e.currentTarget.style.boxShadow = '0 0 0 3px rgba(255,255,255,0.25)'; }}
-                    onBlur={e => { e.currentTarget.style.borderColor = '#7CC596'; e.currentTarget.style.boxShadow = 'none'; }}
+                    style={{ backgroundColor: 'rgba(255,255,255,0.12)', border: '1px solid rgba(255,255,255,0.35)', color: '#fff', outline: 'none' }}
+                    onFocus={e => { e.currentTarget.style.borderColor = '#ffffff'; e.currentTarget.style.boxShadow = '0 0 0 3px rgba(255,255,255,0.25)'; }}
+                    onBlur={e => { e.currentTarget.style.borderColor = 'rgba(255,255,255,0.35)'; e.currentTarget.style.boxShadow = 'none'; }}
                   />
-                  <button type="button" onClick={() => setShowPassword(s => !s)} className="absolute right-3.5 top-1/2 -translate-y-1/2" style={{ color: '#45604F' }}>
+                  <button type="button" onClick={() => setShowPassword(s => !s)} className="absolute right-3.5 top-1/2 -translate-y-1/2" style={{ color: 'rgba(255,255,255,0.95)' }}>
                     {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                   </button>
                 </div>
               </div>
 
               <div className="flex items-center justify-between text-xs">
-                <label className="flex items-center gap-2" style={{ color: '#45604F' }}>
+                <label className="flex items-center gap-2" style={{ color: 'rgba(255,255,255,0.95)' }}>
                   <input type="checkbox" checked={remember} onChange={e => setRemember(e.target.checked)} style={{ accentColor: GREEN }} />
                   Remember me
                 </label>
-                <Link to="/contact" className="hover:underline" style={{ color: '#14402A' }}>Forgot password?</Link>
+                <Link to="/contact" className="hover:underline" style={{ color: '#ffffff' }}>Forgot password?</Link>
               </div>
 
               {error && (
-                <div className="flex items-start gap-2 px-3 py-2.5 rounded-lg text-xs" style={{ backgroundColor: 'rgba(220,38,38,0.1)', border: '1px solid rgba(220,38,38,0.3)', color: '#B91C1C' }}>
+                <div className="flex items-start gap-2 px-3 py-2.5 rounded-lg text-xs" style={{ backgroundColor: 'rgba(220,38,38,0.1)', border: '1px solid rgba(220,38,38,0.3)', color: '#f87171' }}>
                   <AlertCircle className="w-3.5 h-3.5 flex-shrink-0 mt-0.5" />
                   <span>{error}</span>
                 </div>
@@ -236,19 +236,19 @@ export default function DashboardLogin() {
                 type="submit"
                 disabled={loading}
                 className="w-full flex items-center justify-center gap-2 py-3.5 rounded-lg font-semibold text-sm disabled:opacity-60"
-                style={{ background: '#007A30', color: '#fff' }}
+                style={{ background: `linear-gradient(135deg, ${GREEN} 0%, ${GREEN_DARK} 100%)`, color: '#fff' }}
               >
                 {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <>Sign In <ArrowRight className="w-4 h-4" /></>}
               </button>
             </form>
 
-            <div className="mt-8 text-center text-xs" style={{ color: '#45604F' }}>
+            <div className="mt-8 text-center text-xs" style={{ color: 'rgba(255,255,255,0.95)' }}>
               New to Build One Zambia?{' '}
-              <Link to="/home/opportunities#registration-options" className="font-medium hover:underline" style={{ color: '#14402A' }}>Register here</Link>
+              <Link to="/home/opportunities#registration-options" className="font-medium hover:underline" style={{ color: '#ffffff' }}>Register here</Link>
             </div>
-            <div className="mt-2 text-center text-xs" style={{ color: '#45604F' }}>
+            <div className="mt-2 text-center text-xs" style={{ color: 'rgba(255,255,255,0.95)' }}>
               Trouble signing in?{' '}
-              <Link to="/contact" className="font-medium hover:underline" style={{ color: '#14402A' }}>Contact Administrator</Link>
+              <Link to="/contact" className="font-medium hover:underline" style={{ color: '#ffffff' }}>Contact Administrator</Link>
             </div>
           </div>
         </div>

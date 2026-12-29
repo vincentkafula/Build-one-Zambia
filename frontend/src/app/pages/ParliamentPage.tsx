@@ -187,7 +187,7 @@ function LiveParliamentPage() {
                 (() => {
                   const winner = currentConstituency.mpCandidates[0];
                   return (
-                    <div className="rounded-2xl border-2 p-8 text-center" style={{ borderColor: '#007A30', background: 'linear-gradient(135deg, #007A30 0%, #1A8F4A 100%)' }}>
+                    <div className="rounded-2xl border-2 p-8 text-center" style={{ borderColor: '#007F3D', background: 'linear-gradient(135deg, #007F3D 0%, #007F3D 100%)' }}>
                       <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/20 text-white text-xs font-bold uppercase tracking-wide mb-4">
                         <Award className="w-3.5 h-3.5" />
                         Elected Unopposed
@@ -225,7 +225,7 @@ function LiveParliamentPage() {
                       <button
                         onClick={() => setShowAllCandidates(v => !v)}
                         className="text-xs px-3 py-1 rounded-full border transition-colors"
-                        style={{ borderColor: '#007A30', color: showAllCandidates ? '#fff' : '#198754', background: showAllCandidates ? '#198754' : 'transparent' }}
+                        style={{ borderColor: '#007F3D', color: showAllCandidates ? '#fff' : '#007F3D', background: showAllCandidates ? '#007F3D' : 'transparent' }}
                       >
                         {showAllCandidates ? 'Show Top 4' : 'View Full Results'}
                       </button>
@@ -237,7 +237,7 @@ function LiveParliamentPage() {
                   <button
                     onClick={() => setShowAllCandidates(true)}
                     className="w-full py-3 rounded-xl border-2 border-dashed text-sm font-semibold transition-colors"
-                    style={{ borderColor: '#007A30', color: '#007A30' }}
+                    style={{ borderColor: '#007F3D', color: '#007F3D' }}
                   >
                     View Full Results — {sorted.length - 4} more candidate{sorted.length - 4 !== 1 ? 's' : ''}
                   </button>
@@ -369,7 +369,7 @@ function LiveParliamentPage() {
                 <div key={station.id} className="bg-card border border-border rounded-lg p-4">
                   <div className="flex items-start justify-between mb-3">
                     <div className="flex items-center gap-2">
-                      <MapPin className="w-4 h-4 text-[#007A30]" />
+                      <MapPin className="w-4 h-4 text-[#007F3D]" />
                       <h3 className="font-semibold text-foreground">{station.name}</h3>
                     </div>
                     {station.timestamp && (
@@ -416,7 +416,7 @@ export function ParliamentPage() {
     <WithPastElections
       race="parliamentary"
       label="Parliamentary results"
-      accent="#198754"
+      accent="#007F3D"
       live={<LiveParliamentPage />}
       renderPast={id => <PastSeatBoard key={id} electionId={id} race="parliamentary" />}
     />

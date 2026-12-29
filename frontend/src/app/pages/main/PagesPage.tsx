@@ -7,7 +7,7 @@ import {
   Shield, Camera, Globe, Vote, ChevronRight,
 } from 'lucide-react';
 
-const O = '#007A30';
+const O = '#007F3D';
 const R = '#dc2626';
 const NAVY = '#030d06';
 
@@ -16,7 +16,7 @@ const NAVY = '#030d06';
 const SITE_SECTIONS = [
   {
     group: 'MAIN WEBSITE',
-    color: '#007A30',
+    color: '#bbf7d0',
     pages: [
       {
         icon: Home, title: 'Home', path: '/',
@@ -53,7 +53,7 @@ const SITE_SECTIONS = [
   },
   {
     group: 'CANDIDATES',
-    color: '#007A30',
+    color: '#bae6fd',
     pages: [
       {
         icon: Users, title: 'Male Candidates', path: '/home/male',
@@ -104,7 +104,7 @@ const SITE_SECTIONS = [
   },
   {
     group: 'MEDIA & NEWS',
-    color: '#007A30',
+    color: '#a5f3fc',
     pages: [
       {
         icon: Newspaper, title: 'Latest News', path: '/news/latest',
@@ -140,7 +140,7 @@ const SITE_SECTIONS = [
   },
   {
     group: 'ELECTION RESULTS PORTAL',
-    color: '#007A30',
+    color: '#ffdf94',
     pages: [
       {
         icon: BarChart2, title: 'Results Dashboard', path: '/results',
@@ -171,7 +171,7 @@ const SITE_SECTIONS = [
   },
   {
     group: 'JOIN US',
-    color: '#007A30',
+    color: '#bbf7d0',
     pages: [
       {
         icon: Users, title: 'Become a Member', path: '/register/member',
@@ -197,7 +197,7 @@ const SITE_SECTIONS = [
   },
   {
     group: 'DASHBOARDS (RESTRICTED)',
-    color: '#007A30',
+    color: '#e9d5ff',
     pages: [
       {
         icon: ClipboardList, title: 'Election Dashboard', path: '/dashboard-login',
@@ -226,7 +226,7 @@ function SectionHeader({ label, title }: { label: string; title: React.ReactNode
   return (
     <div style={{ marginBottom: '32px' }}>
       <p style={{ fontSize: '11px', letterSpacing: '0.22em', color: 'var(--boz-cream)', fontFamily: 'Oswald, sans-serif', fontWeight: 600, marginBottom: '10px' }}>{label}</p>
-      <h2 style={{ fontFamily: 'Oswald, sans-serif', fontSize: 'clamp(1.7rem, 3.5vw, 2.4rem)', letterSpacing: '0.03em', color: '#14402A', margin: 0, lineHeight: 1.15 }}>{title}</h2>
+      <h2 style={{ fontFamily: 'Oswald, sans-serif', fontSize: 'clamp(1.7rem, 3.5vw, 2.4rem)', letterSpacing: '0.03em', color: '#ffffff', margin: 0, lineHeight: 1.15 }}>{title}</h2>
     </div>
   );
 }
@@ -242,24 +242,24 @@ export function PagesPage() {
   }, [hash]);
 
   return (
-    <div style={{ backgroundColor: '#ffffff', fontFamily: 'Open Sans, sans-serif', color: '#14402A' }}>
+    <div style={{ backgroundColor: '#007F3D', fontFamily: 'Open Sans, sans-serif', color: '#ffffff' }}>
 
       {/* Hero */}
-      <section style={{ position: 'relative', padding: '112px 16px 80px', textAlign: 'center', overflow: 'hidden', background: 'linear-gradient(135deg, #F3FBF5 0%, #DFF4E6 60%, #FFF1E0 100%)' }}>
+      <section style={{ position: 'relative', padding: '112px 16px 80px', textAlign: 'center', overflow: 'hidden', background: `linear-gradient(135deg, ${O} 0%, #007F3D 40%, #007F3D 100%)` }}>
         <div style={{ position: 'absolute', inset: 0, backgroundImage: 'radial-gradient(circle at 50% 40%, rgba(220,38,38,0.10) 0%, transparent 60%)', pointerEvents: 'none' }} />
         <div style={{ position: 'relative', maxWidth: '860px', margin: '0 auto' }}>
-          <p style={{ fontSize: '11px', letterSpacing: '0.22em', color: '#007A30', fontFamily: 'Oswald, sans-serif', fontWeight: 600, marginBottom: '14px' }}>SITEMAP</p>
-          <h1 style={{ fontFamily: 'Oswald, sans-serif', fontSize: 'clamp(2.5rem, 6vw, 4.5rem)', lineHeight: 1.1, letterSpacing: '0.03em', marginBottom: '20px', color: '#14402A' }}>
-            ALL <span style={{ color: '#A84708' }}>PAGES</span> & INFORMATION
+          <p style={{ fontSize: '11px', letterSpacing: '0.22em', color: 'var(--boz-cream)', fontFamily: 'Oswald, sans-serif', fontWeight: 600, marginBottom: '14px' }}>SITEMAP</p>
+          <h1 style={{ fontFamily: 'Oswald, sans-serif', fontSize: 'clamp(2.5rem, 6vw, 4.5rem)', lineHeight: 1.1, letterSpacing: '0.03em', marginBottom: '20px', color: '#ffffff' }}>
+            ALL <span style={{ color: 'var(--boz-gold)' }}>PAGES</span> & INFORMATION
           </h1>
-          <p style={{ color: '#45604F', fontSize: '1.05rem', lineHeight: 1.8, maxWidth: '640px', margin: '0 auto' }}>
+          <p style={{ color: 'rgba(255,255,255,0.92)', fontSize: '1.05rem', lineHeight: 1.8, maxWidth: '640px', margin: '0 auto' }}>
             Every page, section, and resource on the Build One Zambia website — candidates, campaign policies, election results, media, registration, and dashboards — all in one place.
           </p>
         </div>
       </section>
 
       {/* Quick jump links */}
-      <section style={{ backgroundColor: '#F3FBF5', borderBottom: '1px solid #CBE6D4', padding: '16px' }}>
+      <section style={{ backgroundColor: '#007F3D', borderBottom: '1px solid rgba(255,255,255,0.06)', padding: '16px' }}>
         <div style={{ maxWidth: '1200px', margin: '0 auto', display: 'flex', flexWrap: 'wrap', gap: '8px', justifyContent: 'center' }}>
           {SITE_SECTIONS.map(s => (
             <a key={s.group} href={`#${s.group.toLowerCase().replace(/\s+/g, '-').replace(/[()]/g, '')}`}
@@ -277,13 +277,13 @@ export function PagesPage() {
         <section
           key={section.group}
           id={section.group.toLowerCase().replace(/\s+/g, '-').replace(/[()]/g, '')}
-          style={{ padding: '72px 16px', backgroundColor: si % 2 === 0 ? '#ffffff' : '#F3FBF5', scrollMarginTop: '80px' }}
+          style={{ padding: '72px 16px', backgroundColor: si % 2 === 0 ? '#007F3D' : '#007F3D', scrollMarginTop: '80px' }}
         >
           <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
             {/* Section heading */}
             <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '40px' }}>
               <div style={{ width: '4px', height: '32px', backgroundColor: section.color, borderRadius: '2px' }} />
-              <h2 style={{ fontFamily: 'Oswald, sans-serif', fontSize: 'clamp(1.2rem, 2.5vw, 1.6rem)', letterSpacing: '0.08em', color: '#14402A', margin: 0 }}>
+              <h2 style={{ fontFamily: 'Oswald, sans-serif', fontSize: 'clamp(1.2rem, 2.5vw, 1.6rem)', letterSpacing: '0.08em', color: '#ffffff', margin: 0 }}>
                 {section.group}
               </h2>
             </div>
@@ -293,33 +293,33 @@ export function PagesPage() {
               {section.pages.map(page => (
                 <div
                   key={page.title}
-                  style={{ backgroundColor: '#ffffff', border: '1px solid #CBE6D4', borderRadius: '12px', overflow: 'hidden', display: 'flex', flexDirection: 'column', transition: 'border-color 0.2s' }}
+                  style={{ backgroundColor: 'rgba(0,0,0,0.18)', border: `1px solid rgba(255,255,255,0.18)`, borderRadius: '12px', overflow: 'hidden', display: 'flex', flexDirection: 'column', transition: 'border-color 0.2s' }}
                   onMouseEnter={e => (e.currentTarget as HTMLElement).style.borderColor = section.color}
-                  onMouseLeave={e => (e.currentTarget as HTMLElement).style.borderColor = '#7CC596'}
+                  onMouseLeave={e => (e.currentTarget as HTMLElement).style.borderColor = 'rgba(255,255,255,0.18)'}
                 >
                   {/* Card header */}
-                  <div style={{ padding: '24px 24px 16px', borderBottom: '1px solid #CBE6D4' }}>
+                  <div style={{ padding: '24px 24px 16px', borderBottom: '1px solid rgba(255,255,255,0.05)' }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '12px' }}>
                       <div style={{ width: '40px', height: '40px', borderRadius: '10px', backgroundColor: `${section.color}18`, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
                         <page.icon style={{ width: '20px', height: '20px', color: section.color }} />
                       </div>
                       <Link
                         to={page.path}
-                        style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.05rem', letterSpacing: '0.04em', color: '#14402A', textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '6px' }}
+                        style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.05rem', letterSpacing: '0.04em', color: '#ffffff', textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '6px' }}
                         onMouseEnter={e => (e.currentTarget as HTMLElement).style.color = section.color}
-                        onMouseLeave={e => (e.currentTarget as HTMLElement).style.color = '#14402A'}
+                        onMouseLeave={e => (e.currentTarget as HTMLElement).style.color = '#fff'}
                       >
                         {page.title}
                         <ArrowRight style={{ width: '14px', height: '14px', flexShrink: 0 }} />
                       </Link>
                     </div>
-                    <p style={{ fontSize: '13px', lineHeight: 1.75, color: '#45604F', margin: 0 }}>{page.desc}</p>
+                    <p style={{ fontSize: '13px', lineHeight: 1.75, color: 'rgba(255,255,255,0.95)', margin: 0 }}>{page.desc}</p>
                   </div>
 
                   {/* Sub-links */}
                   {page.sub.length > 0 && (
                     <div style={{ padding: '12px 24px 16px', flex: 1 }}>
-                      <p style={{ fontSize: '10px', letterSpacing: '0.14em', color: '#14402A', fontFamily: 'Oswald, sans-serif', marginBottom: '8px' }}>
+                      <p style={{ fontSize: '10px', letterSpacing: '0.14em', color: '#ffffff', fontFamily: 'Oswald, sans-serif', marginBottom: '8px' }}>
                         {page.sub.length > 4 ? `${page.sub.length} ENTRIES` : 'INCLUDES'}
                       </p>
                       <div style={{ display: 'flex', flexDirection: 'column', gap: '2px', maxHeight: page.sub.length > 6 ? '160px' : 'none', overflowY: page.sub.length > 6 ? 'auto' : 'visible' }}>
@@ -327,7 +327,7 @@ export function PagesPage() {
                           <Link
                             key={sub.label}
                             to={sub.path}
-                            style={{ fontSize: '12px', color: '#45604F', textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '6px', padding: '3px 0', transition: 'color 0.15s' }}
+                            style={{ fontSize: '12px', color: 'rgba(255,255,255,0.95)', textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '6px', padding: '3px 0', transition: 'color 0.15s' }}
                             onMouseEnter={e => (e.currentTarget as HTMLElement).style.color = section.color}
                             onMouseLeave={e => (e.currentTarget as HTMLElement).style.color = '#6b7280'}
                           >
@@ -356,49 +356,49 @@ export function PagesPage() {
       ))}
 
       {/* Divider */}
-      <div style={{ borderTop: '1px solid #CBE6D4' }} />
+      <div style={{ borderTop: '1px solid rgba(255,255,255,0.06)' }} />
 
       {/* Election Portal */}
-      <section id="portal" style={{ padding: '96px 16px', backgroundColor: '#F3FBF5', scrollMarginTop: '80px' }}>
+      <section id="portal" style={{ padding: '96px 16px', backgroundColor: O, scrollMarginTop: '80px' }}>
         <div style={{ maxWidth: '860px', margin: '0 auto' }}>
-          <SectionHeader label="ELECTION PORTAL" title={<>BUILD ONE ZAMBIA <span style={{ color: '#A84708' }}>ELECTION PORTAL</span></>} />
-          <div style={{ fontSize: '15px', lineHeight: 1.9, color: '#45604F', display: 'flex', flexDirection: 'column', gap: '20px' }}>
+          <SectionHeader label="ELECTION PORTAL" title={<>BUILD ONE ZAMBIA <span style={{ color: 'var(--boz-gold)' }}>ELECTION PORTAL</span></>} />
+          <div style={{ fontSize: '15px', lineHeight: 1.9, color: 'rgba(255,255,255,0.95)', display: 'flex', flexDirection: 'column', gap: '20px' }}>
             <p style={{ margin: 0 }}>The Build One Zambia Election Portal is an independent civic technology platform designed to complement the official Electoral Commission of Zambia process. It serves as a parallel verification system, enabling ordinary Zambians to hold the electoral process accountable through data, evidence, and transparency.</p>
             <p style={{ margin: 0 }}>Our system enables registered polling agents to submit verified, real-time results directly from polling stations. Should any discrepancies arise between our tallied figures and the official ECZ count, Build One Zambia is committed to raising those concerns through proper legal and constitutional channels.</p>
           </div>
           <div style={{ marginTop: '40px' }}>
-            <Link to="/results" className="boz-cta" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', backgroundColor: '#DC2626', color: '#ffffff', padding: '14px 28px', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.08em', fontSize: '13px', textDecoration: 'none', borderRadius: '4px' }}>
+            <Link to="/results" className="boz-cta" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', backgroundColor: R, color: '#ffffff', padding: '14px 28px', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.08em', fontSize: '13px', textDecoration: 'none', borderRadius: '4px' }}>
               VIEW RESULTS PORTAL <ArrowRight style={{ width: '15px', height: '15px' }} />
             </Link>
           </div>
         </div>
       </section>
 
-      <div style={{ borderTop: '1px solid #CBE6D4' }} />
+      <div style={{ borderTop: '1px solid rgba(255,255,255,0.06)' }} />
 
       {/* Polling Agents */}
-      <section id="agents" style={{ padding: '96px 16px', backgroundColor: '#F3FBF5', scrollMarginTop: '80px' }}>
+      <section id="agents" style={{ padding: '96px 16px', backgroundColor: '#007F3D', scrollMarginTop: '80px' }}>
         <div style={{ maxWidth: '860px', margin: '0 auto' }}>
-          <SectionHeader label="CIVIC OBSERVERS" title={<>OUR <span style={{ color: '#A84708' }}>POLLING AGENTS</span></>} />
-          <div style={{ fontSize: '15px', lineHeight: 1.9, color: '#45604F', display: 'flex', flexDirection: 'column', gap: '20px' }}>
+          <SectionHeader label="CIVIC OBSERVERS" title={<>OUR <span style={{ color: 'var(--boz-gold)' }}>POLLING AGENTS</span></>} />
+          <div style={{ fontSize: '15px', lineHeight: 1.9, color: 'rgba(255,255,255,0.95)', display: 'flex', flexDirection: 'column', gap: '20px' }}>
             <p style={{ margin: 0 }}>Our polling agents are volunteers drawn from the general public and party members who are registered to vote at their respective polling stations. On election day, after casting their own votes, they remain at the polling station to observe the voting process and ensure it proceeds without intimidation or irregularity.</p>
             <p style={{ margin: 0 }}>Once voting concludes, agents observe the official vote count. When results are announced at the polling station, agents record the figures as accepted and declared by all parties present, and request confirmation from the presiding ECZ official that the results are accurate and final. The verified results are then submitted through this platform, which automatically aggregates the national tally.</p>
           </div>
           <div style={{ marginTop: '40px' }}>
-            <Link to="/register/agent" className="boz-cta" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', backgroundColor: '#DC2626', color: '#ffffff', padding: '14px 28px', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.08em', fontSize: '13px', textDecoration: 'none', borderRadius: '4px' }}>
+            <Link to="/register/agent" className="boz-cta" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', backgroundColor: R, color: '#ffffff', padding: '14px 28px', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.08em', fontSize: '13px', textDecoration: 'none', borderRadius: '4px' }}>
               BECOME A POLLING AGENT <ArrowRight style={{ width: '15px', height: '15px' }} />
             </Link>
           </div>
         </div>
       </section>
 
-      <div style={{ borderTop: '1px solid #CBE6D4' }} />
+      <div style={{ borderTop: '1px solid rgba(255,255,255,0.06)' }} />
 
       {/* Methodology */}
-      <section id="methodology" style={{ padding: '96px 16px', backgroundColor: '#F3FBF5', scrollMarginTop: '80px' }}>
+      <section id="methodology" style={{ padding: '96px 16px', backgroundColor: O, scrollMarginTop: '80px' }}>
         <div style={{ maxWidth: '860px', margin: '0 auto' }}>
-          <SectionHeader label="HOW IT WORKS" title={<>OUR <span style={{ color: '#A84708' }}>METHODOLOGY</span></>} />
-          <p style={{ fontSize: '15px', lineHeight: 1.9, color: '#45604F', margin: '0 0 40px' }}>
+          <SectionHeader label="HOW IT WORKS" title={<>OUR <span style={{ color: 'var(--boz-gold)' }}>METHODOLOGY</span></>} />
+          <p style={{ fontSize: '15px', lineHeight: 1.9, color: 'rgba(255,255,255,0.95)', margin: '0 0 40px' }}>
             Results are entered and uploaded by accredited polling agents stationed at each of Zambia's 13,529 registered polling stations. Every submission reflects the officially announced results at that station and is submitted only after confirmation by the presiding ECZ official.
           </p>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(180px, 1fr))', gap: '16px' }}>
@@ -410,28 +410,28 @@ export function PagesPage() {
               { num: '10',     label: 'Provinces' },
               { num: '8.79M',  label: 'Registered Voters' },
             ].map(stat => (
-              <div key={stat.label} style={{ backgroundColor: '#ffffff', border: '1px solid #CBE6D4', borderTop: `3px solid ${R}`, padding: '20px 16px', borderRadius: '8px' }}>
-                <div style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.6rem', color: '#A84708', letterSpacing: '0.04em', marginBottom: '4px' }}>{stat.num}</div>
-                <div style={{ fontSize: '11px', color: '#45604F', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.06em' }}>{stat.label}</div>
+              <div key={stat.label} style={{ backgroundColor: 'rgba(0,0,0,0.18)', border: '1px solid rgba(255,255,255,0.16)', borderTop: `3px solid ${R}`, padding: '20px 16px', borderRadius: '8px' }}>
+                <div style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.6rem', color: 'var(--boz-gold)', letterSpacing: '0.04em', marginBottom: '4px' }}>{stat.num}</div>
+                <div style={{ fontSize: '11px', color: 'rgba(255,255,255,0.95)', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.06em' }}>{stat.label}</div>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      <div style={{ borderTop: '1px solid #CBE6D4' }} />
+      <div style={{ borderTop: '1px solid rgba(255,255,255,0.06)' }} />
 
       {/* Transparency */}
-      <section id="transparency" style={{ padding: '96px 16px', backgroundColor: '#F3FBF5', scrollMarginTop: '80px' }}>
+      <section id="transparency" style={{ padding: '96px 16px', backgroundColor: '#007F3D', scrollMarginTop: '80px' }}>
         <div style={{ maxWidth: '860px', margin: '0 auto' }}>
-          <SectionHeader label="OUR COMMITMENTS" title={<>TRANSPARENCY <span style={{ color: '#A84708' }}>PRINCIPLES</span></>} />
+          <SectionHeader label="OUR COMMITMENTS" title={<>TRANSPARENCY <span style={{ color: 'var(--boz-gold)' }}>PRINCIPLES</span></>} />
           <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
             {TRANSPARENCY_PRINCIPLES.map(p => (
-              <div key={p.title} style={{ display: 'flex', gap: '20px', backgroundColor: '#ffffff', border: '1px solid #CBE6D4', padding: '28px 24px', alignItems: 'flex-start', borderRadius: '10px' }}>
-                <CheckCircle2 style={{ width: '22px', height: '22px', color: '#A84708', flexShrink: 0, marginTop: '2px' }} />
+              <div key={p.title} style={{ display: 'flex', gap: '20px', backgroundColor: 'rgba(0,0,0,0.18)', border: '1px solid rgba(255,255,255,0.16)', padding: '28px 24px', alignItems: 'flex-start', borderRadius: '10px' }}>
+                <CheckCircle2 style={{ width: '22px', height: '22px', color: 'var(--boz-gold)', flexShrink: 0, marginTop: '2px' }} />
                 <div>
-                  <h4 style={{ fontFamily: 'Oswald, sans-serif', letterSpacing: '0.05em', fontSize: '1rem', color: '#14402A', marginBottom: '6px', marginTop: 0 }}>{p.title}</h4>
-                  <p style={{ fontSize: '14px', lineHeight: 1.75, color: '#45604F', margin: 0 }}>{p.desc}</p>
+                  <h4 style={{ fontFamily: 'Oswald, sans-serif', letterSpacing: '0.05em', fontSize: '1rem', color: '#ffffff', marginBottom: '6px', marginTop: 0 }}>{p.title}</h4>
+                  <p style={{ fontSize: '14px', lineHeight: 1.75, color: 'rgba(255,255,255,0.95)', margin: 0 }}>{p.desc}</p>
                 </div>
               </div>
             ))}

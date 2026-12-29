@@ -53,7 +53,7 @@ const TYPE_CONFIG = {
   correction_request: { label: 'Correction Request', color: '#dc2626', bg: 'bg-red-50', border: 'border-red-200', icon: AlertCircle },
   warning:            { label: 'Warning',            color: '#A84708', bg: 'bg-amber-50', border: 'border-amber-200', icon: AlertCircle },
   info:               { label: 'Information',        color: '#1D4ED8', bg: 'bg-blue-50', border: 'border-blue-200', icon: Info },
-  approval:           { label: 'Approved',           color: '#007A30', bg: 'bg-green-50', border: 'border-green-200', icon: CheckCircle2 },
+  approval:           { label: 'Approved',           color: '#007F3D', bg: 'bg-green-50', border: 'border-green-200', icon: CheckCircle2 },
 };
 
 function NoticeCard({ notice, onMarkRead }: { notice: Notice; onMarkRead: (id: string) => void }) {

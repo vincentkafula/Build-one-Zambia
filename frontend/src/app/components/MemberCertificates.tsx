@@ -5,9 +5,9 @@ import {
 } from 'lucide-react';
 import { membershipApi, Member, MembershipCert, MembershipCardInfo, AdoptionCert, AppointmentCert, getToken } from '../lib/api';
 
-const A    = '#007A30';
+const A    = '#3b82f6';
 const NAVY = '#1e2d4a';
-const GREEN = '#007A30';
+const GREEN = '#16a34a';
 
 // ─── Print / Download helper ──────────────────────────────────────────────────
 

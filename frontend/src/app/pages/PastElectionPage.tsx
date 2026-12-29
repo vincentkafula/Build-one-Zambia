@@ -60,7 +60,7 @@ export default function PastElectionPage() {
             {/* Every race uploaded for this election — each opens in its 2026-style results page */}
             <div className="mb-6 flex flex-wrap gap-2">
               {[
-                { show: data.presidential.length > 0, to: `/results/presidential?election=${id}`, label: 'Presidential', icon: Vote, color: '#198754' },
+                { show: data.presidential.length > 0, to: `/results/presidential?election=${id}`, label: 'Presidential', icon: Vote, color: '#007F3D' },
                 { show: data.constituencies.length > 0, to: `/results/parliament?election=${id}`, label: 'Members of Parliament', icon: Landmark, color: '#DC2626' },
                 { show: !!data.hasMayoral, to: `/results/mayoral?election=${id}`, label: 'Mayors & Council Chairpersons', icon: Building2, color: '#0ea5e9' },
                 { show: !!data.hasCouncillor, to: `/results/councillor?election=${id}`, label: 'Ward Councillors', icon: Users, color: '#F59E0B' },
@@ -148,7 +148,7 @@ export default function PastElectionPage() {
               <div className="mt-8 bg-muted border border-border rounded-lg p-6">
                 {data.notes && <p className="text-sm text-muted-foreground whitespace-pre-line">{data.notes}</p>}
                 {data.sourceUrl && (
-                  <a href={data.sourceUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-sm text-[#007A30] hover:underline mt-2">
+                  <a href={data.sourceUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-sm text-[#007F3D] hover:underline mt-2">
                     Source document <ExternalLink className="w-3.5 h-3.5" />
                   </a>
                 )}

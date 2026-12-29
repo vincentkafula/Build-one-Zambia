@@ -54,17 +54,17 @@ export function EventsGalleryPage() {
   };
 
   return (
-    <div style={{ backgroundColor: '#ffffff', fontFamily: 'Open Sans, sans-serif', color: '#14402A', minHeight: '100vh' }}>
+    <div style={{ backgroundColor: '#007F3D', fontFamily: 'Open Sans, sans-serif', color: '#ffffff', minHeight: '100vh' }}>
 
       {/* Hero */}
-      <section style={{ position: 'relative', padding: '96px 16px 56px', overflow: 'hidden', background: 'linear-gradient(135deg, #F3FBF5 0%, #DFF4E6 60%, #FFF1E0 100%)' }}>
+      <section style={{ position: 'relative', padding: '96px 16px 56px', overflow: 'hidden', background: 'linear-gradient(135deg, #007F3D 0%, #007F3D 40%, #007F3D 100%)' }}>
         <div style={{ position: 'absolute', inset: 0, backgroundImage: 'radial-gradient(circle at 50% 40%, rgba(220,38,38,0.10) 0%, transparent 60%)', pointerEvents: 'none' }} />
         <div style={{ position: 'relative', maxWidth: '760px', margin: '0 auto', textAlign: 'center' }}>
-          <p style={{ fontSize: '11px', letterSpacing: '0.22em', color: '#007A30', fontFamily: 'Oswald, sans-serif', fontWeight: 600, marginBottom: '14px' }}>BUILD ONE ZAMBIA</p>
-          <h1 style={{ fontFamily: 'Oswald, sans-serif', fontSize: 'clamp(2.2rem, 5vw, 3.6rem)', lineHeight: 1.1, letterSpacing: '0.03em', marginBottom: '18px', color: '#14402A' }}>
-            EVENTS <span style={{ color: '#A84708' }}>GALLERY</span>
+          <p style={{ fontSize: '11px', letterSpacing: '0.22em', color: 'var(--boz-cream)', fontFamily: 'Oswald, sans-serif', fontWeight: 600, marginBottom: '14px' }}>BUILD ONE ZAMBIA</p>
+          <h1 style={{ fontFamily: 'Oswald, sans-serif', fontSize: 'clamp(2.2rem, 5vw, 3.6rem)', lineHeight: 1.1, letterSpacing: '0.03em', marginBottom: '18px', color: '#ffffff' }}>
+            EVENTS <span style={{ color: 'var(--boz-gold)' }}>GALLERY</span>
           </h1>
-          <p style={{ color: '#45604F', fontSize: '1.02rem', lineHeight: 1.85, maxWidth: '520px', margin: '0 auto' }}>
+          <p style={{ color: 'rgba(255,255,255,0.92)', fontSize: '1.02rem', lineHeight: 1.85, maxWidth: '520px', margin: '0 auto' }}>
             Photos from rallies, forums, and events across the Build One Zambia movement.
           </p>
         </div>
@@ -72,7 +72,7 @@ export function EventsGalleryPage() {
 
       {/* Type filter */}
       {types.length > 1 && (
-        <div style={{ backgroundColor: '#F3FBF5', borderBottom: '1px solid #CBE6D4', overflowX: 'auto' }}>
+        <div style={{ backgroundColor: '#007F3D', borderBottom: '1px solid #33996A', overflowX: 'auto' }}>
           <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '0 16px', display: 'flex' }}>
             {types.map(t => (
               <button
@@ -80,7 +80,7 @@ export function EventsGalleryPage() {
                 onClick={() => setFilterType(t)}
                 style={{
                   background: 'none', border: 'none', borderBottom: `2px solid ${filterType === t ? 'var(--boz-gold)' : 'transparent'}`,
-                  color: filterType === t ? '#14402A' : '#45604F',
+                  color: filterType === t ? '#ffffff' : 'rgba(255,255,255,0.88)',
                   padding: '16px 20px', fontFamily: 'Oswald, sans-serif', fontSize: '12px',
                   letterSpacing: '0.1em', cursor: 'pointer', whiteSpace: 'nowrap',
                 }}
@@ -96,10 +96,10 @@ export function EventsGalleryPage() {
       <section style={{ padding: '56px 16px 40px' }}>
         <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
           {loading && (
-            <p style={{ textAlign: 'center', color: '#45604F', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.06em', padding: '60px 0' }}>Loading gallery…</p>
+            <p style={{ textAlign: 'center', color: 'rgba(255,255,255,0.95)', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.06em', padding: '60px 0' }}>Loading gallery…</p>
           )}
           {!loading && filtered.length === 0 && (
-            <div style={{ textAlign: 'center', padding: '60px 16px', color: '#45604F' }}>
+            <div style={{ textAlign: 'center', padding: '60px 16px', color: 'rgba(255,255,255,0.95)' }}>
               <Camera style={{ width: '32px', height: '32px', margin: '0 auto 16px', opacity: 0.5 }} />
               <p style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.05rem', letterSpacing: '0.05em' }}>No event photos have been added yet.</p>
             </div>
@@ -110,16 +110,16 @@ export function EventsGalleryPage() {
                 <div
                   key={ev.id}
                   onClick={() => openLightbox(ev, i)}
-                  style={{ position: 'relative', cursor: 'pointer', overflow: 'hidden', backgroundColor: '#ffffff', border: '1px solid #CBE6D4' }}
+                  style={{ position: 'relative', cursor: 'pointer', overflow: 'hidden', backgroundColor: '#007F3D', border: '1px solid rgba(255,255,255,0.16)' }}
                 >
                   <img src={eventPhotoUrl(ev.id)} alt={ev.title} style={{ width: '100%', aspectRatio: '4/3', objectFit: 'cover', display: 'block' }} />
-                  <div style={{ position: 'absolute', inset: 0, background: '#F3FBF5' }} />
+                  <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, rgba(0,0,0,0.75) 0%, transparent 45%)' }} />
                   <div style={{ position: 'absolute', bottom: '10px', left: '12px', right: '12px' }}>
-                    <p style={{ fontFamily: 'Oswald, sans-serif', fontSize: '13px', color: '#14402A', margin: '0 0 2px', letterSpacing: '0.03em' }}>{ev.title}</p>
-                    <p style={{ fontSize: '11px', color: '#45604F', margin: 0 }}>{fmtDate(ev.date)}{ev.venue ? ` · ${ev.venue}` : ''}</p>
+                    <p style={{ fontFamily: 'Oswald, sans-serif', fontSize: '13px', color: '#fff', margin: '0 0 2px', letterSpacing: '0.03em' }}>{ev.title}</p>
+                    <p style={{ fontSize: '11px', color: 'rgba(255,255,255,0.7)', margin: 0 }}>{fmtDate(ev.date)}{ev.venue ? ` · ${ev.venue}` : ''}</p>
                   </div>
                   {ev.featured && (
-                    <span style={{ position: 'absolute', top: '10px', left: '10px', backgroundColor: '#DC2626', color: '#fff', fontSize: '9px', padding: '3px 8px', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.12em' }}>FEATURED</span>
+                    <span style={{ position: 'absolute', top: '10px', left: '10px', backgroundColor: '#dc2626', color: '#fff', fontSize: '9px', padding: '3px 8px', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.12em' }}>FEATURED</span>
                   )}
                 </div>
               ))}
@@ -133,17 +133,17 @@ export function EventsGalleryPage() {
           than show 6 videos that all pointed at the same YouTube video ID
           regardless of their captions, this links out to the real channel
           instead of fabricating content that doesn't exist here. */}
-      <section style={{ padding: '48px 16px 80px', textAlign: 'center', borderTop: '1px solid #CBE6D4' }}>
-        <Video style={{ width: '26px', height: '26px', color: '#A84708', margin: '0 auto 16px' }} />
-        <p style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.1rem', letterSpacing: '0.04em', color: '#14402A', marginBottom: '10px' }}>Looking for event videos?</p>
-        <p style={{ color: '#45604F', fontSize: '14px', marginBottom: '24px', maxWidth: '440px', margin: '0 auto 24px' }}>
+      <section style={{ padding: '48px 16px 80px', textAlign: 'center', borderTop: '1px solid #33996A' }}>
+        <Video style={{ width: '26px', height: '26px', color: 'var(--boz-gold)', margin: '0 auto 16px' }} />
+        <p style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.1rem', letterSpacing: '0.04em', color: '#ffffff', marginBottom: '10px' }}>Looking for event videos?</p>
+        <p style={{ color: 'rgba(255,255,255,0.95)', fontSize: '14px', marginBottom: '24px', maxWidth: '440px', margin: '0 auto 24px' }}>
           Full rally and event coverage is posted to the official YouTube channel.
         </p>
         <a
           href="https://www.youtube.com/@BuildOneZambia"
           target="_blank"
           rel="noopener noreferrer"
-          className="boz-cta" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', backgroundColor: '#DC2626', color: '#fff', padding: '12px 28px', fontFamily: 'Oswald, sans-serif', fontSize: '13px', letterSpacing: '0.1em', textDecoration: 'none' }}
+          className="boz-cta" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', backgroundColor: '#dc2626', color: '#fff', padding: '12px 28px', fontFamily: 'Oswald, sans-serif', fontSize: '13px', letterSpacing: '0.1em', textDecoration: 'none' }}
         >
           WATCH ON YOUTUBE
         </a>
@@ -153,11 +153,11 @@ export function EventsGalleryPage() {
       {lightbox && (
         <div
           onClick={() => setLightbox(null)}
-          style={{ position: 'fixed', inset: 0, backgroundColor: '#ffffff', zIndex: 1000, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '16px' }}
+          style={{ position: 'fixed', inset: 0, backgroundColor: '#007F3D', zIndex: 1000, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '16px' }}
         >
           <button
             onClick={() => setLightbox(null)}
-            style={{ position: 'absolute', top: '20px', right: '20px', background: '#E3F4E9', border: 'none', color: '#14402A', width: '40px', height: '40px', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', zIndex: 10 }}
+            style={{ position: 'absolute', top: '20px', right: '20px', background: 'rgba(255,255,255,0.1)', border: 'none', color: '#fff', width: '40px', height: '40px', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', zIndex: 10 }}
           >
             <X style={{ width: '18px', height: '18px' }} />
           </button>
@@ -165,7 +165,7 @@ export function EventsGalleryPage() {
           {filtered.length > 1 && (
             <button
               onClick={e => { e.stopPropagation(); navLightbox(-1); }}
-              style={{ position: 'absolute', left: '16px', background: '#E3F4E9', border: '1px solid #CBE6D4', color: '#14402A', width: '48px', height: '48px', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer' }}
+              style={{ position: 'absolute', left: '16px', background: 'rgba(255,255,255,0.08)', border: '1px solid rgba(255,255,255,0.15)', color: '#fff', width: '48px', height: '48px', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer' }}
             >
               <ChevronLeft style={{ width: '20px', height: '20px' }} />
             </button>
@@ -174,9 +174,9 @@ export function EventsGalleryPage() {
           <div onClick={e => e.stopPropagation()} style={{ maxWidth: '900px', width: '100%' }}>
             <img src={lightbox.src} alt={lightbox.title} style={{ width: '100%', maxHeight: '75vh', objectFit: 'contain', display: 'block' }} />
             <div style={{ marginTop: '16px', textAlign: 'center' }}>
-              <p style={{ fontFamily: 'Oswald, sans-serif', fontSize: '15px', color: '#14402A', margin: '0 0 4px', letterSpacing: '0.04em' }}>{lightbox.title}</p>
-              <p style={{ fontSize: '12px', color: '#45604F', margin: 0 }}>{lightbox.date}{lightbox.venue ? ` · ${lightbox.venue}` : ''}</p>
-              <p style={{ fontSize: '11px', color: '#45604F', margin: '8px 0 0', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.08em' }}>
+              <p style={{ fontFamily: 'Oswald, sans-serif', fontSize: '15px', color: '#fff', margin: '0 0 4px', letterSpacing: '0.04em' }}>{lightbox.title}</p>
+              <p style={{ fontSize: '12px', color: 'rgba(255,255,255,0.95)', margin: 0 }}>{lightbox.date}{lightbox.venue ? ` · ${lightbox.venue}` : ''}</p>
+              <p style={{ fontSize: '11px', color: 'rgba(255,255,255,0.95)', margin: '8px 0 0', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.08em' }}>
                 {lightbox.index + 1} / {filtered.length}
               </p>
             </div>
@@ -185,7 +185,7 @@ export function EventsGalleryPage() {
           {filtered.length > 1 && (
             <button
               onClick={e => { e.stopPropagation(); navLightbox(1); }}
-              style={{ position: 'absolute', right: '16px', background: '#E3F4E9', border: '1px solid #CBE6D4', color: '#14402A', width: '48px', height: '48px', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer' }}
+              style={{ position: 'absolute', right: '16px', background: 'rgba(255,255,255,0.08)', border: '1px solid rgba(255,255,255,0.15)', color: '#fff', width: '48px', height: '48px', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer' }}
             >
               <ChevronRight style={{ width: '20px', height: '20px' }} />
             </button>
@@ -194,18 +194,18 @@ export function EventsGalleryPage() {
       )}
 
       {/* CTA */}
-      <section style={{ padding: '72px 16px', background: 'linear-gradient(135deg, #F3FBF5 0%, #DFF4E6 60%, #FFF1E0 100%)', textAlign: 'center' }}>
-        <h2 style={{ fontFamily: 'Oswald, sans-serif', fontSize: 'clamp(1.8rem, 4vw, 2.8rem)', letterSpacing: '0.03em', color: '#14402A', marginBottom: '12px' }}>
+      <section style={{ padding: '72px 16px', backgroundColor: '#dc2626', textAlign: 'center' }}>
+        <h2 style={{ fontFamily: 'Oswald, sans-serif', fontSize: 'clamp(1.8rem, 4vw, 2.8rem)', letterSpacing: '0.03em', color: '#ffffff', marginBottom: '12px' }}>
           Be Part of the Movement
         </h2>
-        <p style={{ color: '#14402A', fontSize: '15px', margin: '0 auto 28px', maxWidth: '480px' }}>
+        <p style={{ color: '#ffffff', fontSize: '15px', margin: '0 auto 28px', maxWidth: '480px' }}>
           Join us at upcoming events across Zambia and help build the nation we deserve.
         </p>
         <a
           href="https://www.youtube.com/@BuildOneZambia"
           target="_blank"
           rel="noopener noreferrer"
-          className="boz-cta" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', backgroundColor: '#DC2626', color: '#ffffff', padding: '14px 32px', fontFamily: 'Oswald, sans-serif', fontSize: '14px', letterSpacing: '0.1em', textDecoration: 'none', fontWeight: 700 }}
+          className="boz-cta" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', backgroundColor: '#fff', color: '#dc2626', padding: '14px 32px', fontFamily: 'Oswald, sans-serif', fontSize: '14px', letterSpacing: '0.1em', textDecoration: 'none', fontWeight: 700 }}
         >
           WATCH MORE ON YOUTUBE
         </a>

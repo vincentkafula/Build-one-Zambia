@@ -9,7 +9,7 @@ import {
 } from 'lucide-react';
 import { registrationApi, GeneratedCredentials } from '../../lib/api';
 
-const ACCENT_COLOR = '#A84708';
+const ACCENT_COLOR = '#9333ea';
 
 interface InternshipFormData {
   membershipNumber: string;
@@ -134,21 +134,21 @@ export default function InternshipRegistration() {
 
   if (formComplete) {
     return (
-      <div className="min-h-screen flex items-center justify-center px-4 py-12" style={{ backgroundColor: '#F3FBF5' }}>
+      <div className="min-h-screen flex items-center justify-center px-4 py-12" style={{ backgroundColor: '#fafafa' }}>
         <div className="w-full max-w-xl">
           {!credentials ? (
             <div className="rounded-2xl p-10 text-center" style={{ backgroundColor: '#fff', boxShadow: '0 8px 32px rgba(0,0,0,0.08)' }}>
-              <div className="w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6" style={{ backgroundColor: '#fef3c715', border: '3px solid #C2570C' }}>
-                <Clock className="w-10 h-10" style={{ color: '#C2570C' }} />
+              <div className="w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6" style={{ backgroundColor: '#fef3c715', border: '3px solid #d97706' }}>
+                <Clock className="w-10 h-10" style={{ color: '#d97706' }} />
               </div>
-              <h1 className="mb-3" style={{ fontFamily: 'Oswald, sans-serif', fontSize: '2rem', letterSpacing: '0.03em', color: '#14402A' }}>
+              <h1 className="mb-3" style={{ fontFamily: 'Oswald, sans-serif', fontSize: '2rem', letterSpacing: '0.03em', color: '#1e2d4a' }}>
                 APPLICATION SUBMITTED
               </h1>
               <p className="mb-6 text-base" style={{ color: '#6b7280' }}>
                 Your internship application has been received and is under review.
               </p>
               {registrationId && (
-                <div className="p-4 rounded-xl mb-5 text-left" style={{ backgroundColor: '#F3FBF5', border: '1px solid #CBE6D4' }}>
+                <div className="p-4 rounded-xl mb-5 text-left" style={{ backgroundColor: '#f0fdf4', border: '1px solid #bbf7d0' }}>
                   <p className="text-xs text-gray-500 mb-1">Application Reference</p>
                   <p className="font-mono text-sm text-gray-800 break-all">{registrationId}</p>
                 </div>
@@ -170,20 +170,20 @@ export default function InternshipRegistration() {
                     } catch { /* not ready yet */ }
                   }}
                   className="w-full py-3 rounded-xl text-white font-semibold mb-3"
-                  style={{ background: '#007A30' }}
+                  style={{ background: ACCENT_COLOR }}
                 >
                   Check if My Credentials Are Ready
                 </button>
               )}
-              <button onClick={() => navigate('/')} className="w-full py-2 text-sm text-gray-500 hover:text-gray-600">
+              <button onClick={() => navigate('/')} className="w-full py-2 text-sm text-gray-400 hover:text-gray-600">
                 Return to Home
               </button>
             </div>
           ) : (
             <div className="rounded-2xl overflow-hidden" style={{ boxShadow: '0 8px 32px rgba(0,0,0,0.1)' }}>
-              <div className="py-6 px-8 text-center" style={{ background: '#F3FBF5' }}>
-                <CheckCircle className="w-12 h-12 text-[#14402A] mx-auto mb-3" />
-                <h1 style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.8rem', color: '#14402A', letterSpacing: '0.04em' }}>
+              <div className="py-6 px-8 text-center" style={{ background: `linear-gradient(135deg, ${ACCENT_COLOR}, #7c3aed)` }}>
+                <CheckCircle className="w-12 h-12 text-white mx-auto mb-3" />
+                <h1 style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.8rem', color: '#fff', letterSpacing: '0.04em' }}>
                   INTERNSHIP APPROVED
                 </h1>
                 <p className="text-purple-100 mt-1 text-sm">Welcome to BOZ Internship Program!</p>
@@ -193,7 +193,7 @@ export default function InternshipRegistration() {
                   <strong>Save these credentials now.</strong> Your password is only shown once.
                 </p>
                 <div className="rounded-xl border border-gray-200 p-4">
-                  <p className="text-xs text-gray-500 mb-1">Username</p>
+                  <p className="text-xs text-gray-400 mb-1">Username</p>
                   <div className="flex items-center justify-between">
                     <code className="text-lg font-mono font-bold text-gray-900">{credentials.username}</code>
                     <button onClick={() => copyText(credentials.username, 'u')} className="text-xs flex items-center gap-1 px-3 py-1.5 rounded-lg border" style={{ color: ACCENT_COLOR, borderColor: ACCENT_COLOR }}>
@@ -202,11 +202,11 @@ export default function InternshipRegistration() {
                   </div>
                 </div>
                 <div className="rounded-xl border border-gray-200 p-4">
-                  <p className="text-xs text-gray-500 mb-1">Password</p>
+                  <p className="text-xs text-gray-400 mb-1">Password</p>
                   <div className="flex items-center justify-between gap-3">
                     <code className="text-lg font-mono font-bold text-gray-900">{showPass ? credentials.password : '••••••••••'}</code>
                     <div className="flex gap-2">
-                      <button onClick={() => setShowPass(s => !s)} className="p-2 rounded-lg border border-gray-200 text-gray-500">{showPass ? <EyeOff size={14} /> : <Eye size={14} />}</button>
+                      <button onClick={() => setShowPass(s => !s)} className="p-2 rounded-lg border border-gray-200 text-gray-400">{showPass ? <EyeOff size={14} /> : <Eye size={14} />}</button>
                       <button onClick={() => copyText(credentials.password, 'p')} className="text-xs flex items-center gap-1 px-3 py-1.5 rounded-lg border" style={{ color: ACCENT_COLOR, borderColor: ACCENT_COLOR }}>
                         <Copy size={12} /> {copied === 'p' ? 'Copied!' : 'Copy'}
                       </button>
@@ -216,7 +216,7 @@ export default function InternshipRegistration() {
                 <button onClick={() => copyText(`Username: ${credentials.username}\nPassword: ${credentials.password}`, 'all')} className="w-full py-3 rounded-xl border text-sm font-semibold" style={{ color: ACCENT_COLOR, borderColor: ACCENT_COLOR }}>
                   {copied === 'all' ? '✓ Copied!' : 'Copy Both'}
                 </button>
-                <button onClick={() => navigate('/dashboard-login')} className="w-full py-3 rounded-xl text-white font-semibold" style={{ background: '#007A30' }}>
+                <button onClick={() => navigate('/dashboard-login')} className="w-full py-3 rounded-xl text-white font-semibold" style={{ background: ACCENT_COLOR }}>
                   Go to Dashboard Login →
                 </button>
               </div>
@@ -228,8 +228,8 @@ export default function InternshipRegistration() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center px-4 py-12" style={{ backgroundColor: '#F3FBF5' }}>
-      <div className="absolute inset-0 flex items-center justify-center pointer-events-none" style={{ opacity: 0.05 }}>
+    <div className="min-h-screen flex items-center justify-center px-4 py-12" style={{ backgroundColor: '#fafafa' }}>
+      <div className="absolute inset-0 overflow-hidden flex items-center justify-center pointer-events-none" style={{ opacity: 0.05 }}>
         <div style={{ fontSize: '20rem', fontFamily: 'Oswald, sans-serif', color: ACCENT_COLOR, fontWeight: 'bold' }}>BOZ</div>
       </div>
 
@@ -238,7 +238,7 @@ export default function InternshipRegistration() {
           <div className="w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4" style={{ backgroundColor: `${ACCENT_COLOR}15`, border: `2px solid ${ACCENT_COLOR}` }}>
             <GraduationCap className="w-10 h-10" style={{ color: ACCENT_COLOR }} />
           </div>
-          <h1 className="mb-2" style={{ fontFamily: 'Oswald, sans-serif', fontSize: '2.5rem', letterSpacing: '0.03em', color: '#14402A' }}>
+          <h1 className="mb-2" style={{ fontFamily: 'Oswald, sans-serif', fontSize: '2.5rem', letterSpacing: '0.03em', color: '#1e2d4a' }}>
             INTERNSHIP REGISTRATION
           </h1>
           <p className="text-sm" style={{ color: '#6b7280' }}>Student Internship Program Application</p>
@@ -282,12 +282,12 @@ export default function InternshipRegistration() {
           ].map((s, i) => (
             <div key={s.num} className="flex items-center">
               <div className="flex flex-col items-center">
-                <div className="w-10 h-10 rounded-full flex items-center justify-center mb-1 transition-all" style={{ backgroundColor: currentStep >= s.num ? '#007A30' : '#e5e7eb', color: currentStep >= s.num ? '#fff' : '#45604F' }}>
+                <div className="w-10 h-10 rounded-full flex items-center justify-center mb-1 transition-all" style={{ backgroundColor: currentStep >= s.num ? ACCENT_COLOR : '#e5e7eb', color: currentStep >= s.num ? '#fff' : '#5f6673' }}>
                   <s.icon className="w-4 h-4" />
                 </div>
-                <span className="text-xs" style={{ color: currentStep >= s.num ? ACCENT_COLOR : '#45604F' }}>{s.label}</span>
+                <span className="text-xs" style={{ color: currentStep >= s.num ? ACCENT_COLOR : '#5f6673' }}>{s.label}</span>
               </div>
-              {i < 1 && <div className="w-16 h-1 rounded mx-3 mb-5" style={{ backgroundColor: currentStep > s.num ? '#007A30' : '#e5e7eb' }} />}
+              {i < 1 && <div className="w-16 h-1 rounded mx-3 mb-5" style={{ backgroundColor: currentStep > s.num ? ACCENT_COLOR : '#e5e7eb' }} />}
             </div>
           ))}
         </div>
@@ -298,7 +298,7 @@ export default function InternshipRegistration() {
             {/* Step 2: Selfie */}
             {currentStep === 2 && (
               <div>
-                <h2 className="mb-2" style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.5rem', letterSpacing: '0.03em', color: '#14402A' }}>
+                <h2 className="mb-2" style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.5rem', letterSpacing: '0.03em', color: '#1e2d4a' }}>
                   Identity Selfie
                 </h2>
                 <p className="text-sm text-gray-500 mb-6">Take a clear selfie for identity verification.</p>
@@ -314,7 +314,7 @@ export default function InternshipRegistration() {
                   </button>
                   <button type="button" onClick={submitRegistration} disabled={submitting}
                     className="flex-1 flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg text-white disabled:opacity-50"
-                    style={{ backgroundColor: '#007A30', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.08em', fontSize: '14px' }}>
+                    style={{ backgroundColor: ACCENT_COLOR, fontFamily: 'Oswald, sans-serif', letterSpacing: '0.08em', fontSize: '14px' }}>
                     {submitting ? 'SUBMITTING…' : selfieDataUrl ? 'SUBMIT APPLICATION' : 'SKIP & SUBMIT'} <ArrowRight className="w-4 h-4" />
                   </button>
                 </div>
@@ -336,14 +336,14 @@ export default function InternshipRegistration() {
                         placeholder="BOZ-2026-XXXXXX"
                         className="w-full px-4 py-3 rounded-lg pr-10"
                         style={{
-                          border: `1px solid ${membershipValid === false ? '#ef4444' : membershipValid === true ? '#007A30' : '#d1d5db'}`,
+                          border: `1px solid ${membershipValid === false ? '#ef4444' : membershipValid === true ? '#16a34a' : '#d1d5db'}`,
                           outline: 'none',
                         }}
                         onFocus={(e) => { if (membershipValid === null) e.target.style.borderColor = ACCENT_COLOR; }}
                         onBlur={(e) => { checkMembership(e.target.value); }}
                       />
                       <div className="absolute right-3 top-1/2 -translate-y-1/2">
-                        {membershipChecking && <Loader2 size={16} className="animate-spin text-gray-500" />}
+                        {membershipChecking && <Loader2 size={16} className="animate-spin text-gray-400" />}
                         {!membershipChecking && membershipValid === true && <BadgeCheck size={16} className="text-green-600" />}
                         {!membershipChecking && membershipValid === false && <XCircle size={16} className="text-red-500" />}
                       </div>
@@ -363,7 +363,7 @@ export default function InternshipRegistration() {
                       </div>
                     )}
                     {membershipValid === null && !membershipChecking && (
-                      <p className="text-xs mt-1" style={{ color: '#45604F' }}>
+                      <p className="text-xs mt-1" style={{ color: '#5f6673' }}>
                         Enter your membership number (e.g. BOZ-2026-123456). Only active members may apply.
                       </p>
                     )}
@@ -455,7 +455,7 @@ export default function InternshipRegistration() {
                   type="submit"
                   disabled={membershipValid === false || membershipChecking}
                   className="w-full mt-8 flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg text-white transition-opacity disabled:opacity-50"
-                  style={{ backgroundColor: '#007A30', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.08em', fontSize: '14px' }}
+                  style={{ backgroundColor: ACCENT_COLOR, fontFamily: 'Oswald, sans-serif', letterSpacing: '0.08em', fontSize: '14px' }}
                   onMouseEnter={(e) => e.currentTarget.style.opacity = '0.9'}
                   onMouseLeave={(e) => e.currentTarget.style.opacity = '1'}
                 >

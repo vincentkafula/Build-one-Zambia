@@ -15,7 +15,7 @@ export default function NotFoundPage() {
       <div className="flex flex-wrap gap-3 justify-center">
         <Link
           to="/"
-          className="flex items-center gap-2 boz-cta text-white bg-[#A84708] px-5 py-2.5 rounded-xl hover:opacity-90 transition font-medium"
+          className="flex items-center gap-2 boz-cta text-white bg-[#c2410c] px-5 py-2.5 rounded-xl hover:opacity-90 transition font-medium"
         >
           <Home className="w-4 h-4" />
           Go to Dashboard

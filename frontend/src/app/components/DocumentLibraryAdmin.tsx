@@ -30,7 +30,7 @@ function formatBytes(bytes: number): string {
 
 function FormatIcon({ format, size = 18 }: { format: string; size?: number }) {
   if (format === 'pdf') return <FileText size={size} color="#dc2626" />;
-  if (format === 'xlsx' || format === 'xls' || format === 'csv') return <FileSpreadsheet size={size} color="#007A30" />;
+  if (format === 'xlsx' || format === 'xls' || format === 'csv') return <FileSpreadsheet size={size} color="#007F3D" />;
   return <FileText size={size} color="#6b7280" />;
 }
 
@@ -163,7 +163,7 @@ function UploadPanel({ onDone, editTarget, onCancel }: {
         onDrop={handleDrop}
         onClick={() => fileRef.current?.click()}
         style={{
-          border: `2px dashed ${dragOver ? '#dc2626' : file ? '#007A30' : '#2a2a2a'}`,
+          border: `2px dashed ${dragOver ? '#dc2626' : file ? '#007F3D' : '#2a2a2a'}`,
           background: dragOver ? 'rgba(220,38,38,0.05)' : file ? 'rgba(22,163,74,0.05)' : 'transparent',
           padding: '28px 16px', textAlign: 'center', cursor: 'pointer', marginBottom: '16px',
           transition: 'all 0.2s',
@@ -178,12 +178,12 @@ function UploadPanel({ onDone, editTarget, onCancel }: {
               <div style={{ color: '#45604F', fontSize: '14px' }}>{file.name}</div>
               <div style={{ color: '#4b5563', fontSize: '12px' }}>{formatBytes(file.size)}</div>
             </div>
-            <Check size={16} color="#007A30" />
+            <Check size={16} color="#007F3D" />
           </div>
         ) : (
           <>
             <Upload size={32} color="#4b5563" style={{ margin: '0 auto 10px', display: 'block' }} />
-            <div style={{ color: '#007A30', fontSize: '13px', marginBottom: '4px' }}>
+            <div style={{ color: '#007F3D', fontSize: '13px', marginBottom: '4px' }}>
               Drop your file here or <span style={{ color: '#dc2626' }}>click to browse</span>
             </div>
             <div style={{ color: '#4b5563', fontSize: '11px' }}>PDF, Excel (.xlsx/.xls), Word (.docx), CSV — max 25 MB</div>
@@ -225,7 +225,7 @@ function UploadPanel({ onDone, editTarget, onCancel }: {
         <div style={{ display: 'flex', alignItems: 'center', gap: '10px', paddingTop: '18px' }}>
           <input type="checkbox" id="featured" checked={form.featured} onChange={e => set('featured', e.target.checked)}
             style={{ accentColor: '#dc2626', width: '16px', height: '16px' }} />
-          <label htmlFor="featured" style={{ ...lbl, marginBottom: 0, cursor: 'pointer', color: '#007A30' }}>
+          <label htmlFor="featured" style={{ ...lbl, marginBottom: 0, cursor: 'pointer', color: '#007F3D' }}>
             ★ FEATURE ON DOCUMENTS PAGE
           </label>
         </div>
@@ -312,7 +312,7 @@ export function DocumentLibraryAdmin() {
 
       {/* Alerts */}
       {ok && (
-        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', background: '#ffffff', border: '1px solid #CBE6D4', padding: '10px 14px', marginBottom: '16px', color: '#007A30', fontSize: '13px' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', background: '#ffffff', border: '1px solid #CBE6D4', padding: '10px 14px', marginBottom: '16px', color: '#007F3D', fontSize: '13px' }}>
           <Check size={14} /> {ok}
         </div>
       )}
@@ -353,11 +353,11 @@ export function DocumentLibraryAdmin() {
                   <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
                     <span style={{ fontFamily: 'Oswald, sans-serif', fontSize: '15px', color: '#45604F', letterSpacing: '0.04em' }}>{doc.title}</span>
                     {doc.featured && <Star size={12} color="#A84708" fill="#A84708" />}
-                    <span style={{ fontSize: '10px', padding: '1px 7px', background: '#007A30', color: '#6b7280', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.06em' }}>
+                    <span style={{ fontSize: '10px', padding: '1px 7px', background: '#007F3D', color: '#6b7280', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.06em' }}>
                       {doc.format.toUpperCase()}
                     </span>
                     {!doc.hasContent && doc.externalUrl && (
-                      <span style={{ fontSize: '10px', padding: '1px 7px', background: '#007A3020', color: '#007A30', fontFamily: 'Oswald, sans-serif' }}>
+                      <span style={{ fontSize: '10px', padding: '1px 7px', background: '#007F3D20', color: '#007F3D', fontFamily: 'Oswald, sans-serif' }}>
                         EXTERNAL
                       </span>
                     )}

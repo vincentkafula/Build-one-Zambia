@@ -75,10 +75,10 @@ export function HeroPortrait() {
 
         <div
           className="boz-badge absolute z-20 px-5 py-3 rounded left-0 lg:-left-10 bottom-20"
-          style={{ backgroundColor: '#007A30', border: '1px solid rgba(220,38,38,0.5)', boxShadow: '0 18px 40px -14px rgba(0,0,0,0.55)' }}
+          style={{ backgroundColor: '#007F3D', border: '1px solid rgba(255,255,255,0.7)', boxShadow: '0 18px 40px -14px rgba(0,0,0,0.55)' }}
         >
           <div className="text-white text-2xl font-bold" style={{ fontFamily: 'Oswald, sans-serif' }}>14 AUG</div>
-          <div className="text-xs text-white/85">Election Day 2031</div>
+          <div className="text-xs text-white">Election Day 2031</div>
         </div>
       </div>
     </div>

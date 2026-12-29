@@ -7,16 +7,16 @@ import {
 import { securityApi, AuditEvent, BlockedIP, ActiveSession, SecurityStats } from '../lib/api';
 
 const A    = '#005D23';
-const NAVY = '#14402A';
+const NAVY = '#1e2d4a';
 const RED  = '#dc2626';
-const AMBER= '#C2570C';
+const AMBER= '#d97706';
 
 // ─── Severity badge ───────────────────────────────────────────────────────────
 
 function SeverityBadge({ severity }: { severity: AuditEvent['severity'] }) {
   const cfg = {
-    info:     { bg: '#F3FBF5', color: '#005D23', label: 'INFO' },
-    warn:     { bg: '#fef3c7', color: '#C2570C', label: 'WARN' },
+    info:     { bg: '#f0fdf4', color: '#005D23', label: 'INFO' },
+    warn:     { bg: '#fef3c7', color: '#d97706', label: 'WARN' },
     critical: { bg: '#fef2f2', color: '#dc2626', label: 'CRIT' },
   }[severity];
   return (
@@ -35,13 +35,13 @@ function StatCard({
   return (
     <div className="bg-white border border-gray-200 rounded-xl p-5">
       <div className="flex items-center justify-between mb-3">
-        <span className="text-xs text-gray-500 uppercase tracking-wider">{label}</span>
+        <span className="text-xs text-gray-400 uppercase tracking-wider">{label}</span>
         <span className="w-8 h-8 rounded-lg flex items-center justify-center" style={{ background: color + '15', color }}>
           {icon}
         </span>
       </div>
       <p className="text-3xl font-bold" style={{ color: NAVY }}>{value}</p>
-      {sub && <p className="text-xs text-gray-500 mt-1">{sub}</p>}
+      {sub && <p className="text-xs text-gray-400 mt-1">{sub}</p>}
     </div>
   );
 }
@@ -67,7 +67,7 @@ function AuditRow({ event }: { event: AuditEvent }) {
         {event.actor && (
           <span className="text-xs text-blue-600 shrink-0 hidden md:inline">{event.actor}</span>
         )}
-        {open ? <ChevronUp size={12} className="shrink-0 text-gray-500" /> : <ChevronDown size={12} className="shrink-0 text-gray-500" />}
+        {open ? <ChevronUp size={12} className="shrink-0 text-gray-400" /> : <ChevronDown size={12} className="shrink-0 text-gray-400" />}
       </button>
       {open && (
         <div className="bg-gray-50 px-4 pb-4 pt-2 grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs">
@@ -80,13 +80,13 @@ function AuditRow({ event }: { event: AuditEvent }) {
             ['User-Agent', event.userAgent ?? '—'],
           ].map(([k, v]) => (
             <div key={k}>
-              <p className="text-gray-500 mb-0.5">{k}</p>
+              <p className="text-gray-400 mb-0.5">{k}</p>
               <p className="text-gray-700 font-mono break-all">{v}</p>
             </div>
           ))}
           {event.metadata && (
             <div className="col-span-full">
-              <p className="text-gray-500 mb-0.5">Metadata</p>
+              <p className="text-gray-400 mb-0.5">Metadata</p>
               <pre className="bg-gray-100 rounded p-2 text-gray-700 overflow-x-auto text-xs">
                 {JSON.stringify(event.metadata, null, 2)}
               </pre>
@@ -231,7 +231,7 @@ export function SecurityDashboard() {
         {TABS.map(t => (
           <button key={t.key} onClick={() => setTab(t.key)}
             className="flex items-center gap-1.5 px-4 py-1.5 rounded-lg text-sm font-medium transition-colors"
-            style={{ background: tab === t.key ? '#007A30' : '#f3f4f6', color: tab === t.key ? '#fff' : '#374151' }}>
+            style={{ background: tab === t.key ? '#007F3D' : '#f3f4f6', color: tab === t.key ? '#fff' : '#374151' }}>
             {t.icon} {t.label}
           </button>
         ))}
@@ -249,7 +249,7 @@ export function SecurityDashboard() {
               <StatCard label="Locked Accounts" value={stats.lockedAccounts} icon={<Lock size={16} />} color={RED} sub="brute-force locked" />
             </div>
           ) : (
-            <p className="text-sm text-gray-500 py-8 text-center">Loading security stats…</p>
+            <p className="text-sm text-gray-400 py-8 text-center">Loading security stats…</p>
           )}
 
           {/* Security posture summary */}
@@ -305,15 +305,15 @@ export function SecurityDashboard() {
             <button onClick={loadAudit} className="flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm border border-gray-300 hover:bg-gray-50">
               <RefreshCw size={13} /> Apply
             </button>
-            <span className="ml-auto text-xs text-gray-500 self-center">{auditTotal.toLocaleString()} total entries</span>
+            <span className="ml-auto text-xs text-gray-400 self-center">{auditTotal.toLocaleString()} total entries</span>
           </div>
 
           {loading ? (
-            <p className="text-sm text-gray-500 py-8 text-center">Loading audit log…</p>
+            <p className="text-sm text-gray-400 py-8 text-center">Loading audit log…</p>
           ) : (
             <div className="bg-white border border-gray-200 rounded-xl overflow-hidden">
               {auditEvents.length === 0 ? (
-                <p className="text-sm text-gray-500 py-8 text-center">No events match your filters.</p>
+                <p className="text-sm text-gray-400 py-8 text-center">No events match your filters.</p>
               ) : auditEvents.map(ev => <AuditRow key={ev.id} event={ev} />)}
             </div>
           )}
@@ -324,7 +324,7 @@ export function SecurityDashboard() {
               className="px-4 py-2 text-sm border border-gray-300 rounded-lg disabled:opacity-40 hover:bg-gray-50">
               ← Previous
             </button>
-            <span className="text-xs text-gray-500">Showing {auditOffset + 1}–{Math.min(auditOffset + 100, auditTotal)} of {auditTotal}</span>
+            <span className="text-xs text-gray-400">Showing {auditOffset + 1}–{Math.min(auditOffset + 100, auditTotal)} of {auditTotal}</span>
             <button disabled={auditOffset + 100 >= auditTotal} onClick={() => setAuditOffset(auditOffset + 100)}
               className="px-4 py-2 text-sm border border-gray-300 rounded-lg disabled:opacity-40 hover:bg-gray-50">
               Next →
@@ -349,7 +349,7 @@ export function SecurityDashboard() {
             </div>
             <button onClick={handleBlockIP}
               className="flex items-center gap-2 px-5 py-2 rounded-lg text-white text-sm"
-              style={{ background: '#DC2626' }}>
+              style={{ background: RED }}>
               <Ban size={14} /> Block IP
             </button>
           </div>
@@ -360,12 +360,12 @@ export function SecurityDashboard() {
               Blocked IPs ({blockedIPs.length})
             </div>
             {blockedIPs.length === 0 ? (
-              <p className="text-sm text-gray-500 py-8 text-center">No IPs are currently blocked.</p>
+              <p className="text-sm text-gray-400 py-8 text-center">No IPs are currently blocked.</p>
             ) : blockedIPs.map(entry => (
               <div key={entry.ip} className="flex items-center justify-between px-5 py-3 border-b border-gray-100 last:border-0">
                 <div>
                   <code className="text-sm font-mono text-gray-800">{entry.ip}</code>
-                  <span className="ml-3 text-xs text-gray-500">{entry.reason}</span>
+                  <span className="ml-3 text-xs text-gray-400">{entry.reason}</span>
                   {entry.expiresAt && (
                     <span className="ml-3 text-xs text-amber-600">expires {new Date(entry.expiresAt).toLocaleString()}</span>
                   )}
@@ -388,14 +388,14 @@ export function SecurityDashboard() {
             <p className="text-sm text-gray-500">{sessions.length} active session(s)</p>
             <button onClick={handleRevokeAllSessions}
               className="flex items-center gap-2 px-4 py-2 rounded-lg text-white text-sm"
-              style={{ background: '#DC2626' }}>
+              style={{ background: RED }}>
               <LogOut size={14} /> Revoke All Other Sessions
             </button>
           </div>
 
           <div className="bg-white border border-gray-200 rounded-xl overflow-hidden">
             {sessions.length === 0 ? (
-              <p className="text-sm text-gray-500 py-8 text-center">No active sessions found.</p>
+              <p className="text-sm text-gray-400 py-8 text-center">No active sessions found.</p>
             ) : sessions.map((s, i) => (
               <div key={i} className="flex items-center gap-4 px-5 py-3 border-b border-gray-100 last:border-0">
                 <div className="w-8 h-8 rounded-full flex items-center justify-center shrink-0" style={{ background: A + '15' }}>
@@ -403,14 +403,14 @@ export function SecurityDashboard() {
                 </div>
                 <div className="flex-1 min-w-0">
                   <p className="text-sm font-semibold text-gray-800">{s.username}</p>
-                  <p className="text-xs text-gray-500">
+                  <p className="text-xs text-gray-400">
                     {s.role} · IP: {s.ip ?? '—'} · created {new Date(s.createdAt).toLocaleString()}
                   </p>
-                  {s.userAgent && <p className="text-xs text-gray-500 truncate">{s.userAgent}</p>}
+                  {s.userAgent && <p className="text-xs text-gray-300 truncate">{s.userAgent}</p>}
                 </div>
                 <div className="flex items-center gap-2 shrink-0">
-                  <span className="text-xs px-2 py-0.5 rounded-full" style={{ background: '#F3FBF5', color: A }}>active</span>
-                  <code className="text-xs text-gray-500 font-mono">{s.token}</code>
+                  <span className="text-xs px-2 py-0.5 rounded-full" style={{ background: '#f0fdf4', color: A }}>active</span>
+                  <code className="text-xs text-gray-400 font-mono">{s.token}</code>
                 </div>
               </div>
             ))}
@@ -426,12 +426,12 @@ export function SecurityDashboard() {
             <h3 className="mb-1 text-sm font-semibold flex items-center gap-2" style={{ fontFamily: 'Oswald, sans-serif', color: NAVY, letterSpacing: '0.04em' }}>
               <Unlock size={16} style={{ color: A }} /> UNLOCK ACCOUNT
             </h3>
-            <p className="text-xs text-gray-500 mb-4">Remove brute-force lockout from a user account.</p>
+            <p className="text-xs text-gray-400 mb-4">Remove brute-force lockout from a user account.</p>
             <input value={unlockUser} onChange={e => setUnlockUser(e.target.value)} placeholder="Username to unlock"
               className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm mb-3" />
             <button onClick={handleUnlockAccount}
               className="flex items-center gap-2 px-4 py-2 rounded-lg text-white text-sm w-full justify-center"
-              style={{ background: '#007A30' }}>
+              style={{ background: '#007F3D' }}>
               <Unlock size={14} /> Unlock Account
             </button>
           </div>
@@ -441,12 +441,12 @@ export function SecurityDashboard() {
             <h3 className="mb-1 text-sm font-semibold flex items-center gap-2" style={{ fontFamily: 'Oswald, sans-serif', color: NAVY, letterSpacing: '0.04em' }}>
               <XCircle size={16} style={{ color: RED }} /> DEACTIVATE USER
             </h3>
-            <p className="text-xs text-gray-500 mb-4">Immediately deactivate an account and revoke their session.</p>
+            <p className="text-xs text-gray-400 mb-4">Immediately deactivate an account and revoke their session.</p>
             <input value={deactivateUser} onChange={e => setDeactivateUser(e.target.value)} placeholder="Username to deactivate"
               className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm mb-3" />
             <button onClick={handleDeactivateUser}
               className="flex items-center gap-2 px-4 py-2 rounded-lg text-white text-sm w-full justify-center"
-              style={{ background: '#DC2626' }}>
+              style={{ background: RED }}>
               <XCircle size={14} /> Deactivate User
             </button>
           </div>
@@ -470,7 +470,7 @@ export function SecurityDashboard() {
                 ['Max Audit Entries', '1,000'],
               ].map(([k, v]) => (
                 <div key={k} className="rounded-lg p-3" style={{ background: '#f8fafc', border: '1px solid #e2e8f0' }}>
-                  <p className="text-xs text-gray-500 mb-1">{k}</p>
+                  <p className="text-xs text-gray-400 mb-1">{k}</p>
                   <p className="font-mono text-sm font-semibold text-gray-800">{v}</p>
                 </div>
               ))}

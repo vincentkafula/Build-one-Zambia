@@ -33,13 +33,13 @@ function ElectionCountdown() {
   return (
     <div
       className="rounded-2xl mb-8 overflow-hidden"
-      style={{ background: '#ffffff', border: '1px solid #CBE6D4' }}
+      style={{ background: 'linear-gradient(135deg, #C2570C 0%, #ea580c 55%, #fed7aa 100%)', border: '1px solid rgba(255,255,255,0.15)' }}
     >
       <div className="flex flex-col sm:flex-row items-center gap-6 px-6 py-6">
         <div className="flex items-center gap-4">
           <div
             className="flex flex-col items-center justify-center rounded-2xl shrink-0"
-            style={{ background: electionPassed ? '#007A30' : '#DC2626', width: 96, height: 96 }}
+            style={{ background: electionPassed ? '#16a34a' : '#dc2626', width: 96, height: 96 }}
           >
             <span style={{ fontFamily: 'Oswald, sans-serif', fontSize: '2.6rem', color: '#fff', lineHeight: 1, fontWeight: 700 }}>
               {electionPassed ? '✓' : daysLeft}
@@ -51,42 +51,42 @@ function ElectionCountdown() {
             )}
           </div>
           <div>
-            <p style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.25rem', color: '#14402A', letterSpacing: '0.05em', lineHeight: 1.2 }}>
+            <p style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.25rem', color: '#fff', letterSpacing: '0.05em', lineHeight: 1.2 }}>
               {electionPassed ? 'ELECTION DAY HAS PASSED' : `${daysLeft} ${daysLeft === 1 ? 'DAY' : 'DAYS'} LEFT UNTIL ELECTION DAY`}
             </p>
-            <p style={{ color: '#45604F', fontSize: '0.85rem', marginTop: 4 }}>
+            <p style={{ color: 'rgba(255,255,255,0.5)', fontSize: '0.85rem', marginTop: 4 }}>
               Zambia 2026 General Election · 13 August 2026
             </p>
           </div>
         </div>
-        <div className="hidden sm:block h-16 w-px" style={{ background: '#E3F4E9' }} />
+        <div className="hidden sm:block h-16 w-px" style={{ background: 'rgba(255,255,255,0.1)' }} />
         {!electionPassed && (
           <div className="flex items-center gap-6">
             {[{ label: 'HOURS', value: hoursLeft }, { label: 'MINUTES', value: minutesLeft }].map(({ label, value }) => (
               <div key={label} className="text-center">
-                <div style={{ fontFamily: 'Oswald, sans-serif', fontSize: '2rem', color: '#14402A', lineHeight: 1 }}>
+                <div style={{ fontFamily: 'Oswald, sans-serif', fontSize: '2rem', color: '#fff', lineHeight: 1 }}>
                   {String(value).padStart(2, '0')}
                 </div>
-                <div style={{ fontSize: '0.65rem', color: '#45604F', letterSpacing: '0.12em', marginTop: 4 }}>
+                <div style={{ fontSize: '0.65rem', color: 'rgba(255,255,255,0.45)', letterSpacing: '0.12em', marginTop: 4 }}>
                   {label}
                 </div>
               </div>
             ))}
           </div>
         )}
-        <div className="sm:ml-auto flex items-center gap-2 px-5 py-3 rounded-xl" style={{ background: '#E3F4E9', border: '2px solid #CBE6D4' }}>
-          <Calendar size={16} style={{ color: '#14402A' }} />
-          <span style={{ fontSize: '1rem', color: '#14402A', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.1em', fontWeight: 700 }}>
+        <div className="sm:ml-auto flex items-center gap-2 px-5 py-3 rounded-xl" style={{ background: 'rgba(0,0,0,0.35)', border: '2px solid rgba(255,255,255,0.5)' }}>
+          <Calendar size={16} style={{ color: '#fff' }} />
+          <span style={{ fontSize: '1rem', color: '#fff', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.1em', fontWeight: 700 }}>
             THURSDAY, 13 AUG 2026
           </span>
         </div>
       </div>
       {!electionPassed && (
         <div style={{ padding: '0 24px 16px' }}>
-          <div style={{ height: 4, borderRadius: 9999, background: '#E3F4E9', overflow: 'hidden' }}>
+          <div style={{ height: 4, borderRadius: 9999, background: 'rgba(255,255,255,0.07)', overflow: 'hidden' }}>
             <div style={{
               height: '100%', borderRadius: 9999,
-              background: 'linear-gradient(90deg, #007A30, #4ade80)',
+              background: 'linear-gradient(90deg, #16a34a, #4ade80)',
               width: `${Math.min(100, Math.max(1, ((365 - daysLeft) / 365) * 100))}%`,
             }} />
           </div>
@@ -165,7 +165,7 @@ export function HomePage() {
         {/* Header */}
         <div className="mb-10 text-center">
           <div className="mb-4 flex flex-col items-center gap-2">
-            <div className="inline-flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-[#007A30] to-[#007A30] text-white rounded-full text-sm font-semibold shadow-lg">
+            <div className="inline-flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-[#007F3D] to-[#007F3D] text-white rounded-full text-sm font-semibold shadow-lg">
               <div className="w-2 h-2 bg-white rounded-full animate-pulse" />
               {live.loading ? 'Connecting to live feed…' : usingLive ? (hasResults ? 'Live Results Updating' : 'Connected — No Results Yet') : 'Results Unavailable'}
             </div>
@@ -178,7 +178,7 @@ export function HomePage() {
               </div>
             )}
           </div>
-          <h1 className="text-4xl md:text-5xl font-bold     bg-clip-text text-transparent mb-3">
+          <h1 className="text-4xl md:text-5xl font-bold bg-gradient-to-r from-[#007F3D] via-[#DC2626] to-[#F59E0B] bg-clip-text text-transparent mb-3">
             Election Results
           </h1>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
@@ -211,7 +211,7 @@ export function HomePage() {
           <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-6 gap-4">
             <div>
               <h2 className="text-2xl font-bold text-foreground mb-1 flex items-center gap-2">
-                <div className="w-1 h-8 bg-gradient-to-b from-[#007A30] to-[#DC2626] rounded-full" />
+                <div className="w-1 h-8 bg-gradient-to-b from-[#007F3D] to-[#DC2626] rounded-full" />
                 Presidential Results
               </h2>
               <p className="text-sm text-muted-foreground ml-3">Vote distribution across all candidates</p>
@@ -236,7 +236,7 @@ export function HomePage() {
                   <button
                     onClick={() => setShowAllCandidates(v => !v)}
                     className="text-xs px-3 py-1 rounded-full border transition-colors"
-                    style={{ borderColor: '#007A30', color: showAllCandidates ? '#fff' : '#007A30', background: showAllCandidates ? '#007A30' : 'transparent' }}
+                    style={{ borderColor: '#007F3D', color: showAllCandidates ? '#fff' : '#007F3D', background: showAllCandidates ? '#007F3D' : 'transparent' }}
                   >
                     {showAllCandidates ? 'Show Top 4' : 'View Full Results'}
                   </button>
@@ -281,7 +281,7 @@ export function HomePage() {
                 <button
                   onClick={() => setShowAllCandidates(true)}
                   className="w-full py-3 rounded-xl border-2 border-dashed text-sm font-semibold transition-colors"
-                  style={{ borderColor: '#007A30', color: '#007A30' }}
+                  style={{ borderColor: '#007F3D', color: '#007F3D' }}
                 >
                   View Full Results — {displayResults.length - 4} more candidate{displayResults.length - 4 !== 1 ? 's' : ''}
                 </button>
@@ -344,19 +344,18 @@ export function HomePage() {
         {/* Quick Links */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {[
-            { to: '/results/parliament', label: 'National Assembly', sub: 'MP results by constituency', bg: '#DC2626' },
-            { to: '/results/mayoral',    label: 'Mayoral Elections', sub: 'City & district council leaders', bg: '#007A30' },
-            { to: '/results/councillor', label: 'Ward Councillors',  sub: 'Local government representatives', bg: '#A84708' },
+            { to: '/results/parliament', label: 'National Assembly', sub: 'MP results by constituency', bg: 'from-[#DC2626] via-[#DC2626] to-[#B91C1C]' },
+            { to: '/results/mayoral',    label: 'Mayoral Elections', sub: 'City & district council leaders', bg: 'from-[#007F3D] via-[#007F3D] to-[#007F3D]' },
+            { to: '/results/councillor', label: 'Ward Councillors',  sub: 'Local government representatives', bg: 'from-[#B45309] via-[#B45309] to-[#C2570C]' },
           ].map(({ to, label, sub, bg }) => (
             <Link
               key={to}
               to={to}
-              className="group relative bg-white text-foreground border border-[#CBE6D4] rounded-2xl p-8 hover:shadow-2xl transition-all duration-300 hover:scale-[1.02] overflow-hidden"
-              style={{ borderTop: `4px solid ${bg}` }}
+              className={`group relative bg-gradient-to-br ${bg} text-white rounded-2xl p-8 hover:shadow-2xl transition-all duration-300 hover:scale-[1.02] overflow-hidden`}
             >
-              <div className="absolute top-0 right-0 w-32 h-32 rounded-full -mr-16 -mt-16 group-hover:scale-150 transition-transform duration-500" style={{ backgroundColor: `${bg}14` }} />
+              <div className="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-full -mr-16 -mt-16 group-hover:scale-150 transition-transform duration-500" />
               <div className="relative">
-                <div className="w-12 h-12 rounded-xl flex items-center justify-center mb-4" style={{ backgroundColor: `${bg}1a`, color: bg }}>
+                <div className="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center mb-4 backdrop-blur-sm">
                   <Users className="w-6 h-6" />
                 </div>
                 <h3 className="text-xl font-bold mb-2">{label}</h3>
@@ -381,7 +380,7 @@ export function HomePage() {
             entered from figures announced by the Electoral Commission of Zambia (ECZ).
           </p>
           <div className="flex flex-wrap gap-4 text-xs text-muted-foreground">
-            <div className="flex items-center gap-2"><div className="w-2 h-2 bg-[#007A30] rounded-full" />Independent Verification</div>
+            <div className="flex items-center gap-2"><div className="w-2 h-2 bg-[#007F3D] rounded-full" />Independent Verification</div>
             <div className="flex items-center gap-2"><div className="w-2 h-2 bg-[#DC2626] rounded-full" />Real-time Updates</div>
             <div className="flex items-center gap-2"><div className="w-2 h-2 bg-[#F59E0B] rounded-full" />Full Transparency</div>
           </div>

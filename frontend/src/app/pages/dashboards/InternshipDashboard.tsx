@@ -10,7 +10,7 @@ import { getAllChambers, getInternshipsByChamberId, getOpenInternships } from '.
 import { suggestUSPartners, USChamber } from '../../data/usChambers';
 import { ChamberInfo, registrationApi, orgResourcesApi, securityApi } from '../../lib/api';
 
-const A = '#007A30';
+const A = '#007F3D';
 const NAVY = '#ffffff'; // heading/value text on the dark green theme
 
 type SectionKey = 'overview' | 'chamber' | 'us-chambers' | 'internships' | 'cooperatives' | 'personal-details' | 'security' | 'address-book';
@@ -254,8 +254,8 @@ export default function InternshipDashboard() {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
               {[
                 { label: 'Ward Assigned', value: intern.ward, icon: <MapPin size={20} />, color: A },
-                { label: 'Cooperatives in District', value: cooperatives.count(), icon: <Users size={20} />, color: '#007A30' },
-                { label: 'Chamber Contact', value: 'Available', icon: <Building2 size={20} />, color: '#007A30' },
+                { label: 'Cooperatives in District', value: cooperatives.count(), icon: <Users size={20} />, color: '#007F3D' },
+                { label: 'Chamber Contact', value: 'Available', icon: <Building2 size={20} />, color: '#007F3D' },
               ].map(s => (
                 <div key={s.label} className="rounded-xl p-4 flex items-center gap-3" style={{backgroundColor: '#ffffff', border: '1px solid #CBE6D4'}}>
                   <div className="w-10 h-10 rounded-lg flex items-center justify-center text-white" style={{ background: s.color }}>
@@ -272,7 +272,7 @@ export default function InternshipDashboard() {
               <div className="space-y-3">
                 {wardChamber && (
                   <div className="flex items-start gap-3 p-3 rounded-lg" style={{backgroundColor:'#ffffff'}}>
-                    <Building2 size={16} className="mt-0.5" style={{ color: '#007A30' }} />
+                    <Building2 size={16} className="mt-0.5" style={{ color: '#007F3D' }} />
                     <div>
                       <p className="text-sm text-[#45604F]">Your Ward Chamber: <strong>{wardChamber.name}</strong></p>
                       <p className="text-xs text-[#45604F]">{wardChamber.contactPhone} · {wardChamber.contactEmail}</p>
@@ -353,7 +353,7 @@ export default function InternshipDashboard() {
                     <ul className="space-y-2">
                       {chamberInternships.map(prog => (
                         <li key={prog.id} className="flex items-start gap-2 text-sm text-[#45604F] p-2 rounded-lg bg-[#E3F4E9]">
-                          <Award size={14} style={{ color: '#007A30' }} className="mt-0.5" />
+                          <Award size={14} style={{ color: '#007F3D' }} className="mt-0.5" />
                           <div>
                             <p className="font-medium">{prog.title}</p>
                             <p className="text-xs text-[#45604F]">{prog.duration} · {prog.positions} positions · {prog.status}</p>
@@ -375,7 +375,7 @@ export default function InternshipDashboard() {
             
             <div className="mb-6 p-4 rounded-lg" style={{ backgroundColor: 'rgba(139, 92, 246, 0.1)', border: '1px solid rgba(139, 92, 246, 0.2)' }}>
               <div className="flex items-start gap-3">
-                <Flag size={20} style={{ color: '#007A30' }} className="mt-0.5" />
+                <Flag size={20} style={{ color: '#007F3D' }} className="mt-0.5" />
                 <div>
                   <h3 className="text-sm font-semibold mb-1" style={{ color: '#14402A' }}>International Partnership Program</h3>
                   <p className="text-sm text-[#45604F]">
@@ -411,9 +411,9 @@ export default function InternshipDashboard() {
                     <div className="mt-3 pt-3 border-t border-gray-100">
                       <button 
                         className="text-sm flex items-center gap-1.5 transition-colors"
-                        style={{ color: '#007A30' }}
+                        style={{ color: '#007F3D' }}
                         onMouseEnter={(e) => e.currentTarget.style.color = '#A84708'}
-                        onMouseLeave={(e) => e.currentTarget.style.color = '#007A30'}
+                        onMouseLeave={(e) => e.currentTarget.style.color = '#007F3D'}
                       >
                         <Globe size={13} />
                         Request Partnership Introduction
@@ -433,7 +433,7 @@ export default function InternshipDashboard() {
                   { icon: <Briefcase size={16} />, title: 'Resources', desc: 'Access business tools and development resources' },
                 ].map((item, idx) => (
                   <div key={idx} className="flex items-start gap-3 p-3 rounded-lg bg-[#E3F4E9]">
-                    <div className="w-8 h-8 rounded-lg flex items-center justify-center" style={{ backgroundColor: 'rgba(139, 92, 246, 0.1)', color: '#007A30' }}>
+                    <div className="w-8 h-8 rounded-lg flex items-center justify-center" style={{ backgroundColor: 'rgba(139, 92, 246, 0.1)', color: '#007F3D' }}>
                       {item.icon}
                     </div>
                     <div>
@@ -517,7 +517,7 @@ export default function InternshipDashboard() {
           <div>
             <div className="flex items-center justify-between mb-6">
               <h2 className="text-xl" style={{ color: '#14402A' }}>Personal Details</h2>
-              <button onClick={() => (editing ? savePersonalDetails() : setEditing(true))} disabled={savingDetails} className="flex items-center gap-2 px-4 py-2 rounded-lg text-white text-sm" style={{ background: '#007A30', opacity: savingDetails ? 0.6 : 1 }}>
+              <button onClick={() => (editing ? savePersonalDetails() : setEditing(true))} disabled={savingDetails} className="flex items-center gap-2 px-4 py-2 rounded-lg text-white text-sm" style={{ background: '#007F3D', opacity: savingDetails ? 0.6 : 1 }}>
                 {editing ? <><Save size={14} /> {savingDetails ? 'Saving…' : 'Save'}</> : <><Edit2 size={14} /> Edit</>}
               </button>
             </div>
@@ -560,8 +560,8 @@ export default function InternshipDashboard() {
                       value={value} onChange={e => onChange(e.target.value)} />
                   </div>
                 ))}
-                {pwMsg && <p className="text-sm" style={{ color: pwMsg.type === 'success' ? '#007A30' : '#dc2626' }}>{pwMsg.text}</p>}
-                <button onClick={submitPasswordChange} disabled={pwSaving} className="px-5 py-2 rounded-lg text-white text-sm" style={{ background: '#007A30', opacity: pwSaving ? 0.6 : 1 }}>
+                {pwMsg && <p className="text-sm" style={{ color: pwMsg.type === 'success' ? '#007F3D' : '#dc2626' }}>{pwMsg.text}</p>}
+                <button onClick={submitPasswordChange} disabled={pwSaving} className="px-5 py-2 rounded-lg text-white text-sm" style={{ background: '#007F3D', opacity: pwSaving ? 0.6 : 1 }}>
                   {pwSaving ? 'Updating…' : 'Update Password'}
                 </button>
               </div>
@@ -579,7 +579,7 @@ export default function InternshipDashboard() {
                   <Field key={l} label={l} value={v} />
                 ))}
               </div>
-              <button className="mt-4 text-sm flex items-center gap-1" style={{ color: '#007A30' }}><Edit2 size={13} /> Edit Address</button>
+              <button className="mt-4 text-sm flex items-center gap-1" style={{ color: '#007F3D' }}><Edit2 size={13} /> Edit Address</button>
             </DashCard>
           </div>
         );

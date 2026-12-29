@@ -184,7 +184,7 @@ function CopyBtn({ text }: { text: string }) {
 
 function InfoRow({ label, value }: { label: string; value: string }) {
   return (
-    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '10px 0', borderBottom: '1px solid #14402A' }}>
+    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '10px 0', borderBottom: '1px solid #1a1a1a' }}>
       <span style={{ color: '#6b7280', fontSize: '12px', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.06em' }}>{label}</span>
       <span style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
         <span style={{ color: '#e5e7eb', fontSize: '13px' }}>{value}</span>
@@ -205,7 +205,7 @@ function VisaLogo() {
 function MCLogo({ size = 20 }: { size?: number }) {
   return (
     <span style={{ display: 'inline-flex', alignItems: 'center' }}>
-      <span style={{ width: size, height: size, borderRadius: '50%', backgroundColor: '#DC2626', display: 'inline-block' }} />
+      <span style={{ width: size, height: size, borderRadius: '50%', backgroundColor: '#eb001b', display: 'inline-block' }} />
       <span style={{ width: size, height: size, borderRadius: '50%', backgroundColor: '#f79e1b', display: 'inline-block', marginLeft: -(size * 0.4) }} />
     </span>
   );
@@ -213,7 +213,7 @@ function MCLogo({ size = 20 }: { size?: number }) {
 
 function AmexLogo() {
   return (
-    <div style={{ backgroundColor: '#ffffff', borderRadius: '4px', padding: '2px 6px', display: 'inline-flex', alignItems: 'center' }}>
+    <div style={{ backgroundColor: '#2e77bc', borderRadius: '4px', padding: '2px 6px', display: 'inline-flex', alignItems: 'center' }}>
       <span style={{ fontFamily: 'Oswald, sans-serif', fontWeight: 700, fontSize: '0.65rem', color: '#111111', letterSpacing: '0.04em' }}>AMEX</span>
     </div>
   );
@@ -244,7 +244,7 @@ function StepBar({ step }: { step: Step }) {
             <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', flex: i < labels.length - 1 ? '0 0 auto' : undefined }}>
               <div style={{
                 width: 32, height: 32, borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center',
-                backgroundColor: done || cur ? '#DC2626' : '#007A30',
+                backgroundColor: done || cur ? '#dc2626' : '#007F3D',
                 border: `2px solid ${done || cur ? '#dc2626' : '#333'}`,
                 color: done || cur ? '#fff' : '#6b7280',
                 fontFamily: 'Oswald, sans-serif', fontWeight: 600, fontSize: '13px',
@@ -256,7 +256,7 @@ function StepBar({ step }: { step: Step }) {
               </span>
             </div>
             {i < labels.length - 1 && (
-              <div style={{ flex: 1, height: '2px', backgroundColor: step > n ? '#DC2626' : '#ffffff', marginTop: '15px', marginLeft: '6px', marginRight: '6px' }} />
+              <div style={{ flex: 1, height: '2px', backgroundColor: step > n ? '#dc2626' : '#007F3D', marginTop: '15px', marginLeft: '6px', marginRight: '6px' }} />
             )}
           </React.Fragment>
         );
@@ -270,7 +270,7 @@ function StepBar({ step }: { step: Step }) {
 function CardPreview({ s }: { s: State }) {
   return (
     <div style={{
-      position: 'relative', background: '#ffffff',
+      position: 'relative', background: 'linear-gradient(135deg, #007F3D 0%, #007F3D 50%, #007F3D 100%)',
       borderRadius: '14px', padding: '24px', maxWidth: '320px', margin: '0 auto 24px',
       aspectRatio: '1.586 / 1', overflow: 'hidden',
     }}>
@@ -280,7 +280,7 @@ function CardPreview({ s }: { s: State }) {
         {s.cardBrand === 'visa'       && <VisaLogo />}
         {s.cardBrand === 'mastercard' && <MCLogo size={22} />}
         {s.cardBrand === 'amex'       && <AmexLogo />}
-        {!s.cardBrand && <CreditCard size={22} color="#007A30" />}
+        {!s.cardBrand && <CreditCard size={22} color="rgba(255,255,255,0.3)" />}
       </div>
       <p style={{ fontFamily: 'monospace', fontSize: '1.05rem', letterSpacing: '0.18em', color: '#111111', marginBottom: '20px' }}>
         {s.cardNum || (s.cardBrand === 'amex' ? '•••• •••••• •••••' : '•••• •••• •••• ••••')}
@@ -453,18 +453,18 @@ export function DonationFlow() {
         </div>
         <h3 style={{ fontFamily: 'Oswald, sans-serif', fontSize: '2rem', letterSpacing: '0.04em', color: '#111111', marginBottom: '12px' }}>THANK YOU!</h3>
         {donationStatus === 'completed' ? (
-          <p style={{ color: '#5f6b64', fontSize: '15px', lineHeight: 1.8, maxWidth: '420px', margin: '0 auto 8px' }}>
+          <p style={{ color: '#9ca3af', fontSize: '15px', lineHeight: 1.8, maxWidth: '420px', margin: '0 auto 8px' }}>
             Your donation of <strong style={{ color: '#111111' }}>{amt}</strong> has been received. A receipt will be sent to <strong style={{ color: '#111111' }}>{s.email}</strong>.
           </p>
         ) : (
-          <p style={{ color: '#5f6b64', fontSize: '15px', lineHeight: 1.8, maxWidth: '420px', margin: '0 auto 8px' }}>
+          <p style={{ color: '#9ca3af', fontSize: '15px', lineHeight: 1.8, maxWidth: '420px', margin: '0 auto 8px' }}>
             Your donation of <strong style={{ color: '#111111' }}>{amt}</strong> has been recorded and is awaiting confirmation — our team will verify your {s.category === 'bank' ? 'bank transfer' : 'mobile money payment'} and email a receipt to <strong style={{ color: '#111111' }}>{s.email}</strong>.
           </p>
         )}
         <p style={{ color: '#6b7280', fontSize: '13px', marginBottom: '32px' }}>Together we build One Zambia. Thank you for your support.</p>
         <button
           onClick={() => { setDone(false); setStep(1); setS(INIT); setSubmitError(''); }}
-          style={{ backgroundColor: '#DC2626', color: '#fff', border: 'none', padding: '12px 32px', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.1em', fontSize: '14px', cursor: 'pointer' }}
+          style={{ backgroundColor: '#dc2626', color: '#fff', border: 'none', padding: '12px 32px', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.1em', fontSize: '14px', cursor: 'pointer' }}
         >
           DONATE AGAIN
         </button>
@@ -490,13 +490,13 @@ export function DonationFlow() {
   const btnBack: CSSProperties = {
     display: 'inline-flex', alignItems: 'center', gap: '6px',
     padding: '12px 20px', cursor: 'pointer',
-    backgroundcolor: '#111111', color: '#5f6b64', border: '1px solid #2a2a2a',
+    backgroundcolor: '#111111', color: '#9ca3af', border: '1px solid #2a2a2a',
     fontFamily: 'Oswald, sans-serif', letterSpacing: '0.08em', fontSize: '13px',
   };
   const btnNext = (disabled: boolean): CSSProperties => ({
     flex: 1, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '6px',
     padding: '13px 24px', cursor: disabled ? 'not-allowed' : 'pointer',
-    backgroundColor: '#DC2626', color: '#fff', border: 'none',
+    backgroundColor: '#dc2626', color: '#fff', border: 'none',
     fontFamily: 'Oswald, sans-serif', letterSpacing: '0.1em', fontSize: '13px',
     opacity: disabled ? 0.45 : 1,
   });
@@ -521,7 +521,7 @@ export function DonationFlow() {
                 onClick={() => set('tier', t.amount)}
                 style={{
                   padding: '16px', textAlign: 'left', cursor: 'pointer', border: 'none',
-                  backgroundColor: s.tier === t.amount ? 'rgba(220,38,38,0.15)' : '#007A30',
+                  backgroundColor: s.tier === t.amount ? 'rgba(220,38,38,0.15)' : '#007F3D',
                   outline: `1px solid ${s.tier === t.amount ? '#dc2626' : '#1f1f1f'}`,
                 }}
               >
@@ -613,7 +613,7 @@ export function DonationFlow() {
                 style={{
                   display: 'flex', alignItems: 'center', gap: '16px', padding: '18px 20px',
                   textAlign: 'left', cursor: 'pointer', border: 'none',
-                  backgroundColor: s.category === cat ? 'rgba(220,38,38,0.1)' : '#007A30',
+                  backgroundColor: s.category === cat ? 'rgba(220,38,38,0.1)' : '#007F3D',
                   outline: `1px solid ${s.category === cat ? '#dc2626' : '#1f1f1f'}`,
                 }}
               >
@@ -685,21 +685,21 @@ export function DonationFlow() {
                     style={{
                       padding: '14px 8px', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '8px',
                       cursor: 'pointer', border: 'none',
-                      backgroundColor: s.bank === key ? 'rgba(220,38,38,0.1)' : '#007A30',
+                      backgroundColor: s.bank === key ? 'rgba(220,38,38,0.1)' : '#007F3D',
                       outline: `1px solid ${s.bank === key ? '#dc2626' : '#1f1f1f'}`,
                     }}
                   >
                     <div style={{ backgroundColor: info.color, borderRadius: '4px', padding: '4px 10px' }}>
                       <span style={{ fontFamily: 'Oswald, sans-serif', fontWeight: 700, fontSize: '0.7rem', color: '#111111', letterSpacing: '0.04em' }}>{key.toUpperCase()}</span>
                     </div>
-                    <span style={{ fontSize: '10px', color: '#5f6b64', textAlign: 'center', lineHeight: 1.4 }}>{info.label}</span>
+                    <span style={{ fontSize: '10px', color: '#9ca3af', textAlign: 'center', lineHeight: 1.4 }}>{info.label}</span>
                   </button>
                 ))}
               </div>
 
               {s.bank && (
                 <div style={{ backgroundcolor: '#111111', border: '1px solid #1f1f1f', padding: '20px', marginBottom: '20px' }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '12px', paddingBottom: '12px', marginBottom: '4px', borderBottom: '1px solid #14402A' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '12px', paddingBottom: '12px', marginBottom: '4px', borderBottom: '1px solid #1a1a1a' }}>
                     <div style={{ backgroundColor: BANKS[s.bank].color, borderRadius: '4px', padding: '4px 8px' }}>
                       <span style={{ fontFamily: 'Oswald, sans-serif', fontWeight: 700, fontSize: '0.65rem', color: '#111111' }}>{s.bank.toUpperCase()}</span>
                     </div>
@@ -715,7 +715,7 @@ export function DonationFlow() {
                   <InfoRow label="AMOUNT"         value={amt} />
                   <div style={{ display: 'flex', alignItems: 'flex-start', gap: '10px', padding: '12px', backgroundColor: 'rgba(220,38,38,0.06)', border: '1px solid rgba(220,38,38,0.2)', marginTop: '12px' }}>
                     <AlertCircle size={14} color="#dc2626" style={{ flexShrink: 0, marginTop: '2px' }} />
-                    <p style={{ fontSize: '12px', color: '#5f6b64', lineHeight: 1.6, margin: 0 }}>Use your full name as the payment reference so we can match your donation.</p>
+                    <p style={{ fontSize: '12px', color: '#9ca3af', lineHeight: 1.6, margin: 0 }}>Use your full name as the payment reference so we can match your donation.</p>
                   </div>
                 </div>
               )}
@@ -745,14 +745,14 @@ export function DonationFlow() {
                     style={{
                       padding: '14px 8px', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '8px',
                       cursor: 'pointer', border: 'none',
-                      backgroundColor: s.net === key ? 'rgba(220,38,38,0.1)' : '#007A30',
+                      backgroundColor: s.net === key ? 'rgba(220,38,38,0.1)' : '#007F3D',
                       outline: `1px solid ${s.net === key ? '#dc2626' : '#1f1f1f'}`,
                     }}
                   >
                     <div style={{ backgroundColor: info.color, borderRadius: '4px', padding: '4px 10px' }}>
                       <span style={{ fontFamily: 'Oswald, sans-serif', fontWeight: 700, fontSize: '0.7rem', color: info.dark ? '#111' : '#fff', letterSpacing: '0.04em' }}>{key.toUpperCase()}</span>
                     </div>
-                    <span style={{ fontSize: '10px', color: '#5f6b64', textAlign: 'center', lineHeight: 1.4 }}>{info.label}</span>
+                    <span style={{ fontSize: '10px', color: '#9ca3af', textAlign: 'center', lineHeight: 1.4 }}>{info.label}</span>
                   </button>
                 ))}
               </div>
@@ -814,7 +814,7 @@ export function DonationFlow() {
 
           <div style={{ display: 'flex', alignItems: 'flex-start', gap: '10px', padding: '14px', backgroundColor: 'rgba(220,38,38,0.06)', border: '1px solid rgba(220,38,38,0.2)', marginBottom: '24px' }}>
             <AlertCircle size={14} color="#dc2626" style={{ flexShrink: 0, marginTop: '2px' }} />
-            <p style={{ fontSize: '12px', color: '#5f6b64', lineHeight: 1.7, margin: 0 }}>
+            <p style={{ fontSize: '12px', color: '#9ca3af', lineHeight: 1.7, margin: 0 }}>
               All donations are subject to Zambian Electoral Commission laws. Maximum individual contribution: <strong style={{ color: '#d1d5db' }}>K50,000</strong>. By donating you confirm this contribution is from personal funds only.
             </p>
           </div>
