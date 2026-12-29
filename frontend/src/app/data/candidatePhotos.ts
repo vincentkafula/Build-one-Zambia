@@ -1,3 +1,4 @@
+import { pastCandidatePhotos } from './pastCandidatePhotos';
 import mundubilePhoto from '../../assets/photos/Mundubile.png';
 import kalabaPhoto from '../../assets/photos/kalaba-hary-2-e1775812899198-1068x757.png';
 import hhPhoto from '../../assets/photos/Picture1.png';
@@ -14,6 +15,7 @@ import silumbePhoto from '../../assets/photos/image-12.png';
 import chansaPhoto from '../../assets/photos/image-13.png';
 
 export const candidatePhotos: Record<string, string> = {
+  ...pastCandidatePhotos,
   bm:     mundubilePhoto,
   hk:     kalabaPhoto,
   hh:     hhPhoto,
