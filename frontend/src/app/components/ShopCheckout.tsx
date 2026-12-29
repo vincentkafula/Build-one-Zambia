@@ -124,7 +124,8 @@ const SHIPPING_RATES: Record<string, number> = {
 
 interface Props {
   cart: CartItem[];
-  onClose: () => void;
+  /** `ordered` is true once the order has gone through, so the cart is only emptied then. */
+  onClose: (ordered: boolean) => void;
   onUpdateQty: (id: number, qty: number) => void;
   onRemove: (id: number) => void;
   buyer?: BuyerProfile | null;
@@ -132,6 +133,7 @@ interface Props {
 
 export function ShopCheckout({ cart, onClose, onUpdateQty, onRemove, buyer }: Props) {
   const [step, setStep]           = useState<Step>('cart');
+  const close = () => onClose(step === 'success');
   const [name, setName]           = useState(buyer?.name || '');
   const [email, setEmail]         = useState(buyer?.email || '');
   const [phone, setPhone]         = useState(buyer?.phone || '');
@@ -155,6 +157,8 @@ export function ShopCheckout({ cart, onClose, onUpdateQty, onRemove, buyer }: Pr
   const pollRef   = useRef<ReturnType<typeof setInterval> | null>(null);
   const orderId   = useRef('');
   const flwModal  = useRef<{ close: () => void } | null>(null);
+  // Closing the widget after paying also fires its onclose handler.
+  const paidInWidget = useRef(false);
 
   // Load Flutterwave inline script + gateway config
   useEffect(() => {
@@ -297,6 +301,7 @@ export function ShopCheckout({ cart, onClose, onUpdateQty, onRemove, buyer }: Pr
     const ref = `BOZ-${Date.now().toString(36).toUpperCase()}-${oId.slice(-6).toUpperCase()}`;
     setTxRef(ref);
 
+    paidInWidget.current = false;
     flwModal.current = window.FlutterwaveCheckout({
       public_key: cfg.publicKey,
       tx_ref: ref,
@@ -315,6 +320,7 @@ export function ShopCheckout({ cart, onClose, onUpdateQty, onRemove, buyer }: Pr
         logo: 'https://buildonezambia.com/logo.png',
       },
       callback: async (response: { status: string; transaction_id: number; tx_ref: string; flw_ref: string }) => {
+        paidInWidget.current = response.status === 'successful' || response.status === 'completed';
         if (flwModal.current) flwModal.current.close();
         if (response.status === 'successful' || response.status === 'completed') {
           setPollStatus('verifying');
@@ -342,7 +348,7 @@ export function ShopCheckout({ cart, onClose, onUpdateQty, onRemove, buyer }: Pr
         }
       },
       onclose: () => {
-        if (pollStatus !== 'done') {
+        if (!paidInWidget.current) {
           setProcessing(false);
           setError('Payment window closed. Click "Pay Now" to try again.');
         }
@@ -403,7 +409,7 @@ export function ShopCheckout({ cart, onClose, onUpdateQty, onRemove, buyer }: Pr
   const isPaying = processing || pollStatus === 'waiting' || pollStatus === 'verifying';
 
   return (
-    <div className="boz-overlay" style={s.overlay} onClick={onClose}>
+    <div className="boz-overlay" style={s.overlay} onClick={() => { if (!isPaying) close(); /* a stray tap must not abandon a payment */ }}>
       <div className="boz-drawer" role="dialog" aria-modal="true" aria-label="Checkout" style={s.drawer} onClick={e => e.stopPropagation()}>
 
         {/* Header */}
@@ -426,7 +432,7 @@ export function ShopCheckout({ cart, onClose, onUpdateQty, onRemove, buyer }: Pr
               )}
             </div>
           </div>
-          <button onClick={onClose} style={{ background: 'none', border: 'none', color: '#4b5563', cursor: 'pointer', display: 'flex' }}>
+          <button onClick={close} style={{ background: 'none', border: 'none', color: '#4b5563', cursor: 'pointer', display: 'flex' }}>
             <X style={{ width: '20px', height: '20px' }} />
           </button>
         </div>
@@ -739,7 +745,7 @@ export function ShopCheckout({ cart, onClose, onUpdateQty, onRemove, buyer }: Pr
                   {email ? `A confirmation email has been sent to ${email}.` : ''} Our team will contact you on <strong style={{ color: '#1f2937' }}>{phone}</strong> to confirm your order. Items are dispatched to <strong style={{ color: '#1f2937' }}>{city}, {province}</strong> within 7–14 business days.
                 </p>
               </div>
-              <button onClick={onClose} style={{ ...s.btnRed, maxWidth: '280px', margin: '0 auto' }}>
+              <button onClick={close} style={{ ...s.btnRed, maxWidth: '280px', margin: '0 auto' }}>
                 CONTINUE SHOPPING
               </button>
             </div>
@@ -775,7 +781,7 @@ export function ShopCheckout({ cart, onClose, onUpdateQty, onRemove, buyer }: Pr
               </button>
             )}
             {step === 'cart' && cart.length === 0 && (
-              <button style={s.btnRed} onClick={onClose}>
+              <button style={s.btnRed} onClick={close}>
                 Your cart is empty — back to shop
               </button>
             )}

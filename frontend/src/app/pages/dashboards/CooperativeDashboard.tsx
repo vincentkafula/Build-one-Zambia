@@ -1,3 +1,4 @@
+import { useLoadedList } from '../../hooks/useLoadedList';
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router';
 import {
@@ -9,7 +10,7 @@ import { DashboardShell, DashCard } from '../../components/DashboardShell';
 import { registrationApi, CoopCertificate, orgResourcesApi, EquipmentRecord, ExportRecord, InvestorRecord, securityApi } from '../../lib/api';
 
 const A = '#00712B';
-const NAVY = '#1e2d4a';
+const NAVY = '#ffffff'; // heading/value text on the dark green theme
 
 type SectionKey = 'overview' | 'equip-approved' | 'equip-applied' | 'exports' | 'investors' | 'documents' | 'personal-details' | 'security' | 'address-book';
 
@@ -137,7 +138,7 @@ function CertificateVisual({ cert }: { cert: CoopCertificate }) {
 
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', borderTop: '1px solid #ddd', paddingTop: '16px' }}>
         <div>
-          <div style={{ width: '140px', height: '1px', backgroundcolor: '#111111', marginBottom: '6px' }} />
+          <div style={{ width: '140px', height: '1px', backgroundColor: '#111111', marginBottom: '6px' }} />
           <p style={{ fontSize: '0.7rem', color: '#555' }}>Registrar of Cooperatives</p>
         </div>
         <p style={{ fontSize: '0.68rem', color: '#888', textAlign: 'right' }}>
@@ -213,18 +214,18 @@ function EquipmentSection({ view }: { view: 'approved' | 'applied' }) {
       <div className="mt-4">
         <DashCard title={`${filtered.length} ${view === 'approved' ? 'Items Approved' : 'Applications'}`}>
           {loading ? (
-            <div className="flex items-center gap-2 py-10 justify-center text-white/50"><Loader2 size={18} className="animate-spin" /> Loading…</div>
+            <div className="flex items-center gap-2 py-10 justify-center text-white/80"><Loader2 size={18} className="animate-spin" /> Loading…</div>
           ) : error ? (
             <p className="text-sm py-6 text-center" style={{ color: '#f87171' }}>{error}</p>
           ) : filtered.length === 0 ? (
-            <p className="text-sm py-10 text-center text-white/40">No {view === 'approved' ? 'approved equipment yet' : 'equipment applications yet'}.</p>
+            <p className="text-sm py-10 text-center text-white/80">No {view === 'approved' ? 'approved equipment yet' : 'equipment applications yet'}.</p>
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
                 <thead>
                   <tr className="border-b border-gray-100">
                     {(view === 'approved' ? ['Equipment', 'Category', 'Approved Date', 'Condition', 'Assigned By'] : ['Equipment', 'Category', 'Applied Date', 'Status']).map(h => (
-                      <th key={h} className="text-left text-xs text-white/40 pb-2 pr-4">{h}</th>
+                      <th key={h} className="text-left text-xs text-white/80 pb-2 pr-4">{h}</th>
                     ))}
                   </tr>
                 </thead>
@@ -232,16 +233,16 @@ function EquipmentSection({ view }: { view: 'approved' | 'applied' }) {
                   {filtered.map(eq => (
                     <tr key={eq.id} className="border-b hover:bg-white/5" style={{ borderColor: 'rgba(255,255,255,0.05)' }}>
                       <td className="py-3 pr-4 text-white/85">{eq.name}</td>
-                      <td className="py-3 pr-4 text-white/55">{eq.category}</td>
+                      <td className="py-3 pr-4 text-white/80">{eq.category}</td>
                       {view === 'approved' ? (
                         <>
-                          <td className="py-3 pr-4 text-white/55">{eq.approvedDate ? new Date(eq.approvedDate).toLocaleDateString() : '—'}</td>
+                          <td className="py-3 pr-4 text-white/80">{eq.approvedDate ? new Date(eq.approvedDate).toLocaleDateString() : '—'}</td>
                           <td className="py-3 pr-4"><StatusBadge status={eq.condition} /></td>
-                          <td className="py-3 text-white/55">{eq.assignedBy || '—'}</td>
+                          <td className="py-3 text-white/80">{eq.assignedBy || '—'}</td>
                         </>
                       ) : (
                         <>
-                          <td className="py-3 pr-4 text-white/55">{new Date(eq.appliedDate).toLocaleDateString()}</td>
+                          <td className="py-3 pr-4 text-white/80">{new Date(eq.appliedDate).toLocaleDateString()}</td>
                           <td className="py-3"><StatusBadge status={eq.status === 'under_review' ? 'Under Review' : eq.status.charAt(0).toUpperCase() + eq.status.slice(1)} /></td>
                         </>
                       )}
@@ -327,25 +328,25 @@ function ExportsSection() {
         ].map(s => (
           <div key={s.label} className="rounded-xl p-4 text-center" style={{ backgroundColor: '#007A30', border: '1px solid rgba(255,255,255,0.07)' }}>
             <p className="text-2xl" style={{ color: A }}>{s.value}</p>
-            <p className="text-xs text-white/40 mt-1">{s.label}</p>
+            <p className="text-xs text-white/80 mt-1">{s.label}</p>
           </div>
         ))}
       </div>
 
       <DashCard title="Export Records">
         {loading ? (
-          <div className="flex items-center gap-2 py-10 justify-center text-white/50"><Loader2 size={18} className="animate-spin" /> Loading…</div>
+          <div className="flex items-center gap-2 py-10 justify-center text-white/80"><Loader2 size={18} className="animate-spin" /> Loading…</div>
         ) : error ? (
           <p className="text-sm py-6 text-center" style={{ color: '#f87171' }}>{error}</p>
         ) : items.length === 0 ? (
-          <p className="text-sm py-10 text-center text-white/40">No export records logged yet.</p>
+          <p className="text-sm py-10 text-center text-white/80">No export records logged yet.</p>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead>
                 <tr className="border-b border-gray-100">
                   {['Product', 'Destination', 'Quantity', 'Value', 'Date', 'Status'].map(h => (
-                    <th key={h} className="text-left text-xs text-white/40 pb-2 pr-4">{h}</th>
+                    <th key={h} className="text-left text-xs text-white/80 pb-2 pr-4">{h}</th>
                   ))}
                 </tr>
               </thead>
@@ -353,10 +354,10 @@ function ExportsSection() {
                 {items.map(ex => (
                   <tr key={ex.id} className="border-b hover:bg-white/5" style={{ borderColor: 'rgba(255,255,255,0.05)' }}>
                     <td className="py-3 pr-4 text-white/85">{ex.product}</td>
-                    <td className="py-3 pr-4 text-white/55">{ex.destination}</td>
-                    <td className="py-3 pr-4 text-white/55">{ex.quantity}</td>
+                    <td className="py-3 pr-4 text-white/80">{ex.destination}</td>
+                    <td className="py-3 pr-4 text-white/80">{ex.quantity}</td>
                     <td className="py-3 pr-4 text-white/85">{ex.value}</td>
-                    <td className="py-3 pr-4 text-white/55">{new Date(ex.date).toLocaleDateString()}</td>
+                    <td className="py-3 pr-4 text-white/80">{new Date(ex.date).toLocaleDateString()}</td>
                     <td className="py-3"><StatusBadge status={ex.status} /></td>
                   </tr>
                 ))}
@@ -383,12 +384,12 @@ function InvestorsSection({ source }: { source: 'coop' | 'chamber' }) {
     <div>
       <h2 className="text-xl mb-6" style={{ color: NAVY }}>List of Investors</h2>
       {loading ? (
-        <div className="flex items-center gap-2 py-10 justify-center text-white/50"><Loader2 size={18} className="animate-spin" /> Loading…</div>
+        <div className="flex items-center gap-2 py-10 justify-center text-white/80"><Loader2 size={18} className="animate-spin" /> Loading…</div>
       ) : error ? (
         <p className="text-sm py-6 text-center" style={{ color: '#f87171' }}>{error}</p>
       ) : items.length === 0 ? (
         <div className="rounded-2xl p-8 text-center" style={{ backgroundColor: '#007A30', border: '1px solid rgba(255,255,255,0.07)' }}>
-          <p className="text-sm text-white/50">No investors have been connected to you yet. BOZ's investor-relations team links real investor contacts here as they express interest.</p>
+          <p className="text-sm text-white/80">No investors have been connected to you yet. BOZ's investor-relations team links real investor contacts here as they express interest.</p>
         </div>
       ) : (
         <div className="space-y-4">
@@ -397,14 +398,14 @@ function InvestorsSection({ source }: { source: 'coop' | 'chamber' }) {
               <div className="flex items-start justify-between mb-3">
                 <div>
                   <h4 className="text-white mb-0.5">{inv.name}</h4>
-                  <p className="text-xs text-white/40">{inv.country} · {inv.sector}</p>
+                  <p className="text-xs text-white/80">{inv.country} · {inv.sector}</p>
                 </div>
                 <StatusBadge status={inv.status} />
               </div>
               <div className="grid grid-cols-2 gap-3 mb-3">
-                <div className="flex items-center gap-2 text-sm text-white/55"><Users size={14} className="text-white/40" />{inv.contactPerson || '—'}</div>
-                <div className="flex items-center gap-2 text-sm text-white/55"><Phone size={14} className="text-white/40" />{inv.phone || '—'}</div>
-                <div className="flex items-center gap-2 text-sm text-white/55 col-span-2"><Mail size={14} className="text-white/40" />{inv.email || '—'}</div>
+                <div className="flex items-center gap-2 text-sm text-white/80"><Users size={14} className="text-white/80" />{inv.contactPerson || '—'}</div>
+                <div className="flex items-center gap-2 text-sm text-white/80"><Phone size={14} className="text-white/80" />{inv.phone || '—'}</div>
+                <div className="flex items-center gap-2 text-sm text-white/80 col-span-2"><Mail size={14} className="text-white/80" />{inv.email || '—'}</div>
               </div>
               {inv.investmentInterest && (
                 <div className="rounded-lg px-3 py-2 text-sm" style={{ backgroundColor: '#007A30', color: '#479966' }}>
@@ -442,7 +443,7 @@ function CertificateSection() {
       <h2 className="text-xl mb-6" style={{ color: NAVY }}>Registration Certificate</h2>
       <DashCard title="Cooperative Registration Certificate">
         {loading ? (
-          <div className="flex items-center gap-2 py-10 justify-center text-white/50">
+          <div className="flex items-center gap-2 py-10 justify-center text-white/80">
             <Loader2 size={18} className="animate-spin" /> Loading your certificate…
           </div>
         ) : error ? (
@@ -485,6 +486,22 @@ function CertificateSection() {
 }
 
 export default function CooperativeDashboard() {
+  const equipment = useLoadedList(() => orgResourcesApi.listEquipment().then(r => r.equipment));
+  const exportsList = useLoadedList(() => orgResourcesApi.listExports().then(r => r.exports));
+  const investors = useLoadedList(() => orgResourcesApi.coopInvestors().then(r => r.investors));
+  const approvedCount = equipment.items.filter(i => i.status === 'approved').length;
+  const recentActivity = [
+    ...equipment.items.map(i => ({
+      text: `${i.name}: ${i.status === 'approved' ? 'approved' : i.status === 'rejected' ? 'not approved' : 'application under review'}`,
+      time: i.approvedDate || i.appliedDate || '',
+      icon: i.status === 'approved' ? <CheckCircle size={14} className="text-green-500" /> : <Clock size={14} className="text-yellow-500" />,
+    })),
+    ...exportsList.items.map(x => ({
+      text: `${x.product} export to ${x.destination}: ${x.status}`,
+      time: x.date || '',
+      icon: <TrendingUp size={14} style={{ color: A }} />,
+    })),
+  ].sort((a, b) => (Date.parse(b.time) || 0) - (Date.parse(a.time) || 0)).slice(0, 5);
   const [active, setActive] = useState<SectionKey>('overview');
   const [pwCurrent, setPwCurrent] = useState('');
   const [pwNew, setPwNew] = useState('');
@@ -578,17 +595,17 @@ export default function CooperativeDashboard() {
             <h2 className="text-xl mb-6" style={{ color: NAVY }}>Cooperative Overview</h2>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
               {[
-                { label: 'Equipment Approved', value: EQUIPMENT_APPROVED.length, icon: <Package size={20} />, color: A },
-                { label: 'Equipment Applied', value: EQUIPMENT_APPLIED.length, icon: <PackagePlus size={20} />, color: '#00712B' },
-                { label: 'Products Exported', value: EXPORTS.length, icon: <Globe size={20} />, color: '#00712B' },
-                { label: 'Investors', value: INVESTORS.length, icon: <Users size={20} />, color: '#00712B' },
+                { label: 'Equipment Approved', value: equipment.count(approvedCount), icon: <Package size={20} />, color: A },
+                { label: 'Equipment Applied', value: equipment.count(equipment.items.length - approvedCount), icon: <PackagePlus size={20} />, color: '#00712B' },
+                { label: 'Products Exported', value: exportsList.count(), icon: <Globe size={20} />, color: '#00712B' },
+                { label: 'Investors', value: investors.count(), icon: <Users size={20} />, color: '#00712B' },
               ].map(s => (
                 <div key={s.label} className="rounded-xl p-4 flex items-center gap-3" style={{backgroundColor: "#007A30", border: "1px solid rgba(255,255,255,0.07)"}}>
                   <div className="w-10 h-10 rounded-lg flex items-center justify-center text-white" style={{ background: s.color }}>
                     {s.icon}
                   </div>
                   <div>
-                    <p className="text-xs text-white/40">{s.label}</p>
+                    <p className="text-xs text-white/80">{s.label}</p>
                     <p className="text-xl" style={{ color: NAVY }}>{s.value}</p>
                   </div>
                 </div>
@@ -596,20 +613,20 @@ export default function CooperativeDashboard() {
             </div>
             <DashCard title="Recent Activity">
               <div className="space-y-3">
-                {[
-                  { text: 'Tractor (20HP) approved by BOZ Development Fund', time: '18 May 2026', icon: <CheckCircle size={14} className="text-green-500" /> },
-                  { text: 'Rice Milling Machine application under review', time: '1 Jun 2026', icon: <Clock size={14} className="text-yellow-500" /> },
-                  { text: 'Groundnuts export to South Africa in transit', time: '2 May 2026', icon: <TrendingUp size={14} style={{ color: A }} /> },
-                  { text: 'Nordic Agro Partners expressed investment interest', time: '5 Jun 2026', icon: <DollarSign size={14} className="text-purple-500" /> },
-                ].map((item, i) => (
+                {recentActivity.map((item, i) => (
                   <div key={i} className="flex items-start gap-3 py-2 border-b border-gray-100 last:border-0">
                     <div className="mt-0.5">{item.icon}</div>
                     <div className="flex-1">
-                      <p className="text-sm text-white/70">{item.text}</p>
-                      <p className="text-xs text-white/40">{item.time}</p>
+                      <p className="text-sm text-white/80">{item.text}</p>
+                      <p className="text-xs text-white/80">{Number.isNaN(Date.parse(item.time)) ? item.time : new Date(item.time).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}</p>
                     </div>
                   </div>
                 ))}
+                {recentActivity.length === 0 && (
+                  <p className="text-sm text-white/80">
+                    {equipment.state === 'loading' ? 'Loading…' : equipment.state === 'failed' ? 'Your activity could not be loaded. Please try again later.' : 'No activity yet. Equipment applications and exports will appear here.'}
+                  </p>
+                )}
               </div>
             </DashCard>
           </div>
@@ -654,7 +671,7 @@ export default function CooperativeDashboard() {
                   };
                   return editing ? (
                     <div key={k}>
-                      <label className="text-xs text-white/40 mb-1 block">{labels[k]}</label>
+                      <label className="text-xs text-white/80 mb-1 block">{labels[k]}</label>
                       <input
                         className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm text-white/85 focus:outline-none"
                         value={org[k]}
@@ -683,7 +700,7 @@ export default function CooperativeDashboard() {
                   { label: 'Confirm New Password', value: pwConfirm, onChange: setPwConfirm },
                 ].map(({ label, value, onChange }) => (
                   <div key={label}>
-                    <label className="text-xs text-white/40 mb-1 block">{label}</label>
+                    <label className="text-xs text-white/80 mb-1 block">{label}</label>
                     <input type="password" className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none" placeholder="••••••••"
                       value={value} onChange={e => onChange(e.target.value)} />
                   </div>
@@ -697,8 +714,8 @@ export default function CooperativeDashboard() {
             <DashCard title="Two-Factor Authentication">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-sm text-white/70 mb-1">SMS Authentication</p>
-                  <p className="text-xs text-white/40">Receive a code via SMS when signing in</p>
+                  <p className="text-sm text-white/80 mb-1">SMS Authentication</p>
+                  <p className="text-xs text-white/80">Receive a code via SMS when signing in</p>
                 </div>
                 <div className="w-11 h-6 rounded-full relative cursor-pointer" style={{backgroundColor:"rgba(255,255,255,0.15)"}}>
                   <div className="w-4 h-4 rounded-full absolute top-1 left-1" style={{backgroundColor:"white"}} />

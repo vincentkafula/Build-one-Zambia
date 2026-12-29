@@ -1,4 +1,5 @@
 import { useState, useMemo, useEffect } from 'react';
+import { ResultsSkeleton, ResultsUnavailable } from '../components/ResultsPending';
 import { WithPastElections } from '../components/PastElectionSelector';
 import { PastPresidentialBoard } from '../components/PastPresidentialBoard';
 import { LiveResultsPanel } from '../components/LiveResultsPanel';
@@ -303,7 +304,11 @@ function LivePresidentialBoard() {
                 </button>
               )}
             </div>
-            {candidateResults.length === 0 ? (
+            {live.loading ? (
+              <ResultsSkeleton />
+            ) : live.usingMockData ? (
+              <ResultsUnavailable />
+            ) : candidateResults.length === 0 ? (
               <div className="text-center py-12 px-6 rounded-xl border border-dashed border-border bg-muted/30">
                 <p className="text-foreground font-semibold mb-1">No results yet</p>
                 <p className="text-sm text-muted-foreground">
@@ -336,7 +341,7 @@ function LivePresidentialBoard() {
                 ))}
               </div>
             )}
-            {!showAllCandidates && candidateResults.length > 4 && (
+            {usingLive && !showAllCandidates && candidateResults.length > 4 && (
               <button
                 onClick={() => setShowAllCandidates(true)}
                 className="w-full py-3 rounded-xl border-2 border-dashed text-sm font-semibold transition-colors"
@@ -350,20 +355,20 @@ function LivePresidentialBoard() {
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
               <StatCard
                 title="Registered Voters"
-                value={totalRegistered.toLocaleString()}
+                value={live.loading ? '…' : live.usingMockData ? '—' : totalRegistered.toLocaleString()}
               />
               <StatCard
                 title="Votes Cast"
-                value={totalVotes.toLocaleString()}
+                value={live.loading ? '…' : live.usingMockData ? '—' : totalVotes.toLocaleString()}
               />
               <StatCard
                 title="Voter Turnout"
-                value={`${turnout.toFixed(1)}%`}
+                value={live.loading ? '…' : live.usingMockData ? '—' : `${turnout.toFixed(1)}%`}
                 subtitle={`${filteredStations.length} stations`}
               />
               <StatCard
                 title="Rejected Ballots"
-                value={totalRejected.toLocaleString()}
+                value={live.loading ? '…' : live.usingMockData ? '—' : totalRejected.toLocaleString()}
               />
             </div>
 

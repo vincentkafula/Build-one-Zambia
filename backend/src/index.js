@@ -689,7 +689,8 @@ app.post(`${BASE}/shop/products/:id/restore`, auth.requireAuth, auth.requireRole
 app.post(`${BASE}/shop/products/seed`, auth.requireAuth, auth.requireRole('admin', 'super_admin'), (req, res) => res.json({ success: true, ...shop.seedProducts() }));
 app.post(`${BASE}/shop/payments/initiate`, (req, res) => { try { res.json({ success: true, payment: shop.initiatePayment(req.body) }); } catch (err) { res.status(400).json({ error: err.message }); } });
 app.get(`${BASE}/shop/payments/:ref`, (req, res) => { const p = shop.getPayment(req.params.ref); if (!p) return res.status(404).json({ error: 'Not found' }); res.json({ payment: p }); });
-app.post(`${BASE}/shop/payments/:ref/confirm`, (req, res) => { const p = shop.confirmPayment(req.params.ref, req.body.gatewayRef); if (!p) return res.status(404).json({ error: 'Not found' }); res.json({ success: true, payment: p }); });
+// Admin only: this marks an order as paid without checking with Flutterwave.
+app.post(`${BASE}/shop/payments/:ref/confirm`, auth.requireAuth, auth.requireRole('admin', 'super_admin'), (req, res) => { const p = shop.confirmPayment(req.params.ref, req.body.gatewayRef); if (!p) return res.status(404).json({ error: 'Not found' }); res.json({ success: true, payment: p }); });
 app.post(`${BASE}/shop/payments/:ref/fail`, auth.requireAuth, auth.requireRole('admin', 'super_admin'), (req, res) => { const p = shop.failPayment(req.params.ref, req.body.reason); if (!p) return res.status(404).json({ error: 'Not found' }); res.json({ success: true, payment: p }); });
 app.get(`${BASE}/shop/payments`, auth.requireAuth, auth.requireRole('admin', 'super_admin'), (req, res) => { const payments = shop.listPayments({ status: req.query.status, method: req.query.method }); res.json({ payments, count: payments.length }); });
 app.get(`${BASE}/shop/stats`, auth.requireAuth, auth.requireRole('admin', 'super_admin'), (req, res) => res.json(shop.getStats()));
@@ -2868,9 +2869,11 @@ function confirmOrderPaid(order, flwData) {
   const amountOk = Math.abs(Number(flwData.amount) - Number(order.total)) < 0.01;
   const currencyOk = flwData.currency === 'ZMW';
   const statusOk = flwData.status === 'successful';
-  if (amountOk && currencyOk && statusOk) {
+  // One payment pays for one order: refuse a payment already used on another.
+  const usedElsewhere = shop.listOrders().some(o => o.id !== order.id && o.paymentRef && o.paymentRef === flwData.tx_ref);
+  if (amountOk && currencyOk && statusOk && !usedElsewhere) {
     shop.updateOrderStatus(order.id, 'paid', flwData.tx_ref);
-    if (order.email) setImmediate(() => sendReceiptEmail('order', order));
+    if (order.customerEmail) setImmediate(() => sendReceiptEmail('order', order));
     return true;
   }
   return false;
@@ -2887,13 +2890,15 @@ async function sendReceiptEmail(kind, record) {
   try {
     const isDonation = kind === 'donation';
     const amount = isDonation ? record.amount : record.total;
-    const email = record.email;
+    // Donations store email/name; orders store customerEmail/customerName.
+    const email = record.email || record.customerEmail;
+    const name = record.name || record.customerName;
     if (!email) return;
     const subject = isDonation ? 'Thank you for your donation — Build One Zambia' : 'Your Build One Zambia order receipt';
     const html = `
       <div style="font-family:Arial,sans-serif;max-width:480px;margin:0 auto">
         <h2 style="color:#007A30">${isDonation ? 'Thank you for your donation!' : 'Order Confirmed'}</h2>
-        <p>Hi ${record.name || 'there'},</p>
+        <p>Hi ${name || 'there'},</p>
         <p>${isDonation
           ? `Your donation of <strong>K${Number(amount).toLocaleString()}</strong> has been received and confirmed.`
           : `Your order <strong>${record.id}</strong> for <strong>K${Number(amount).toLocaleString()}</strong> has been paid and confirmed.`}</p>
@@ -3086,9 +3091,9 @@ app.post(`${BASE}/email/test`, auth.requireAuth, auth.requireRole('super_admin',
 app.post(`${BASE}/email/resend/order/:orderId`, auth.requireAuth, auth.requireRole('super_admin', 'admin'), async (req, res) => {
   const order = shop.getOrder(req.params.orderId);
   if (!order) return res.status(404).json({ success: false, error: 'Order not found' });
-  if (!order.email) return res.status(400).json({ success: false, error: 'This order has no email address on file.' });
+  if (!order.customerEmail) return res.status(400).json({ success: false, error: 'This order has no email address on file.' });
   await sendReceiptEmail('order', order);
-  res.json({ success: true, orderId: req.params.orderId, message: `Receipt sent to ${order.email}` });
+  res.json({ success: true, orderId: req.params.orderId, message: `Receipt sent to ${order.customerEmail}` });
 });
 app.post(`${BASE}/email/resend/payment/:paymentRef`, auth.requireAuth, auth.requireRole('super_admin', 'admin'), async (req, res) => {
   const donation = donationStore.donations.find(d => d.paymentRef === req.params.paymentRef || d.id === req.params.paymentRef);

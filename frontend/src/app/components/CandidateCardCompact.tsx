@@ -13,7 +13,9 @@ interface CandidateCardCompactProps {
 // Compact, vertically-stacked card meant to sit side-by-side with three
 // others in a single row (photo → name → party → % → votes → bar),
 // mirroring the reference dashboard's top-4 layout.
-export function CandidateCardCompact({ candidate, votes, totalVotes, isLeading }: CandidateCardCompactProps) {
+export function CandidateCardCompact({ candidate, votes, totalVotes, isLeading: ranksFirst }: CandidateCardCompactProps) {
+  // Being listed first is not leading: that takes at least one vote.
+  const isLeading = ranksFirst && votes > 0;
   const ratio = totalVotes > 0 && isFinite(votes / totalVotes) ? (votes / totalVotes) * 100 : 0;
   const percentage = ratio.toFixed(2);
 

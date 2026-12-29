@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { ResultsSkeleton, ResultsUnavailable } from '../components/ResultsPending';
 import { WithPastElections } from '../components/PastElectionSelector';
 import { PastSeatBoard } from '../components/PastSeatBoard';
 import { provinces, PollingStation, calculateTurnout, resolveCandidate } from '../data/mockData';
@@ -138,7 +139,7 @@ function LiveParliamentPage() {
             <p className="text-muted-foreground">Member of Parliament results by constituency</p>
             <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium ${usingLive ? 'bg-green-100 text-green-700' : 'bg-amber-100 text-amber-700'}`}>
               {usingLive ? <Wifi className="w-3 h-3" /> : <WifiOff className="w-3 h-3" />}
-              {usingLive ? `Live · ${live.stationsReporting} stations` : 'Preview data'}
+              {usingLive ? `Live · ${live.stationsReporting} stations` : live.loading ? 'Loading…' : 'Could not load results'}
             </span>
           </div>
         </div>
@@ -157,19 +158,19 @@ function LiveParliamentPage() {
             <div className="grid grid-cols-1 sm:grid-cols-4 gap-4 mb-6">
               <div className="bg-card border border-border rounded-lg p-6">
                 <p className="text-sm text-muted-foreground mb-1">Registered Voters</p>
-                <p className="text-3xl font-semibold text-foreground">{displayRegistered.toLocaleString()}</p>
+                <p className="text-3xl font-semibold text-foreground">{live.loading ? '…' : live.usingMockData ? '—' : displayRegistered.toLocaleString()}</p>
               </div>
               <div className="bg-card border border-border rounded-lg p-6">
                 <p className="text-sm text-muted-foreground mb-1">Votes Cast</p>
-                <p className="text-3xl font-semibold text-foreground">{displayVotesCast.toLocaleString()}</p>
+                <p className="text-3xl font-semibold text-foreground">{live.loading ? '…' : live.usingMockData ? '—' : displayVotesCast.toLocaleString()}</p>
               </div>
               <div className="bg-card border border-border rounded-lg p-6">
                 <p className="text-sm text-muted-foreground mb-1">Voter Turnout</p>
-                <p className="text-3xl font-semibold text-foreground">{displayTurnout.toFixed(1)}%</p>
+                <p className="text-3xl font-semibold text-foreground">{live.loading ? '…' : live.usingMockData ? '—' : `${displayTurnout.toFixed(1)}%`}</p>
               </div>
               <div className="bg-card border border-border rounded-lg p-6">
                 <p className="text-sm text-muted-foreground mb-1">Polling Stations</p>
-                <p className="text-3xl font-semibold text-foreground">{displayStations}</p>
+                <p className="text-3xl font-semibold text-foreground">{live.loading ? '…' : live.usingMockData ? '—' : displayStations}</p>
               </div>
             </div>
 
@@ -209,6 +210,8 @@ function LiveParliamentPage() {
               ) : (
 
               (() => {
+                if (live.loading) return <ResultsSkeleton />;
+                if (live.usingMockData) return <ResultsUnavailable />;
                 const sorted = candidateResults;
                 const totalValidVotes = totalValidVotesForDisplay;
                 const displayed = showAllCandidates ? sorted : sorted.slice(0, 4);
@@ -321,19 +324,19 @@ function LiveParliamentPage() {
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 text-sm">
                   <div>
                     <span className="text-muted-foreground">Registered Voters:</span>
-                    <span className="ml-2 font-semibold">{displayRegistered.toLocaleString()}</span>
+                    <span className="ml-2 font-semibold">{live.loading ? '…' : live.usingMockData ? '—' : displayRegistered.toLocaleString()}</span>
                   </div>
                   <div>
                     <span className="text-muted-foreground">Votes Cast:</span>
-                    <span className="ml-2 font-semibold">{displayVotesCast.toLocaleString()}</span>
+                    <span className="ml-2 font-semibold">{live.loading ? '…' : live.usingMockData ? '—' : displayVotesCast.toLocaleString()}</span>
                   </div>
                   <div>
                     <span className="text-muted-foreground">Turnout:</span>
-                    <span className="ml-2 font-semibold">{displayTurnout.toFixed(1)}%</span>
+                    <span className="ml-2 font-semibold">{live.loading ? '…' : live.usingMockData ? '—' : `${displayTurnout.toFixed(1)}%`}</span>
                   </div>
                   <div>
                     <span className="text-muted-foreground">Rejected:</span>
-                    <span className="ml-2 font-semibold">{displayRejected.toLocaleString()}</span>
+                    <span className="ml-2 font-semibold">{live.loading ? '…' : live.usingMockData ? '—' : displayRejected.toLocaleString()}</span>
                   </div>
                 </div>
               </div>

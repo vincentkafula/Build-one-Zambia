@@ -654,7 +654,7 @@ export const shopApi = {
     request<{ payment: ShopPayment }>('GET', `/shop/payments/${ref}`),
 
   confirmPayment: (ref: string, gatewayRef?: string) =>
-    request<{ success: boolean; payment: ShopPayment }>('POST', `/shop/payments/${ref}/confirm`, { gatewayRef }),
+    request<{ success: boolean; payment: ShopPayment }>('POST', `/shop/payments/${ref}/confirm`, { gatewayRef }, true),
 
   failPayment: (ref: string, reason?: string) =>
     request<{ success: boolean; payment: ShopPayment }>('POST', `/shop/payments/${ref}/fail`, { reason }, true),
