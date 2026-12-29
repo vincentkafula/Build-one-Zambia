@@ -23,6 +23,7 @@ import * as results from './results.js';
 import * as shop from './shop.js';
 import * as cj from './cj.js';
 import { priceOrder } from './shopPricing.js';
+import { isGenuineNotification, paymentTarget } from './flutterwaveWebhook.js';
 import * as pastElections from './pastElections.js';
 import { listGeographies } from './geography.js';
 import * as streams from './streams.js';
@@ -2547,9 +2548,8 @@ app.post(`${BASE}/gateway/donation/verify-card`, async (req, res) => {
   try {
     const { transactionId, donationId } = req.body;
     if (!transactionId || !donationId) return res.status(400).json({ success: false, verified: false, error: 'transactionId and donationId are required.' });
-    const idx = donationStore.donations.findIndex(d => d.id === donationId);
-    if (idx < 0) return res.status(404).json({ success: false, verified: false, error: 'Donation not found.' });
-    const donation = donationStore.donations[idx];
+    const donation = donationStore.donations.find(d => d.id === donationId);
+    if (!donation) return res.status(404).json({ success: false, verified: false, error: 'Donation not found.' });
 
     const r = await fetch(`${FLW_BASE}/transactions/${transactionId}/verify`, { headers: flwHeaders() });
     const data = await r.json();
@@ -2557,16 +2557,8 @@ app.post(`${BASE}/gateway/donation/verify-card`, async (req, res) => {
       return res.json({ success: true, verified: false, result: { verified: false, status: 'failed' } });
     }
     const d = data.data;
-    // Never trust the client-supplied donation amount — cross-check what
-    // Flutterwave actually confirms was charged against the real donation
-    // record before marking it complete.
-    const amountOk = Math.abs(Number(d.amount) - Number(donation.amount)) < 0.01;
-    const verified = amountOk && d.currency === 'ZMW' && d.status === 'successful';
-    if (verified) {
-      donationStore.donations[idx] = { ...donation, status: 'completed', paymentRef: d.tx_ref, flwTransactionId: d.id, completedAt: new Date().toISOString() };
-      saveDonations();
-      if (donation.email) setImmediate(() => sendReceiptEmail('donation', donationStore.donations[idx]));
-    }
+    // Cross-checks the amount Flutterwave confirms against the real donation.
+    const verified = confirmDonationPaid(donation, d);
     res.json({
       success: true,
       verified,
@@ -2865,20 +2857,99 @@ function flwHeaders() {
 // confirms against the real order record — never trusts a client-supplied
 // amount — so a tampered client request can't mark an order paid for less
 // than its real total.
+//
+// Safe to call more than once for the same payment: the customer's browser and
+// Flutterwave's own notification both report it, in any order, and the
+// notification can be repeated. Only the first call changes the order and
+// sends the receipt, so an order already shipped never goes back to "paid".
 function confirmOrderPaid(order, flwData) {
   if (!order) return false;
   const amountOk = Math.abs(Number(flwData.amount) - Number(order.total)) < 0.01;
   const currencyOk = flwData.currency === 'ZMW';
   const statusOk = flwData.status === 'successful';
+  if (!amountOk || !currencyOk || !statusOk || !flwData.tx_ref) return false;
   // One payment pays for one order: refuse a payment already used on another.
-  const usedElsewhere = shop.listOrders().some(o => o.id !== order.id && o.paymentRef && o.paymentRef === flwData.tx_ref);
-  if (amountOk && currencyOk && statusOk && !usedElsewhere) {
-    shop.updateOrderStatus(order.id, 'paid', flwData.tx_ref);
-    if (order.customerEmail) setImmediate(() => sendReceiptEmail('order', order));
+  const usedElsewhere = shop.listOrders().some(o => o.id !== order.id && (o.paymentRef === flwData.tx_ref || o.paidTxRef === flwData.tx_ref));
+  if (usedElsewhere) return false;
+  if (order.paidTxRef || ['paid', 'shipped', 'delivered'].includes(order.status)) {
+    const paidWith = order.paidTxRef || order.paymentRef;
+    if (paidWith && paidWith !== flwData.tx_ref) console.warn(`[payment] Order ${order.id} was paid twice: ${paidWith} and ${flwData.tx_ref}. A refund may be due.`);
     return true;
   }
-  return false;
+  const paid = shop.updateOrder(order.id, { status: 'paid', paymentRef: flwData.tx_ref, paidTxRef: flwData.tx_ref, paidAt: new Date().toISOString() });
+  if (paid.customerEmail) setImmediate(() => sendReceiptEmail('order', paid));
+  return true;
 }
+
+// The same for donations.
+function confirmDonationPaid(donation, flwData) {
+  if (!donation) return false;
+  const ok = Math.abs(Number(flwData.amount) - Number(donation.amount)) < 0.01
+    && flwData.currency === 'ZMW' && flwData.status === 'successful' && !!flwData.tx_ref;
+  if (!ok) return false;
+  if (donationStore.donations.some(d => d.id !== donation.id && d.paymentRef === flwData.tx_ref)) return false;
+  if (donation.status === 'completed') return true;
+  const idx = donationStore.donations.findIndex(d => d.id === donation.id);
+  const done = { ...donation, status: 'completed', paymentRef: flwData.tx_ref, flwTransactionId: flwData.id, completedAt: new Date().toISOString() };
+  donationStore.donations[idx] = done;
+  saveDonations();
+  if (done.email) setImmediate(() => sendReceiptEmail('donation', done));
+  return true;
+}
+
+// ─── Payment notification from Flutterwave ───────────────────────────────────
+// Flutterwave calls this when a payment finishes, so an order or donation is
+// confirmed even if the customer closed the page straight after paying.
+// Setup: the same secret goes in FLUTTERWAVE_SECRET_HASH here and in
+// Flutterwave > Settings > Webhooks. See README.
+//
+// The message itself is never trusted: the payment is looked up again at
+// Flutterwave and the amount compared with our own record. Any answer other
+// than 200 makes Flutterwave try again later.
+
+// Open this address in a browser to see whether the setup is complete.
+app.get(`${BASE}/gateway/webhook`, (req, res) => {
+  res.set('Cache-Control', 'no-store');
+  res.json({ ready: !!(process.env.FLUTTERWAVE_SECRET_HASH && process.env.FLUTTERWAVE_SECRET_KEY) });
+});
+
+app.post(`${BASE}/gateway/webhook`, async (req, res) => {
+  if (!process.env.FLUTTERWAVE_SECRET_HASH || !process.env.FLUTTERWAVE_SECRET_KEY) {
+    console.error('[webhook] Notification received but FLUTTERWAVE_SECRET_HASH or FLUTTERWAVE_SECRET_KEY is not set.');
+    return res.status(503).json({ error: 'Not configured' });
+  }
+  if (!isGenuineNotification(req.headers['verif-hash'], process.env.FLUTTERWAVE_SECRET_HASH)) {
+    console.warn('[webhook] Refused a notification with a missing or wrong secret.');
+    return res.status(401).json({ error: 'Unauthorised' });
+  }
+  const { event, data } = req.body || {};
+  const transactionId = Number(data?.id);
+  if (event !== 'charge.completed' || !Number.isInteger(transactionId) || transactionId <= 0) return res.json({ received: true });
+
+  try {
+    const r = await fetch(`${FLW_BASE}/transactions/${transactionId}/verify`, { headers: flwHeaders() });
+    const body = await r.json();
+    if (body.status !== 'success' || !body.data) {
+      console.error(`[webhook] Could not look up payment ${transactionId}: ${body.message || r.status}`);
+      return res.status(502).json({ error: 'Could not verify payment' });
+    }
+    const tx = body.data;
+    if (tx.status !== 'successful') return res.json({ received: true });
+
+    const target = paymentTarget(tx);
+    const record = !target ? null
+      : target.type === 'donation' ? donationStore.donations.find(d => d.id === target.id)
+      : shop.getOrder(target.id);
+    const confirmed = !record ? false
+      : target.type === 'donation' ? confirmDonationPaid(record, tx) : confirmOrderPaid(record, tx);
+    if (confirmed) console.log(`[webhook] Confirmed ${target.type} ${target.id} (${tx.tx_ref})`);
+    else console.warn(`[webhook] Payment ${tx.tx_ref} (${tx.amount} ${tx.currency}) does not match an order or donation. Please check it in Flutterwave.`);
+    res.json({ received: true });
+  } catch (err) {
+    console.error('[webhook]', err.message);
+    res.status(500).json({ error: 'Please try again' });
+  }
+});
 
 // Every "a receipt will be sent to your email" message on a successful
 // order/donation was never backed by any actual email — confirmOrderPaid
@@ -2981,9 +3052,9 @@ app.get(`${BASE}/gateway/verify/:txRef`, async (req, res) => {
       return res.json({ result: { verified: false, status: 'pending', txRef } });
     }
     const d = data.data;
-    // tx_ref is boz-{orderId}-{timestamp} — recover the order to cross-check against.
-    const orderId = txRef.replace(/^boz-/, '').replace(/-\d+$/, '');
-    const order = shop.getOrder(orderId);
+    // The reference holds the order id, to cross-check against.
+    const target = paymentTarget(d);
+    const order = target?.type === 'order' ? shop.getOrder(target.id) : null;
     const verified = confirmOrderPaid(order, { amount: d.amount, currency: d.currency, status: d.status, tx_ref: d.tx_ref });
     res.json({
       result: {
