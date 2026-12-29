@@ -180,14 +180,14 @@ function ElectionLoginGate({ onLogin }: { onLogin: (user: Record<string, string>
           <div className="inline-flex items-center gap-2 mb-4 px-4 py-2 rounded-full"
             style={{ backgroundColor: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.1)' }}>
             <Shield size={13} style={{ color: '#ef4444' }} />
-            <span style={{ fontFamily: 'Oswald, sans-serif', fontSize: '0.7rem', letterSpacing: '0.18em', color: 'rgba(255,255,255,0.5)' }}>
+            <span style={{ fontFamily: 'Oswald, sans-serif', fontSize: '0.7rem', letterSpacing: '0.18em', color: 'rgba(255,255,255,0.88)' }}>
               BOZ ELECTION PORTAL — 2026
             </span>
           </div>
           <h1 style={{ fontFamily: 'Oswald, sans-serif', fontSize: '2rem', letterSpacing: '0.04em', color: '#fff' }}>
             ELECTION DASHBOARD
           </h1>
-          <p className="mt-2" style={{ color: 'rgba(255,255,255,0.38)', fontSize: '0.88rem' }}>
+          <p className="mt-2" style={{ color: 'rgba(255,255,255,0.88)', fontSize: '0.88rem' }}>
             Sign in with your issued credentials
           </p>
         </div>
@@ -206,7 +206,7 @@ function ElectionLoginGate({ onLogin }: { onLogin: (user: Record<string, string>
             {/* Role dropdown */}
             <div>
               <label className="block text-xs mb-2"
-                style={{ fontFamily: 'Oswald, sans-serif', letterSpacing: '0.1em', color: 'rgba(255,255,255,0.4)' }}>
+                style={{ fontFamily: 'Oswald, sans-serif', letterSpacing: '0.1em', color: 'rgba(255,255,255,0.88)' }}>
                 SELECT YOUR ROLE
               </label>
               <div className="relative">
@@ -226,7 +226,7 @@ function ElectionLoginGate({ onLogin }: { onLogin: (user: Record<string, string>
                     )}
                     {roleInfo?.label ?? 'Choose your role...'}
                   </div>
-                  <ChevronDown size={16} style={{ color: 'rgba(255,255,255,0.4)', transform: dropdownOpen ? 'rotate(180deg)' : 'none', transition: 'transform 0.2s' }} />
+                  <ChevronDown size={16} style={{ color: 'rgba(255,255,255,0.88)', transform: dropdownOpen ? 'rotate(180deg)' : 'none', transition: 'transform 0.2s' }} />
                 </button>
 
                 {dropdownOpen && (
@@ -257,7 +257,7 @@ function ElectionLoginGate({ onLogin }: { onLogin: (user: Record<string, string>
             {/* Username */}
             <div>
               <label className="block text-xs mb-2"
-                style={{ fontFamily: 'Oswald, sans-serif', letterSpacing: '0.1em', color: 'rgba(255,255,255,0.4)' }}>
+                style={{ fontFamily: 'Oswald, sans-serif', letterSpacing: '0.1em', color: 'rgba(255,255,255,0.88)' }}>
                 USERNAME
               </label>
               <input type="text" value={username} onChange={e => setUsername(e.target.value)}
@@ -271,7 +271,7 @@ function ElectionLoginGate({ onLogin }: { onLogin: (user: Record<string, string>
             {/* Password */}
             <div>
               <label className="block text-xs mb-2"
-                style={{ fontFamily: 'Oswald, sans-serif', letterSpacing: '0.1em', color: 'rgba(255,255,255,0.4)' }}>
+                style={{ fontFamily: 'Oswald, sans-serif', letterSpacing: '0.1em', color: 'rgba(255,255,255,0.88)' }}>
                 PASSWORD
               </label>
               <div className="relative">
@@ -283,7 +283,7 @@ function ElectionLoginGate({ onLogin }: { onLogin: (user: Record<string, string>
                   onBlur={e => (e.target.style.borderColor = 'rgba(255,255,255,0.1)')} />
                 <button type="button" onClick={() => setShowPass(v => !v)}
                   className="absolute right-3 top-1/2 -translate-y-1/2 text-xs px-2 py-1 rounded"
-                  style={{ color: 'rgba(255,255,255,0.3)' }}>
+                  style={{ color: 'rgba(255,255,255,0.88)' }}>
                   {showPass ? 'HIDE' : 'SHOW'}
                 </button>
               </div>
@@ -308,14 +308,14 @@ function ElectionLoginGate({ onLogin }: { onLogin: (user: Record<string, string>
 
           <button onClick={() => navigate('/dashboard-login')}
             className="w-full mt-4 text-sm py-2 transition-colors text-center"
-            style={{ color: 'rgba(255,255,255,0.25)' }}
+            style={{ color: 'rgba(255,255,255,0.88)' }}
             onMouseEnter={e => (e.currentTarget as HTMLElement).style.color = 'rgba(255,255,255,0.55)'}
             onMouseLeave={e => (e.currentTarget as HTMLElement).style.color = 'rgba(255,255,255,0.25)'}>
             ← Back to portal selection
           </button>
         </div>
 
-        <p className="text-xs text-center mt-5" style={{ color: 'rgba(255,255,255,0.18)' }}>
+        <p className="text-xs text-center mt-5" style={{ color: 'rgba(255,255,255,0.88)' }}>
           Credentials are issued by your supervisor · All access is logged
         </p>
       </div>
@@ -327,8 +327,8 @@ function ElectionLoginGate({ onLogin }: { onLogin: (user: Record<string, string>
 function Field({ label, value }: { label: string; value: string }) {
   return (
     <div>
-      <p className="text-xs mb-1" style={{ color: 'rgba(255,255,255,0.35)', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.08em' }}>{label}</p>
-      <p style={{ color: 'rgba(255,255,255,0.85)', fontSize: '0.9rem' }}>{value}</p>
+      <p className="text-xs mb-1" style={{ color: 'rgba(255,255,255,0.88)', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.08em' }}>{label}</p>
+      <p style={{ color: 'rgba(255,255,255,0.88)', fontSize: '0.9rem' }}>{value}</p>
     </div>
   );
 }
@@ -383,12 +383,12 @@ function ElectionDashboardMain({ user }: { user: Record<string, string> }) {
               </div>
               <div>
                 <p className="font-semibold text-white text-sm">{roleDef.label}</p>
-                <p className="text-xs mt-0.5" style={{ color: 'rgba(255,255,255,0.45)' }}>
+                <p className="text-xs mt-0.5" style={{ color: 'rgba(255,255,255,0.88)' }}>
                   Scope: {roleDef.scopeLabel} · {profile.scope} · 2026 General Elections
                 </p>
               </div>
               <button onClick={handleLogout} className="ml-auto flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-lg"
-                style={{ backgroundColor: 'rgba(255,255,255,0.06)', color: 'rgba(255,255,255,0.45)' }}>
+                style={{ backgroundColor: 'rgba(255,255,255,0.06)', color: 'rgba(255,255,255,0.88)' }}>
                 <LogOut size={12} /> Sign Out
               </button>
             </div>
@@ -396,14 +396,14 @@ function ElectionDashboardMain({ user }: { user: Record<string, string> }) {
             <h2 className="mb-2" style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.4rem', letterSpacing: '0.04em', color: '#fff' }}>
               Welcome, {profile.firstName}
             </h2>
-            <p className="mb-6" style={{ color: 'rgba(255,255,255,0.38)', fontSize: '0.82rem' }}>
+            <p className="mb-6" style={{ color: 'rgba(255,255,255,0.88)', fontSize: '0.82rem' }}>
               2026 Zambian General Elections — {roleDef.eczLevel} Level
             </p>
 
             {/* Role description */}
             <div className="p-5 rounded-2xl mb-5" style={{ backgroundColor: NAVY, border: `1px solid ${C}20` }}>
               <p className="text-sm mb-1" style={{ color: '#fff', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.04em' }}>YOUR RESPONSIBILITIES</p>
-              <p className="text-sm mt-2" style={{ color: 'rgba(255,255,255,0.55)', lineHeight: 1.6 }}>
+              <p className="text-sm mt-2" style={{ color: 'rgba(255,255,255,0.88)', lineHeight: 1.6 }}>
                 {roleDef.canEnterPS
                   ? 'Enter the figures officially announced by the Electoral Commission of Zambia (ECZ) at your polling station. These will be compared against agent-captured data to identify any discrepancies.'
                   : `Enter the ECZ officially announced figures at ${roleDef.eczLevel} level. Review agent-submitted results from all polling stations within your ${roleDef.scopeLabel.toLowerCase()} and identify discrepancies. You are not permitted to enter results at polling station${role === 'ward_manager' ? '' : ', ward'} level.`
@@ -425,7 +425,7 @@ function ElectionDashboardMain({ user }: { user: Record<string, string> }) {
                   </div>
                   <div>
                     <p style={{ color: '#fff', fontSize: '0.88rem', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.04em' }}>{s.label}</p>
-                    <p className="text-xs mt-0.5" style={{ color: 'rgba(255,255,255,0.35)' }}>
+                    <p className="text-xs mt-0.5" style={{ color: 'rgba(255,255,255,0.88)' }}>
                       {s.key === 'data-entry' && 'Submit polling station results'}
                       {s.key === 'ecz-entry' && `Enter ECZ official ${roleDef.eczLevel} figures`}
                       {s.key === 'comparison' && 'Your results vs ECZ announced figures'}
@@ -445,7 +445,7 @@ function ElectionDashboardMain({ user }: { user: Record<string, string> }) {
           <div>
             <div className="mb-6">
               <h2 style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.4rem', color: '#fff' }}>Data Entry — Polling Station Results</h2>
-              <p className="mt-1 text-sm" style={{ color: 'rgba(255,255,255,0.4)' }}>
+              <p className="mt-1 text-sm" style={{ color: 'rgba(255,255,255,0.88)' }}>
                 Enter the votes as officially announced at your polling station.
               </p>
               {/* Show assigned station banner for polling agents */}
@@ -466,7 +466,7 @@ function ElectionDashboardMain({ user }: { user: Record<string, string> }) {
           <div>
             <div className="mb-6">
               <h2 style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.4rem', color: '#fff' }}>ECZ Official Figures — {roleDef.eczLevel} Level</h2>
-              <p className="mt-1 text-sm" style={{ color: 'rgba(255,255,255,0.4)' }}>
+              <p className="mt-1 text-sm" style={{ color: 'rgba(255,255,255,0.88)' }}>
                 Enter the figures officially announced by the Electoral Commission of Zambia (ECZ) at {roleDef.eczLevel.toLowerCase()} level.
                 These will be compared against agent-captured polling station data to identify any discrepancies.
               </p>
@@ -482,7 +482,7 @@ function ElectionDashboardMain({ user }: { user: Record<string, string> }) {
               <h2 style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.4rem', color: '#fff' }}>
                 {roleDef.canEnterPS ? 'Your Results vs ECZ Results' : `Agents' Results vs ECZ Results`}
               </h2>
-              <p className="mt-1 text-sm" style={{ color: 'rgba(255,255,255,0.4)' }}>
+              <p className="mt-1 text-sm" style={{ color: 'rgba(255,255,255,0.88)' }}>
                 {roleDef.canEnterPS
                   ? 'Compare the results you submitted against the official ECZ announced figures for your polling station.'
                   : `Aggregated agent results from all polling stations in your ${roleDef.scopeLabel.toLowerCase()} compared to ECZ official announced figures.`}
@@ -497,7 +497,7 @@ function ElectionDashboardMain({ user }: { user: Record<string, string> }) {
           <div>
             <div className="mb-6">
               <h2 style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.4rem', color: '#fff' }}>Discrepancy Notices</h2>
-              <p className="mt-1 text-sm" style={{ color: 'rgba(255,255,255,0.4)' }}>
+              <p className="mt-1 text-sm" style={{ color: 'rgba(255,255,255,0.88)' }}>
                 Polling stations where agent-submitted results do not match ECZ announced figures within your {roleDef.scopeLabel.toLowerCase()}.
               </p>
             </div>
@@ -508,7 +508,7 @@ function ElectionDashboardMain({ user }: { user: Record<string, string> }) {
                 <AlertTriangle size={16} className="shrink-0 mt-0.5" style={{ color: '#f59e0b' }} />
                 <div>
                   <p className="text-sm font-semibold" style={{ color: '#fcd34d' }}>Access Restriction</p>
-                  <p className="text-sm mt-1" style={{ color: 'rgba(255,255,255,0.5)' }}>
+                  <p className="text-sm mt-1" style={{ color: 'rgba(255,255,255,0.88)' }}>
                     As a {roleDef.label}, you are not permitted to enter or modify results at{' '}
                     {role === 'ward_manager' && 'polling station level.'}
                     {role === 'constituency_manager' && 'polling station or ward level.'}
@@ -544,7 +544,7 @@ function ElectionDashboardMain({ user }: { user: Record<string, string> }) {
                   };
                   return editing && !['staffId'].includes(k) ? (
                     <div key={k}>
-                      <label className="block text-xs mb-1" style={{ color: 'rgba(255,255,255,0.35)', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.1em' }}>{labels[k]}</label>
+                      <label className="block text-xs mb-1" style={{ color: 'rgba(255,255,255,0.88)', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.1em' }}>{labels[k]}</label>
                       <input className="w-full px-3 py-2.5 rounded-xl text-sm text-white outline-none"
                         value={profile[k]} onChange={e => setProfile(p => ({ ...p, [k]: e.target.value }))}
                         style={{ backgroundColor: 'rgba(255,255,255,0.06)', border: `1px solid ${C}40` }} />
@@ -567,7 +567,7 @@ function ElectionDashboardMain({ user }: { user: Record<string, string> }) {
               <div className="max-w-md space-y-4">
                 {['Current Password', 'New Password', 'Confirm New Password'].map(label => (
                   <div key={label}>
-                    <label className="text-xs mb-1 block" style={{ color: 'rgba(255,255,255,0.35)', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.1em' }}>{label.toUpperCase()}</label>
+                    <label className="text-xs mb-1 block" style={{ color: 'rgba(255,255,255,0.88)', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.1em' }}>{label.toUpperCase()}</label>
                     <input type="password" placeholder="••••••••" className="w-full px-3 py-2.5 rounded-xl text-sm text-white outline-none"
                       style={{ backgroundColor: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.1)' }} />
                   </div>

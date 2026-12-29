@@ -1,7 +1,8 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { createPortal } from 'react-dom';
 import { Link, useLocation } from 'react-router';
 import { Menu, X, Search, ChevronDown } from 'lucide-react';
-import bozLogo from '../../imports/One_Zambia_Logo.png';
+import bozLogo from '../../assets/photos/One_Zambia_Logo.webp';
 import { SiteSearch } from './SiteSearch';
 
 const ABOUT_DROPDOWN = [
@@ -51,7 +52,8 @@ export function MainNavigation() {
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
-    window.addEventListener('scroll', onScroll);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
@@ -71,8 +73,18 @@ export function MainNavigation() {
         setNewsDropOpen(false);
       }
     };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return;
+      setAboutDropOpen(false);
+      setNewsDropOpen(false);
+      setMenuOpen(false);
+    };
     document.addEventListener('mousedown', handler);
-    return () => document.removeEventListener('mousedown', handler);
+    document.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('mousedown', handler);
+      document.removeEventListener('keydown', onKey);
+    };
   }, []);
 
   const isActive = (path: string) =>
@@ -80,7 +92,7 @@ export function MainNavigation() {
 
   return (
     <header
-      className="sticky top-0 z-50 transition-all duration-300"
+      className="sticky top-0 z-50 transition-[background-color,box-shadow,border-color] duration-300"
       style={{
         backgroundColor: scrolled ? 'rgba(0,122,48,0.97)' : '#007A30',
         backdropFilter: 'blur(12px)',
@@ -93,12 +105,12 @@ export function MainNavigation() {
 
           {/* Logo */}
           <Link to="/" className="flex items-center gap-3 shrink-0 group">
-            <img src={bozLogo} alt="Build One Zambia" className="w-12 h-12 object-contain" />
+            <img src={bozLogo} alt="Build One Zambia" className="w-12 h-12 object-contain transition-transform duration-500 group-hover:rotate-[8deg] group-hover:scale-105" />
             <div className="hidden sm:block">
               <div className="text-white font-bold leading-tight tracking-wide" style={{ fontFamily: 'Oswald, sans-serif', fontSize: '16px', letterSpacing: '0.05em' }}>
                 BUILD ONE
               </div>
-              <div className="leading-tight tracking-widest" style={{ fontFamily: 'Oswald, sans-serif', fontSize: '16px', color: '#dc2626', letterSpacing: '0.12em' }}>
+              <div className="leading-tight tracking-widest" style={{ fontFamily: 'Oswald, sans-serif', fontSize: '16px', color: 'var(--boz-gold)', letterSpacing: '0.12em' }}>
                 ZAMBIA
               </div>
             </div>
@@ -125,13 +137,18 @@ export function MainNavigation() {
                     onMouseLeave={() => setDropOpen(false)}
                   >
                     <button
-                      className="relative flex items-center gap-1 px-4 py-2 transition-colors duration-200"
+                      className="boz-nav-item flex items-center gap-1 px-4 py-2 transition-colors duration-200"
+                      data-active={active}
+                      data-open={dropOpen}
+                      aria-expanded={dropOpen}
+                      aria-haspopup="true"
+                      onClick={() => setDropOpen(true)}
                       style={{
                         fontFamily: 'Oswald, sans-serif',
                         fontSize: '13px',
                         fontWeight: 500,
                         letterSpacing: '0.1em',
-                        color: active || dropOpen ? '#dc2626' : '#d1d5db',
+                        color: active || dropOpen ? '#ffffff' : 'rgba(255,255,255,0.9)',
                         background: 'none',
                         border: 'none',
                         cursor: 'pointer',
@@ -142,29 +159,25 @@ export function MainNavigation() {
                         className="w-3 h-3 transition-transform duration-200"
                         style={{ transform: dropOpen ? 'rotate(180deg)' : 'rotate(0deg)' }}
                       />
-                      {(active || dropOpen) && (
-                        <span className="absolute bottom-0 left-4 right-4 h-0.5 rounded-full" style={{ backgroundColor: '#dc2626' }} />
-                      )}
                     </button>
 
-                    {/* Dropdown panel — opens on hover */}
-                    {dropOpen && (
+                    {/* Dropdown panel — opens on hover, click or keyboard. Stays mounted so it
+                        can animate closed; visibility:hidden keeps it out of the tab order. */}
                       <div
-                        className="absolute top-full left-0 py-2 min-w-[240px]"
+                        className="boz-drop absolute top-full left-0 py-2 min-w-[280px] rounded-b-lg overflow-hidden"
+                        data-open={dropOpen}
                         style={{
                           backgroundColor: '#006B28',
                           border: '1px solid #005020',
-                          boxShadow: '0 12px 40px rgba(0,0,0,0.6)',
+                          boxShadow: '0 24px 50px -12px rgba(0,0,0,0.55)',
                         }}
                       >
-                        {dropdownItems.map(item => (
+                        {dropdownItems.map((item, i) => (
                           <Link
                             key={item.label}
                             to={item.path}
-                            className="flex flex-col px-5 py-3 transition-colors group"
-                            style={{ textDecoration: 'none' }}
-                            onMouseEnter={e => (e.currentTarget as HTMLElement).style.backgroundColor = 'rgba(220,38,38,0.08)'}
-                            onMouseLeave={e => (e.currentTarget as HTMLElement).style.backgroundColor = 'transparent'}
+                            className="flex flex-col px-5 py-3"
+                            style={{ textDecoration: 'none', '--i': i } as React.CSSProperties}
                             onClick={() => setDropOpen(false)}
                           >
                             <span
@@ -172,18 +185,17 @@ export function MainNavigation() {
                                 fontFamily: 'Oswald, sans-serif',
                                 fontSize: '13px',
                                 letterSpacing: '0.08em',
-                                color: location.pathname === item.path || location.pathname + location.hash === item.path ? '#dc2626' : '#d1d5db',
+                                color: location.pathname === item.path || location.pathname + location.hash === item.path ? 'var(--boz-gold)' : '#ffffff',
                               }}
                             >
                               {item.label}
                             </span>
-                            <span style={{ fontSize: '11px', color: '#4b5563', marginTop: '2px' }}>
+                            <span style={{ fontSize: '11px', color: 'rgba(255,255,255,0.86)', marginTop: '2px' }}>
                               {item.desc}
                             </span>
                           </Link>
                         ))}
                       </div>
-                    )}
                   </div>
                 );
               }
@@ -192,21 +204,18 @@ export function MainNavigation() {
                 <Link
                   key={link.label}
                   to={link.path}
-                  className="relative px-4 py-2 transition-colors duration-200"
+                  className="boz-nav-item px-4 py-2 transition-colors duration-200"
+                  data-active={active}
+                  aria-current={active ? 'page' : undefined}
                   style={{
                     fontFamily: 'Oswald, sans-serif',
                     fontSize: '13px',
                     fontWeight: 500,
                     letterSpacing: '0.1em',
-                    color: active ? '#dc2626' : '#d1d5db',
+                    color: active ? '#ffffff' : 'rgba(255,255,255,0.9)',
                   }}
-                  onMouseEnter={e => { if (!active) (e.currentTarget as HTMLElement).style.color = '#ffffff'; }}
-                  onMouseLeave={e => { if (!active) (e.currentTarget as HTMLElement).style.color = '#d1d5db'; }}
                 >
                   {link.label}
-                  {active && (
-                    <span className="absolute bottom-0 left-4 right-4 h-0.5 rounded-full" style={{ backgroundColor: '#dc2626' }} />
-                  )}
                 </Link>
               );
             })}
@@ -217,9 +226,9 @@ export function MainNavigation() {
             <button
               onClick={() => setSearchOpen(!searchOpen)}
               className="hidden lg:flex w-9 h-9 items-center justify-center rounded-full transition-colors"
-              style={{ color: '#9ca3af' }}
+              style={{ color: 'rgba(255,255,255,0.9)' }}
               onMouseEnter={e => (e.currentTarget as HTMLElement).style.color = '#fff'}
-              onMouseLeave={e => (e.currentTarget as HTMLElement).style.color = '#9ca3af'}
+              onMouseLeave={e => (e.currentTarget as HTMLElement).style.color = 'rgba(255,255,255,0.9)'}
               aria-label="Search"
             >
               <Search className="w-4 h-4" />
@@ -228,16 +237,16 @@ export function MainNavigation() {
             <Link
               to="/dashboard-login"
               className="hidden sm:flex items-center gap-2 px-4 py-2.5 rounded transition-all duration-200 font-semibold"
-              style={{ fontFamily: 'Oswald, sans-serif', fontSize: '13px', letterSpacing: '0.1em', color: '#d1d5db', border: '1px solid rgba(255,255,255,0.15)', backgroundColor: 'transparent' }}
-              onMouseEnter={e => { (e.currentTarget as HTMLElement).style.color = '#fff'; (e.currentTarget as HTMLElement).style.borderColor = 'rgba(255,255,255,0.35)'; }}
-              onMouseLeave={e => { (e.currentTarget as HTMLElement).style.color = '#d1d5db'; (e.currentTarget as HTMLElement).style.borderColor = 'rgba(255,255,255,0.15)'; }}
+              style={{ fontFamily: 'Oswald, sans-serif', fontSize: '13px', letterSpacing: '0.1em', color: '#ffffff', border: '1px solid rgba(255,255,255,0.35)', backgroundColor: 'transparent' }}
+              onMouseEnter={e => { (e.currentTarget as HTMLElement).style.color = '#fff'; (e.currentTarget as HTMLElement).style.borderColor = 'rgba(255,255,255,0.8)'; }}
+              onMouseLeave={e => { (e.currentTarget as HTMLElement).style.color = '#fff'; (e.currentTarget as HTMLElement).style.borderColor = 'rgba(255,255,255,0.35)'; }}
             >
               LOGIN
             </Link>
 
             <Link
               to="/donate"
-              className="hidden sm:flex items-center gap-2 px-5 py-2.5 rounded transition-all duration-200 font-semibold text-white"
+              className="boz-cta hidden sm:flex items-center gap-2 px-5 py-2.5 rounded font-semibold text-white"
               style={{ fontFamily: 'Oswald, sans-serif', fontSize: '13px', letterSpacing: '0.1em', backgroundColor: '#dc2626' }}
               onMouseEnter={e => (e.currentTarget as HTMLElement).style.backgroundColor = '#b91c1c'}
               onMouseLeave={e => (e.currentTarget as HTMLElement).style.backgroundColor = '#dc2626'}
@@ -247,7 +256,7 @@ export function MainNavigation() {
 
             <button
               className="lg:hidden flex items-center justify-center w-9 h-9 rounded"
-              style={{ color: '#d1d5db' }}
+              style={{ color: '#ffffff' }}
               onClick={() => setSearchOpen(true)}
               aria-label="Search"
             >
@@ -256,11 +265,15 @@ export function MainNavigation() {
 
             <button
               className="lg:hidden flex items-center justify-center w-10 h-10 rounded"
-              style={{ color: '#d1d5db' }}
+              style={{ color: '#ffffff' }}
               onClick={() => setMenuOpen(!menuOpen)}
-              aria-label="Menu"
+              aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+              aria-expanded={menuOpen}
             >
-              {menuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+              <span className="relative block w-5 h-5">
+                <Menu className={`absolute inset-0 w-5 h-5 transition-all duration-300 ${menuOpen ? 'rotate-90 scale-50 opacity-0' : ''}`} />
+                <X className={`absolute inset-0 w-5 h-5 transition-all duration-300 ${menuOpen ? '' : '-rotate-90 scale-50 opacity-0'}`} />
+              </span>
             </button>
           </div>
         </div>
@@ -268,9 +281,9 @@ export function MainNavigation() {
       </div>
 
       {/* Mobile menu */}
-      {menuOpen && (
-        <div className="lg:hidden border-t" style={{ backgroundColor: '#006B28', borderColor: '#005020' }}>
-          <nav className="px-4 py-4 flex flex-col gap-1">
+      <div className="boz-fold lg:hidden" data-open={menuOpen}>
+        <div style={{ backgroundColor: '#006B28' }}>
+          <nav className="px-4 py-4 flex flex-col gap-1 overflow-y-auto" style={{ maxHeight: 'calc(100dvh - 80px)' }}>
 
             {/* Render dropdown items */}
             {NAV_LINKS.filter(l => l.hasDropdown).map(link => {
@@ -285,18 +298,19 @@ export function MainNavigation() {
                     className="flex items-center justify-between px-4 py-3 rounded transition-colors w-full text-left"
                     style={{
                       fontFamily: 'Oswald, sans-serif', fontSize: '14px', letterSpacing: '0.1em', fontWeight: 500,
-                      color: isActive(link.path) ? '#dc2626' : '#d1d5db',
-                      backgroundColor: isActive(link.path) ? 'rgba(220,38,38,0.08)' : 'transparent',
+                      color: isActive(link.path) ? 'var(--boz-gold)' : '#ffffff',
+                      backgroundColor: isActive(link.path) ? 'rgba(0,0,0,0.16)' : 'transparent',
                       border: 'none', cursor: 'pointer',
                     }}
                     onClick={() => setMobileOpen(o => !o)}
+                    aria-expanded={mobileOpen}
                   >
                     {link.label}
                     <ChevronDown className="w-4 h-4" style={{ transform: mobileOpen ? 'rotate(180deg)' : 'rotate(0deg)', transition: 'transform 0.2s' }} />
                   </button>
 
-                  {mobileOpen && (
-                    <div className="ml-4 border-l" style={{ borderColor: '#dc2626' }}>
+                  <div className="boz-fold" data-open={mobileOpen}>
+                    <div className="ml-4 border-l" style={{ borderColor: 'var(--boz-gold)' }}>
                       {dropdownItems.map(item => (
                         <Link
                           key={item.label}
@@ -306,14 +320,14 @@ export function MainNavigation() {
                           onMouseEnter={e => (e.currentTarget as HTMLElement).style.backgroundColor = 'rgba(220,38,38,0.08)'}
                           onMouseLeave={e => (e.currentTarget as HTMLElement).style.backgroundColor = 'transparent'}
                         >
-                          <span style={{ fontFamily: 'Oswald, sans-serif', fontSize: '13px', letterSpacing: '0.06em', color: location.pathname === item.path || location.pathname + location.hash === item.path ? '#dc2626' : '#d1d5db' }}>
+                          <span style={{ fontFamily: 'Oswald, sans-serif', fontSize: '13px', letterSpacing: '0.06em', color: location.pathname === item.path || location.pathname + location.hash === item.path ? 'var(--boz-gold)' : '#ffffff' }}>
                             {item.label}
                           </span>
-                          <span style={{ fontSize: '11px', color: '#4b5563', marginTop: '2px' }}>{item.desc}</span>
+                          <span style={{ fontSize: '11px', color: 'rgba(255,255,255,0.86)', marginTop: '2px' }}>{item.desc}</span>
                         </Link>
                       ))}
                     </div>
-                  )}
+                  </div>
                 </div>
               );
             })}
@@ -328,8 +342,8 @@ export function MainNavigation() {
                   className="px-4 py-3 rounded transition-colors"
                   style={{
                     fontFamily: 'Oswald, sans-serif', fontSize: '14px', letterSpacing: '0.1em', fontWeight: 500,
-                    color: active ? '#dc2626' : '#d1d5db',
-                    backgroundColor: active ? 'rgba(220,38,38,0.08)' : 'transparent',
+                    color: active ? 'var(--boz-gold)' : '#ffffff',
+                    backgroundColor: active ? 'rgba(0,0,0,0.16)' : 'transparent',
                     textDecoration: 'none',
                   }}
                 >
@@ -341,7 +355,7 @@ export function MainNavigation() {
             <Link
               to="/dashboard-login"
               className="mt-3 px-4 py-3 text-center rounded font-semibold"
-              style={{ fontFamily: 'Oswald, sans-serif', fontSize: '13px', letterSpacing: '0.1em', color: '#d1d5db', border: '1px solid rgba(255,255,255,0.2)', textDecoration: 'none' }}
+              style={{ fontFamily: 'Oswald, sans-serif', fontSize: '13px', letterSpacing: '0.1em', color: '#ffffff', border: '1px solid rgba(255,255,255,0.4)', textDecoration: 'none' }}
             >
               LOGIN
             </Link>
@@ -355,10 +369,11 @@ export function MainNavigation() {
             </Link>
           </nav>
         </div>
-      )}
+      </div>
 
-      {/* Site-wide search overlay */}
-      <SiteSearch open={searchOpen} onClose={() => setSearchOpen(false)} />
+      {/* Site-wide search overlay. Rendered in <body>: the header's blur effect
+          would otherwise trap this full-screen layer inside the header. */}
+      {createPortal(<SiteSearch open={searchOpen} onClose={() => setSearchOpen(false)} />, document.body)}
     </header>
   );
 }

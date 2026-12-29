@@ -194,7 +194,7 @@ export function PressStatementsPage() {
       {/* Hero */}
       <div style={{ background: `linear-gradient(135deg, ${NAVY} 0%, #2d3f5e 60%, #1a2035 100%)` }} className="pt-24 pb-16 px-4">
         <div className="max-w-5xl mx-auto text-center">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full mb-5 text-sm font-semibold" style={{ background: 'rgba(217,119,6,0.15)', border: '1px solid rgba(217,119,6,0.3)', color: O }}>
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full mb-5 text-sm font-semibold" style={{ background: 'rgba(217,119,6,0.15)', border: '1px solid rgba(217,119,6,0.5)', color: 'var(--boz-gold)' }}>
             <Newspaper size={14} /> Official Communications
           </div>
           <h1 style={{ fontFamily: 'Oswald, sans-serif', fontSize: 'clamp(2rem,5vw,3.5rem)', letterSpacing: '0.04em', color: '#fff' }}>

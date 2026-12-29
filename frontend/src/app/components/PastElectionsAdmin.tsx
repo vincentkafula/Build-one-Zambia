@@ -10,7 +10,7 @@ import { KNOWN_ZAMBIAN_ELECTIONS, TYPE_LABELS, electionId } from '../data/pastEl
 const A = '#00712B';
 const card: React.CSSProperties = { backgroundColor: '#007A30', border: '1px solid rgba(255,255,255,0.07)', borderRadius: 16 };
 const input: React.CSSProperties = { background: 'rgba(0,0,0,0.25)', border: '1px solid rgba(255,255,255,0.15)', color: '#fff', borderRadius: 10, padding: '8px 12px', fontSize: '0.85rem', width: '100%' };
-const label: React.CSSProperties = { color: 'rgba(255,255,255,0.55)', fontSize: '0.72rem', letterSpacing: '0.06em', marginBottom: 4, display: 'block' };
+const label: React.CSSProperties = { color: 'rgba(255,255,255,0.88)', fontSize: '0.72rem', letterSpacing: '0.06em', marginBottom: 4, display: 'block' };
 const H = { fontFamily: 'Oswald, sans-serif', letterSpacing: '0.04em', color: '#fff' };
 
 // ─── File parsing (CSV or Excel) ─────────────────────────────────────────────
@@ -213,7 +213,7 @@ function Editor({ initial, onBack }: { initial: Draft; onBack: () => void }) {
 
   return (
     <div>
-      <button onClick={onBack} className="flex items-center gap-2 mb-4 text-sm" style={{ color: 'rgba(255,255,255,0.7)' }}>
+      <button onClick={onBack} className="flex items-center gap-2 mb-4 text-sm" style={{ color: 'rgba(255,255,255,0.88)' }}>
         <ArrowLeft size={16} /> All previous elections
       </button>
 
@@ -292,8 +292,8 @@ function Editor({ initial, onBack }: { initial: Draft; onBack: () => void }) {
           return (
             <div key={k.key} style={card} className="p-5">
               <p style={{ ...H, fontSize: '0.85rem', opacity: 0.7 }}>{k.title}</p>
-              <p className="mt-2 mb-2" style={{ color: 'rgba(255,255,255,0.5)', fontSize: '0.75rem', lineHeight: 1.5 }}>{k.help}</p>
-              <p className="mb-3" style={{ color: 'rgba(255,255,255,0.4)', fontSize: '0.7rem' }}>Columns: {k.template.replace(/,/g, ', ')}</p>
+              <p className="mt-2 mb-2" style={{ color: 'rgba(255,255,255,0.88)', fontSize: '0.75rem', lineHeight: 1.5 }}>{k.help}</p>
+              <p className="mb-3" style={{ color: 'rgba(255,255,255,0.88)', fontSize: '0.7rem' }}>Columns: {k.template.replace(/,/g, ', ')}</p>
               <p className="mb-3 text-xs" style={{ color: pending != null ? '#FCD34D' : 'rgba(255,255,255,0.75)' }}>
                 {pending != null ? `${pending.toLocaleString()} rows loaded — not saved yet` : saved ? `${saved.toLocaleString()} rows saved` : 'Nothing uploaded yet'}
               </p>
@@ -308,7 +308,7 @@ function Editor({ initial, onBack }: { initial: Draft; onBack: () => void }) {
                 </button>
               </div>
               {saved > 0 && (
-                <label className="flex items-start gap-2 mt-3 text-xs cursor-pointer" style={{ color: 'rgba(255,255,255,0.75)' }}>
+                <label className="flex items-start gap-2 mt-3 text-xs cursor-pointer" style={{ color: 'rgba(255,255,255,0.88)' }}>
                   <input type="checkbox" className="mt-0.5" checked={!!d.merge[k.key]}
                     onChange={e => setD(prev => ({ ...prev, merge: { ...prev.merge, [k.key]: e.target.checked } }))} />
                   Add to what's already uploaded — only replace the provinces in this file (for uploading one province at a time)
@@ -407,7 +407,7 @@ export function PastElectionsAdmin() {
       <div className="flex flex-wrap items-end justify-between gap-3 mb-5">
         <div>
           <h2 className="flex items-center gap-2" style={{ ...H, fontSize: '1.4rem' }}><History size={20} /> Previous Elections</h2>
-          <p style={{ color: 'rgba(255,255,255,0.45)', fontSize: '0.8rem', marginTop: 4 }}>
+          <p style={{ color: 'rgba(255,255,255,0.88)', fontSize: '0.8rem', marginTop: 4 }}>
             Upload official ECZ results for past elections. Published ones appear on the results home page.
           </p>
         </div>
@@ -417,7 +417,7 @@ export function PastElectionsAdmin() {
       </div>
 
       {error && <p className="mb-3 text-sm" style={{ color: '#FCA5A5' }}>{error}</p>}
-      {loading && <p style={{ color: 'rgba(255,255,255,0.5)' }}>Loading…</p>}
+      {loading && <p style={{ color: 'rgba(255,255,255,0.88)' }}>Loading…</p>}
 
       <div style={card} className="overflow-hidden">
         {rows.map((r, i) => (
@@ -427,7 +427,7 @@ export function PastElectionsAdmin() {
             <span style={{ ...H, fontSize: '1.3rem', width: 56 }}>{r.year}</span>
             <span className="flex-1 min-w-0">
               <span style={{ color: '#fff', fontSize: '0.88rem' }}>{r.title}</span>
-              <span className="block" style={{ color: 'rgba(255,255,255,0.45)', fontSize: '0.72rem' }}>
+              <span className="block" style={{ color: 'rgba(255,255,255,0.88)', fontSize: '0.72rem' }}>
                 {r.s
                   ? [r.s.hasPresidential && 'Presidential', r.s.hasParliamentary && 'MPs', r.s.hasMayoral && 'Mayors', r.s.hasCouncillor && 'Councillors'].filter(Boolean).join(' · ') || 'Details only'
                   : 'No results uploaded'}

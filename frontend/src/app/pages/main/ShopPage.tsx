@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo } from 'react';
+import { useState, useEffect, useLayoutEffect, useMemo, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { useNavigate } from 'react-router';
 import { ShoppingBag, Search, ShoppingCart, ChevronLeft, ChevronRight, User } from 'lucide-react';
@@ -6,6 +6,7 @@ import { ShopCheckout, CartItem } from '../../components/ShopCheckout';
 import { BuyerAuth } from '../../components/BuyerAuth';
 import { WaveBackground } from '../../components/WaveBackground';
 import { buyerApi, BuyerProfile, getToken } from '../../lib/api';
+import { prefersReducedMotion } from '../../motion';
 import { ShopItem, useCjProducts } from '../../lib/shopCatalog';
 
 // Shared 6-colour choice available on every product. Only the jacket has
@@ -24,241 +25,241 @@ export const SHOP_COLORS = [
 ];
 
 export const PRODUCTS: ShopItem[] = [
-  { id: 1,  name: 'BOZ Campaign T-Shirt',         price: 'K150',  priceNum: 150,  tag: 'APPAREL',     desc: 'Branded with the party logo, slogan, and candidate\'s name. Available in all sizes.',            img: '/products/tshirt-gold.png',
+  { id: 1,  name: 'BOZ Campaign T-Shirt',         price: 'K150',  priceNum: 150,  tag: 'APPAREL',     desc: 'Branded with the party logo, slogan, and candidate\'s name. Available in all sizes.',            img: '/products/tshirt-gold.webp',
     sizes: ['S', 'M', 'L', 'XL', 'XXL'],
     colors: [
-      { name: 'Gold',   swatch: '#F0B429', img: '/products/tshirt-gold.png' },
-      { name: 'White',  swatch: '#FFFFFF', img: '/products/tshirt-white.png' },
-      { name: 'Green',  swatch: '#00712B', img: '/products/tshirt-green.png' },
-      { name: 'Black',  swatch: '#111111', img: '/products/tshirt-black.png' },
-      { name: 'Blue',   swatch: '#1D4ED8', img: '/products/tshirt-blue.png' },
-      { name: 'Gray',   swatch: '#9CA3AF', img: '/products/tshirt-gray.png' },
+      { name: 'Gold',   swatch: '#F0B429', img: '/products/tshirt-gold.webp' },
+      { name: 'White',  swatch: '#FFFFFF', img: '/products/tshirt-white.webp' },
+      { name: 'Green',  swatch: '#00712B', img: '/products/tshirt-green.webp' },
+      { name: 'Black',  swatch: '#111111', img: '/products/tshirt-black.webp' },
+      { name: 'Blue',   swatch: '#1D4ED8', img: '/products/tshirt-blue.webp' },
+      { name: 'Gray',   swatch: '#9CA3AF', img: '/products/tshirt-gray.webp' },
     ],
   },
-  { id: 2,  name: 'BOZ Hoodie',                   price: 'K280',  priceNum: 280,  tag: 'APPAREL',     desc: 'Premium hoodie embroidered with the Build One Zambia logo and 2031 campaign slogan.',            img: '/products/hoodie-green.png',
+  { id: 2,  name: 'BOZ Hoodie',                   price: 'K280',  priceNum: 280,  tag: 'APPAREL',     desc: 'Premium hoodie embroidered with the Build One Zambia logo and 2031 campaign slogan.',            img: '/products/hoodie-green.webp',
     sizes: ['S', 'M', 'L', 'XL', 'XXL'],
     colors: [
-      { name: 'Green',  swatch: '#00712B', img: '/products/hoodie-green.png' },
-      { name: 'Orange', swatch: '#EA580C', img: '/products/hoodie-orange.png' },
-      { name: 'Black',  swatch: '#111111', img: '/products/hoodie-black.png' },
-      { name: 'Navy',   swatch: '#1e3a5f', img: '/products/hoodie-navy.png' },
-      { name: 'White',  swatch: '#FFFFFF', img: '/products/hoodie-white.png' },
-      { name: 'Gray',   swatch: '#4b5563', img: '/products/hoodie-gray.png' },
+      { name: 'Green',  swatch: '#00712B', img: '/products/hoodie-green.webp' },
+      { name: 'Orange', swatch: '#EA580C', img: '/products/hoodie-orange.webp' },
+      { name: 'Black',  swatch: '#111111', img: '/products/hoodie-black.webp' },
+      { name: 'Navy',   swatch: '#1e3a5f', img: '/products/hoodie-navy.webp' },
+      { name: 'White',  swatch: '#FFFFFF', img: '/products/hoodie-white.webp' },
+      { name: 'Gray',   swatch: '#4b5563', img: '/products/hoodie-gray.webp' },
     ],
   },
-  { id: 3,  name: 'Build One Zambia Cap',          price: 'K120',  priceNum: 120,  tag: 'ACCESSORIES', desc: 'Baseball cap in party colours with embroidered BOZ logo. One size fits all.',                    img: '/products/cap-green.png', colors: [SHOP_COLORS[0], { name: 'Green', swatch: '#00712B', img: '/products/cap-green.png' }, ...SHOP_COLORS.slice(2)] },
-  { id: 4,  name: 'BOZ Beanie Hat',               price: 'K100',  priceNum: 100,  tag: 'ACCESSORIES', desc: 'Warm knit beanie in green and red party colours. Perfect for campaign events.',                   img: '/products/beanie-black.png', colors: [{ name: 'Black', swatch: '#111111', img: '/products/beanie-black.png' }, ...SHOP_COLORS.slice(1)] },
-  { id: 5,  name: 'Lapel Pin Buttons (Set of 3)', price: 'K60',   priceNum: 60,   tag: 'ACCESSORIES', desc: 'Pinback buttons featuring the party logo and campaign slogans. Great for rallies.',               img: '/products/pins-color.png', colors: SHOP_COLORS },
-  { id: 6,  name: 'Bumper Stickers (Pack of 5)',  price: 'K40',   priceNum: 40,   tag: 'STICKERS',    desc: 'Weatherproof vinyl stickers with party messages and candidate name for your car.',               img: '/products/sticker-green.png', colors: [
-      { name: 'Green',  swatch: '#00712B', img: '/products/sticker-green.png' },
-      { name: 'Orange', swatch: '#EA580C', img: '/products/sticker-orange.png' },
-      { name: 'Blue',   swatch: '#1D4ED8', img: '/products/sticker-blue.png' },
-      { name: 'Red',    swatch: '#C81E3A', img: '/products/sticker-red.png' },
-      { name: 'Black',  swatch: '#111111', img: '/products/sticker-black.png' },
-      { name: 'Yellow', swatch: '#F0B429', img: '/products/sticker-yellow.png' },
+  { id: 3,  name: 'Build One Zambia Cap',          price: 'K120',  priceNum: 120,  tag: 'ACCESSORIES', desc: 'Baseball cap in party colours with embroidered BOZ logo. One size fits all.',                    img: '/products/cap-green.webp', colors: [SHOP_COLORS[0], { name: 'Green', swatch: '#00712B', img: '/products/cap-green.webp' }, ...SHOP_COLORS.slice(2)] },
+  { id: 4,  name: 'BOZ Beanie Hat',               price: 'K100',  priceNum: 100,  tag: 'ACCESSORIES', desc: 'Warm knit beanie in green and red party colours. Perfect for campaign events.',                   img: '/products/beanie-black.webp', colors: [{ name: 'Black', swatch: '#111111', img: '/products/beanie-black.webp' }, ...SHOP_COLORS.slice(1)] },
+  { id: 5,  name: 'Lapel Pin Buttons (Set of 3)', price: 'K60',   priceNum: 60,   tag: 'ACCESSORIES', desc: 'Pinback buttons featuring the party logo and campaign slogans. Great for rallies.',               img: '/products/pins-color.webp', colors: SHOP_COLORS },
+  { id: 6,  name: 'Bumper Stickers (Pack of 5)',  price: 'K40',   priceNum: 40,   tag: 'STICKERS',    desc: 'Weatherproof vinyl stickers with party messages and candidate name for your car.',               img: '/products/sticker-green.webp', colors: [
+      { name: 'Green',  swatch: '#00712B', img: '/products/sticker-green.webp' },
+      { name: 'Orange', swatch: '#EA580C', img: '/products/sticker-orange.webp' },
+      { name: 'Blue',   swatch: '#1D4ED8', img: '/products/sticker-blue.webp' },
+      { name: 'Red',    swatch: '#C81E3A', img: '/products/sticker-red.webp' },
+      { name: 'Black',  swatch: '#111111', img: '/products/sticker-black.webp' },
+      { name: 'Yellow', swatch: '#F0B429', img: '/products/sticker-yellow.webp' },
     ] },
   { id: 7,  name: 'BOZ Yard Sign',                price: 'K90',   priceNum: 90,   tag: 'SIGNAGE',     desc: 'Durable corrugated plastic lawn sign for displaying party support at your home.',                img: 'https://images.unsplash.com/photo-1531844251246-9a1bfaae09fc?w=500&h=500&fit=crop&auto=format&fm=png', colors: SHOP_COLORS },
-  { id: 8,  name: 'Campaign Mug',                 price: 'K80',   priceNum: 80,   tag: 'HOMEWARE',    desc: 'Ceramic coffee mug printed with the Build One Zambia logo and 2031 election branding.',          img: '/products/mug-green.png', colors: [
-      { name: 'Green',  swatch: '#00712B', img: '/products/mug-green.png' },
-      { name: 'Orange', swatch: '#EA580C', img: '/products/mug-orange.png' },
-      { name: 'Black',  swatch: '#111111', img: '/products/mug-black.png' },
-      { name: 'Blue',   swatch: '#1D4ED8', img: '/products/mug-blue.png' },
-      { name: 'Red',    swatch: '#C81E3A', img: '/products/mug-red.png' },
-      { name: 'Yellow', swatch: '#F0B429', img: '/products/mug-yellow.png' },
+  { id: 8,  name: 'Campaign Mug',                 price: 'K80',   priceNum: 80,   tag: 'HOMEWARE',    desc: 'Ceramic coffee mug printed with the Build One Zambia logo and 2031 election branding.',          img: '/products/mug-green.webp', colors: [
+      { name: 'Green',  swatch: '#00712B', img: '/products/mug-green.webp' },
+      { name: 'Orange', swatch: '#EA580C', img: '/products/mug-orange.webp' },
+      { name: 'Black',  swatch: '#111111', img: '/products/mug-black.webp' },
+      { name: 'Blue',   swatch: '#1D4ED8', img: '/products/mug-blue.webp' },
+      { name: 'Red',    swatch: '#C81E3A', img: '/products/mug-red.webp' },
+      { name: 'Yellow', swatch: '#F0B429', img: '/products/mug-yellow.webp' },
     ] },
-  { id: 9,  name: 'BOZ Travel Tumbler',           price: 'K130',  priceNum: 130,  tag: 'HOMEWARE',    desc: 'Stainless steel insulated travel cup with party branding. Keeps drinks hot or cold.',             img: '/products/tumbler-green.png', colors: [
-      { name: 'Green',  swatch: '#00712B', img: '/products/tumbler-green.png' },
-      { name: 'Orange', swatch: '#EA580C', img: '/products/tumbler-orange.png' },
-      { name: 'Blue',   swatch: '#1D4ED8', img: '/products/tumbler-blue.png' },
-      { name: 'Red',    swatch: '#C81E3A', img: '/products/tumbler-red.png' },
-      { name: 'Black',  swatch: '#111111', img: '/products/tumbler-black.png' },
-      { name: 'Yellow', swatch: '#F0B429', img: '/products/tumbler-yellow.png' },
+  { id: 9,  name: 'BOZ Travel Tumbler',           price: 'K130',  priceNum: 130,  tag: 'HOMEWARE',    desc: 'Stainless steel insulated travel cup with party branding. Keeps drinks hot or cold.',             img: '/products/tumbler-green.webp', colors: [
+      { name: 'Green',  swatch: '#00712B', img: '/products/tumbler-green.webp' },
+      { name: 'Orange', swatch: '#EA580C', img: '/products/tumbler-orange.webp' },
+      { name: 'Blue',   swatch: '#1D4ED8', img: '/products/tumbler-blue.webp' },
+      { name: 'Red',    swatch: '#C81E3A', img: '/products/tumbler-red.webp' },
+      { name: 'Black',  swatch: '#111111', img: '/products/tumbler-black.webp' },
+      { name: 'Yellow', swatch: '#F0B429', img: '/products/tumbler-yellow.webp' },
     ] },
   { id: 10, name: 'Campaign Tote Bag',            price: 'K80',   priceNum: 80,   tag: 'BAGS',        desc: 'Heavy-duty reusable cotton shopping bag with BOZ logo and slogan. Eco-friendly.',                img: 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=500&h=500&fit=crop&auto=format&fm=png', colors: SHOP_COLORS },
-  { id: 11, name: 'Campaign Art Print (A2)',       price: 'K110',  priceNum: 110,  tag: 'PRINT',       desc: 'Framing-quality campaign art print. Bold patriotic design. Signed edition available.',           img: '/products/art-green.png', colors: [
-      { name: 'Green',  swatch: '#00712B', img: '/products/art-green.png' },
-      { name: 'Orange', swatch: '#EA580C', img: '/products/art-orange.png' },
-      { name: 'Blue',   swatch: '#1D4ED8', img: '/products/art-blue.png' },
-      { name: 'Red',    swatch: '#C81E3A', img: '/products/art-red.png' },
-      { name: 'Black',  swatch: '#111111', img: '/products/art-black.png' },
-      { name: 'Yellow', swatch: '#F0B429', img: '/products/art-yellow.png' },
+  { id: 11, name: 'Campaign Art Print (A2)',       price: 'K110',  priceNum: 110,  tag: 'PRINT',       desc: 'Framing-quality campaign art print. Bold patriotic design. Signed edition available.',           img: '/products/art-green.webp', colors: [
+      { name: 'Green',  swatch: '#00712B', img: '/products/art-green.webp' },
+      { name: 'Orange', swatch: '#EA580C', img: '/products/art-orange.webp' },
+      { name: 'Blue',   swatch: '#1D4ED8', img: '/products/art-blue.webp' },
+      { name: 'Red',    swatch: '#C81E3A', img: '/products/art-red.webp' },
+      { name: 'Black',  swatch: '#111111', img: '/products/art-black.webp' },
+      { name: 'Yellow', swatch: '#F0B429', img: '/products/art-yellow.webp' },
     ] },
-  { id: 12, name: 'BOZ Fridge Magnet',            price: 'K30',   priceNum: 30,   tag: 'ACCESSORIES', desc: 'Full-colour fridge or car magnet featuring the Build One Zambia logo and 2031 date.',            img: '/products/magnet-color.png', colors: SHOP_COLORS },
-  { id: 13, name: 'Branded Pen Set (Pack of 5)',  price: 'K50',   priceNum: 50,   tag: 'STATIONERY',  desc: 'Quality ballpoint pens with BOZ branding. Great for offices, schools, and events.',              img: '/products/pen-green.png', colors: [
-      { name: 'Green',  swatch: '#00712B', img: '/products/pen-green.png' },
-      { name: 'Orange', swatch: '#EA580C', img: '/products/pen-orange.png' },
-      { name: 'Blue',   swatch: '#1D4ED8', img: '/products/pen-blue.png' },
-      { name: 'Red',    swatch: '#C81E3A', img: '/products/pen-red.png' },
-      { name: 'Black',  swatch: '#111111', img: '/products/pen-black.png' },
-      { name: 'Yellow', swatch: '#F0B429', img: '/products/pen-yellow.png' },
+  { id: 12, name: 'BOZ Fridge Magnet',            price: 'K30',   priceNum: 30,   tag: 'ACCESSORIES', desc: 'Full-colour fridge or car magnet featuring the Build One Zambia logo and 2031 date.',            img: '/products/magnet-color.webp', colors: SHOP_COLORS },
+  { id: 13, name: 'Branded Pen Set (Pack of 5)',  price: 'K50',   priceNum: 50,   tag: 'STATIONERY',  desc: 'Quality ballpoint pens with BOZ branding. Great for offices, schools, and events.',              img: '/products/pen-green.webp', colors: [
+      { name: 'Green',  swatch: '#00712B', img: '/products/pen-green.webp' },
+      { name: 'Orange', swatch: '#EA580C', img: '/products/pen-orange.webp' },
+      { name: 'Blue',   swatch: '#1D4ED8', img: '/products/pen-blue.webp' },
+      { name: 'Red',    swatch: '#C81E3A', img: '/products/pen-red.webp' },
+      { name: 'Black',  swatch: '#111111', img: '/products/pen-black.webp' },
+      { name: 'Yellow', swatch: '#F0B429', img: '/products/pen-yellow.webp' },
     ] },
-  { id: 14, name: 'BOZ Notepad & Journal',        price: 'K70',   priceNum: 70,   tag: 'STATIONERY',  desc: 'A5 notepad printed with party branding on the cover. 100 lined pages.',                          img: '/products/notepad-green.png', colors: [
-      { name: 'Green',  swatch: '#00712B', img: '/products/notepad-green.png' },
-      { name: 'Orange', swatch: '#EA580C', img: '/products/notepad-orange.png' },
-      { name: 'Blue',   swatch: '#1D4ED8', img: '/products/notepad-blue.png' },
-      { name: 'Red',    swatch: '#C81E3A', img: '/products/notepad-red.png' },
-      { name: 'Black',  swatch: '#111111', img: '/products/notepad-black.png' },
-      { name: 'Yellow', swatch: '#F0B429', img: '/products/notepad-yellow.png' },
+  { id: 14, name: 'BOZ Notepad & Journal',        price: 'K70',   priceNum: 70,   tag: 'STATIONERY',  desc: 'A5 notepad printed with party branding on the cover. 100 lined pages.',                          img: '/products/notepad-green.webp', colors: [
+      { name: 'Green',  swatch: '#00712B', img: '/products/notepad-green.webp' },
+      { name: 'Orange', swatch: '#EA580C', img: '/products/notepad-orange.webp' },
+      { name: 'Blue',   swatch: '#1D4ED8', img: '/products/notepad-blue.webp' },
+      { name: 'Red',    swatch: '#C81E3A', img: '/products/notepad-red.webp' },
+      { name: 'Black',  swatch: '#111111', img: '/products/notepad-black.webp' },
+      { name: 'Yellow', swatch: '#F0B429', img: '/products/notepad-yellow.webp' },
     ] },
   { id: 15, name: 'Custom Phone Case',            price: 'K120',  priceNum: 120,  tag: 'TECH',        desc: 'Printed phone case for popular models with Build One Zambia artwork. Specify your model.',        img: 'https://images.unsplash.com/photo-1601784551446-20c9e07cdbdb?w=500&h=500&fit=crop&auto=format&fm=png', colors: SHOP_COLORS },
   { id: 16, name: 'BOZ Mini Desk Flag',           price: 'K60',   priceNum: 60,   tag: 'SIGNAGE',     desc: 'Small desk-sized party flag on a stand. Perfect for offices and event tables.',                   img: 'https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?w=500&h=500&fit=crop&auto=format&fm=png', colors: SHOP_COLORS },
   { id: 17, name: 'BOZ Outdoor Banner',           price: 'K350',  priceNum: 350,  tag: 'SIGNAGE',     desc: 'Full-sized durable outdoor banner with party logo and candidate name. Weather-resistant.',        img: 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=500&h=500&fit=crop&auto=format&fm=png', colors: SHOP_COLORS },
-  { id: 18, name: 'BOZ Keychain',                 price: 'K35',   priceNum: 35,   tag: 'ACCESSORIES', desc: 'Metal or acrylic keyring laser-engraved with the Build One Zambia logo.',                        img: '/products/keychain-color.png', colors: SHOP_COLORS },
-  { id: 19, name: 'Wristbands (Pack of 5)',       price: 'K50',   priceNum: 50,   tag: 'ACCESSORIES', desc: 'Silicone wristbands debossed with campaign slogans in party colours.',                            img: '/products/wristbands5-color.png', colors: SHOP_COLORS },
-  { id: 20, name: 'BOZ 2031 Calendar',            price: 'K95',   priceNum: 95,   tag: 'PRINT',       desc: 'Annual wall calendar featuring party imagery, key election dates, and campaign milestones.',      img: '/products/calendar-green.png', colors: [
-      { name: 'Green',  swatch: '#00712B', img: '/products/calendar-green.png' },
-      { name: 'Orange', swatch: '#EA580C', img: '/products/calendar-orange.png' },
-      { name: 'Blue',   swatch: '#1D4ED8', img: '/products/calendar-blue.png' },
-      { name: 'Red',    swatch: '#C81E3A', img: '/products/calendar-red.png' },
-      { name: 'Black',  swatch: '#111111', img: '/products/calendar-black.png' },
-      { name: 'Yellow', swatch: '#F0B429', img: '/products/calendar-yellow.png' },
+  { id: 18, name: 'BOZ Keychain',                 price: 'K35',   priceNum: 35,   tag: 'ACCESSORIES', desc: 'Metal or acrylic keyring laser-engraved with the Build One Zambia logo.',                        img: '/products/keychain-color.webp', colors: SHOP_COLORS },
+  { id: 19, name: 'Wristbands (Pack of 5)',       price: 'K50',   priceNum: 50,   tag: 'ACCESSORIES', desc: 'Silicone wristbands debossed with campaign slogans in party colours.',                            img: '/products/wristbands5-color.webp', colors: SHOP_COLORS },
+  { id: 20, name: 'BOZ 2031 Calendar',            price: 'K95',   priceNum: 95,   tag: 'PRINT',       desc: 'Annual wall calendar featuring party imagery, key election dates, and campaign milestones.',      img: '/products/calendar-green.webp', colors: [
+      { name: 'Green',  swatch: '#00712B', img: '/products/calendar-green.webp' },
+      { name: 'Orange', swatch: '#EA580C', img: '/products/calendar-orange.webp' },
+      { name: 'Blue',   swatch: '#1D4ED8', img: '/products/calendar-blue.webp' },
+      { name: 'Red',    swatch: '#C81E3A', img: '/products/calendar-red.webp' },
+      { name: 'Black',  swatch: '#111111', img: '/products/calendar-black.webp' },
+      { name: 'Yellow', swatch: '#F0B429', img: '/products/calendar-yellow.webp' },
     ] },
-  { id: 21, name: 'BOZ Water Bottle',             price: 'K110',  priceNum: 110,  tag: 'HOMEWARE',    desc: 'Reusable stainless steel water bottle with party logo. 750ml capacity.',                          img: '/products/bottle-green.png', colors: [
-      { name: 'Green',  swatch: '#00712B', img: '/products/bottle-green.png' },
-      { name: 'Orange', swatch: '#EA580C', img: '/products/bottle-orange.png' },
-      { name: 'Blue',   swatch: '#1D4ED8', img: '/products/bottle-blue.png' },
-      { name: 'Red',    swatch: '#C81E3A', img: '/products/bottle-red.png' },
-      { name: 'Black',  swatch: '#111111', img: '/products/bottle-black.png' },
-      { name: 'Yellow', swatch: '#F0B429', img: '/products/bottle-yellow.png' },
+  { id: 21, name: 'BOZ Water Bottle',             price: 'K110',  priceNum: 110,  tag: 'HOMEWARE',    desc: 'Reusable stainless steel water bottle with party logo. 750ml capacity.',                          img: '/products/bottle-green.webp', colors: [
+      { name: 'Green',  swatch: '#00712B', img: '/products/bottle-green.webp' },
+      { name: 'Orange', swatch: '#EA580C', img: '/products/bottle-orange.webp' },
+      { name: 'Blue',   swatch: '#1D4ED8', img: '/products/bottle-blue.webp' },
+      { name: 'Red',    swatch: '#C81E3A', img: '/products/bottle-red.webp' },
+      { name: 'Black',  swatch: '#111111', img: '/products/bottle-black.webp' },
+      { name: 'Yellow', swatch: '#F0B429', img: '/products/bottle-yellow.webp' },
     ] },
-  { id: 22, name: 'BOZ Campaign Jersey',          price: 'K320',  priceNum: 320,  tag: 'APPAREL',     desc: 'Sports-style jersey in party colours with logo and candidate\'s name. Premium fundraising item.',  img: '/products/jersey-green.png',
+  { id: 22, name: 'BOZ Campaign Jersey',          price: 'K320',  priceNum: 320,  tag: 'APPAREL',     desc: 'Sports-style jersey in party colours with logo and candidate\'s name. Premium fundraising item.',  img: '/products/jersey-green.webp',
     sizes: ['S', 'M', 'L', 'XL', 'XXL'],
     colors: [
-      { name: 'Green',  swatch: '#00712B', img: '/products/jersey-green.png' },
-      { name: 'Orange', swatch: '#EA580C', img: '/products/jersey-orange.png' },
-      { name: 'Black',  swatch: '#111111', img: '/products/jersey-black.png' },
-      { name: 'White',  swatch: '#FFFFFF', img: '/products/jersey-white.png' },
-      { name: 'Blue',   swatch: '#1D4ED8', img: '/products/jersey-blue.png' },
-      { name: 'Gray',   swatch: '#4b5563', img: '/products/jersey-gray.png' },
+      { name: 'Green',  swatch: '#00712B', img: '/products/jersey-green.webp' },
+      { name: 'Orange', swatch: '#EA580C', img: '/products/jersey-orange.webp' },
+      { name: 'Black',  swatch: '#111111', img: '/products/jersey-black.webp' },
+      { name: 'White',  swatch: '#FFFFFF', img: '/products/jersey-white.webp' },
+      { name: 'Blue',   swatch: '#1D4ED8', img: '/products/jersey-blue.webp' },
+      { name: 'Gray',   swatch: '#4b5563', img: '/products/jersey-gray.webp' },
     ],
   },
-  { id: 23, name: 'BOZ Branded Jacket',           price: 'K580',  priceNum: 580,  tag: 'APPAREL',     desc: 'Embroidered windbreaker/bomber jacket with party logo and colours. Premium collectible.',           img: '/products/jacket-black.png',
+  { id: 23, name: 'BOZ Branded Jacket',           price: 'K580',  priceNum: 580,  tag: 'APPAREL',     desc: 'Embroidered windbreaker/bomber jacket with party logo and colours. Premium collectible.',           img: '/products/jacket-black.webp',
     sizes: ['S', 'M', 'L', 'XL', 'XXL'],
     colors: [
-      { name: 'Black',  swatch: '#111111', img: '/products/jacket-black.png' },
-      { name: 'Green',  swatch: '#00712B', img: '/products/jacket-green.png' },
-      { name: 'Gold',   swatch: '#F0B429', img: '/products/jacket-gold.png' },
-      { name: 'Blue',   swatch: '#1D4ED8', img: '/products/jacket-blue.png' },
-      { name: 'Orange', swatch: '#EA580C', img: '/products/jacket-orange.png' },
-      { name: 'Red',    swatch: '#C81E3A', img: '/products/jacket-red.png' },
+      { name: 'Black',  swatch: '#111111', img: '/products/jacket-black.webp' },
+      { name: 'Green',  swatch: '#00712B', img: '/products/jacket-green.webp' },
+      { name: 'Gold',   swatch: '#F0B429', img: '/products/jacket-gold.webp' },
+      { name: 'Blue',   swatch: '#1D4ED8', img: '/products/jacket-blue.webp' },
+      { name: 'Orange', swatch: '#EA580C', img: '/products/jacket-orange.webp' },
+      { name: 'Red',    swatch: '#C81E3A', img: '/products/jacket-red.webp' },
     ],
   },
-  { id: 24, name: 'BOZ Novelty Socks',            price: 'K45',   priceNum: 45,   tag: 'APPAREL',     desc: 'Fun novelty socks featuring party colours and logo patterns.',                                    img: '/products/socks-green.png',
+  { id: 24, name: 'BOZ Novelty Socks',            price: 'K45',   priceNum: 45,   tag: 'APPAREL',     desc: 'Fun novelty socks featuring party colours and logo patterns.',                                    img: '/products/socks-green.webp',
     colors: [
-      { name: 'Green',  swatch: '#00712B', img: '/products/socks-green.png' },
-      { name: 'Orange', swatch: '#EA580C', img: '/products/socks-orange.png' },
-      { name: 'Black',  swatch: '#111111', img: '/products/socks-black.png' },
-      { name: 'White',  swatch: '#FFFFFF', img: '/products/socks-white.png' },
-      { name: 'Navy',   swatch: '#1e3a5f', img: '/products/socks-navy.png' },
-      { name: 'Gray',   swatch: '#6b7280', img: '/products/socks-gray.png' },
+      { name: 'Green',  swatch: '#00712B', img: '/products/socks-green.webp' },
+      { name: 'Orange', swatch: '#EA580C', img: '/products/socks-orange.webp' },
+      { name: 'Black',  swatch: '#111111', img: '/products/socks-black.webp' },
+      { name: 'White',  swatch: '#FFFFFF', img: '/products/socks-white.webp' },
+      { name: 'Navy',   swatch: '#1e3a5f', img: '/products/socks-navy.webp' },
+      { name: 'Gray',   swatch: '#6b7280', img: '/products/socks-gray.webp' },
     ],
   },
-  { id: 25, name: 'Manifesto & Policy Books',     price: 'K20',   priceNum: 20,   tag: 'PRINT',       desc: 'The full 2031 manifesto, policy pamphlets, and ideology guides — sold as collectibles.',           img: '/products/book-green.png', colors: [
-      { name: 'Green',  swatch: '#00712B', img: '/products/book-green.png' },
-      { name: 'Orange', swatch: '#EA580C', img: '/products/book-orange.png' },
-      { name: 'Blue',   swatch: '#1D4ED8', img: '/products/book-blue.png' },
-      { name: 'Red',    swatch: '#C81E3A', img: '/products/book-red.png' },
-      { name: 'Black',  swatch: '#111111', img: '/products/book-black.png' },
-      { name: 'Yellow', swatch: '#F0B429', img: '/products/book-yellow.png' },
+  { id: 25, name: 'Manifesto & Policy Books',     price: 'K20',   priceNum: 20,   tag: 'PRINT',       desc: 'The full 2031 manifesto, policy pamphlets, and ideology guides — sold as collectibles.',           img: '/products/book-green.webp', colors: [
+      { name: 'Green',  swatch: '#00712B', img: '/products/book-green.webp' },
+      { name: 'Orange', swatch: '#EA580C', img: '/products/book-orange.webp' },
+      { name: 'Blue',   swatch: '#1D4ED8', img: '/products/book-blue.webp' },
+      { name: 'Red',    swatch: '#C81E3A', img: '/products/book-red.webp' },
+      { name: 'Black',  swatch: '#111111', img: '/products/book-black.webp' },
+      { name: 'Yellow', swatch: '#F0B429', img: '/products/book-yellow.webp' },
     ] },
-  { id: 26, name: 'BOZ Umbrella',                 price: 'K220',  priceNum: 220,  tag: 'ACCESSORIES', desc: 'Full-size automatic umbrella in party colours with the Build One Zambia logo printed on each panel. Ideal for outdoor rallies and events.', img: '/products/umbrella-color.png', colors: SHOP_COLORS },
-  { id: 27, name: 'BOZ Polo Shirt',               price: 'K195',  priceNum: 195,  tag: 'APPAREL',     desc: 'Premium cotton polo shirt embroidered with the Build One Zambia logo on the chest. Available in 6 colours. Sizes S–3XL.', img: '/products/polo-green.png',
+  { id: 26, name: 'BOZ Umbrella',                 price: 'K220',  priceNum: 220,  tag: 'ACCESSORIES', desc: 'Full-size automatic umbrella in party colours with the Build One Zambia logo printed on each panel. Ideal for outdoor rallies and events.', img: '/products/umbrella-color.webp', colors: SHOP_COLORS },
+  { id: 27, name: 'BOZ Polo Shirt',               price: 'K195',  priceNum: 195,  tag: 'APPAREL',     desc: 'Premium cotton polo shirt embroidered with the Build One Zambia logo on the chest. Available in 6 colours. Sizes S–3XL.', img: '/products/polo-green.webp',
     sizes: ['S', 'M', 'L', 'XL', 'XXL', '3XL'],
     colors: [
-      { name: 'Green',  swatch: '#00712B', img: '/products/polo-green.png' },
-      { name: 'Orange', swatch: '#EA580C', img: '/products/polo-orange.png' },
-      { name: 'Black',  swatch: '#111111', img: '/products/polo-black.png' },
-      { name: 'White',  swatch: '#FFFFFF', img: '/products/polo-white.png' },
-      { name: 'Navy',   swatch: '#1e3a5f', img: '/products/polo-navy.png' },
-      { name: 'Gray',   swatch: '#4b5563', img: '/products/polo-gray.png' },
+      { name: 'Green',  swatch: '#00712B', img: '/products/polo-green.webp' },
+      { name: 'Orange', swatch: '#EA580C', img: '/products/polo-orange.webp' },
+      { name: 'Black',  swatch: '#111111', img: '/products/polo-black.webp' },
+      { name: 'White',  swatch: '#FFFFFF', img: '/products/polo-white.webp' },
+      { name: 'Navy',   swatch: '#1e3a5f', img: '/products/polo-navy.webp' },
+      { name: 'Gray',   swatch: '#4b5563', img: '/products/polo-gray.webp' },
     ],
   },
   { id: 28, name: 'Campaign Backpack',            price: 'K450',  priceNum: 450,  tag: 'BAGS',        desc: 'Durable 25L backpack with the BOZ logo and slogan. Multiple compartments, padded laptop sleeve, and water-resistant fabric. Perfect for agents and volunteers.', img: 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=500&h=500&fit=crop&auto=format&fm=png', colors: SHOP_COLORS },
   { id: 29, name: 'Hand-Held Rally Flag',         price: 'K45',   priceNum: 45,   tag: 'SIGNAGE',     desc: 'Small hand-held party flag on a stick, perfect for waving at rallies and motorcades.',            img: 'https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?w=500&h=500&fit=crop&auto=format&fm=png', colors: SHOP_COLORS },
-  { id: 30, name: 'BOZ Chitenge Wrap',            price: 'K85',   priceNum: 85,   tag: 'APPAREL',     desc: 'Traditional chitenge fabric printed with the Build One Zambia pattern and colours.',              img: '/products/chitenge-green.png',
+  { id: 30, name: 'BOZ Chitenge Wrap',            price: 'K85',   priceNum: 85,   tag: 'APPAREL',     desc: 'Traditional chitenge fabric printed with the Build One Zambia pattern and colours.',              img: '/products/chitenge-green.webp',
     colors: [
-      { name: 'Green',        swatch: '#00712B', img: '/products/chitenge-green.png' },
-      { name: 'Orange',       swatch: '#EA580C', img: '/products/chitenge-orange.png' },
-      { name: 'Black',        swatch: '#111111', img: '/products/chitenge-black.png' },
-      { name: 'White',        swatch: '#FFFFFF', img: '/products/chitenge-white.png' },
-      { name: 'Forest Green', swatch: '#0d3d1f', img: '/products/chitenge-forest.png' },
-      { name: 'Maroon',       swatch: '#6b1530', img: '/products/chitenge-maroon.png' },
+      { name: 'Green',        swatch: '#00712B', img: '/products/chitenge-green.webp' },
+      { name: 'Orange',       swatch: '#EA580C', img: '/products/chitenge-orange.webp' },
+      { name: 'Black',        swatch: '#111111', img: '/products/chitenge-black.webp' },
+      { name: 'White',        swatch: '#FFFFFF', img: '/products/chitenge-white.webp' },
+      { name: 'Forest Green', swatch: '#0d3d1f', img: '/products/chitenge-forest.webp' },
+      { name: 'Maroon',       swatch: '#6b1530', img: '/products/chitenge-maroon.webp' },
     ],
   },
-  { id: 31, name: 'BOZ Enamel Pin (Single)',      price: 'K25',   priceNum: 25,   tag: 'ACCESSORIES', desc: 'Single hard-enamel lapel pin featuring the party crest.',                                        img: '/products/enamelpin-color.png', colors: SHOP_COLORS },
-  { id: 32, name: 'Rally Wristband',              price: 'K25',   priceNum: 25,   tag: 'ACCESSORIES', desc: 'Single silicone wristband debossed with a campaign slogan.',                                     img: '/products/wristband-color.png', colors: SHOP_COLORS },
+  { id: 31, name: 'BOZ Enamel Pin (Single)',      price: 'K25',   priceNum: 25,   tag: 'ACCESSORIES', desc: 'Single hard-enamel lapel pin featuring the party crest.',                                        img: '/products/enamelpin-color.webp', colors: SHOP_COLORS },
+  { id: 32, name: 'Rally Wristband',              price: 'K25',   priceNum: 25,   tag: 'ACCESSORIES', desc: 'Single silicone wristband debossed with a campaign slogan.',                                     img: '/products/wristband-color.webp', colors: SHOP_COLORS },
   { id: 33, name: 'BOZ Car Window Flag',          price: 'K55',   priceNum: 55,   tag: 'SIGNAGE',     desc: 'Clip-on window flag for cars and trucks, visible from both sides.',                              img: 'https://images.unsplash.com/photo-1531844251246-9a1bfaae09fc?w=500&h=500&fit=crop&auto=format&fm=png', colors: SHOP_COLORS },
-  { id: 34, name: 'Campaign Canvas Print (A3)',   price: 'K140',  priceNum: 140,  tag: 'PRINT',       desc: 'Larger framing-quality canvas print of official campaign artwork.',                             img: '/products/canvas-green.png', colors: [
-      { name: 'Green',  swatch: '#00712B', img: '/products/canvas-green.png' },
-      { name: 'Orange', swatch: '#EA580C', img: '/products/canvas-orange.png' },
-      { name: 'Blue',   swatch: '#1D4ED8', img: '/products/canvas-blue.png' },
-      { name: 'Red',    swatch: '#C81E3A', img: '/products/canvas-red.png' },
-      { name: 'Black',  swatch: '#111111', img: '/products/canvas-black.png' },
-      { name: 'Yellow', swatch: '#F0B429', img: '/products/canvas-yellow.png' },
+  { id: 34, name: 'Campaign Canvas Print (A3)',   price: 'K140',  priceNum: 140,  tag: 'PRINT',       desc: 'Larger framing-quality canvas print of official campaign artwork.',                             img: '/products/canvas-green.webp', colors: [
+      { name: 'Green',  swatch: '#00712B', img: '/products/canvas-green.webp' },
+      { name: 'Orange', swatch: '#EA580C', img: '/products/canvas-orange.webp' },
+      { name: 'Blue',   swatch: '#1D4ED8', img: '/products/canvas-blue.webp' },
+      { name: 'Red',    swatch: '#C81E3A', img: '/products/canvas-red.webp' },
+      { name: 'Black',  swatch: '#111111', img: '/products/canvas-black.webp' },
+      { name: 'Yellow', swatch: '#F0B429', img: '/products/canvas-yellow.webp' },
     ] },
-  { id: 35, name: 'BOZ Sticker Sheet',            price: 'K20',   priceNum: 20,   tag: 'STICKERS',    desc: 'A5 sheet of assorted logo and slogan stickers for laptops and notebooks.',                       img: '/products/sheet-green.png', colors: [
-      { name: 'Green',  swatch: '#00712B', img: '/products/sheet-green.png' },
-      { name: 'Orange', swatch: '#EA580C', img: '/products/sheet-orange.png' },
-      { name: 'Blue',   swatch: '#1D4ED8', img: '/products/sheet-blue.png' },
-      { name: 'Red',    swatch: '#C81E3A', img: '/products/sheet-red.png' },
-      { name: 'Black',  swatch: '#111111', img: '/products/sheet-black.png' },
-      { name: 'Yellow', swatch: '#F0B429', img: '/products/sheet-yellow.png' },
+  { id: 35, name: 'BOZ Sticker Sheet',            price: 'K20',   priceNum: 20,   tag: 'STICKERS',    desc: 'A5 sheet of assorted logo and slogan stickers for laptops and notebooks.',                       img: '/products/sheet-green.webp', colors: [
+      { name: 'Green',  swatch: '#00712B', img: '/products/sheet-green.webp' },
+      { name: 'Orange', swatch: '#EA580C', img: '/products/sheet-orange.webp' },
+      { name: 'Blue',   swatch: '#1D4ED8', img: '/products/sheet-blue.webp' },
+      { name: 'Red',    swatch: '#C81E3A', img: '/products/sheet-red.webp' },
+      { name: 'Black',  swatch: '#111111', img: '/products/sheet-black.webp' },
+      { name: 'Yellow', swatch: '#F0B429', img: '/products/sheet-yellow.webp' },
     ] },
-  { id: 36, name: 'BOZ Vinyl Decal',              price: 'K35',   priceNum: 35,   tag: 'STICKERS',    desc: 'Large single vinyl decal for car windows and shopfronts.',                                       img: '/products/decal-green.png', colors: [
-      { name: 'Green',  swatch: '#00712B', img: '/products/decal-green.png' },
-      { name: 'Orange', swatch: '#EA580C', img: '/products/decal-orange.png' },
-      { name: 'Blue',   swatch: '#1D4ED8', img: '/products/decal-blue.png' },
-      { name: 'Red',    swatch: '#C81E3A', img: '/products/decal-red.png' },
-      { name: 'Black',  swatch: '#111111', img: '/products/decal-black.png' },
-      { name: 'Yellow', swatch: '#F0B429', img: '/products/decal-yellow.png' },
+  { id: 36, name: 'BOZ Vinyl Decal',              price: 'K35',   priceNum: 35,   tag: 'STICKERS',    desc: 'Large single vinyl decal for car windows and shopfronts.',                                       img: '/products/decal-green.webp', colors: [
+      { name: 'Green',  swatch: '#00712B', img: '/products/decal-green.webp' },
+      { name: 'Orange', swatch: '#EA580C', img: '/products/decal-orange.webp' },
+      { name: 'Blue',   swatch: '#1D4ED8', img: '/products/decal-blue.webp' },
+      { name: 'Red',    swatch: '#C81E3A', img: '/products/decal-red.webp' },
+      { name: 'Black',  swatch: '#111111', img: '/products/decal-black.webp' },
+      { name: 'Yellow', swatch: '#F0B429', img: '/products/decal-yellow.webp' },
     ] },
-  { id: 37, name: 'BOZ Insulated Bottle',         price: 'K140',  priceNum: 140,  tag: 'HOMEWARE',    desc: 'Double-walled insulated bottle with the party crest, 500ml.',                                    img: '/products/insulated-green.png', colors: [
-      { name: 'Green',  swatch: '#00712B', img: '/products/insulated-green.png' },
-      { name: 'Orange', swatch: '#EA580C', img: '/products/insulated-orange.png' },
-      { name: 'Blue',   swatch: '#1D4ED8', img: '/products/insulated-blue.png' },
-      { name: 'Red',    swatch: '#C81E3A', img: '/products/insulated-red.png' },
-      { name: 'Black',  swatch: '#111111', img: '/products/insulated-black.png' },
-      { name: 'Yellow', swatch: '#F0B429', img: '/products/insulated-yellow.png' },
+  { id: 37, name: 'BOZ Insulated Bottle',         price: 'K140',  priceNum: 140,  tag: 'HOMEWARE',    desc: 'Double-walled insulated bottle with the party crest, 500ml.',                                    img: '/products/insulated-green.webp', colors: [
+      { name: 'Green',  swatch: '#00712B', img: '/products/insulated-green.webp' },
+      { name: 'Orange', swatch: '#EA580C', img: '/products/insulated-orange.webp' },
+      { name: 'Blue',   swatch: '#1D4ED8', img: '/products/insulated-blue.webp' },
+      { name: 'Red',    swatch: '#C81E3A', img: '/products/insulated-red.webp' },
+      { name: 'Black',  swatch: '#111111', img: '/products/insulated-black.webp' },
+      { name: 'Yellow', swatch: '#F0B429', img: '/products/insulated-yellow.webp' },
     ] },
-  { id: 38, name: 'BOZ Coaster Set (Pack of 4)',  price: 'K40',   priceNum: 40,   tag: 'HOMEWARE',    desc: 'Cork-backed coasters printed with campaign artwork, set of four.',                               img: '/products/coaster-green.png', colors: [
-      { name: 'Green',  swatch: '#00712B', img: '/products/coaster-green.png' },
-      { name: 'Orange', swatch: '#EA580C', img: '/products/coaster-orange.png' },
-      { name: 'Blue',   swatch: '#1D4ED8', img: '/products/coaster-blue.png' },
-      { name: 'Red',    swatch: '#C81E3A', img: '/products/coaster-red.png' },
-      { name: 'Black',  swatch: '#111111', img: '/products/coaster-black.png' },
-      { name: 'Yellow', swatch: '#F0B429', img: '/products/coaster-yellow.png' },
+  { id: 38, name: 'BOZ Coaster Set (Pack of 4)',  price: 'K40',   priceNum: 40,   tag: 'HOMEWARE',    desc: 'Cork-backed coasters printed with campaign artwork, set of four.',                               img: '/products/coaster-green.webp', colors: [
+      { name: 'Green',  swatch: '#00712B', img: '/products/coaster-green.webp' },
+      { name: 'Orange', swatch: '#EA580C', img: '/products/coaster-orange.webp' },
+      { name: 'Blue',   swatch: '#1D4ED8', img: '/products/coaster-blue.webp' },
+      { name: 'Red',    swatch: '#C81E3A', img: '/products/coaster-red.webp' },
+      { name: 'Black',  swatch: '#111111', img: '/products/coaster-black.webp' },
+      { name: 'Yellow', swatch: '#F0B429', img: '/products/coaster-yellow.webp' },
     ] },
-  { id: 39, name: 'BOZ Sticky Notes',             price: 'K25',   priceNum: 25,   tag: 'STATIONERY',  desc: 'Branded sticky note pad for offices, schools, and volunteer desks.',                             img: '/products/sticky-green.png', colors: [
-      { name: 'Green',  swatch: '#00712B', img: '/products/sticky-green.png' },
-      { name: 'Orange', swatch: '#EA580C', img: '/products/sticky-orange.png' },
-      { name: 'Blue',   swatch: '#1D4ED8', img: '/products/sticky-blue.png' },
-      { name: 'Red',    swatch: '#C81E3A', img: '/products/sticky-red.png' },
-      { name: 'Black',  swatch: '#111111', img: '/products/sticky-black.png' },
-      { name: 'Yellow', swatch: '#F0B429', img: '/products/sticky-yellow.png' },
+  { id: 39, name: 'BOZ Sticky Notes',             price: 'K25',   priceNum: 25,   tag: 'STATIONERY',  desc: 'Branded sticky note pad for offices, schools, and volunteer desks.',                             img: '/products/sticky-green.webp', colors: [
+      { name: 'Green',  swatch: '#00712B', img: '/products/sticky-green.webp' },
+      { name: 'Orange', swatch: '#EA580C', img: '/products/sticky-orange.webp' },
+      { name: 'Blue',   swatch: '#1D4ED8', img: '/products/sticky-blue.webp' },
+      { name: 'Red',    swatch: '#C81E3A', img: '/products/sticky-red.webp' },
+      { name: 'Black',  swatch: '#111111', img: '/products/sticky-black.webp' },
+      { name: 'Yellow', swatch: '#F0B429', img: '/products/sticky-yellow.webp' },
     ] },
-  { id: 40, name: 'BOZ Desk Diary',               price: 'K85',   priceNum: 85,   tag: 'STATIONERY',  desc: 'A5 hardcover desk diary printed with the 2031 campaign calendar.',                               img: '/products/diary-green.png', colors: [
-      { name: 'Green',  swatch: '#00712B', img: '/products/diary-green.png' },
-      { name: 'Orange', swatch: '#EA580C', img: '/products/diary-orange.png' },
-      { name: 'Blue',   swatch: '#1D4ED8', img: '/products/diary-blue.png' },
-      { name: 'Red',    swatch: '#C81E3A', img: '/products/diary-red.png' },
-      { name: 'Black',  swatch: '#111111', img: '/products/diary-black.png' },
-      { name: 'Yellow', swatch: '#F0B429', img: '/products/diary-yellow.png' },
+  { id: 40, name: 'BOZ Desk Diary',               price: 'K85',   priceNum: 85,   tag: 'STATIONERY',  desc: 'A5 hardcover desk diary printed with the 2031 campaign calendar.',                               img: '/products/diary-green.webp', colors: [
+      { name: 'Green',  swatch: '#00712B', img: '/products/diary-green.webp' },
+      { name: 'Orange', swatch: '#EA580C', img: '/products/diary-orange.webp' },
+      { name: 'Blue',   swatch: '#1D4ED8', img: '/products/diary-blue.webp' },
+      { name: 'Red',    swatch: '#C81E3A', img: '/products/diary-red.webp' },
+      { name: 'Black',  swatch: '#111111', img: '/products/diary-black.webp' },
+      { name: 'Yellow', swatch: '#F0B429', img: '/products/diary-yellow.webp' },
     ] },
   { id: 41, name: 'BOZ Phone Grip',               price: 'K35',   priceNum: 35,   tag: 'TECH',        desc: 'Collapsible phone grip and stand with the party logo.',                                          img: 'https://images.unsplash.com/photo-1601784551446-20c9e07cdbdb?w=500&h=500&fit=crop&auto=format&fm=png', colors: SHOP_COLORS },
   { id: 42, name: 'BOZ Laptop Sleeve',            price: 'K165',  priceNum: 165,  tag: 'BAGS',        desc: 'Padded 13–15" laptop sleeve with embroidered BOZ logo.',                                         img: 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=500&h=500&fit=crop&auto=format&fm=png', colors: SHOP_COLORS },
   { id: 43, name: 'Campaign Duffel Bag',          price: 'K420',  priceNum: 420,  tag: 'BAGS',        desc: 'Large duffel bag for agents and volunteers travelling between wards.',                          img: 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=500&h=500&fit=crop&auto=format&fm=png', colors: SHOP_COLORS },
-  { id: 44, name: 'BOZ Windbreaker',              price: 'K380',  priceNum: 380,  tag: 'APPAREL',     desc: 'Lightweight windbreaker in party colours, ideal for outdoor canvassing.',                       img: '/products/windbreaker-green.png',
+  { id: 44, name: 'BOZ Windbreaker',              price: 'K380',  priceNum: 380,  tag: 'APPAREL',     desc: 'Lightweight windbreaker in party colours, ideal for outdoor canvassing.',                       img: '/products/windbreaker-green.webp',
     sizes: ['S', 'M', 'L', 'XL', 'XXL'],
     colors: [
-      { name: 'Green',  swatch: '#00712B', img: '/products/windbreaker-green.png' },
-      { name: 'Orange', swatch: '#EA580C', img: '/products/windbreaker-orange.png' },
-      { name: 'Black',  swatch: '#111111', img: '/products/windbreaker-black.png' },
-      { name: 'Navy',   swatch: '#1e3a5f', img: '/products/windbreaker-navy.png' },
-      { name: 'White',  swatch: '#FFFFFF', img: '/products/windbreaker-white.png' },
-      { name: 'Gray',   swatch: '#4b5563', img: '/products/windbreaker-gray.png' },
+      { name: 'Green',  swatch: '#00712B', img: '/products/windbreaker-green.webp' },
+      { name: 'Orange', swatch: '#EA580C', img: '/products/windbreaker-orange.webp' },
+      { name: 'Black',  swatch: '#111111', img: '/products/windbreaker-black.webp' },
+      { name: 'Navy',   swatch: '#1e3a5f', img: '/products/windbreaker-navy.webp' },
+      { name: 'White',  swatch: '#FFFFFF', img: '/products/windbreaker-white.webp' },
+      { name: 'Gray',   swatch: '#4b5563', img: '/products/windbreaker-gray.webp' },
     ],
   },
-  { id: 45, name: 'BOZ Snapback Cap',             price: 'K130',  priceNum: 130,  tag: 'ACCESSORIES', desc: 'Flat-brim snapback cap with an embroidered front logo.',                                        img: '/products/snapback-black.png', colors: [{ name: 'Black', swatch: '#111111', img: '/products/snapback-black.png' }, ...SHOP_COLORS.slice(1)] },
+  { id: 45, name: 'BOZ Snapback Cap',             price: 'K130',  priceNum: 130,  tag: 'ACCESSORIES', desc: 'Flat-brim snapback cap with an embroidered front logo.',                                        img: '/products/snapback-black.webp', colors: [{ name: 'Black', swatch: '#111111', img: '/products/snapback-black.webp' }, ...SHOP_COLORS.slice(1)] },
 ];
 
 const CATEGORIES = ['ALL', 'APPAREL', 'ACCESSORIES', 'HOMEWARE', 'STATIONERY', 'PRINT', 'STICKERS', 'SIGNAGE', 'BAGS', 'TECH'];
@@ -277,17 +278,6 @@ const STAR_COLOR = '#FFA41C';
 const BUY_YELLOW = '#FFD814';
 const BUY_YELLOW_HOVER = '#F7CA00';
 const CARD_BORDER = '#E3E6E6';
-
-// Deterministic "looks real" rating/review/discount/badge per product, derived
-// from its id so it's stable across renders instead of jumping around.
-function productMeta(id: number) {
-  const rating = Math.round((3.6 + ((id * 37) % 15) / 10) * 10) / 10; // 3.6–5.0
-  const reviews = 18 + ((id * 53) % 480);
-  const hasDiscount = id % 3 === 0;
-  const discountPct = 10 + ((id * 7) % 30);
-  const badge = id % 5 === 0 ? 'BESTSELLER' : id % 7 === 0 ? 'NEW' : null;
-  return { rating, reviews, hasDiscount, discountPct, badge };
-}
 
 function Stars({ rating }: { rating: number }) {
   return (
@@ -334,9 +324,7 @@ function ProductCard({ product, cart, addedId, onAdd, onBuyNow }: { product: Pro
       return () => { document.body.style.overflow = prev; };
     }
   }, [showDetail]);
-  const meta = productMeta(product.id);
   const priceNum = product.priceNum;
-  const wasPrice = meta.hasDiscount ? Math.round(priceNum / (1 - meta.discountPct / 100)) : null;
 
   const activeColor = hasColors && selectedColor !== null ? product.colors![selectedColor] : null;
   const displayImg = activeColor?.img ?? product.img;
@@ -373,13 +361,8 @@ function ProductCard({ product, cart, addedId, onAdd, onBuyNow }: { product: Pro
     <div
       onMouseEnter={() => setHover(true)}
       onMouseLeave={() => setHover(false)}
-      style={{ background: '#fff', color: '#0F1111', width: '190px', flex: '0 0 190px', borderRadius: '8px', padding: '12px', position: 'relative', border: `1px solid ${CARD_BORDER}`, boxShadow: hover ? '0 14px 32px -6px rgba(0,0,0,0.35), 0 4px 10px rgba(0,0,0,0.12)' : '0 8px 20px -4px rgba(0,0,0,0.25), 0 2px 6px rgba(0,0,0,0.08)', transform: hover ? 'translateY(-3px)' : 'translateY(0)', transition: 'box-shadow 0.2s ease, transform 0.2s ease' }}
+      style={{ background: '#fff', color: '#0F1111', width: '100%', display: 'flex', flexDirection: 'column', borderRadius: '8px', padding: '12px', position: 'relative', border: `1px solid ${CARD_BORDER}`, boxShadow: hover ? '0 14px 32px -6px rgba(0,0,0,0.35), 0 4px 10px rgba(0,0,0,0.12)' : '0 8px 20px -4px rgba(0,0,0,0.25), 0 2px 6px rgba(0,0,0,0.08)', transform: hover ? 'translateY(-6px)' : 'none', transition: 'box-shadow 0.45s var(--ease-out), transform 0.45s var(--ease-out)' }}
     >
-      {meta.badge && (
-        <div style={{ position: 'absolute', top: '8px', left: '8px', zIndex: 2, background: meta.badge === 'BESTSELLER' ? '#232F3E' : RED, color: '#fff', fontSize: '8.5px', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.04em', padding: '3px 6px', borderRadius: '2px' }}>
-          {meta.badge}
-        </div>
-      )}
       {inCartQty > 0 && (
         <div style={{ position: 'absolute', top: '8px', right: '8px', zIndex: 2, background: RED, color: '#fff', fontSize: '9px', fontFamily: 'Oswald, sans-serif', padding: '2px 6px', borderRadius: '10px' }}>
           ×{inCartQty}
@@ -391,8 +374,8 @@ function ProductCard({ product, cart, addedId, onAdd, onBuyNow }: { product: Pro
         style={{ height: '130px', borderRadius: '4px', overflow: 'hidden', marginBottom: '10px', background: '#FAFAFA', display: 'flex', alignItems: 'center', justifyContent: 'center', position: 'relative', cursor: 'pointer' }}
       >
         <img
-          src={displayImg} alt={product.name}
-          style={{ width: '82%', height: '82%', objectFit: 'contain', transition: 'transform 0.25s ease, filter 0.2s ease', transform: hover ? 'scale(1.06)' : 'scale(1)', filter: showTint ? 'grayscale(1) brightness(1.5) contrast(1.1)' : 'none' }}
+          src={displayImg} alt={product.name} loading="lazy" decoding="async"
+          style={{ width: '82%', height: '82%', objectFit: 'contain', transition: 'transform 0.7s var(--ease-out), filter 0.2s ease', transform: hover ? 'scale(1.09) rotate(-1.5deg)' : 'none', filter: showTint ? 'grayscale(1) brightness(1.5) contrast(1.1)' : 'none' }}
         />
         {showTint && (
           <div style={{
@@ -419,15 +402,18 @@ function ProductCard({ product, cart, addedId, onAdd, onBuyNow }: { product: Pro
       <button
         type="button"
         onClick={() => setShowDetail(true)}
-        style={{ background: 'none', border: 'none', padding: 0, margin: '0 0 6px', fontSize: '10px', color: '#007185', cursor: 'pointer', textDecoration: 'underline', fontFamily: 'Open Sans, sans-serif' }}
+        style={{ alignSelf: 'flex-start', background: 'none', border: 'none', padding: 0, margin: '0 0 6px', fontSize: '10px', color: '#007185', cursor: 'pointer', textDecoration: 'underline', fontFamily: 'Open Sans, sans-serif' }}
       >
         View details
       </button>
 
-      <div style={{ display: 'flex', alignItems: 'center', gap: '5px', marginBottom: '6px' }}>
-        <Stars rating={meta.rating} />
-        <span style={{ fontSize: '10.5px', color: '#007185' }}>{meta.reviews.toLocaleString()}</span>
-      </div>
+      {/* Real customer reviews only: nothing is shown until a product has some */}
+      {product.rating !== undefined && !!product.reviewCount && (
+        <div style={{ display: 'flex', alignItems: 'center', gap: '5px', marginBottom: '6px' }}>
+          <Stars rating={product.rating} />
+          <span style={{ fontSize: '10.5px', color: '#007185' }}>{product.reviewCount.toLocaleString()}</span>
+        </div>
+      )}
 
       {hasColors && (
         <div style={{ marginBottom: '8px' }}>
@@ -479,19 +465,13 @@ function ProductCard({ product, cart, addedId, onAdd, onBuyNow }: { product: Pro
       )}
 
       <div style={{ marginBottom: '4px' }}>
-        {meta.hasDiscount && (
-          <span style={{ fontSize: '11px', color: RED, fontWeight: 700, marginRight: '6px' }}>-{meta.discountPct}%</span>
-        )}
         <span style={{ fontSize: '17px', fontWeight: 700, color: '#0F1111' }}>{product.price}</span>
-        {wasPrice && (
-          <span style={{ fontSize: '11px', color: '#565959', textDecoration: 'line-through', marginLeft: '6px' }}>K{wasPrice.toLocaleString()}</span>
-        )}
       </div>
       <p style={{ fontSize: '10px', color: '#007600', margin: '0 0 10px' }}>In stock</p>
 
       <button
         onClick={handleAdd}
-        style={{ width: '100%', background: justAdded ? '#2E7D32' : BUY_YELLOW, color: justAdded ? '#fff' : '#0F1111', border: `1px solid ${justAdded ? '#2E7D32' : '#FCD200'}`, borderRadius: '20px', padding: '7px 0', fontSize: '11.5px', fontWeight: 600, letterSpacing: '0.01em', cursor: 'pointer', fontFamily: 'Open Sans, sans-serif', transition: 'background 0.15s ease' }}
+        style={{ width: '100%', marginTop: 'auto', background: justAdded ? '#2E7D32' : BUY_YELLOW, color: justAdded ? '#fff' : '#0F1111', border: `1px solid ${justAdded ? '#2E7D32' : '#FCD200'}`, borderRadius: '20px', padding: '9px 0', fontSize: '12px', fontWeight: 600, letterSpacing: '0.01em', cursor: 'pointer', fontFamily: 'Open Sans, sans-serif', transition: 'background 0.15s ease' }}
         onMouseEnter={e => { if (!justAdded) (e.currentTarget as HTMLElement).style.background = BUY_YELLOW_HOVER; }}
         onMouseLeave={e => { if (!justAdded) (e.currentTarget as HTMLElement).style.background = BUY_YELLOW; }}
       >
@@ -508,8 +488,6 @@ function ProductCard({ product, cart, addedId, onAdd, onBuyNow }: { product: Pro
           onSelectColor={i => { setSelectedColor(i); setColorWarning(false); }}
           selectedSize={selectedSize}
           onSelectSize={s => { setSelectedSize(s); setSizeWarning(false); }}
-          meta={meta}
-          wasPrice={wasPrice}
           justAdded={justAdded}
           colorWarning={colorWarning}
           sizeWarning={sizeWarning}
@@ -525,7 +503,7 @@ function ProductCard({ product, cart, addedId, onAdd, onBuyNow }: { product: Pro
 }
 
 function ProductDetailModal({
-  product, activeColor, displayImg, showTint, selectedColor, onSelectColor, selectedSize, onSelectSize, wasPrice, justAdded, colorWarning, sizeWarning, onAdd, onAddProduct, onBuyNow, onClose,
+  product, activeColor, displayImg, showTint, selectedColor, onSelectColor, selectedSize, onSelectSize, justAdded, colorWarning, sizeWarning, onAdd, onAddProduct, onBuyNow, onClose,
 }: {
   product: Product;
   activeColor: { name: string; swatch: string; img?: string } | null;
@@ -535,8 +513,6 @@ function ProductDetailModal({
   onSelectColor: (i: number) => void;
   selectedSize: string | null;
   onSelectSize: (s: string) => void;
-  meta: ReturnType<typeof productMeta>;
-  wasPrice: number | null;
   justAdded: boolean;
   colorWarning: boolean;
   sizeWarning: boolean;
@@ -564,8 +540,8 @@ function ProductDetailModal({
   // is genuinely gone from view until this closes, not just dimmed and
   // peeking through.
   return (
-    <div style={{ position: 'fixed', inset: 0, zIndex: 300, backgroundColor: '#fff', overflowY: 'auto' }}>
-      <div style={{ maxWidth: '1080px', margin: '0 auto', padding: '20px 24px 60px' }}>
+    <div style={{ position: 'fixed', inset: 0, zIndex: 300, backgroundColor: '#fff', overflowY: 'auto' }} className="boz-overlay">
+      <div className="boz-panel" style={{ maxWidth: '1080px', margin: '0 auto', padding: '20px 24px 60px' }}>
         <button
           onClick={onClose}
           style={{ display: 'flex', alignItems: 'center', gap: '6px', background: '#F3F3F3', border: '1px solid #D5D9D9', borderRadius: '18px', padding: '7px 16px', fontSize: '12.5px', fontFamily: 'Open Sans, sans-serif', cursor: 'pointer', color: '#0F1111', marginBottom: '24px' }}
@@ -612,7 +588,6 @@ function ProductDetailModal({
 
         <div style={{ marginBottom: '14px' }}>
           <span style={{ fontSize: '24px', fontWeight: 700 }}>{product.price}</span>
-          {wasPrice && <span style={{ fontSize: '13px', color: '#565959', textDecoration: 'line-through', marginLeft: '10px' }}>K{wasPrice.toLocaleString()}</span>}
         </div>
 
         {/* Product information — only fields we actually have real data
@@ -718,7 +693,6 @@ function ProductDetailModal({
           <div style={{ border: `1px solid ${CARD_BORDER}`, borderRadius: '8px', padding: '18px', position: 'sticky', top: '18px' }}>
             <div style={{ marginBottom: '10px' }}>
               <span style={{ fontSize: '22px', fontWeight: 700 }}>{product.price}</span>
-              {wasPrice && <span style={{ fontSize: '12px', color: '#565959', textDecoration: 'line-through', marginLeft: '8px' }}>K{wasPrice.toLocaleString()}</span>}
             </div>
             <p style={{ fontSize: '13px', color: '#007600', fontWeight: 600, margin: '0 0 14px' }}>In stock</p>
 
@@ -815,30 +789,53 @@ function ProductDetailModal({
   );
 }
 
-// Discrete 5-position carousel: exactly 5 products visible (positions 1..5, left to right).
-// Every 5 seconds the whole line steps left by one slot — the item leaving position 1
-// reappears at position 5, and so on — then holds for 5 seconds before stepping again.
-const CARD_UNIT = 208; // 190px card + 18px gap
-const VISIBLE_SLOTS = 5;
+// Product row. Shows as many whole cards as fit (up to 5, never fewer than 2)
+// and steps along by one every few seconds. It holds still while someone is
+// using it, when every product already fits, and with reduced motion.
+const CARD_WIDTH = 190;
+const CARD_GAP = 18;
+const MAX_SLOTS = 5;
 const STEP_HOLD_MS = 5000;
-const STEP_TRANSITION_MS = 600;
+const STEP_TRANSITION_MS = 900;
 
 function MovingRow({ products, cart, addedId, onAdd, onBuyNow }: { products: Product[]; cart: CartItem[]; addedId: number | null; onAdd: (p: Product) => void; onBuyNow: () => void }) {
   const n = products.length;
+  const frameRef = useRef<HTMLDivElement>(null);
+  const paused = useRef(false);
+  const [room, setRoom] = useState(MAX_SLOTS * (CARD_WIDTH + CARD_GAP) - CARD_GAP);
   const [step, setStep] = useState(n);
   const [animate, setAnimate] = useState(true);
 
-  useEffect(() => {
-    if (n === 0) return;
-    const id = setInterval(() => setStep(s => s + 1), STEP_HOLD_MS);
-    return () => clearInterval(id);
-  }, [n]);
+  useLayoutEffect(() => {
+    const el = frameRef.current;
+    if (!el) return;
+    const measure = () => setRoom(el.clientWidth);
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  const gap = room < 480 ? 12 : CARD_GAP;
+  const slots = Math.max(2, Math.min(MAX_SLOTS, Math.floor((room + gap) / (CARD_WIDTH + gap))));
+  // Phones: two cards share the full width. Larger screens keep the 190px card.
+  const cardWidth = room < CARD_WIDTH * 2 + gap ? (room - gap) / 2 : CARD_WIDTH;
+  const unit = cardWidth + gap;
+  const moves = n > slots;
 
   useEffect(() => {
-    if (n === 0 || step < 2 * n) return;
+    if (!moves || prefersReducedMotion()) return;
+    const id = setInterval(() => {
+      if (!paused.current && !document.hidden) setStep(s => s + 1);
+    }, STEP_HOLD_MS);
+    return () => clearInterval(id);
+  }, [moves]);
+
+  useEffect(() => {
+    if (!moves || step < 2 * n) return;
     const t = setTimeout(() => { setAnimate(false); setStep(n); }, STEP_TRANSITION_MS + 20);
     return () => clearTimeout(t);
-  }, [step, n]);
+  }, [step, n, moves]);
 
   useEffect(() => {
     if (animate) return;
@@ -847,14 +844,29 @@ function MovingRow({ products, cart, addedId, onAdd, onBuyNow }: { products: Pro
   }, [animate]);
 
   if (n === 0) return null;
-  const loop = [...products, ...products, ...products];
+  const cards = moves ? [...products, ...products, ...products] : products;
+  const first = moves ? step : 0;
 
   return (
-    <div className="boz-row-mask" style={{ maxWidth: `${VISIBLE_SLOTS * CARD_UNIT - 18}px`, margin: '0 auto' }}>
-      <div style={{ display: 'flex', gap: '18px', transform: `translateX(-${step * CARD_UNIT}px)`, transition: animate ? `transform ${STEP_TRANSITION_MS}ms ease` : 'none' }}>
-        {loop.map((product, i) => (
-          <ProductCard key={`${product.id}-${i}`} product={product} tilt={i % 2 === 0 ? 'left' : 'right'} cart={cart} addedId={addedId} onAdd={onAdd} onBuyNow={onBuyNow} />
-        ))}
+    <div style={{ padding: '0 16px' }} data-reveal>
+      <div
+        ref={frameRef}
+        style={{ maxWidth: `${MAX_SLOTS * (CARD_WIDTH + CARD_GAP) - CARD_GAP}px`, margin: '0 auto' }}
+        onPointerEnter={() => { paused.current = true; }}
+        onPointerLeave={() => { paused.current = false; }}
+        onFocus={() => { paused.current = true; }}
+        onBlur={() => { paused.current = false; }}
+      >
+        <div className="boz-row-mask" style={{ width: `${Math.min(slots, n) * unit - gap}px`, margin: '0 auto' }}>
+          <div style={{ display: 'flex', gap: `${gap}px`, transform: `translateX(-${first * unit}px)`, transition: animate ? `transform ${STEP_TRANSITION_MS}ms cubic-bezier(0.65, 0, 0.35, 1)` : 'none' }}>
+            {cards.map((product, i) => (
+              // Cards outside the frame can't be reached by keyboard or screen reader
+              <div key={`${product.id}-${i}`} style={{ flex: `0 0 ${cardWidth}px`, display: 'flex' }} {...(i < first || i >= first + slots ? { inert: '' } : {})}>
+                <ProductCard product={product} tilt={i % 2 === 0 ? 'left' : 'right'} cart={cart} addedId={addedId} onAdd={onAdd} onBuyNow={onBuyNow} />
+              </div>
+            ))}
+          </div>
+        </div>
       </div>
     </div>
   );
@@ -949,7 +961,8 @@ export function ShopPage() {
   return (
     <div style={{ backgroundColor: '#0b3d1f', fontFamily: 'Open Sans, sans-serif', color: INK, position: 'relative' }}>
       <style>{`
-        .boz-row-mask { overflow: hidden; padding: 8px 0; }
+        /* Clips the sides only, so card shadows and hover lift aren't cut off */
+        .boz-row-mask { overflow-x: clip; overflow-clip-margin: 6px; padding: 10px 0; }
         .boz-wave-bg { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
         .boz-shop-content { position: relative; z-index: 1; }
       `}</style>
@@ -970,30 +983,36 @@ export function ShopPage() {
         </button>
       </div>
 
-      {showAuth && (
+      {/* Both panels render in <body> so the sticky site header can't cover
+          their title bar and close button. */}
+      {showAuth && createPortal(
         <BuyerAuth
           onClose={() => setShowAuth(false)}
           onAuthed={(b) => { setBuyer(b); setShowAuth(false); setCheckoutOpen(true); }}
-        />
+        />,
+        document.body
       )}
 
       {/* Sticky cart button */}
       {cartCount > 0 && !checkoutOpen && (
         <button
           onClick={openCheckout}
-          style={{ position: 'fixed', top: '52px', right: '24px', zIndex: 200, display: 'flex', alignItems: 'center', gap: '10px', backgroundColor: RED, color: '#fff', border: 'none', padding: '14px 24px', cursor: 'pointer', fontFamily: 'Oswald, sans-serif', fontSize: '13px', letterSpacing: '0.1em', boxShadow: '0 8px 32px rgba(220,38,38,0.45)' }}
+          key={cartCount}
+          className="boz-cart-pop"
+          style={{ position: 'fixed', top: '92px', right: '16px', zIndex: 200, borderRadius: '6px', display: 'flex', alignItems: 'center', gap: '10px', backgroundColor: RED, color: '#fff', border: 'none', padding: '14px 24px', cursor: 'pointer', fontFamily: 'Oswald, sans-serif', fontSize: '13px', letterSpacing: '0.1em', boxShadow: '0 8px 32px rgba(220,38,38,0.45)' }}
         >
           <ShoppingCart style={{ width: '18px', height: '18px' }} />
           VIEW CART ({cartCount}) — K{cart.reduce((s, i) => s + i.priceNum * i.qty, 0).toLocaleString()}
         </button>
       )}
 
-      {checkoutOpen && (
-        <ShopCheckout cart={cart} onClose={closeCheckout} onUpdateQty={updateQty} onRemove={removeItem} buyer={buyer} />
+      {checkoutOpen && createPortal(
+        <ShopCheckout cart={cart} onClose={closeCheckout} onUpdateQty={updateQty} onRemove={removeItem} buyer={buyer} />,
+        document.body
       )}
 
       {/* Hero — compact diagonal banner */}
-      <section style={{
+      <section data-hero style={{
         position: 'relative', overflow: 'hidden',
         height: 'clamp(150px, 22vh, 210px)',
         backgroundColor: '#ffffff',
@@ -1008,15 +1027,16 @@ export function ShopPage() {
         {/* left text content */}
         <div style={{ position: 'relative', zIndex: 2, height: '100%', display: 'flex', alignItems: 'center', padding: '0 clamp(18px, 4vw, 56px)' }}>
           <div>
-            <h1 style={{ fontFamily: 'Oswald, sans-serif', fontWeight: 700, color: '#DE8A2A', fontSize: 'clamp(1.3rem, 3.6vw, 2.3rem)', lineHeight: 1.05, letterSpacing: '0.01em', margin: 0 }}>
-              {HERO_SLIDES[heroIndex].line1}
-            </h1>
-            <h1 style={{ fontFamily: 'Oswald, sans-serif', fontWeight: 700, color: '#DE8A2A', fontSize: 'clamp(1.3rem, 3.6vw, 2.3rem)', lineHeight: 1.05, letterSpacing: '0.01em', margin: '0 0 12px' }}>
-              {HERO_SLIDES[heroIndex].line2}
+            {/* One heading, two lines; re-keyed so each message rises into place */}
+            <h1 key={heroIndex} style={{ fontFamily: 'Oswald, sans-serif', fontWeight: 700, color: '#B45309', fontSize: 'clamp(1.3rem, 3.6vw, 2.3rem)', lineHeight: 1.05, letterSpacing: '0.01em', margin: '0 0 12px' }}>
+              {[HERO_SLIDES[heroIndex].line1, HERO_SLIDES[heroIndex].line2].map((line, i) => (
+                <span key={line} className="boz-line"><span style={{ '--d': i * 90 } as React.CSSProperties}>{line}{' '}</span></span>
+              ))}
             </h1>
             <button
               onClick={() => document.getElementById('boz-shop-rows')?.scrollIntoView({ behavior: 'smooth' })}
-              style={{ background: '#DE8A2A', color: '#fff', border: 'none', borderRadius: '999px', padding: 'clamp(7px,1vh,10px) clamp(16px,3vw,24px)', fontFamily: 'Oswald, sans-serif', fontWeight: 600, fontSize: 'clamp(11px,1.4vw,13px)', letterSpacing: '0.04em', cursor: 'pointer' }}
+              className="boz-cta"
+              style={{ background: '#B45309', color: '#fff', border: 'none', borderRadius: '999px', padding: 'clamp(7px,1vh,10px) clamp(16px,3vw,24px)', fontFamily: 'Oswald, sans-serif', fontWeight: 600, fontSize: 'clamp(11px,1.4vw,13px)', letterSpacing: '0.04em', cursor: 'pointer' }}
             >
               Shop now
             </button>
@@ -1034,7 +1054,7 @@ export function ShopPage() {
         </div>
         <style>{`
           @keyframes boz-hero-collage-in {
-            from { opacity: 0; transform: translateX(14px); }
+            from { opacity: 0; transform: translateX(40px) rotate(4deg); }
             to { opacity: 1; transform: translateX(0); }
           }
         `}</style>

@@ -34,13 +34,13 @@ export function ContactDonatePage() {
       <section style={{ position: 'relative', padding: 'clamp(80px, 10vw, 112px) 16px', textAlign: 'center', overflow: 'hidden', background: 'linear-gradient(135deg, #007A30 0%, #006B28 40%, #1a0000 100%)' }}>
         <div style={{ position: 'absolute', inset: 0, backgroundImage: 'radial-gradient(circle at 50% 40%, rgba(220,38,38,0.1) 0%, transparent 60%)', pointerEvents: 'none' }} />
         <div style={{ position: 'relative', maxWidth: '700px', margin: '0 auto' }}>
-          <p style={{ fontSize: '11px', letterSpacing: '0.25em', color: '#dc2626', fontFamily: 'Oswald, sans-serif', fontWeight: 600, marginBottom: '16px' }}>
+          <p style={{ fontSize: '11px', letterSpacing: '0.25em', color: 'var(--boz-cream)', fontFamily: 'Oswald, sans-serif', fontWeight: 600, marginBottom: '16px' }}>
             YOUR VOICE. YOUR VOTE. YOUR ZAMBIA.
           </p>
           <h1 style={{ fontFamily: 'Oswald, sans-serif', fontSize: 'clamp(2.4rem, 6vw, 4rem)', lineHeight: 1.1, letterSpacing: '0.03em', marginBottom: '20px', color: '#fff' }}>
-            JOIN THE <span style={{ color: '#dc2626' }}>MOVEMENT</span>
+            JOIN THE <span style={{ color: 'var(--boz-gold)' }}>MOVEMENT</span>
           </h1>
-          <p style={{ color: '#9ca3af', fontSize: '1.05rem', lineHeight: 1.85, maxWidth: '540px', margin: '0 auto' }}>
+          <p style={{ color: 'rgba(255,255,255,0.92)', fontSize: '1.05rem', lineHeight: 1.85, maxWidth: '540px', margin: '0 auto' }}>
             The time for talk is over. This campaign is powered by people exactly like you — farmers, builders, teachers, families, and dreamers who refuse to accept the status quo.
           </p>
         </div>
@@ -127,12 +127,12 @@ export function ContactDonatePage() {
                   { Icon: Mail,   label: 'Email',        val: 'info@bozplans.org' },
                 ].map(({ Icon, label, val }) => (
                   <div key={label} style={{ display: 'flex', gap: '16px' }}>
-                    <div style={{ width: 48, height: 48, flexShrink: 0, backgroundColor: 'rgba(220,38,38,0.12)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                    <div style={{ width: 48, height: 48, flexShrink: 0, backgroundColor: 'rgba(255,255,255,0.12)', borderRadius: '8px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                       <Icon size={20} color="#dc2626" />
                     </div>
                     <div>
-                      <p style={{ fontSize: '11px', letterSpacing: '0.08em', color: '#6b7280', fontFamily: 'Oswald, sans-serif', marginBottom: '4px' }}>{label.toUpperCase()}</p>
-                      <p style={{ color: '#d1d5db', margin: 0 }}>{val}</p>
+                      <p style={{ fontSize: '11px', letterSpacing: '0.08em', color: 'var(--boz-cream)', fontFamily: 'Oswald, sans-serif', marginBottom: '4px' }}>{label.toUpperCase()}</p>
+                      <p style={{ color: '#ffffff', margin: 0 }}>{val}</p>
                     </div>
                   </div>
                 ))}
@@ -143,7 +143,7 @@ export function ContactDonatePage() {
                 <p style={{ fontSize: '14px', color: '#000', margin: '4px 0' }}>Saturday: 09:00 – 13:00 hrs</p>
                 <p style={{ fontSize: '13px', color: '#6b7280', margin: '4px 0' }}>Closed on Sundays and public holidays</p>
               </div>
-              <p style={{ marginTop: '24px', fontSize: '13px', color: '#4b5563' }}>bozplans.org · Vote: 14 August 2031</p>
+              <p style={{ marginTop: '24px', fontSize: '13px', color: 'rgba(255,255,255,0.9)' }}>bozplans.org · Vote: 14 August 2031</p>
             </div>
 
             <div style={{ backgroundColor: '#fff', color: '#000', padding: '32px', borderRadius: '4px' }}>
@@ -181,7 +181,7 @@ export function ContactDonatePage() {
                   <input required style={inp} placeholder="Subject" value={formData.subject} onChange={e => setFormData(p => ({ ...p, subject: e.target.value }))} />
                   <textarea required rows={5} style={{ ...inp, resize: 'none' }} placeholder="Your message…" value={formData.message} onChange={e => setFormData(p => ({ ...p, message: e.target.value }))} />
                   {sendError && <p style={{ color: '#dc2626', fontSize: '13px', margin: 0 }}>{sendError}</p>}
-                  <button type="submit" disabled={sending} style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '12px 32px', backgroundColor: '#dc2626', color: '#fff', border: 'none', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.08em', fontSize: '14px', cursor: sending ? 'default' : 'pointer', alignSelf: 'flex-start', opacity: sending ? 0.7 : 1 }}>
+                  <button type="submit" disabled={sending} className="boz-cta" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '12px 32px', backgroundColor: '#dc2626', color: '#fff', border: 'none', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.08em', fontSize: '14px', cursor: sending ? 'default' : 'pointer', alignSelf: 'flex-start', opacity: sending ? 0.7 : 1 }}>
                     <Send size={15} /> {sending ? 'SENDING…' : 'SEND MESSAGE'}
                   </button>
                 </form>
@@ -221,7 +221,7 @@ export function ContactDonatePage() {
                 </select>
                 <textarea rows={3} style={{ ...inp, resize: 'none' }} placeholder="Tell us more about yourself or your skills (optional)" />
                 <button type="submit" style={{ padding: '13px', backgroundColor: '#dc2626', color: '#fff', border: 'none', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.1em', fontSize: '14px', cursor: 'pointer' }}>
-                  JOIN THE MOVEMENT — VOTE 13 AUGUST 2026
+                  JOIN THE MOVEMENT — VOTE 14 AUGUST 2031
                 </button>
               </form>
             </div>
@@ -234,7 +234,7 @@ export function ContactDonatePage() {
         <h2 style={{ fontFamily: 'Oswald, sans-serif', fontSize: 'clamp(2rem, 4vw, 3rem)', letterSpacing: '0.03em', color: '#fff', marginBottom: '10px' }}>
           One Zambia. One Future. Built by Us.
         </h2>
-        <p style={{ color: 'rgba(255,255,255,0.85)', fontStyle: 'italic', fontSize: '15px', margin: 0 }}>Let us make history together.</p>
+        <p style={{ color: '#ffffff', fontStyle: 'italic', fontSize: '15px', margin: 0 }}>Let us make history together.</p>
       </section>
     </div>
   );

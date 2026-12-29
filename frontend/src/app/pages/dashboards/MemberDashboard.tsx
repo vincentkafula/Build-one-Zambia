@@ -114,8 +114,8 @@ const NAV: NavGroup[] = [
 
 function StatusBadge({ status }: { status: string }) {
   const colors: Record<string, string> = {
-    Active: '#00712B', Delivered: '#00712B', Processing: '#f59e0b',
-    Pending: '#f59e0b', Paid: '#00712B', Unpaid: '#ef4444', Gold: '#f59e0b',
+    Active: '#4ade80', Delivered: '#4ade80', Processing: '#f59e0b',
+    Pending: '#f59e0b', Paid: '#4ade80', Unpaid: '#ef4444', Gold: '#f59e0b',
   };
   const c = colors[status] || A;
   return (
@@ -128,8 +128,8 @@ function StatusBadge({ status }: { status: string }) {
 function Field({ label, value }: { label: string; value: string }) {
   return (
     <div>
-      <p className="text-xs mb-1" style={{ color: 'rgba(255,255,255,0.35)', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.08em' }}>{label}</p>
-      <p style={{ color: 'rgba(255,255,255,0.85)', fontSize: '0.9rem' }}>{value}</p>
+      <p className="text-xs mb-1" style={{ color: 'rgba(255,255,255,0.88)', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.08em' }}>{label}</p>
+      <p style={{ color: 'rgba(255,255,255,0.88)', fontSize: '0.9rem' }}>{value}</p>
     </div>
   );
 }
@@ -221,7 +221,7 @@ function MemberShopCard({
       </div>
       <div>
         <h4 style={{ color: navy, fontFamily: 'Oswald, sans-serif', letterSpacing: '0.04em' }}>{product.name}</h4>
-        {product.description && <p className="text-xs mt-1" style={{ color: 'rgba(255,255,255,0.4)' }}>{product.description}</p>}
+        {product.description && <p className="text-xs mt-1" style={{ color: 'rgba(255,255,255,0.88)' }}>{product.description}</p>}
 
         {hasColors && (
           <div className="mt-3">
@@ -508,9 +508,9 @@ export default function MemberDashboard() {
             >
               <div className="flex items-center justify-between flex-wrap gap-4">
                 <div>
-                  <p style={{ fontFamily: 'Oswald, sans-serif', fontSize: '0.7rem', letterSpacing: '0.18em', color: 'rgba(255,255,255,0.45)', marginBottom: 8 }}>WELCOME BACK</p>
+                  <p style={{ fontFamily: 'Oswald, sans-serif', fontSize: '0.7rem', letterSpacing: '0.18em', color: 'rgba(255,255,255,0.88)', marginBottom: 8 }}>WELCOME BACK</p>
                   <h2 style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.8rem', letterSpacing: '0.03em', color: '#fff' }}>{profile.firstName} {profile.lastName}</h2>
-                  <p className="mt-1" style={{ color: 'rgba(255,255,255,0.5)', fontSize: '0.85rem' }}>{profile.subscriptionPlan} · Expires {profile.subscriptionExpiry}</p>
+                  <p className="mt-1" style={{ color: 'rgba(255,255,255,0.88)', fontSize: '0.85rem' }}>{profile.subscriptionPlan} · Expires {profile.subscriptionExpiry}</p>
                 </div>
                 <div className="text-center">
                   <div className="w-16 h-16 rounded-full flex items-center justify-center mb-2" style={{ backgroundColor: `${A}20`, border: `2px solid ${A}40` }}>
@@ -524,13 +524,13 @@ export default function MemberDashboard() {
             {/* Stat cards */}
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
               {[
-                { label: 'MEMBERSHIP', value: profile.status, color: '#00712B' },
-                { label: 'MEMBER NO.', value: profile.membershipNumber, color: A },
-                { label: 'ORDERS', value: String(orders.length), color: '#00712B' },
-                { label: 'WARD', value: profile.ward, color: '#00712B' },
+                { label: 'MEMBERSHIP', value: profile.status, color: '#ffc947' },
+                { label: 'MEMBER NO.', value: profile.membershipNumber, color: '#ffc947' },
+                { label: 'ORDERS', value: String(orders.length), color: '#ffc947' },
+                { label: 'WARD', value: profile.ward, color: '#ffc947' },
               ].map(s => (
                 <div key={s.label} className="rounded-2xl p-4" style={{ backgroundColor: '#007A30', border: '1px solid rgba(255,255,255,0.07)' }}>
-                  <p style={{ fontFamily: 'Oswald, sans-serif', fontSize: '0.65rem', letterSpacing: '0.12em', color: 'rgba(255,255,255,0.35)', marginBottom: 6 }}>{s.label}</p>
+                  <p style={{ fontFamily: 'Oswald, sans-serif', fontSize: '0.65rem', letterSpacing: '0.12em', color: 'rgba(255,255,255,0.88)', marginBottom: 6 }}>{s.label}</p>
                   <p style={{ color: s.color, fontFamily: 'Oswald, sans-serif', fontSize: '0.85rem', letterSpacing: '0.04em' }}>{s.value}</p>
                 </div>
               ))}
@@ -552,7 +552,7 @@ export default function MemberDashboard() {
                 ].map(a => (
                   <button key={a.key} onClick={() => navTo(a.key)}
                     className="flex flex-col items-center gap-2 p-4 rounded-xl transition-all text-center"
-                    style={{ border: `1px solid rgba(255,255,255,0.07)`, color: 'rgba(255,255,255,0.5)' }}
+                    style={{ border: `1px solid rgba(255,255,255,0.07)`, color: 'rgba(255,255,255,0.88)' }}
                     onMouseEnter={e => { (e.currentTarget as HTMLElement).style.backgroundColor = `${A}10`; (e.currentTarget as HTMLElement).style.color = A; (e.currentTarget as HTMLElement).style.borderColor = `${A}30`; }}
                     onMouseLeave={e => { (e.currentTarget as HTMLElement).style.backgroundColor = 'transparent'; (e.currentTarget as HTMLElement).style.color = 'rgba(255,255,255,0.5)'; (e.currentTarget as HTMLElement).style.borderColor = 'rgba(255,255,255,0.07)'; }}
                   >
@@ -580,7 +580,7 @@ export default function MemberDashboard() {
               </div>
             )}
             {productsLoading ? (
-              <p className="text-sm py-8 text-center" style={{ color: 'rgba(255,255,255,0.4)' }}>Loading shop…</p>
+              <p className="text-sm py-8 text-center" style={{ color: 'rgba(255,255,255,0.88)' }}>Loading shop…</p>
             ) : products.length === 0 ? (
               <div className="text-center py-12">
                 <ShoppingBag className="w-16 h-16 mx-auto mb-4" style={{ color: '#e5e7eb' }} />
@@ -624,7 +624,7 @@ export default function MemberDashboard() {
               <div className="rounded-xl p-6 text-center" style={{ background: `linear-gradient(135deg, ${A}15, #1e40af15)`, border: `1px solid ${A}30` }}>
                 <Award className="w-16 h-16 mx-auto mb-3" style={{ color: A }} />
                 <h4 style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.5rem', color: NAVY, letterSpacing: '0.04em' }}>{profile.tier} MEMBER</h4>
-                <p className="mt-2 text-sm" style={{ color: 'rgba(255,255,255,0.45)' }}>Member since {new Date(profile.joinDate).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}</p>
+                <p className="mt-2 text-sm" style={{ color: 'rgba(255,255,255,0.88)' }}>Member since {new Date(profile.joinDate).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}</p>
                 <div className="mt-4"><StatusBadge status={profile.status} /></div>
               </div>
               <div className="space-y-4">
@@ -640,7 +640,7 @@ export default function MemberDashboard() {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
                 {['Voting rights in party primaries', 'Access to party events & rallies', 'BOZ merchandise discounts (20%)', 'Adoption certificate', 'Direct line to ward representative', 'Monthly policy newsletter'].map(b => (
                   <div key={b} className="flex items-center gap-2 text-sm" style={{ color: '#4b5563' }}>
-                    <CheckCircle className="w-4 h-4 shrink-0" style={{ color: '#00712B' }} /> {b}
+                    <CheckCircle className="w-4 h-4 shrink-0" style={{ color: '#ffc947' }} /> {b}
                   </div>
                 ))}
               </div>
@@ -688,7 +688,7 @@ export default function MemberDashboard() {
         return (
           <DashCard title="MY ORDERS">
             {ordersLoading ? (
-              <p className="text-sm py-8 text-center" style={{ color: 'rgba(255,255,255,0.4)' }}>Loading your orders…</p>
+              <p className="text-sm py-8 text-center" style={{ color: 'rgba(255,255,255,0.88)' }}>Loading your orders…</p>
             ) : displayOrders.length === 0 ? (
               <div className="text-center py-12">
                 <Package className="w-16 h-16 mx-auto mb-4" style={{ color: '#e5e7eb' }} />
@@ -700,7 +700,7 @@ export default function MemberDashboard() {
                   <thead>
                     <tr style={{ borderBottom: '1px solid rgba(255,255,255,0.07)' }}>
                       {['Order ID', 'Item', 'Date', 'Status', 'Amount'].map(h => (
-                        <th key={h} className="py-3 px-4 text-left" style={{ color: 'rgba(255,255,255,0.35)', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.08em', fontSize: '11px' }}>{h}</th>
+                        <th key={h} className="py-3 px-4 text-left" style={{ color: 'rgba(255,255,255,0.88)', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.08em', fontSize: '11px' }}>{h}</th>
                       ))}
                     </tr>
                   </thead>
@@ -708,8 +708,8 @@ export default function MemberDashboard() {
                     {displayOrders.map(o => (
                       <tr key={o.id} style={{ borderBottom: '1px solid rgba(255,255,255,0.04)' }}>
                         <td className="py-3 px-4" style={{ color: A, fontFamily: 'Oswald, sans-serif' }}>{o.id}</td>
-                        <td className="py-3 px-4" style={{ color: 'rgba(255,255,255,0.85)' }}>{o.item}</td>
-                        <td className="py-3 px-4" style={{ color: 'rgba(255,255,255,0.45)' }}>{o.date}</td>
+                        <td className="py-3 px-4" style={{ color: 'rgba(255,255,255,0.88)' }}>{o.item}</td>
+                        <td className="py-3 px-4" style={{ color: 'rgba(255,255,255,0.88)' }}>{o.date}</td>
                         <td className="py-3 px-4"><StatusBadge status={o.status} /></td>
                         <td className="py-3 px-4" style={{ color: NAVY, fontFamily: 'Oswald, sans-serif' }}>{o.amount}</td>
                       </tr>
@@ -737,7 +737,7 @@ export default function MemberDashboard() {
                     <Receipt className="w-8 h-8" style={{ color: A }} />
                     <div>
                       <p style={{ color: NAVY, fontFamily: 'Oswald, sans-serif', letterSpacing: '0.04em', fontSize: '0.9rem' }}>{inv.id}</p>
-                      <p className="text-xs" style={{ color: 'rgba(255,255,255,0.45)' }}>{inv.desc} · {inv.date}</p>
+                      <p className="text-xs" style={{ color: 'rgba(255,255,255,0.88)' }}>{inv.desc} · {inv.date}</p>
                     </div>
                   </div>
                   <div className="flex items-center gap-4">
@@ -758,7 +758,7 @@ export default function MemberDashboard() {
         return (
           <DashCard title="RETURNS">
             {ordersLoading ? (
-              <p className="text-sm py-8 text-center" style={{ color: 'rgba(255,255,255,0.4)' }}>Loading…</p>
+              <p className="text-sm py-8 text-center" style={{ color: 'rgba(255,255,255,0.88)' }}>Loading…</p>
             ) : eligible.length === 0 && requested.length === 0 ? (
               <div className="text-center py-12">
                 <RotateCcw className="w-16 h-16 mx-auto mb-4" style={{ color: '#e5e7eb' }} />
@@ -769,7 +769,7 @@ export default function MemberDashboard() {
               <div className="space-y-6">
                 {eligible.length > 0 && (
                   <div>
-                    <h4 className="text-xs mb-3" style={{ color: 'rgba(255,255,255,0.4)', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.08em' }}>ELIGIBLE FOR RETURN</h4>
+                    <h4 className="text-xs mb-3" style={{ color: 'rgba(255,255,255,0.88)', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.08em' }}>ELIGIBLE FOR RETURN</h4>
                     <div className="space-y-3">
                       {eligible.map(o => (
                         <div key={o.id} className="p-4 rounded-xl" style={{ border: '1px solid rgba(255,255,255,0.08)' }}>
@@ -796,13 +796,13 @@ export default function MemberDashboard() {
                 )}
                 {requested.length > 0 && (
                   <div>
-                    <h4 className="text-xs mb-3" style={{ color: 'rgba(255,255,255,0.4)', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.08em' }}>RETURN REQUESTS</h4>
+                    <h4 className="text-xs mb-3" style={{ color: 'rgba(255,255,255,0.88)', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.08em' }}>RETURN REQUESTS</h4>
                     <div className="space-y-3">
                       {requested.map(o => (
                         <div key={o.id} className="flex items-center justify-between p-4 rounded-xl" style={{ border: '1px solid rgba(255,255,255,0.08)' }}>
                           <div>
                             <p style={{ color: NAVY, fontFamily: 'Oswald, sans-serif', fontSize: '0.9rem' }}>{orderItemSummary(o)}</p>
-                            {o.returnReason && <p className="text-xs mt-1" style={{ color: 'rgba(255,255,255,0.4)' }}>"{o.returnReason}"</p>}
+                            {o.returnReason && <p className="text-xs mt-1" style={{ color: 'rgba(255,255,255,0.88)' }}>"{o.returnReason}"</p>}
                           </div>
                           <StatusBadge status={(o.returnStatus || 'requested').charAt(0).toUpperCase() + (o.returnStatus || 'requested').slice(1)} />
                         </div>
@@ -916,17 +916,17 @@ export default function MemberDashboard() {
                 <thead>
                   <tr style={{ borderBottom: '1px solid rgba(255,255,255,0.07)' }}>
                     {['Date', 'Description', 'Method', 'Amount'].map(h => (
-                      <th key={h} className="py-3 px-4 text-left" style={{ color: 'rgba(255,255,255,0.35)', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.08em', fontSize: '11px' }}>{h}</th>
+                      <th key={h} className="py-3 px-4 text-left" style={{ color: 'rgba(255,255,255,0.88)', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.08em', fontSize: '11px' }}>{h}</th>
                     ))}
                   </tr>
                 </thead>
                 <tbody>
                   {displayPayments.map((p, i) => (
                     <tr key={i} style={{ borderBottom: '1px solid rgba(255,255,255,0.04)' }}>
-                      <td className="py-3 px-4" style={{ color: 'rgba(255,255,255,0.45)' }}>{p.date}</td>
-                      <td className="py-3 px-4" style={{ color: 'rgba(255,255,255,0.85)' }}>{p.desc}</td>
-                      <td className="py-3 px-4" style={{ color: 'rgba(255,255,255,0.45)' }}>{p.method}</td>
-                      <td className="py-3 px-4" style={{ color: '#00712B', fontFamily: 'Oswald, sans-serif' }}>{p.amount}</td>
+                      <td className="py-3 px-4" style={{ color: 'rgba(255,255,255,0.88)' }}>{p.date}</td>
+                      <td className="py-3 px-4" style={{ color: 'rgba(255,255,255,0.88)' }}>{p.desc}</td>
+                      <td className="py-3 px-4" style={{ color: 'rgba(255,255,255,0.88)' }}>{p.method}</td>
+                      <td className="py-3 px-4" style={{ color: '#ffc947', fontFamily: 'Oswald, sans-serif' }}>{p.amount}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -940,7 +940,7 @@ export default function MemberDashboard() {
         return (
           <DashCard title="PERSONAL DETAILS">
             <div className="flex items-center justify-between mb-6">
-              <p className="text-sm" style={{ color: 'rgba(255,255,255,0.45)' }}>Manage your personal information</p>
+              <p className="text-sm" style={{ color: 'rgba(255,255,255,0.88)' }}>Manage your personal information</p>
               <button onClick={() => setEditMode(!editMode)} className="px-4 py-2 rounded-lg text-sm" style={{ backgroundColor: editMode ? '#f0f0f0' : A, color: editMode ? NAVY : '#fff', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.06em' }}>
                 {editMode ? 'CANCEL' : 'EDIT PROFILE'}
               </button>
@@ -1012,8 +1012,8 @@ export default function MemberDashboard() {
                   <div className="flex items-center gap-3">
                     <Shield className="w-6 h-6" style={{ color: '#9ca3af' }} />
                     <div>
-                      <p className="text-sm" style={{ color: 'rgba(255,255,255,0.85)' }}>SMS Authentication</p>
-                      <p className="text-xs" style={{ color: 'rgba(255,255,255,0.45)' }}>Not available yet</p>
+                      <p className="text-sm" style={{ color: 'rgba(255,255,255,0.88)' }}>SMS Authentication</p>
+                      <p className="text-xs" style={{ color: 'rgba(255,255,255,0.88)' }}>Not available yet</p>
                     </div>
                   </div>
                   <span className="text-xs px-2 py-0.5 rounded-full" style={{ backgroundColor: '#f3f4f6', color: '#6b7280' }}>Coming soon</span>
@@ -1033,10 +1033,10 @@ export default function MemberDashboard() {
                   <button className="text-xs" style={{ color: A }}>Edit</button>
                 </div>
                 <p style={{ color: NAVY, fontFamily: 'Oswald, sans-serif', letterSpacing: '0.04em' }}>{profile.firstName} {profile.lastName}</p>
-                <p className="text-sm" style={{ color: 'rgba(255,255,255,0.45)' }}>{profile.address}</p>
-                <p className="text-sm" style={{ color: 'rgba(255,255,255,0.45)' }}>{profile.ward}, {profile.constituency}, {profile.district}</p>
-                <p className="text-sm" style={{ color: 'rgba(255,255,255,0.45)' }}>{profile.province}, Zambia</p>
-                <p className="text-sm" style={{ color: 'rgba(255,255,255,0.45)' }}>{profile.phone}</p>
+                <p className="text-sm" style={{ color: 'rgba(255,255,255,0.88)' }}>{profile.address}</p>
+                <p className="text-sm" style={{ color: 'rgba(255,255,255,0.88)' }}>{profile.ward}, {profile.constituency}, {profile.district}</p>
+                <p className="text-sm" style={{ color: 'rgba(255,255,255,0.88)' }}>{profile.province}, Zambia</p>
+                <p className="text-sm" style={{ color: 'rgba(255,255,255,0.88)' }}>{profile.phone}</p>
               </div>
               <button className="flex items-center gap-2 px-4 py-3 rounded-xl text-sm" style={{ border: `1px dashed ${A}`, color: A, fontFamily: 'Oswald, sans-serif', letterSpacing: '0.06em' }}>
                 + ADD NEW ADDRESS

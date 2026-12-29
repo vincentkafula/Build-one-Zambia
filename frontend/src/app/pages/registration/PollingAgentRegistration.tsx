@@ -123,11 +123,11 @@ function StepIndicator({ step }: { step: number }) {
               >
                 {done
                   ? <CheckCircle2 className="w-5 h-5 text-white" />
-                  : <Icon className="w-4 h-4" style={{ color: current ? '#fff' : '#9ca3af' }} />}
+                  : <Icon className="w-4 h-4" style={{ color: current ? '#fff' : '#5f6673' }} />}
               </div>
               <span
                 className="text-xs font-medium text-center hidden sm:block w-20 leading-tight"
-                style={{ color: current || done ? GREEN : '#9ca3af' }}
+                style={{ color: current || done ? GREEN : '#5f6673' }}
               >
                 {s.label}
               </span>
@@ -1069,7 +1069,7 @@ export default function PollingAgentRegistration() {
                 onClick={() => { setError(''); setStep(s => s + 1); }}
                 disabled={!canAdvance()}
                 className="flex-1 flex items-center justify-center gap-2 py-3 rounded-xl font-bold text-white text-sm transition-all disabled:opacity-40"
-                style={{ backgroundColor: canAdvance() ? GREEN : '#9ca3af' }}
+                style={{ backgroundColor: canAdvance() ? GREEN : '#5f6673' }}
               >
                 {step === 5 ? 'Review Application' : 'Continue'}
                 <ArrowRight className="w-4 h-4" />

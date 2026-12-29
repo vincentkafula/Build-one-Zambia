@@ -1,6 +1,7 @@
-import { useState, ReactNode } from 'react';
+import { useState, useEffect, useRef, ReactNode } from 'react';
 import { useNavigate } from 'react-router';
 import { LogOut, Bell, Menu, X, ChevronRight, Zap } from 'lucide-react';
+import { EASE_OUT, prefersReducedMotion } from '../motion';
 
 interface NavItem {
   key: string;
@@ -42,6 +43,17 @@ export function DashboardShell({
 }: DashboardShellProps) {
   const navigate = useNavigate();
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const contentRef = useRef<HTMLElement>(null);
+
+  // Switching section starts at the top and settles in quickly.
+  useEffect(() => {
+    const el = contentRef.current;
+    if (!el) return;
+    el.scrollTo({ top: 0, behavior: 'instant' });
+    if (prefersReducedMotion() || !el.animate) return;
+    const fade = el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260, easing: EASE_OUT });
+    return () => fade.cancel();
+  }, [activeSection]);
 
   const initials = user.name
     .split(' ')
@@ -64,7 +76,7 @@ export function DashboardShell({
       {/* Mobile overlay */}
       {sidebarOpen && (
         <div
-          className="fixed inset-0 z-40 lg:hidden"
+          className="boz-overlay fixed inset-0 z-40 lg:hidden"
           style={{ backgroundColor: 'rgba(0,0,0,0.65)', backdropFilter: 'blur(4px)' }}
           onClick={() => setSidebarOpen(false)}
         />
@@ -72,12 +84,11 @@ export function DashboardShell({
 
       {/* Sidebar */}
       <aside
-        className="fixed top-0 left-0 h-full z-50 flex flex-col lg:relative lg:translate-x-0 transition-transform duration-300 overflow-hidden"
+        className={`fixed top-0 left-0 h-full z-50 flex flex-col lg:relative lg:translate-x-0 lg:visible transition-[translate,visibility] duration-300 overflow-hidden ${sidebarOpen ? '' : '-translate-x-full invisible'}`}
         style={{
           width: 264,
           background: `linear-gradient(160deg, ${SIDEBAR_BG} 0%, #065A22 100%)`,
           borderRight: `1px solid ${SIDEBAR_BORDER}`,
-          transform: sidebarOpen ? 'translateX(0)' : undefined,
           flexShrink: 0,
         }}
       >
@@ -103,7 +114,7 @@ export function DashboardShell({
             </div>
             <div>
               <p
-                style={{ fontFamily: 'Oswald, sans-serif', fontSize: '0.8rem', letterSpacing: '0.12em', color: 'rgba(255,255,255,0.45)' }}
+                style={{ fontFamily: 'Oswald, sans-serif', fontSize: '0.8rem', letterSpacing: '0.12em', color: 'rgba(255,255,255,0.86)' }}
               >
                 BUILD ONE ZAMBIA
               </p>
@@ -116,7 +127,7 @@ export function DashboardShell({
           </div>
           <button
             className="lg:hidden"
-            style={{ color: 'rgba(255,255,255,0.4)' }}
+            style={{ color: 'rgba(255,255,255,0.86)' }}
             onClick={() => setSidebarOpen(false)}
           >
             <X size={18} />
@@ -142,7 +153,7 @@ export function DashboardShell({
               <p className="truncate" style={{ color: '#fff', fontSize: '0.85rem', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.04em' }}>
                 {user.name}
               </p>
-              <p className="truncate" style={{ color: 'rgba(255,255,255,0.4)', fontSize: '0.7rem' }}>
+              <p className="truncate" style={{ color: 'rgba(255,255,255,0.86)', fontSize: '0.7rem' }}>
                 {user.role}
               </p>
             </div>
@@ -159,7 +170,7 @@ export function DashboardShell({
                   fontFamily: 'Oswald, sans-serif',
                   fontSize: '0.65rem',
                   letterSpacing: '0.14em',
-                  color: 'rgba(255,255,255,0.28)',
+                  color: 'rgba(255,255,255,0.86)',
                 }}
               >
                 {group.group}
@@ -172,8 +183,8 @@ export function DashboardShell({
                     onClick={() => handleNav(item.key)}
                     className="relative w-full flex items-center gap-3 px-3 py-2.5 rounded-xl mb-0.5 text-left transition-all duration-150"
                     style={{
-                      backgroundColor: isActive ? `${accentColor}18` : 'transparent',
-                      color: isActive ? '#fff' : 'rgba(255,255,255,0.52)',
+                      backgroundColor: isActive ? 'rgba(0,0,0,0.22)' : 'transparent',
+                      color: isActive ? '#fff' : 'rgba(255,255,255,0.88)',
                     }}
                     onMouseEnter={(e) => {
                       if (!isActive) (e.currentTarget as HTMLElement).style.backgroundColor = 'rgba(255,255,255,0.05)';
@@ -190,7 +201,7 @@ export function DashboardShell({
                     )}
                     <span
                       className="shrink-0"
-                      style={{ color: isActive ? accentColor : 'rgba(255,255,255,0.38)' }}
+                      style={{ color: isActive ? '#fff' : 'rgba(255,255,255,0.8)' }}
                     >
                       {item.icon}
                     </span>
@@ -215,14 +226,14 @@ export function DashboardShell({
           <button
             onClick={() => navigate('/dashboard-login')}
             className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl transition-all duration-150"
-            style={{ color: 'rgba(255,255,255,0.38)' }}
+            style={{ color: 'rgba(255,255,255,0.86)' }}
             onMouseEnter={(e) => {
               (e.currentTarget as HTMLElement).style.backgroundColor = 'rgba(239,68,68,0.12)';
               (e.currentTarget as HTMLElement).style.color = '#f87171';
             }}
             onMouseLeave={(e) => {
               (e.currentTarget as HTMLElement).style.backgroundColor = 'transparent';
-              (e.currentTarget as HTMLElement).style.color = 'rgba(255,255,255,0.38)';
+              (e.currentTarget as HTMLElement).style.color = 'rgba(255,255,255,0.86)';
             }}
           >
             <LogOut size={15} />
@@ -244,14 +255,14 @@ export function DashboardShell({
           <div className="flex items-center gap-4">
             <button
               className="lg:hidden p-2 rounded-lg transition-colors"
-              style={{ color: 'rgba(255,255,255,0.5)', backgroundColor: 'rgba(255,255,255,0.05)' }}
+              style={{ color: 'rgba(255,255,255,0.86)', backgroundColor: 'rgba(255,255,255,0.05)' }}
               onClick={() => setSidebarOpen(true)}
             >
               <Menu size={18} />
             </button>
             <div>
               {subtitle && (
-                <p style={{ fontFamily: 'Oswald, sans-serif', fontSize: '0.65rem', letterSpacing: '0.14em', color: 'rgba(255,255,255,0.3)' }}>
+                <p style={{ fontFamily: 'Oswald, sans-serif', fontSize: '0.65rem', letterSpacing: '0.14em', color: 'rgba(255,255,255,0.86)' }}>
                   {subtitle}
                 </p>
               )}
@@ -264,7 +275,7 @@ export function DashboardShell({
           <div className="flex items-center gap-2">
             <button
               className="relative p-2.5 rounded-xl transition-colors"
-              style={{ color: 'rgba(255,255,255,0.45)', backgroundColor: 'rgba(255,255,255,0.05)' }}
+              style={{ color: 'rgba(255,255,255,0.86)', backgroundColor: 'rgba(255,255,255,0.05)' }}
               onMouseEnter={(e) => (e.currentTarget as HTMLElement).style.backgroundColor = 'rgba(255,255,255,0.09)'}
               onMouseLeave={(e) => (e.currentTarget as HTMLElement).style.backgroundColor = 'rgba(255,255,255,0.05)'}
             >
@@ -295,6 +306,7 @@ export function DashboardShell({
 
         {/* Page content */}
         <main
+          ref={contentRef}
           className="flex-1 overflow-y-auto p-5 md:p-7"
           style={{ backgroundColor: '#04130c', scrollbarWidth: 'thin', scrollbarColor: 'rgba(255,255,255,0.1) transparent' }}
         >
@@ -317,7 +329,7 @@ export function DashCard({ title, children, className = '' }: { title?: string; 
           className="px-6 py-4"
           style={{ borderBottom: '1px solid rgba(255,255,255,0.06)' }}
         >
-          <p style={{ fontFamily: 'Oswald, sans-serif', fontSize: '0.85rem', letterSpacing: '0.1em', color: 'rgba(255,255,255,0.55)' }}>
+          <p style={{ fontFamily: 'Oswald, sans-serif', fontSize: '0.85rem', letterSpacing: '0.1em', color: 'rgba(255,255,255,0.86)' }}>
             {title.toUpperCase()}
           </p>
         </div>
@@ -347,7 +359,7 @@ export function StatCard({
       style={{ backgroundColor: '#007A30', border: '1px solid rgba(255,255,255,0.07)' }}
     >
       <div className="flex items-start justify-between mb-3">
-        <p style={{ fontFamily: 'Oswald, sans-serif', fontSize: '0.7rem', letterSpacing: '0.1em', color: 'rgba(255,255,255,0.38)' }}>
+        <p style={{ fontFamily: 'Oswald, sans-serif', fontSize: '0.7rem', letterSpacing: '0.1em', color: 'rgba(255,255,255,0.86)' }}>
           {label.toUpperCase()}
         </p>
         {icon && (
@@ -360,7 +372,7 @@ export function StatCard({
         {value}
       </p>
       {sub && (
-        <p className="mt-1" style={{ fontSize: '0.72rem', color: 'rgba(255,255,255,0.3)' }}>
+        <p className="mt-1" style={{ fontSize: '0.72rem', color: 'rgba(255,255,255,0.86)' }}>
           {sub}
         </p>
       )}

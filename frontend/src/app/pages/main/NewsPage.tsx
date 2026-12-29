@@ -21,24 +21,24 @@ function ArticleView({ article, onBack }: { article: Post; onBack: () => void })
     <div style={{ maxWidth: '820px', margin: '0 auto', padding: '64px 16px 96px' }}>
       <button
         onClick={onBack}
-        style={{ display: 'flex', alignItems: 'center', gap: '8px', background: 'none', border: 'none', color: '#dc2626', cursor: 'pointer', fontFamily: 'Oswald, sans-serif', fontSize: '13px', letterSpacing: '0.1em', marginBottom: '40px', padding: 0 }}
+        style={{ display: 'flex', alignItems: 'center', gap: '8px', background: 'none', border: 'none', color: 'var(--boz-gold)', cursor: 'pointer', fontFamily: 'Oswald, sans-serif', fontSize: '13px', letterSpacing: '0.1em', marginBottom: '40px', padding: 0 }}
       >
         <ArrowLeft style={{ width: '15px', height: '15px' }} /> BACK TO NEWS
       </button>
 
       <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '20px', flexWrap: 'wrap' }}>
-        <span style={{ backgroundColor: 'rgba(220,38,38,0.15)', color: '#dc2626', fontSize: '11px', padding: '4px 12px', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.12em' }}>
+        <span style={{ backgroundColor: 'rgba(220,38,38,0.15)', color: 'var(--boz-gold)', fontSize: '11px', padding: '4px 12px', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.12em' }}>
           {CATEGORY_LABEL[article.category] || article.category}
         </span>
-        <span style={{ display: 'flex', alignItems: 'center', gap: '5px', fontSize: '12px', color: '#4b5563' }}>
+        <span style={{ display: 'flex', alignItems: 'center', gap: '5px', fontSize: '12px', color: 'rgba(255,255,255,0.88)' }}>
           <Calendar style={{ width: '12px', height: '12px' }} /> {formatDate(article.publishedAt || article.createdAt)}
         </span>
-        <span style={{ display: 'flex', alignItems: 'center', gap: '5px', fontSize: '12px', color: '#4b5563' }}>
+        <span style={{ display: 'flex', alignItems: 'center', gap: '5px', fontSize: '12px', color: 'rgba(255,255,255,0.88)' }}>
           <User style={{ width: '12px', height: '12px' }} /> {article.author}
         </span>
       </div>
 
-      <h1 style={{ fontFamily: 'Oswald, sans-serif', fontSize: 'clamp(1.8rem, 4vw, 3rem)', lineHeight: 1.15, letterSpacing: '0.03em', color: '#111111', marginBottom: '32px' }}>
+      <h1 style={{ fontFamily: 'Oswald, sans-serif', fontSize: 'clamp(1.8rem, 4vw, 3rem)', lineHeight: 1.15, letterSpacing: '0.03em', color: '#ffffff', marginBottom: '32px' }}>
         {article.title}
       </h1>
 
@@ -47,26 +47,26 @@ function ArticleView({ article, onBack }: { article: Post; onBack: () => void })
       </div>
 
       {article.summary && (
-        <p style={{ fontSize: '17px', lineHeight: 1.85, color: '#d1d5db', borderLeft: '3px solid #dc2626', paddingLeft: '20px', marginBottom: '36px', fontStyle: 'italic' }}>
+        <p style={{ fontSize: '17px', lineHeight: 1.85, color: 'rgba(255,255,255,0.88)', borderLeft: '3px solid #dc2626', paddingLeft: '20px', marginBottom: '36px', fontStyle: 'italic' }}>
           {article.summary}
         </p>
       )}
 
-      <div style={{ borderTop: '1px solid #1f1f1f', marginBottom: '36px' }} />
+      <div style={{ borderTop: '1px solid rgba(255,255,255,0.16)', marginBottom: '36px' }} />
 
       {/* Body is stored as one block of text; split on blank lines so
           paragraph breaks the author actually typed are preserved */}
       <div style={{ display: 'flex', flexDirection: 'column', gap: '22px' }}>
         {article.body.split(/\n\s*\n/).filter(Boolean).map((para, i) => (
-          <p key={i} style={{ fontSize: '15px', lineHeight: 1.9, color: '#c0c0c0', margin: 0, whiteSpace: 'pre-wrap' }}>
+          <p key={i} style={{ fontSize: '15px', lineHeight: 1.9, color: 'rgba(255,255,255,0.88)', margin: 0, whiteSpace: 'pre-wrap' }}>
             {para}
           </p>
         ))}
       </div>
 
-      <div style={{ marginTop: '56px', paddingTop: '24px', borderTop: '1px solid #1f1f1f', display: 'flex', alignItems: 'center', gap: '8px' }}>
-        <Tag style={{ width: '13px', height: '13px', color: '#dc2626' }} />
-        <span style={{ fontSize: '12px', color: '#4b5563', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.08em' }}>
+      <div style={{ marginTop: '56px', paddingTop: '24px', borderTop: '1px solid rgba(255,255,255,0.16)', display: 'flex', alignItems: 'center', gap: '8px' }}>
+        <Tag style={{ width: '13px', height: '13px', color: 'var(--boz-gold)' }} />
+        <span style={{ fontSize: '12px', color: 'rgba(255,255,255,0.88)', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.08em' }}>
           {CATEGORY_LABEL[article.category] || article.category} · {formatDate(article.publishedAt || article.createdAt)} · {article.author}
         </span>
       </div>
@@ -91,14 +91,14 @@ function ArticleCard({ article, onRead, featured }: { article: PostListItem; onR
         <div style={{ padding: '40px 36px', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '16px', flexWrap: 'wrap' }}>
             <span style={{ backgroundColor: '#dc2626', color: '#fff', fontSize: '10px', padding: '3px 10px', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.12em' }}>FEATURED</span>
-            <span style={{ backgroundColor: 'rgba(220,38,38,0.12)', color: '#dc2626', fontSize: '10px', padding: '3px 10px', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.12em' }}>{CATEGORY_LABEL[article.category] || article.category}</span>
-            <span style={{ fontSize: '11px', color: '#4b5563', display: 'flex', alignItems: 'center', gap: '4px' }}><Clock style={{ width: '10px', height: '10px' }} />{formatDate(article.publishedAt || article.createdAt)}</span>
+            <span style={{ backgroundColor: 'rgba(220,38,38,0.12)', color: 'var(--boz-gold)', fontSize: '10px', padding: '3px 10px', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.12em' }}>{CATEGORY_LABEL[article.category] || article.category}</span>
+            <span style={{ fontSize: '11px', color: 'rgba(255,255,255,0.88)', display: 'flex', alignItems: 'center', gap: '4px' }}><Clock style={{ width: '10px', height: '10px' }} />{formatDate(article.publishedAt || article.createdAt)}</span>
           </div>
-          <h2 style={{ fontFamily: 'Oswald, sans-serif', fontSize: 'clamp(1.3rem, 2.5vw, 1.8rem)', letterSpacing: '0.03em', color: '#111111', lineHeight: 1.2, marginBottom: '16px' }}>
+          <h2 style={{ fontFamily: 'Oswald, sans-serif', fontSize: 'clamp(1.3rem, 2.5vw, 1.8rem)', letterSpacing: '0.03em', color: '#ffffff', lineHeight: 1.2, marginBottom: '16px' }}>
             {article.title}
           </h2>
-          <p style={{ fontSize: '14px', lineHeight: 1.8, color: '#6b7280', marginBottom: '24px' }}>{article.summary}</p>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: '#dc2626', fontSize: '12px', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.08em' }}>
+          <p style={{ fontSize: '14px', lineHeight: 1.8, color: 'rgba(255,255,255,0.88)', marginBottom: '24px' }}>{article.summary}</p>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: 'var(--boz-gold)', fontSize: '12px', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.08em' }}>
             READ FULL ARTICLE <ArrowRight style={{ width: '13px', height: '13px' }} />
           </div>
         </div>
@@ -118,14 +118,14 @@ function ArticleCard({ article, onRead, featured }: { article: PostListItem; onR
       </div>
       <div style={{ padding: '24px', flex: 1, display: 'flex', flexDirection: 'column' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '12px', flexWrap: 'wrap' }}>
-          <span style={{ backgroundColor: 'rgba(220,38,38,0.12)', color: '#dc2626', fontSize: '10px', padding: '3px 9px', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.1em' }}>{CATEGORY_LABEL[article.category] || article.category}</span>
-          <span style={{ fontSize: '11px', color: '#4b5563', display: 'flex', alignItems: 'center', gap: '4px' }}><Clock style={{ width: '10px', height: '10px' }} />{formatDate(article.publishedAt || article.createdAt)}</span>
+          <span style={{ backgroundColor: 'rgba(220,38,38,0.12)', color: 'var(--boz-gold)', fontSize: '10px', padding: '3px 9px', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.1em' }}>{CATEGORY_LABEL[article.category] || article.category}</span>
+          <span style={{ fontSize: '11px', color: 'rgba(255,255,255,0.88)', display: 'flex', alignItems: 'center', gap: '4px' }}><Clock style={{ width: '10px', height: '10px' }} />{formatDate(article.publishedAt || article.createdAt)}</span>
         </div>
-        <h3 style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.05rem', letterSpacing: '0.04em', color: '#111111', lineHeight: 1.3, marginBottom: '12px', flex: 1 }}>
+        <h3 style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.05rem', letterSpacing: '0.04em', color: '#ffffff', lineHeight: 1.3, marginBottom: '12px', flex: 1 }}>
           {article.title}
         </h3>
-        <p style={{ fontSize: '13px', lineHeight: 1.75, color: '#6b7280', marginBottom: '20px' }}>{article.summary}</p>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '5px', color: '#dc2626', fontSize: '12px', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.08em' }}>
+        <p style={{ fontSize: '13px', lineHeight: 1.75, color: 'rgba(255,255,255,0.88)', marginBottom: '20px' }}>{article.summary}</p>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '5px', color: 'var(--boz-gold)', fontSize: '12px', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.08em' }}>
           READ MORE <ArrowRight style={{ width: '12px', height: '12px' }} />
         </div>
       </div>
@@ -166,10 +166,10 @@ export function NewsPage() {
 
   if (openArticleId) {
     return (
-      <div style={{ backgroundColor: '#111111', fontFamily: 'Open Sans, sans-serif', color: '#111111', minHeight: '100vh' }}>
+      <div style={{ backgroundColor: '#111111', fontFamily: 'Open Sans, sans-serif', color: '#ffffff', minHeight: '100vh' }}>
         <div style={{ backgroundColor: '#007A30', borderBottom: '1px solid #005020', padding: '16px' }}>
           <div style={{ maxWidth: '820px', margin: '0 auto' }}>
-            <p style={{ fontSize: '11px', letterSpacing: '0.18em', color: '#4b5563', fontFamily: 'Oswald, sans-serif', margin: 0 }}>
+            <p style={{ fontSize: '11px', letterSpacing: '0.18em', color: 'rgba(255,255,255,0.88)', fontFamily: 'Oswald, sans-serif', margin: 0 }}>
               NEWS {openArticle ? `/ ${CATEGORY_LABEL[openArticle.category] || openArticle.category}` : ''}
             </p>
           </div>
@@ -177,35 +177,35 @@ export function NewsPage() {
         {openArticle ? (
           <ArticleView article={openArticle} onBack={() => setOpenArticleId(null)} />
         ) : (
-          <div style={{ padding: '96px 16px', textAlign: 'center', color: '#9ca3af' }}>Loading…</div>
+          <div style={{ padding: '96px 16px', textAlign: 'center', color: 'rgba(255,255,255,0.88)' }}>Loading…</div>
         )}
       </div>
     );
   }
 
   return (
-    <div style={{ backgroundColor: '#111111', fontFamily: 'Open Sans, sans-serif', color: '#111111', minHeight: '100vh' }}>
+    <div style={{ backgroundColor: '#111111', fontFamily: 'Open Sans, sans-serif', color: '#ffffff', minHeight: '100vh' }}>
 
       {/* Hero */}
       <section style={{ position: 'relative', padding: '96px 16px 64px', overflow: 'hidden', background: 'linear-gradient(135deg, #007A30 0%, #006B28 40%, #1a0000 100%)' }}>
         <div style={{ position: 'absolute', inset: 0, backgroundImage: 'radial-gradient(circle at 50% 40%, rgba(220,38,38,0.10) 0%, transparent 60%)', pointerEvents: 'none' }} />
         <div style={{ position: 'relative', maxWidth: '760px', margin: '0 auto', textAlign: 'center' }}>
-          <p style={{ fontSize: '11px', letterSpacing: '0.22em', color: '#dc2626', fontFamily: 'Oswald, sans-serif', fontWeight: 600, marginBottom: '14px' }}>BUILD ONE ZAMBIA</p>
-          <h1 style={{ fontFamily: 'Oswald, sans-serif', fontSize: 'clamp(2.4rem, 6vw, 4rem)', lineHeight: 1.08, letterSpacing: '0.03em', marginBottom: '20px' }}>
-            LATEST <span style={{ color: '#dc2626' }}>NEWS</span>
+          <p style={{ fontSize: '11px', letterSpacing: '0.22em', color: 'var(--boz-cream)', fontFamily: 'Oswald, sans-serif', fontWeight: 600, marginBottom: '14px' }}>BUILD ONE ZAMBIA</p>
+          <h1 style={{ fontFamily: 'Oswald, sans-serif', fontSize: 'clamp(2.4rem, 6vw, 4rem)', lineHeight: 1.08, letterSpacing: '0.03em', marginBottom: '20px', color: '#ffffff' }}>
+            LATEST <span style={{ color: 'var(--boz-gold)' }}>NEWS</span>
           </h1>
-          <p style={{ color: '#9ca3af', fontSize: '1.05rem', lineHeight: 1.85, maxWidth: '520px', margin: '0 auto 40px' }}>
+          <p style={{ color: 'rgba(255,255,255,0.92)', fontSize: '1.05rem', lineHeight: 1.85, maxWidth: '520px', margin: '0 auto 40px' }}>
             Stay informed with press releases, campaign updates, policy announcements, and news from across the Build One Zambia movement.
           </p>
 
           <div style={{ position: 'relative', maxWidth: '480px', margin: '0 auto' }}>
-            <Search style={{ position: 'absolute', left: '16px', top: '50%', transform: 'translateY(-50%)', width: '15px', height: '15px', color: '#4b5563' }} />
+            <Search style={{ position: 'absolute', left: '16px', top: '50%', transform: 'translateY(-50%)', width: '15px', height: '15px', color: 'rgba(255,255,255,0.88)' }} />
             <input
               type="text"
               placeholder="Search news…"
               value={search}
               onChange={e => setSearch(e.target.value)}
-              style={{ width: '100%', boxSizing: 'border-box', padding: '13px 16px 13px 44px', backgroundColor: '#111111', border: '1px solid #2a2a2a', color: '#111111', fontSize: '14px', outline: 'none', fontFamily: 'Open Sans, sans-serif' }}
+              style={{ width: '100%', boxSizing: 'border-box', padding: '13px 16px 13px 44px', backgroundColor: '#111111', border: '1px solid rgba(255,255,255,0.28)', color: '#ffffff', fontSize: '14px', outline: 'none', fontFamily: 'Open Sans, sans-serif' }}
             />
           </div>
         </div>
@@ -219,8 +219,8 @@ export function NewsPage() {
               key={cat}
               onClick={() => setActiveCategory(cat)}
               style={{
-                background: 'none', border: 'none', borderBottom: `2px solid ${activeCategory === cat ? '#dc2626' : 'transparent'}`,
-                color: activeCategory === cat ? '#dc2626' : '#6b7280',
+                background: 'none', border: 'none', borderBottom: `2px solid ${activeCategory === cat ? 'var(--boz-gold)' : 'transparent'}`,
+                color: activeCategory === cat ? '#ffffff' : 'rgba(255,255,255,0.88)',
                 padding: '16px 20px', fontFamily: 'Oswald, sans-serif', fontSize: '12px',
                 letterSpacing: '0.1em', cursor: 'pointer', whiteSpace: 'nowrap', transition: 'color 0.2s',
               }}
@@ -236,19 +236,19 @@ export function NewsPage() {
         <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
 
           {loading && (
-            <div style={{ textAlign: 'center', padding: '80px 16px', color: '#4b5563' }}>
+            <div style={{ textAlign: 'center', padding: '80px 16px', color: 'rgba(255,255,255,0.88)' }}>
               <p style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.2rem', letterSpacing: '0.06em' }}>Loading news…</p>
             </div>
           )}
 
           {!loading && loadError && (
-            <div style={{ textAlign: 'center', padding: '80px 16px', color: '#dc2626' }}>
+            <div style={{ textAlign: 'center', padding: '80px 16px', color: 'var(--boz-gold)' }}>
               <p style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.1rem', letterSpacing: '0.06em' }}>{loadError}</p>
             </div>
           )}
 
           {!loading && !loadError && filtered.length === 0 && (
-            <div style={{ textAlign: 'center', padding: '80px 16px', color: '#4b5563' }}>
+            <div style={{ textAlign: 'center', padding: '80px 16px', color: 'rgba(255,255,255,0.88)' }}>
               <p style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.2rem', letterSpacing: '0.06em' }}>No articles found.</p>
             </div>
           )}

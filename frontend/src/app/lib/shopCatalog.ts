@@ -17,6 +17,9 @@ export interface ShopItem {
   cjPid?: string;
   cjCategory?: string;
   images?: string[];
+  /** Set these only from genuine customer reviews. Without them, no stars are shown. */
+  rating?: number;
+  reviewCount?: number;
 }
 
 // Module-level cache so every component (cards, detail modal, rows) shares

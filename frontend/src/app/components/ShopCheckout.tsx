@@ -73,15 +73,15 @@ function loadFlutterwaveScript(forceRetry = false): Promise<boolean> {
 }
 
 const s = {
-  overlay: { position: 'fixed', inset: 0, backgroundColor: 'rgba(0,0,0,0.88)', zIndex: 1000, display: 'flex', alignItems: 'flex-start', justifyContent: 'flex-end' } as CSSProperties,
-  drawer: { backgroundcolor: '#111111', width: '100%', maxWidth: '520px', height: '100vh', overflowY: 'auto', display: 'flex', flexDirection: 'column', borderLeft: '1px solid #1f1f1f', fontFamily: 'Open Sans, sans-serif', color: '#111111' } as CSSProperties,
-  header: { padding: '20px 24px', borderBottom: '1px solid #1f1f1f', display: 'flex', alignItems: 'center', justifyContent: 'space-between', position: 'sticky', top: 0, backgroundcolor: '#111111', zIndex: 2 } as CSSProperties,
+  overlay: { position: 'fixed', inset: 0, backgroundColor: 'rgba(0,20,8,0.62)', zIndex: 1000, display: 'flex', alignItems: 'flex-start', justifyContent: 'flex-end' } as CSSProperties,
+  drawer: { backgroundColor: '#ffffff', width: '100%', maxWidth: '520px', height: '100vh', overflowY: 'auto', display: 'flex', flexDirection: 'column', borderLeft: '1px solid #dfe5e1', fontFamily: 'Open Sans, sans-serif', color: '#111111' } as CSSProperties,
+  header: { padding: '20px 24px', borderBottom: '1px solid #dfe5e1', display: 'flex', alignItems: 'center', justifyContent: 'space-between', position: 'sticky', top: 0, backgroundColor: '#ffffff', zIndex: 2 } as CSSProperties,
   body: { flex: 1, padding: '24px', overflowY: 'auto' } as CSSProperties,
-  footer: { padding: '20px 24px', borderTop: '1px solid #1f1f1f', position: 'sticky', bottom: 0, backgroundcolor: '#111111' } as CSSProperties,
-  label: { fontSize: '11px', letterSpacing: '0.15em', color: '#6b7280', fontFamily: 'Oswald, sans-serif', display: 'block', marginBottom: '6px' } as CSSProperties,
-  input: { width: '100%', boxSizing: 'border-box', padding: '12px 14px', backgroundcolor: '#111111', border: '1px solid #2a2a2a', color: '#111111', fontSize: '14px', outline: 'none', fontFamily: 'Open Sans, sans-serif', marginBottom: '16px' } as CSSProperties,
+  footer: { padding: '20px 24px', borderTop: '1px solid #dfe5e1', position: 'sticky', bottom: 0, backgroundColor: '#ffffff' } as CSSProperties,
+  label: { fontSize: '11px', letterSpacing: '0.15em', color: '#4b5563', fontFamily: 'Oswald, sans-serif', display: 'block', marginBottom: '6px' } as CSSProperties,
+  input: { width: '100%', boxSizing: 'border-box', padding: '12px 14px', backgroundColor: '#ffffff', border: '1px solid #c9d1cc', color: '#111111', fontSize: '14px', outline: 'none', fontFamily: 'Open Sans, sans-serif', marginBottom: '16px' } as CSSProperties,
   btnRed: { width: '100%', padding: '14px', backgroundColor: '#dc2626', color: '#fff', border: 'none', fontFamily: 'Oswald, sans-serif', fontSize: '14px', letterSpacing: '0.1em', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' } as CSSProperties,
-  btnGhost: { width: '100%', padding: '13px', backgroundColor: 'transparent', color: '#9ca3af', border: '1px solid #2a2a2a', fontFamily: 'Oswald, sans-serif', fontSize: '13px', letterSpacing: '0.08em', cursor: 'pointer', marginTop: '10px' } as CSSProperties,
+  btnGhost: { width: '100%', padding: '13px', backgroundColor: 'transparent', color: '#4b5563', border: '1px solid #c9d1cc', fontFamily: 'Oswald, sans-serif', fontSize: '13px', letterSpacing: '0.08em', cursor: 'pointer', marginTop: '10px' } as CSSProperties,
 };
 
 function StepBar({ step }: { step: Step }) {
@@ -93,12 +93,12 @@ function StepBar({ step }: { step: Step }) {
       {steps.map((st, i) => (
         <div key={st} style={{ display: 'flex', alignItems: 'center', flex: i < steps.length - 1 ? '1' : 'auto' }}>
           <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '4px' }}>
-            <div style={{ width: '28px', height: '28px', borderRadius: '50%', backgroundColor: i <= idx ? '#dc2626' : '#1f1f1f', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '11px', fontFamily: 'Oswald, sans-serif', color: i <= idx ? '#fff' : '#4b5563', flexShrink: 0 }}>
+            <div style={{ width: '28px', height: '28px', borderRadius: '50%', backgroundColor: i <= idx ? '#dc2626' : '#e5e7eb', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '11px', fontFamily: 'Oswald, sans-serif', color: i <= idx ? '#fff' : '#4b5563', flexShrink: 0 }}>
               {i < idx ? <Check style={{ width: '12px', height: '12px' }} /> : i + 1}
             </div>
             <span style={{ fontSize: '10px', color: i <= idx ? '#dc2626' : '#4b5563', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.06em', whiteSpace: 'nowrap' }}>{labels[i]}</span>
           </div>
-          {i < steps.length - 1 && <div style={{ flex: 1, height: '1px', backgroundColor: i < idx ? '#dc2626' : '#1f1f1f', margin: '0 6px', marginBottom: '18px' }} />}
+          {i < steps.length - 1 && <div style={{ flex: 1, height: '1px', backgroundColor: i < idx ? '#dc2626' : '#e5e7eb', margin: '0 6px', marginBottom: '18px' }} />}
         </div>
       ))}
     </div>
@@ -403,14 +403,14 @@ export function ShopCheckout({ cart, onClose, onUpdateQty, onRemove, buyer }: Pr
   const isPaying = processing || pollStatus === 'waiting' || pollStatus === 'verifying';
 
   return (
-    <div style={s.overlay} onClick={onClose}>
-      <div style={s.drawer} onClick={e => e.stopPropagation()}>
+    <div className="boz-overlay" style={s.overlay} onClick={onClose}>
+      <div className="boz-drawer" role="dialog" aria-modal="true" aria-label="Checkout" style={s.drawer} onClick={e => e.stopPropagation()}>
 
         {/* Header */}
         <div style={s.header}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
             {step !== 'cart' && step !== 'success' && (
-              <button onClick={back} disabled={isPaying} style={{ background: 'none', border: 'none', color: '#9ca3af', cursor: 'pointer', padding: '4px', display: 'flex' }}>
+              <button onClick={back} disabled={isPaying} style={{ background: 'none', border: 'none', color: '#4b5563', cursor: 'pointer', padding: '4px', display: 'flex' }}>
                 <ChevronLeft style={{ width: '18px', height: '18px' }} />
               </button>
             )}
@@ -426,7 +426,7 @@ export function ShopCheckout({ cart, onClose, onUpdateQty, onRemove, buyer }: Pr
               )}
             </div>
           </div>
-          <button onClick={onClose} style={{ background: 'none', border: 'none', color: '#6b7280', cursor: 'pointer', display: 'flex' }}>
+          <button onClick={onClose} style={{ background: 'none', border: 'none', color: '#4b5563', cursor: 'pointer', display: 'flex' }}>
             <X style={{ width: '20px', height: '20px' }} />
           </button>
         </div>
@@ -444,16 +444,16 @@ export function ShopCheckout({ cart, onClose, onUpdateQty, onRemove, buyer }: Pr
               ) : (
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
                   {cart.map(item => (
-                    <div key={item.id} style={{ display: 'flex', gap: '14px', backgroundcolor: '#111111', border: '1px solid #1f1f1f', padding: '14px' }}>
+                    <div key={item.id} style={{ display: 'flex', gap: '14px', backgroundColor: '#ffffff', border: '1px solid #dfe5e1', padding: '14px' }}>
                       <img src={item.img} alt={item.name} style={{ width: '70px', height: '70px', objectFit: 'cover', flexShrink: 0 }} />
                       <div style={{ flex: 1 }}>
                         <p style={{ fontFamily: 'Oswald, sans-serif', fontSize: '13px', letterSpacing: '0.04em', color: '#111111', margin: '0 0 4px' }}>{item.name}</p>
                         <p style={{ fontSize: '12px', color: '#dc2626', fontFamily: 'Oswald, sans-serif', margin: '0 0 10px' }}>K{item.priceNum.toLocaleString()} each</p>
                         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                          <div style={{ display: 'flex', alignItems: 'center', border: '1px solid #2a2a2a' }}>
-                            <button onClick={() => item.qty > 1 ? onUpdateQty(item.id, item.qty - 1) : onRemove(item.id)} style={{ width: '30px', height: '30px', background: 'none', border: 'none', color: '#9ca3af', cursor: 'pointer', fontSize: '16px' }}>−</button>
+                          <div style={{ display: 'flex', alignItems: 'center', border: '1px solid #c9d1cc' }}>
+                            <button onClick={() => item.qty > 1 ? onUpdateQty(item.id, item.qty - 1) : onRemove(item.id)} style={{ width: '30px', height: '30px', background: 'none', border: 'none', color: '#4b5563', cursor: 'pointer', fontSize: '16px' }}>−</button>
                             <span style={{ width: '30px', textAlign: 'center', fontSize: '13px', color: '#111111', fontFamily: 'Oswald, sans-serif' }}>{item.qty}</span>
-                            <button onClick={() => onUpdateQty(item.id, item.qty + 1)} style={{ width: '30px', height: '30px', background: 'none', border: 'none', color: '#9ca3af', cursor: 'pointer', fontSize: '16px' }}>+</button>
+                            <button onClick={() => onUpdateQty(item.id, item.qty + 1)} style={{ width: '30px', height: '30px', background: 'none', border: 'none', color: '#4b5563', cursor: 'pointer', fontSize: '16px' }}>+</button>
                           </div>
                           <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
                             <span style={{ fontFamily: 'Oswald, sans-serif', fontSize: '14px', color: '#111111' }}>K{(item.priceNum * item.qty).toLocaleString()}</span>
@@ -467,19 +467,19 @@ export function ShopCheckout({ cart, onClose, onUpdateQty, onRemove, buyer }: Pr
                   ))}
 
                   {/* Totals */}
-                  <div style={{ borderTop: '1px solid #1f1f1f', paddingTop: '14px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                  <div style={{ borderTop: '1px solid #dfe5e1', paddingTop: '14px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
                     <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                      <span style={{ fontFamily: 'Oswald, sans-serif', fontSize: '12px', letterSpacing: '0.06em', color: '#6b7280' }}>SUBTOTAL</span>
-                      <span style={{ fontSize: '14px', color: '#d1d5db' }}>K{subtotal.toLocaleString()}</span>
+                      <span style={{ fontFamily: 'Oswald, sans-serif', fontSize: '12px', letterSpacing: '0.06em', color: '#4b5563' }}>SUBTOTAL</span>
+                      <span style={{ fontSize: '14px', color: '#1f2937' }}>K{subtotal.toLocaleString()}</span>
                     </div>
                     <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                      <span style={{ fontFamily: 'Oswald, sans-serif', fontSize: '12px', letterSpacing: '0.06em', color: '#6b7280', display: 'flex', alignItems: 'center', gap: '4px' }}>
+                      <span style={{ fontFamily: 'Oswald, sans-serif', fontSize: '12px', letterSpacing: '0.06em', color: '#4b5563', display: 'flex', alignItems: 'center', gap: '4px' }}>
                         <Truck style={{ width: '11px', height: '11px' }} /> SHIPPING
                       </span>
-                      <span style={{ fontSize: '12px', color: '#9ca3af' }}>Calculated at checkout</span>
+                      <span style={{ fontSize: '12px', color: '#4b5563' }}>Calculated at checkout</span>
                     </div>
-                    <div style={{ borderTop: '1px solid #1f1f1f', paddingTop: '10px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                      <span style={{ fontFamily: 'Oswald, sans-serif', fontSize: '13px', letterSpacing: '0.06em', color: '#6b7280' }}>ESTIMATED TOTAL</span>
+                    <div style={{ borderTop: '1px solid #dfe5e1', paddingTop: '10px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                      <span style={{ fontFamily: 'Oswald, sans-serif', fontSize: '13px', letterSpacing: '0.06em', color: '#4b5563' }}>ESTIMATED TOTAL</span>
                       <span style={{ fontFamily: 'Oswald, sans-serif', fontSize: '20px', color: '#dc2626' }}>K{subtotal.toLocaleString()}+</span>
                     </div>
                   </div>
@@ -501,7 +501,7 @@ export function ShopCheckout({ cart, onClose, onUpdateQty, onRemove, buyer }: Pr
               <label style={s.label}>EMAIL ADDRESS (OPTIONAL)</label>
               <input style={s.input} value={email} onChange={e => setEmail(e.target.value)} placeholder="e.g. chanda@email.com" type="email" />
 
-              <div style={{ borderTop: '1px solid #1f1f1f', margin: '4px 0 18px' }} />
+              <div style={{ borderTop: '1px solid #dfe5e1', margin: '4px 0 18px' }} />
               <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '14px' }}>
                 <MapPin style={{ width: '13px', height: '13px', color: '#dc2626' }} />
                 <p style={{ fontFamily: 'Oswald, sans-serif', fontSize: '11px', letterSpacing: '0.12em', color: '#dc2626', margin: 0 }}>DELIVERY ADDRESS</p>
@@ -518,7 +518,7 @@ export function ShopCheckout({ cart, onClose, onUpdateQty, onRemove, buyer }: Pr
                 <div>
                   <label style={s.label}>PROVINCE *</label>
                   <select value={province} onChange={e => setProvince(e.target.value)}
-                    style={{ ...s.input, marginBottom: 0, cursor: 'pointer', appearance: 'none' as const, color: province ? '#fff' : '#6b7280' }}>
+                    style={{ ...s.input, marginBottom: 0, cursor: 'pointer', appearance: 'none' as const, color: province ? '#111111' : '#4b5563' }}>
                     <option value="">Select province…</option>
                     {ZAMBIA_PROVINCES.map(p => <option key={p} value={p}>{p}</option>)}
                   </select>
@@ -528,10 +528,10 @@ export function ShopCheckout({ cart, onClose, onUpdateQty, onRemove, buyer }: Pr
                 <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginTop: '8px', padding: '12px', backgroundColor: 'rgba(220,38,38,0.06)', border: '1px solid rgba(220,38,38,0.15)' }}>
                   <Truck style={{ width: '14px', height: '14px', color: '#dc2626', flexShrink: 0 }} />
                   <div>
-                    <p style={{ margin: 0, fontSize: '12px', color: '#d1d5db', fontFamily: 'Oswald, sans-serif' }}>
+                    <p style={{ margin: 0, fontSize: '12px', color: '#1f2937', fontFamily: 'Oswald, sans-serif' }}>
                       Shipping to {province}: <strong style={{ color: '#dc2626' }}>K{shippingCost.toLocaleString()}</strong>
                     </p>
-                    <p style={{ margin: '2px 0 0', fontSize: '11px', color: '#6b7280' }}>Delivered within 7–14 business days</p>
+                    <p style={{ margin: '2px 0 0', fontSize: '11px', color: '#4b5563' }}>Delivered within 7–14 business days</p>
                   </div>
                 </div>
               )}
@@ -552,11 +552,11 @@ export function ShopCheckout({ cart, onClose, onUpdateQty, onRemove, buyer }: Pr
                   { key: 'mtn' as PayMethod, label: 'MTN Money', sub: 'MTN mobile money — USSD push to your phone', icon: '📱', color: '#ffc000' },
                 ].map(m => (
                   <button key={m.key} onClick={() => setMethod(m.key)}
-                    style={{ display: 'flex', alignItems: 'center', gap: '14px', padding: '14px 16px', backgroundColor: method === m.key ? 'rgba(220,38,38,0.08)' : '#111', border: `1px solid ${method === m.key ? '#dc2626' : '#2a2a2a'}`, cursor: 'pointer', textAlign: 'left', color: '#fff', transition: 'all 0.15s' }}>
+                    style={{ display: 'flex', alignItems: 'center', gap: '14px', padding: '14px 16px', backgroundColor: method === m.key ? 'rgba(220,38,38,0.06)' : '#ffffff', border: `1px solid ${method === m.key ? '#dc2626' : '#c9d1cc'}`, cursor: 'pointer', textAlign: 'left', color: '#fff', transition: 'all 0.15s' }}>
                     <div style={{ width: '36px', height: '36px', borderRadius: '6px', backgroundColor: m.color, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '18px', flexShrink: 0 }}>{m.icon}</div>
                     <div style={{ flex: 1 }}>
                       <p style={{ fontFamily: 'Oswald, sans-serif', fontSize: '13px', letterSpacing: '0.06em', margin: 0, color: '#111111' }}>{m.label}</p>
-                      <p style={{ fontSize: '11px', color: '#6b7280', margin: '2px 0 0' }}>{m.sub}</p>
+                      <p style={{ fontSize: '11px', color: '#4b5563', margin: '2px 0 0' }}>{m.sub}</p>
                     </div>
                     <div style={{ width: '18px', height: '18px', borderRadius: '50%', border: `2px solid ${method === m.key ? '#dc2626' : '#4b5563'}`, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                       {method === m.key && <div style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: '#dc2626' }} />}
@@ -567,21 +567,21 @@ export function ShopCheckout({ cart, onClose, onUpdateQty, onRemove, buyer }: Pr
 
               {/* Card info box */}
               {method === 'card' && (
-                <div style={{ backgroundcolor: '#111111', border: '1px solid #1f1f1f', padding: '18px', borderTop: '3px solid #1a3a8f' }}>
+                <div style={{ backgroundColor: '#ffffff', border: '1px solid #dfe5e1', padding: '18px', borderTop: '3px solid #1a3a8f' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '10px' }}>
-                    <Shield style={{ width: '14px', height: '14px', color: '#60a5fa' }} />
-                    <p style={{ fontFamily: 'Oswald, sans-serif', fontSize: '12px', letterSpacing: '0.08em', color: '#60a5fa', margin: 0 }}>SECURE CARD CHECKOUT</p>
+                    <Shield style={{ width: '14px', height: '14px', color: '#1d4ed8' }} />
+                    <p style={{ fontFamily: 'Oswald, sans-serif', fontSize: '12px', letterSpacing: '0.08em', color: '#1d4ed8', margin: 0 }}>SECURE CARD CHECKOUT</p>
                   </div>
-                  <p style={{ fontSize: '12px', color: '#9ca3af', lineHeight: 1.7, margin: '0 0 10px' }}>
+                  <p style={{ fontSize: '12px', color: '#4b5563', lineHeight: 1.7, margin: '0 0 10px' }}>
                     A secure Flutterwave payment popup will open when you click Pay Now. Your card details are processed directly by Flutterwave — we never see your card number.
                   </p>
                   <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
                     {['VISA', 'MASTERCARD', '3D SECURE', 'PCI DSS'].map(b => (
-                      <span key={b} style={{ fontSize: '10px', padding: '3px 8px', border: '1px solid #2a2a2a', color: '#4b5563', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.06em' }}>{b}</span>
+                      <span key={b} style={{ fontSize: '10px', padding: '3px 8px', border: '1px solid #c9d1cc', color: '#4b5563', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.06em' }}>{b}</span>
                     ))}
                   </div>
                   {!flwLoaded && (
-                    <p style={{ fontSize: '11px', color: '#f59e0b', marginTop: '10px', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                    <p style={{ fontSize: '11px', color: '#92400e', marginTop: '10px', display: 'flex', alignItems: 'center', gap: '6px' }}>
                       <RefreshCw style={{ width: '10px', height: '10px' }} /> Loading payment system…
                     </p>
                   )}
@@ -592,11 +592,11 @@ export function ShopCheckout({ cart, onClose, onUpdateQty, onRemove, buyer }: Pr
               {(method === 'airtel' || method === 'zamtel' || method === 'mtn') && (() => {
                 const net = MOBILE_NETS[method];
                 return (
-                  <div style={{ backgroundcolor: '#111111', border: '1px solid #1f1f1f', padding: '20px', borderTop: `3px solid ${net.color}` }}>
+                  <div style={{ backgroundColor: '#ffffff', border: '1px solid #dfe5e1', padding: '20px', borderTop: `3px solid ${net.color}` }}>
                     <p style={{ fontFamily: 'Oswald, sans-serif', fontSize: '13px', letterSpacing: '0.06em', color: '#111111', marginBottom: '16px' }}>{net.label} PAYMENT</p>
                     <label style={s.label}>{net.label.toUpperCase()} PHONE NUMBER *</label>
                     <input style={s.input} value={mobileNum} onChange={e => setMobileNum(e.target.value.replace(/\D/g, '').slice(0, 10))} placeholder={`e.g. ${net.prefix}X XXX XXXX`} />
-                    <div style={{ backgroundcolor: '#111111', border: '1px solid #1f1f1f', padding: '14px', fontSize: '12px', color: '#9ca3af', lineHeight: 1.8 }}>
+                    <div style={{ backgroundColor: '#ffffff', border: '1px solid #dfe5e1', padding: '14px', fontSize: '12px', color: '#4b5563', lineHeight: 1.8 }}>
                       <p style={{ color: '#111111', fontFamily: 'Oswald, sans-serif', fontSize: '11px', letterSpacing: '0.1em', marginBottom: '8px' }}>HOW IT WORKS</p>
                       <p style={{ margin: '0 0 4px' }}>1. Enter your {net.label} number above</p>
                       <p style={{ margin: '0 0 4px' }}>2. Click Pay — a USSD prompt is sent to your phone</p>
@@ -615,64 +615,64 @@ export function ShopCheckout({ cart, onClose, onUpdateQty, onRemove, buyer }: Pr
               <StepBar step={step} />
 
               {/* Order summary */}
-              <div style={{ backgroundcolor: '#111111', border: '1px solid #1f1f1f', padding: '16px', marginBottom: '16px' }}>
+              <div style={{ backgroundColor: '#ffffff', border: '1px solid #dfe5e1', padding: '16px', marginBottom: '16px' }}>
                 <p style={{ fontFamily: 'Oswald, sans-serif', fontSize: '12px', letterSpacing: '0.1em', color: '#dc2626', marginBottom: '12px' }}>ORDER SUMMARY</p>
                 {cart.map(item => (
-                  <div key={item.id} style={{ display: 'flex', justifyContent: 'space-between', fontSize: '13px', color: '#d1d5db', marginBottom: '8px' }}>
+                  <div key={item.id} style={{ display: 'flex', justifyContent: 'space-between', fontSize: '13px', color: '#1f2937', marginBottom: '8px' }}>
                     <span>{item.name} × {item.qty}</span>
                     <span>K{(item.priceNum * item.qty).toLocaleString()}</span>
                   </div>
                 ))}
-                <div style={{ borderTop: '1px solid #1f1f1f', paddingTop: '10px', display: 'flex', flexDirection: 'column', gap: '6px' }}>
+                <div style={{ borderTop: '1px solid #dfe5e1', paddingTop: '10px', display: 'flex', flexDirection: 'column', gap: '6px' }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '12px' }}>
-                    <span style={{ color: '#6b7280' }}>Subtotal</span><span style={{ color: '#d1d5db' }}>K{subtotal.toLocaleString()}</span>
+                    <span style={{ color: '#4b5563' }}>Subtotal</span><span style={{ color: '#1f2937' }}>K{subtotal.toLocaleString()}</span>
                   </div>
                   <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '12px' }}>
-                    <span style={{ color: '#6b7280', display: 'flex', alignItems: 'center', gap: '4px' }}>
+                    <span style={{ color: '#4b5563', display: 'flex', alignItems: 'center', gap: '4px' }}>
                       <Truck style={{ width: '10px', height: '10px' }} /> Shipping ({province})
                     </span>
-                    <span style={{ color: '#d1d5db' }}>K{shippingCost.toLocaleString()}</span>
+                    <span style={{ color: '#1f2937' }}>K{shippingCost.toLocaleString()}</span>
                   </div>
-                  <div style={{ borderTop: '1px solid #2a2a2a', paddingTop: '8px', display: 'flex', justifyContent: 'space-between' }}>
-                    <span style={{ fontFamily: 'Oswald, sans-serif', fontSize: '14px', color: '#6b7280' }}>TOTAL</span>
+                  <div style={{ borderTop: '1px solid #c9d1cc', paddingTop: '8px', display: 'flex', justifyContent: 'space-between' }}>
+                    <span style={{ fontFamily: 'Oswald, sans-serif', fontSize: '14px', color: '#4b5563' }}>TOTAL</span>
                     <span style={{ fontFamily: 'Oswald, sans-serif', fontSize: '20px', color: '#dc2626' }}>K{total.toLocaleString()}</span>
                   </div>
                 </div>
               </div>
 
               {/* Customer + delivery */}
-              <div style={{ backgroundcolor: '#111111', border: '1px solid #1f1f1f', padding: '16px', marginBottom: '16px' }}>
+              <div style={{ backgroundColor: '#ffffff', border: '1px solid #dfe5e1', padding: '16px', marginBottom: '16px' }}>
                 <p style={{ fontFamily: 'Oswald, sans-serif', fontSize: '12px', letterSpacing: '0.1em', color: '#dc2626', marginBottom: '10px' }}>CUSTOMER</p>
-                <p style={{ fontSize: '13px', color: '#d1d5db', margin: '0 0 4px' }}>{name}</p>
-                <p style={{ fontSize: '13px', color: '#6b7280', margin: '0 0 2px' }}>{phone}</p>
-                {email && <p style={{ fontSize: '13px', color: '#6b7280', margin: 0 }}>{email}</p>}
+                <p style={{ fontSize: '13px', color: '#1f2937', margin: '0 0 4px' }}>{name}</p>
+                <p style={{ fontSize: '13px', color: '#4b5563', margin: '0 0 2px' }}>{phone}</p>
+                {email && <p style={{ fontSize: '13px', color: '#4b5563', margin: 0 }}>{email}</p>}
               </div>
-              <div style={{ backgroundcolor: '#111111', border: '1px solid #1f1f1f', padding: '16px', marginBottom: '16px' }}>
+              <div style={{ backgroundColor: '#ffffff', border: '1px solid #dfe5e1', padding: '16px', marginBottom: '16px' }}>
                 <p style={{ fontFamily: 'Oswald, sans-serif', fontSize: '12px', letterSpacing: '0.1em', color: '#dc2626', marginBottom: '10px', display: 'flex', alignItems: 'center', gap: '5px' }}>
                   <MapPin style={{ width: '11px', height: '11px' }} /> DELIVERY ADDRESS
                 </p>
-                <p style={{ fontSize: '13px', color: '#d1d5db', margin: '0 0 2px' }}>{addressLine1}</p>
-                {addressLine2 && <p style={{ fontSize: '13px', color: '#6b7280', margin: '0 0 2px' }}>{addressLine2}</p>}
-                <p style={{ fontSize: '13px', color: '#6b7280', margin: 0 }}>{city}, {province}</p>
+                <p style={{ fontSize: '13px', color: '#1f2937', margin: '0 0 2px' }}>{addressLine1}</p>
+                {addressLine2 && <p style={{ fontSize: '13px', color: '#4b5563', margin: '0 0 2px' }}>{addressLine2}</p>}
+                <p style={{ fontSize: '13px', color: '#4b5563', margin: 0 }}>{city}, {province}</p>
               </div>
 
               {/* Payment method */}
-              <div style={{ backgroundcolor: '#111111', border: '1px solid #1f1f1f', padding: '16px', marginBottom: '16px' }}>
+              <div style={{ backgroundColor: '#ffffff', border: '1px solid #dfe5e1', padding: '16px', marginBottom: '16px' }}>
                 <p style={{ fontFamily: 'Oswald, sans-serif', fontSize: '12px', letterSpacing: '0.1em', color: '#dc2626', marginBottom: '10px' }}>PAYMENT METHOD</p>
                 {method === 'card' ? (
                   <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                    <Shield style={{ width: '14px', height: '14px', color: '#60a5fa' }} />
+                    <Shield style={{ width: '14px', height: '14px', color: '#1d4ed8' }} />
                     <div>
-                      <p style={{ fontSize: '13px', color: '#d1d5db', margin: 0 }}>Visa / Mastercard</p>
-                      <p style={{ fontSize: '11px', color: '#6b7280', margin: '2px 0 0' }}>Secure popup opens after you click Pay Now</p>
+                      <p style={{ fontSize: '13px', color: '#1f2937', margin: 0 }}>Visa / Mastercard</p>
+                      <p style={{ fontSize: '11px', color: '#4b5563', margin: '2px 0 0' }}>Secure popup opens after you click Pay Now</p>
                     </div>
                   </div>
                 ) : (
                   <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                    <Smartphone style={{ width: '14px', height: '14px', color: '#9ca3af' }} />
+                    <Smartphone style={{ width: '14px', height: '14px', color: '#4b5563' }} />
                     <div>
-                      <p style={{ fontSize: '13px', color: '#d1d5db', margin: 0 }}>{MOBILE_NETS[method as 'airtel' | 'zamtel' | 'mtn'].label}</p>
-                      <p style={{ fontSize: '11px', color: '#6b7280', margin: '2px 0 0' }}>{mobileNum}</p>
+                      <p style={{ fontSize: '13px', color: '#1f2937', margin: 0 }}>{MOBILE_NETS[method as 'airtel' | 'zamtel' | 'mtn'].label}</p>
+                      <p style={{ fontSize: '11px', color: '#4b5563', margin: '2px 0 0' }}>{mobileNum}</p>
                     </div>
                   </div>
                 )}
@@ -681,13 +681,13 @@ export function ShopCheckout({ cart, onClose, onUpdateQty, onRemove, buyer }: Pr
               {/* Mobile money polling status */}
               {(pollStatus === 'waiting' || pollStatus === 'verifying') && (
                 <div style={{ display: 'flex', alignItems: 'flex-start', gap: '10px', padding: '14px', backgroundColor: 'rgba(251,191,36,0.08)', border: '1px solid rgba(251,191,36,0.25)', marginBottom: '16px' }}>
-                  <RefreshCw style={{ width: '14px', height: '14px', color: '#fbbf24', flexShrink: 0, marginTop: '1px', animation: 'spin 1s linear infinite' }} />
+                  <RefreshCw style={{ width: '14px', height: '14px', color: '#92400e', flexShrink: 0, marginTop: '1px', animation: 'spin 1s linear infinite' }} />
                   <div>
-                    <p style={{ fontFamily: 'Oswald, sans-serif', fontSize: '12px', letterSpacing: '0.06em', color: '#fbbf24', margin: '0 0 4px' }}>
+                    <p style={{ fontFamily: 'Oswald, sans-serif', fontSize: '12px', letterSpacing: '0.06em', color: '#92400e', margin: '0 0 4px' }}>
                       {pollStatus === 'verifying' ? 'VERIFYING PAYMENT…' : 'AWAITING MOBILE APPROVAL'}
                     </p>
-                    <p style={{ fontSize: '12px', color: '#9ca3af', margin: 0 }}>{pollMsg || 'Check your phone and approve the USSD prompt.'}</p>
-                    {txRef && <p style={{ fontSize: '10px', color: '#6b7280', margin: '6px 0 0', fontFamily: 'monospace' }}>Ref: {txRef}</p>}
+                    <p style={{ fontSize: '12px', color: '#4b5563', margin: 0 }}>{pollMsg || 'Check your phone and approve the USSD prompt.'}</p>
+                    {txRef && <p style={{ fontSize: '10px', color: '#4b5563', margin: '6px 0 0', fontFamily: 'monospace' }}>Ref: {txRef}</p>}
                   </div>
                 </div>
               )}
@@ -695,8 +695,8 @@ export function ShopCheckout({ cart, onClose, onUpdateQty, onRemove, buyer }: Pr
               {/* Card verifying */}
               {pollStatus === 'verifying' && method === 'card' && (
                 <div style={{ display: 'flex', alignItems: 'center', gap: '10px', padding: '12px', backgroundColor: 'rgba(59,130,246,0.08)', border: '1px solid rgba(59,130,246,0.25)', marginBottom: '16px' }}>
-                  <RefreshCw style={{ width: '13px', height: '13px', color: '#60a5fa', flexShrink: 0 }} />
-                  <p style={{ fontSize: '12px', color: '#60a5fa', margin: 0 }}>{pollMsg || 'Verifying your payment…'}</p>
+                  <RefreshCw style={{ width: '13px', height: '13px', color: '#1d4ed8', flexShrink: 0 }} />
+                  <p style={{ fontSize: '12px', color: '#1d4ed8', margin: 0 }}>{pollMsg || 'Verifying your payment…'}</p>
                 </div>
               )}
 
@@ -713,30 +713,30 @@ export function ShopCheckout({ cart, onClose, onUpdateQty, onRemove, buyer }: Pr
                 <Check style={{ width: '32px', height: '32px', color: '#dc2626' }} />
               </div>
               <h2 style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.6rem', letterSpacing: '0.04em', color: '#111111', marginBottom: '12px' }}>ORDER CONFIRMED!</h2>
-              <p style={{ fontSize: '14px', lineHeight: 1.8, color: '#9ca3af', marginBottom: '8px' }}>
+              <p style={{ fontSize: '14px', lineHeight: 1.8, color: '#4b5563', marginBottom: '8px' }}>
                 Thank you, <strong style={{ color: '#111111' }}>{name}</strong>. Your payment was successful.
               </p>
-              <p style={{ fontSize: '14px', color: '#9ca3af', marginBottom: '8px' }}>
+              <p style={{ fontSize: '14px', color: '#4b5563', marginBottom: '8px' }}>
                 Total paid: <strong style={{ color: '#dc2626', fontFamily: 'Oswald, sans-serif' }}>K{total.toLocaleString()}</strong>
               </p>
-              <p style={{ fontSize: '12px', color: '#6b7280', marginBottom: '24px' }}>
+              <p style={{ fontSize: '12px', color: '#4b5563', marginBottom: '24px' }}>
                 (K{subtotal.toLocaleString()} items + K{shippingCost.toLocaleString()} shipping)
               </p>
-              <div style={{ backgroundcolor: '#111111', border: '1px solid #1f1f1f', padding: '16px', textAlign: 'left', marginBottom: '16px' }}>
+              <div style={{ backgroundColor: '#ffffff', border: '1px solid #dfe5e1', padding: '16px', textAlign: 'left', marginBottom: '16px' }}>
                 <p style={{ fontFamily: 'Oswald, sans-serif', fontSize: '11px', letterSpacing: '0.1em', color: '#dc2626', marginBottom: '8px', display: 'flex', alignItems: 'center', gap: '5px' }}>
                   <MapPin style={{ width: '10px', height: '10px' }} /> SHIPPING TO
                 </p>
-                <p style={{ fontSize: '13px', color: '#d1d5db', margin: '0 0 2px' }}>{name}</p>
-                <p style={{ fontSize: '12px', color: '#6b7280', margin: '0 0 2px' }}>{addressLine1}{addressLine2 ? `, ${addressLine2}` : ''}</p>
-                <p style={{ fontSize: '12px', color: '#6b7280', margin: 0 }}>{city}, {province}, Zambia</p>
+                <p style={{ fontSize: '13px', color: '#1f2937', margin: '0 0 2px' }}>{name}</p>
+                <p style={{ fontSize: '12px', color: '#4b5563', margin: '0 0 2px' }}>{addressLine1}{addressLine2 ? `, ${addressLine2}` : ''}</p>
+                <p style={{ fontSize: '12px', color: '#4b5563', margin: 0 }}>{city}, {province}, Zambia</p>
               </div>
               {txRef && (
                 <p style={{ fontSize: '11px', color: '#4b5563', marginBottom: '20px', fontFamily: 'monospace' }}>Payment ref: {txRef}</p>
               )}
-              <div style={{ backgroundcolor: '#111111', border: '1px solid #1f1f1f', padding: '16px', textAlign: 'left', marginBottom: '32px' }}>
+              <div style={{ backgroundColor: '#ffffff', border: '1px solid #dfe5e1', padding: '16px', textAlign: 'left', marginBottom: '32px' }}>
                 <p style={{ fontFamily: 'Oswald, sans-serif', fontSize: '11px', letterSpacing: '0.1em', color: '#dc2626', marginBottom: '8px' }}>WHAT HAPPENS NEXT</p>
-                <p style={{ fontSize: '12px', color: '#6b7280', lineHeight: 1.8, margin: 0 }}>
-                  {email ? `A confirmation email has been sent to ${email}.` : ''} Our team will contact you on <strong style={{ color: '#d1d5db' }}>{phone}</strong> to confirm your order. Items are dispatched to <strong style={{ color: '#d1d5db' }}>{city}, {province}</strong> within 7–14 business days.
+                <p style={{ fontSize: '12px', color: '#4b5563', lineHeight: 1.8, margin: 0 }}>
+                  {email ? `A confirmation email has been sent to ${email}.` : ''} Our team will contact you on <strong style={{ color: '#1f2937' }}>{phone}</strong> to confirm your order. Items are dispatched to <strong style={{ color: '#1f2937' }}>{city}, {province}</strong> within 7–14 business days.
                 </p>
               </div>
               <button onClick={onClose} style={{ ...s.btnRed, maxWidth: '280px', margin: '0 auto' }}>
@@ -750,14 +750,14 @@ export function ShopCheckout({ cart, onClose, onUpdateQty, onRemove, buyer }: Pr
             <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', backgroundColor: 'rgba(220,38,38,0.08)', border: '1px solid rgba(220,38,38,0.3)', padding: '12px', marginTop: '16px' }}>
               <div style={{ display: 'flex', alignItems: 'flex-start', gap: '8px' }}>
                 <AlertCircle style={{ width: '15px', height: '15px', color: '#dc2626', flexShrink: 0, marginTop: '1px' }} />
-                <p style={{ fontSize: '13px', color: '#fca5a5', margin: 0 }}>{error}</p>
+                <p style={{ fontSize: '13px', color: '#b91c1c', margin: 0 }}>{error}</p>
               </div>
               {showLinkFallback && (
                 <button
                   type="button"
                   onClick={payViaLink}
                   disabled={processing}
-                  style={{ alignSelf: 'flex-start', backgroundColor: 'transparent', border: '1px solid #dc2626', color: '#fca5a5', padding: '8px 16px', fontSize: '12px', letterSpacing: '0.03em', cursor: 'pointer' }}
+                  style={{ alignSelf: 'flex-start', backgroundColor: 'transparent', border: '1px solid #dc2626', color: '#b91c1c', padding: '8px 16px', fontSize: '12px', letterSpacing: '0.03em', cursor: 'pointer' }}
                 >
                   {processing ? 'Opening…' : 'Try a different secure payment link →'}
                 </button>

@@ -282,10 +282,10 @@ export default function InternshipRegistration() {
           ].map((s, i) => (
             <div key={s.num} className="flex items-center">
               <div className="flex flex-col items-center">
-                <div className="w-10 h-10 rounded-full flex items-center justify-center mb-1 transition-all" style={{ backgroundColor: currentStep >= s.num ? ACCENT_COLOR : '#e5e7eb', color: currentStep >= s.num ? '#fff' : '#9ca3af' }}>
+                <div className="w-10 h-10 rounded-full flex items-center justify-center mb-1 transition-all" style={{ backgroundColor: currentStep >= s.num ? ACCENT_COLOR : '#e5e7eb', color: currentStep >= s.num ? '#fff' : '#5f6673' }}>
                   <s.icon className="w-4 h-4" />
                 </div>
-                <span className="text-xs" style={{ color: currentStep >= s.num ? ACCENT_COLOR : '#9ca3af' }}>{s.label}</span>
+                <span className="text-xs" style={{ color: currentStep >= s.num ? ACCENT_COLOR : '#5f6673' }}>{s.label}</span>
               </div>
               {i < 1 && <div className="w-16 h-1 rounded mx-3 mb-5" style={{ backgroundColor: currentStep > s.num ? ACCENT_COLOR : '#e5e7eb' }} />}
             </div>
@@ -363,7 +363,7 @@ export default function InternshipRegistration() {
                       </div>
                     )}
                     {membershipValid === null && !membershipChecking && (
-                      <p className="text-xs mt-1" style={{ color: '#9ca3af' }}>
+                      <p className="text-xs mt-1" style={{ color: '#5f6673' }}>
                         Enter your membership number (e.g. BOZ-2026-123456). Only active members may apply.
                       </p>
                     )}

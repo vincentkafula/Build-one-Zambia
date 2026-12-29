@@ -159,7 +159,7 @@ export function SuperAdminGate({ children }: Props) {
             </div>
             <div>
               <p className="text-sm font-semibold text-white">Admin Panel — Super Administrator</p>
-              <p className="text-xs" style={{ color: 'rgba(255,255,255,0.45)' }}>
+              <p className="text-xs" style={{ color: 'rgba(255,255,255,0.88)' }}>
                 Signed in as <span style={{ color: '#a78bfa' }}>@{session.username}</span> · Session expires when tab closes
               </p>
             </div>
@@ -201,7 +201,7 @@ export function SuperAdminGate({ children }: Props) {
           >
             ADMIN PANEL ACCESS
           </h2>
-          <p className="text-sm text-center mt-2" style={{ color: 'rgba(255,255,255,0.4)' }}>
+          <p className="text-sm text-center mt-2" style={{ color: 'rgba(255,255,255,0.88)' }}>
             Restricted to authorised Super Administrators only
           </p>
         </div>
@@ -234,7 +234,7 @@ export function SuperAdminGate({ children }: Props) {
           <div>
             <label
               className="block text-xs mb-2"
-              style={{ color: 'rgba(255,255,255,0.4)', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.1em' }}
+              style={{ color: 'rgba(255,255,255,0.88)', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.1em' }}
             >
               ADMIN USERNAME
             </label>
@@ -258,7 +258,7 @@ export function SuperAdminGate({ children }: Props) {
           <div>
             <label
               className="block text-xs mb-2"
-              style={{ color: 'rgba(255,255,255,0.4)', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.1em' }}
+              style={{ color: 'rgba(255,255,255,0.88)', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.1em' }}
             >
               ADMIN PASSWORD
             </label>
@@ -282,7 +282,7 @@ export function SuperAdminGate({ children }: Props) {
                 type="button"
                 onClick={() => setShowPassword(v => !v)}
                 className="absolute right-3 top-1/2 -translate-y-1/2 p-1"
-                style={{ color: 'rgba(255,255,255,0.35)' }}
+                style={{ color: 'rgba(255,255,255,0.88)' }}
               >
                 {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
               </button>
@@ -307,7 +307,7 @@ export function SuperAdminGate({ children }: Props) {
           </button>
         </form>
 
-        <p className="text-xs text-center mt-6" style={{ color: 'rgba(255,255,255,0.2)' }}>
+        <p className="text-xs text-center mt-6" style={{ color: 'rgba(255,255,255,0.88)' }}>
           All access attempts are logged and monitored · Unauthorised access is prohibited
         </p>
       </div>

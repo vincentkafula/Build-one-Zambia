@@ -9,6 +9,7 @@ import { ScrollToTop } from './components/ScrollToTop';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { DevDisclaimer } from './components/DevDisclaimer';
 import { PageLoader } from './components/PageLoader';
+import { MotionLayer } from './motion';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { NotificationProvider } from './context/NotificationContext';
 import { bootstrapProduction } from './lib/production';
@@ -247,6 +248,7 @@ export default function App() {
         <AuthProvider>
           <NotificationProvider>
             <AppRoutes />
+            <MotionLayer />
             <DevDisclaimer />
             <Toaster
               position="top-right"

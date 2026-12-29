@@ -1,10 +1,10 @@
-import mukubesaMundia from '../../imports/leader-mukubesa.png';
-import mulazaKaira from '../../imports/leader-mulaza.png';
-import scartChansa from '../../imports/leader-scart.png';
-import garyNkombo from '../../imports/leader-gary.png';
-import willahMudolo from '../../imports/leader-willah.png';
-import christopherKangombe from '../../imports/leader-christopher.png';
-import josephKalimbwe from '../../imports/leader-joseph.png';
+import mukubesaMundia from '../../assets/photos/leader-mukubesa.webp';
+import mulazaKaira from '../../assets/photos/leader-mulaza.webp';
+import scartChansa from '../../assets/photos/leader-scart.webp';
+import garyNkombo from '../../assets/photos/leader-gary.webp';
+import willahMudolo from '../../assets/photos/leader-willah.webp';
+import christopherKangombe from '../../assets/photos/leader-christopher.webp';
+import josephKalimbwe from '../../assets/photos/leader-joseph.webp';
 
 export {
   mukubesaMundia,

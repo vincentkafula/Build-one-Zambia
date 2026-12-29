@@ -65,7 +65,7 @@ const UPCOMING = [
     type: 'Summit',
     desc: 'A two-session summit for young entrepreneurs and graduates across Zambia. Sessions will cover SME financing, BOZ cooperative programmes, chamber of commerce partnerships, and the party\'s youth economic empowerment agenda.',
     seats: 800,
-    color: '#059669',
+    color: '#047857',
   },
   {
     id: 5,
@@ -107,7 +107,7 @@ const PAST = [
     venue: 'Chipata Agricultural Showgrounds',
     type: 'Forum',
     desc: 'Smallholder farmers from Eastern Province engaged directly with the BOZ policy team on agricultural priorities.',
-    color: '#059669',
+    color: '#047857',
   },
   {
     id: 104,
@@ -133,7 +133,7 @@ const TYPE_COLORS: Record<string, string> = {
   Conference: O,
   Rally: '#1d4ed8',
   Forum: '#7c3aed',
-  Summit: '#059669',
+  Summit: '#047857',
   'Election Day': O,
   Launch: '#0891b2',
   Symposium: '#7c3aed',
@@ -179,7 +179,7 @@ export function AboutEventsPage() {
         <div className="max-w-5xl mx-auto text-center">
           <div className="flex items-center justify-center gap-3 mb-4">
             <span className="block w-8 h-0.5" style={{ backgroundColor: O }} />
-            <span style={{ fontFamily: 'Oswald, sans-serif', fontSize: '11px', letterSpacing: '0.25em', color: O }}>ABOUT BUILD ONE ZAMBIA</span>
+            <span style={{ fontFamily: 'Oswald, sans-serif', fontSize: '11px', letterSpacing: '0.25em', color: 'var(--boz-cream)' }}>ABOUT BUILD ONE ZAMBIA</span>
             <span className="block w-8 h-0.5" style={{ backgroundColor: O }} />
           </div>
           <h1 style={{ fontFamily: 'Oswald, sans-serif', fontSize: 'clamp(2.2rem, 5vw, 3.8rem)', color: '#fff', letterSpacing: '0.03em', lineHeight: 1.1 }}>
@@ -252,7 +252,7 @@ export function AboutEventsPage() {
                     <div className="flex-1 min-w-0">
                       <div className="flex flex-wrap items-center gap-2 mb-2">
                         <TypeBadge type={ev.type} />
-                        <span style={{ fontSize: '12px', color: '#9ca3af' }}>{ev.province}</span>
+                        <span style={{ fontSize: '12px', color: '#5f6673' }}>{ev.province}</span>
                       </div>
                       <h3 style={{ fontFamily: 'Oswald, sans-serif', fontSize: 'clamp(1.1rem, 2.5vw, 1.4rem)', letterSpacing: '0.03em', color: NAVY, marginBottom: '8px' }}>
                         {ev.title}
@@ -312,11 +312,11 @@ export function AboutEventsPage() {
                   <div className="p-5">
                     <div className="flex items-center justify-between mb-3">
                       <TypeBadge type={ev.type} />
-                      <span style={{ fontSize: '11px', color: '#9ca3af' }}>{ev.date}</span>
+                      <span style={{ fontSize: '11px', color: '#5f6673' }}>{ev.date}</span>
                     </div>
                     <h3 style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1rem', letterSpacing: '0.03em', color: NAVY, marginBottom: '8px' }}>{ev.title}</h3>
                     <p style={{ fontSize: '13px', color: '#4b5563', lineHeight: 1.7, marginBottom: '12px' }}>{ev.desc}</p>
-                    <div className="flex items-center gap-1.5 text-xs" style={{ color: '#9ca3af' }}>
+                    <div className="flex items-center gap-1.5 text-xs" style={{ color: '#5f6673' }}>
                       <MapPin className="w-3 h-3 shrink-0" />
                       {ev.venue}
                     </div>

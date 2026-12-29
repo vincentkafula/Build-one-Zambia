@@ -23,17 +23,17 @@ function formatBytes(bytes: number): string {
 
 function DocIcon({ category, format, size = 24 }: { category: string; format: string; size?: number }) {
   const CategoryIcon = CATEGORY_ICONS[category];
-  if (CategoryIcon) return <CategoryIcon style={{ width: size, height: size, color: '#dc2626' }} />;
-  if (format === 'pdf') return <FileText style={{ width: size, height: size, color: '#dc2626' }} />;
+  if (CategoryIcon) return <CategoryIcon style={{ width: size, height: size, color: 'var(--boz-gold)' }} />;
+  if (format === 'pdf') return <FileText style={{ width: size, height: size, color: 'var(--boz-gold)' }} />;
   if (['xlsx', 'xls', 'csv'].includes(format)) return <FileSpreadsheet style={{ width: size, height: size, color: '#16a34a' }} />;
-  return <FileText style={{ width: size, height: size, color: '#dc2626' }} />;
+  return <FileText style={{ width: size, height: size, color: 'var(--boz-gold)' }} />;
 }
 
 function PDFViewerModal({ doc, onClose }: { doc: DocumentMeta; onClose: () => void }) {
   const viewUrl = documentsApi.viewUrl(doc.id);
   return (
     <div style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.92)', zIndex: 9999, display: 'flex', flexDirection: 'column' }}>
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '12px 20px', background: '#0d0d0d', borderBottom: '1px solid #1f1f1f', flexShrink: 0 }}>
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '12px 20px', background: '#0d0d0d', borderBottom: '1px solid rgba(255,255,255,0.16)', flexShrink: 0 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
           <DocIcon category={doc.category} format={doc.format} size={18} />
           <span style={{ fontFamily: 'Oswald, sans-serif', fontSize: '15px', letterSpacing: '0.06em', color: '#e5e7eb' }}>{doc.title}</span>
@@ -44,7 +44,7 @@ function PDFViewerModal({ doc, onClose }: { doc: DocumentMeta; onClose: () => vo
             <Download style={{ width: 13, height: 13 }} /> DOWNLOAD
           </a>
           <button onClick={onClose}
-            style={{ background: 'none', border: 'none', color: '#9ca3af', cursor: 'pointer', display: 'flex', alignItems: 'center' }}>
+            style={{ background: 'none', border: 'none', color: 'rgba(255,255,255,0.88)', cursor: 'pointer', display: 'flex', alignItems: 'center' }}>
             <X size={22} />
           </button>
         </div>
@@ -116,7 +116,7 @@ export function DocumentsPage() {
   ];
 
   return (
-    <div style={{ backgroundColor: '#111111', fontFamily: 'Open Sans, sans-serif', color: '#111111', minHeight: '100vh' }}>
+    <div style={{ backgroundColor: '#111111', fontFamily: 'Open Sans, sans-serif', color: '#ffffff', minHeight: '100vh' }}>
 
       {viewing && <PDFViewerModal doc={viewing} onClose={() => setViewing(null)} />}
 
@@ -124,21 +124,21 @@ export function DocumentsPage() {
       <section style={{ position: 'relative', padding: '100px 16px 72px', overflow: 'hidden', background: 'linear-gradient(135deg, #007A30 0%, #006B28 40%, #1a0000 100%)' }}>
         <div style={{ position: 'absolute', inset: 0, backgroundImage: 'radial-gradient(circle at 50% 40%, rgba(220,38,38,0.12) 0%, transparent 60%)', pointerEvents: 'none' }} />
         <div style={{ position: 'relative', maxWidth: '760px', margin: '0 auto', textAlign: 'center' }}>
-          <p style={{ fontSize: '11px', letterSpacing: '0.22em', color: '#dc2626', fontFamily: 'Oswald, sans-serif', fontWeight: 600, marginBottom: '14px' }}>OFFICIAL DOCUMENTS</p>
-          <h1 style={{ fontFamily: 'Oswald, sans-serif', fontSize: 'clamp(2.4rem, 6vw, 4rem)', lineHeight: 1.08, letterSpacing: '0.03em', marginBottom: '20px' }}>
-            PARTY <span style={{ color: '#dc2626' }}>DOCUMENTS</span>
+          <p style={{ fontSize: '11px', letterSpacing: '0.22em', color: 'var(--boz-cream)', fontFamily: 'Oswald, sans-serif', fontWeight: 600, marginBottom: '14px' }}>OFFICIAL DOCUMENTS</p>
+          <h1 style={{ fontFamily: 'Oswald, sans-serif', fontSize: 'clamp(2.4rem, 6vw, 4rem)', lineHeight: 1.08, letterSpacing: '0.03em', marginBottom: '20px', color: '#ffffff' }}>
+            PARTY <span style={{ color: 'var(--boz-gold)' }}>DOCUMENTS</span>
           </h1>
-          <p style={{ color: '#9ca3af', fontSize: '1.05rem', lineHeight: 1.85, maxWidth: '560px', margin: '0 auto 40px' }}>
+          <p style={{ color: 'rgba(255,255,255,0.92)', fontSize: '1.05rem', lineHeight: 1.85, maxWidth: '560px', margin: '0 auto 40px' }}>
             Access, read, and download official Build One Zambia documents — freely available to all Zambians in the spirit of transparency and openness.
           </p>
           <div style={{ position: 'relative', maxWidth: '480px', margin: '0 auto' }}>
-            <Search style={{ position: 'absolute', left: '16px', top: '50%', transform: 'translateY(-50%)', width: '16px', height: '16px', color: '#4b5563' }} />
+            <Search style={{ position: 'absolute', left: '16px', top: '50%', transform: 'translateY(-50%)', width: '16px', height: '16px', color: 'rgba(255,255,255,0.88)' }} />
             <input
               type="text"
               placeholder="Search documents…"
               value={search}
               onChange={e => setSearch(e.target.value)}
-              style={{ width: '100%', boxSizing: 'border-box', padding: '14px 16px 14px 44px', backgroundColor: '#111111', border: '1px solid #2a2a2a', color: '#111111', fontSize: '14px', outline: 'none', fontFamily: 'Open Sans, sans-serif' }}
+              style={{ width: '100%', boxSizing: 'border-box', padding: '14px 16px 14px 44px', backgroundColor: '#111111', border: '1px solid rgba(255,255,255,0.28)', color: '#ffffff', fontSize: '14px', outline: 'none', fontFamily: 'Open Sans, sans-serif' }}
             />
           </div>
         </div>
@@ -149,8 +149,8 @@ export function DocumentsPage() {
         <div style={{ maxWidth: '1000px', margin: '0 auto', display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)' }}>
           {STATS.map((s, i) => (
             <div key={s.label} style={{ padding: '24px 16px', textAlign: 'center', borderRight: i < 3 ? '1px solid #1a1a1a' : 'none' }}>
-              <div style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.6rem', color: '#dc2626', letterSpacing: '0.04em' }}>{s.value}</div>
-              <div style={{ fontSize: '11px', color: '#6b7280', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.08em', marginTop: '4px' }}>{s.label}</div>
+              <div style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.6rem', color: 'var(--boz-gold)', letterSpacing: '0.04em' }}>{s.value}</div>
+              <div style={{ fontSize: '11px', color: 'rgba(255,255,255,0.88)', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.08em', marginTop: '4px' }}>{s.label}</div>
             </div>
           ))}
         </div>
@@ -161,27 +161,27 @@ export function DocumentsPage() {
         <div style={{ maxWidth: '1000px', margin: '0 auto', display: 'flex', flexDirection: 'column', gap: '20px' }}>
 
           {loading && (
-            <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '10px', padding: '64px', color: '#4b5563' }}>
+            <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '10px', padding: '64px', color: 'rgba(255,255,255,0.88)' }}>
               <Loader2 style={{ width: '20px', height: '20px', animation: 'spin 1s linear infinite' }} />
               <span style={{ fontFamily: 'Oswald, sans-serif', letterSpacing: '0.08em' }}>LOADING DOCUMENTS...</span>
             </div>
           )}
 
           {!loading && loadError && (
-            <div style={{ textAlign: 'center', padding: '64px 16px', color: '#dc2626' }}>
+            <div style={{ textAlign: 'center', padding: '64px 16px', color: 'var(--boz-gold)' }}>
               <p style={{ fontFamily: 'Oswald, sans-serif', letterSpacing: '0.06em' }}>{loadError}</p>
             </div>
           )}
 
           {!loading && !loadError && filtered.length === 0 && documents.length === 0 && (
-            <div style={{ textAlign: 'center', padding: '64px 16px', color: '#4b5563' }}>
+            <div style={{ textAlign: 'center', padding: '64px 16px', color: 'rgba(255,255,255,0.88)' }}>
               <FileText style={{ width: '48px', height: '48px', margin: '0 auto 16px', display: 'block' }} />
               <p style={{ fontFamily: 'Oswald, sans-serif', letterSpacing: '0.06em' }}>No documents have been published yet.</p>
             </div>
           )}
 
           {!loading && !loadError && filtered.length === 0 && documents.length > 0 && (
-            <div style={{ textAlign: 'center', padding: '64px 16px', color: '#4b5563' }}>
+            <div style={{ textAlign: 'center', padding: '64px 16px', color: 'rgba(255,255,255,0.88)' }}>
               <FileText style={{ width: '48px', height: '48px', margin: '0 auto 16px', display: 'block' }} />
               <p style={{ fontFamily: 'Oswald, sans-serif', letterSpacing: '0.06em' }}>No documents match your search.</p>
             </div>
@@ -195,7 +195,7 @@ export function DocumentsPage() {
             return (
               <div
                 key={doc.id}
-                style={{ backgroundColor: '#111111', border: '1px solid #1f1f1f', display: 'grid', gridTemplateColumns: '1fr auto', gap: '24px', padding: '32px', alignItems: 'center', transition: 'border-color 0.2s' }}
+                style={{ backgroundColor: '#111111', border: '1px solid rgba(255,255,255,0.16)', display: 'grid', gridTemplateColumns: '1fr auto', gap: '24px', padding: '32px', alignItems: 'center', transition: 'border-color 0.2s' }}
                 onMouseEnter={e => (e.currentTarget as HTMLElement).style.borderColor = '#dc2626'}
                 onMouseLeave={e => (e.currentTarget as HTMLElement).style.borderColor = '#1f1f1f'}
               >
@@ -205,13 +205,13 @@ export function DocumentsPage() {
                     <DocIcon category={doc.category} format={doc.format} size={24} />
                   </div>
                   <div>
-                    <span style={{ fontSize: '10px', letterSpacing: '0.18em', color: '#dc2626', fontFamily: 'Oswald, sans-serif', display: 'block', marginBottom: '6px' }}>
+                    <span style={{ fontSize: '10px', letterSpacing: '0.18em', color: 'var(--boz-gold)', fontFamily: 'Oswald, sans-serif', display: 'block', marginBottom: '6px' }}>
                       {CATEGORY_LABELS[doc.category] || doc.category}
                     </span>
-                    <h3 style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.15rem', letterSpacing: '0.04em', color: '#111111', margin: '0 0 10px', lineHeight: 1.25 }}>
+                    <h3 style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.15rem', letterSpacing: '0.04em', color: '#ffffff', margin: '0 0 10px', lineHeight: 1.25 }}>
                       {doc.title}
                     </h3>
-                    <p style={{ fontSize: '13px', lineHeight: 1.75, color: '#6b7280', margin: '0 0 16px', maxWidth: '580px' }}>
+                    <p style={{ fontSize: '13px', lineHeight: 1.75, color: 'rgba(255,255,255,0.88)', margin: '0 0 16px', maxWidth: '580px' }}>
                       {doc.description}
                     </p>
                     <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
@@ -238,7 +238,7 @@ export function DocumentsPage() {
                     style={{
                       display: 'flex', alignItems: 'center', gap: '8px',
                       backgroundColor: isDownloading ? '#b91c1c' : '#dc2626',
-                      color: '#111111', border: 'none', cursor: isDownloading ? 'default' : 'pointer',
+                      color: '#ffffff', border: 'none', cursor: isDownloading ? 'default' : 'pointer',
                       padding: '12px 20px', fontFamily: 'Oswald, sans-serif',
                       fontSize: '12px', letterSpacing: '0.1em', whiteSpace: 'nowrap',
                       transition: 'background-color 0.2s',
@@ -253,7 +253,7 @@ export function DocumentsPage() {
                     onClick={() => handleView(doc)}
                     style={{
                       display: 'flex', alignItems: 'center', gap: '8px',
-                      border: '1px solid #2a2a2a', color: '#9ca3af', background: 'transparent',
+                      border: '1px solid rgba(255,255,255,0.28)', color: 'rgba(255,255,255,0.88)', background: 'transparent',
                       padding: '12px 20px', fontFamily: 'Oswald, sans-serif',
                       fontSize: '12px', letterSpacing: '0.1em', whiteSpace: 'nowrap',
                       cursor: 'pointer', justifyContent: 'center',
@@ -276,20 +276,20 @@ export function DocumentsPage() {
       {/* Notice */}
       <section style={{ padding: '48px 16px', backgroundColor: '#007A30', borderTop: '1px solid #005020' }}>
         <div style={{ maxWidth: '760px', margin: '0 auto', display: 'flex', gap: '20px', alignItems: 'flex-start' }}>
-          <ChevronRight style={{ width: '20px', height: '20px', color: '#dc2626', flexShrink: 0, marginTop: '2px' }} />
-          <p style={{ fontSize: '13px', lineHeight: 1.85, color: '#6b7280', margin: 0 }}>
+          <ChevronRight style={{ width: '20px', height: '20px', color: 'var(--boz-gold)', flexShrink: 0, marginTop: '2px' }} />
+          <p style={{ fontSize: '13px', lineHeight: 1.85, color: 'rgba(255,255,255,0.88)', margin: 0 }}>
             All documents are published in good faith and freely accessible to the public. To request a printed copy or additional information, contact the Build One Zambia national secretariat at{' '}
-            <a href="mailto:info@bozplans.org" style={{ color: '#dc2626', textDecoration: 'none' }}>info@bozplans.org</a>.
+            <a href="mailto:info@bozplans.org" style={{ color: 'var(--boz-gold)', textDecoration: 'none' }}>info@bozplans.org</a>.
           </p>
         </div>
       </section>
 
       {/* CTA */}
       <section style={{ padding: '72px 16px', backgroundColor: '#dc2626', textAlign: 'center' }}>
-        <h2 style={{ fontFamily: 'Oswald, sans-serif', fontSize: 'clamp(1.8rem, 4vw, 2.8rem)', letterSpacing: '0.03em', color: '#111111', marginBottom: '12px' }}>
+        <h2 style={{ fontFamily: 'Oswald, sans-serif', fontSize: 'clamp(1.8rem, 4vw, 2.8rem)', letterSpacing: '0.03em', color: '#ffffff', marginBottom: '12px' }}>
           Know Your Party. Know Your Rights.
         </h2>
-        <p style={{ color: 'rgba(17,17,17,0.8)', fontSize: '15px', margin: '0 auto', maxWidth: '500px' }}>
+        <p style={{ color: '#ffffff', fontSize: '15px', margin: '0 auto', maxWidth: '500px' }}>
           An informed citizen is the strongest foundation of democracy. Read, share, and hold us accountable.
         </p>
       </section>

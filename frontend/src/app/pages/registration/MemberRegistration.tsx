@@ -10,7 +10,7 @@ import {
 } from 'lucide-react';
 import { memberApi, registrationApi, type GeneratedCredentials } from '../../lib/api';
 
-const ACCENT = '#3b82f6';
+const ACCENT = '#2563eb';
 
 const inp = (accent = ACCENT) => ({
   border: '1px solid #d1d5db',
@@ -387,11 +387,11 @@ export default function MemberRegistration() {
                 <div className="flex flex-col items-center">
                   <div
                     className="w-11 h-11 rounded-full flex items-center justify-center mb-1 transition-all"
-                    style={{ backgroundColor: currentStep >= step.num ? ACCENT : '#e5e7eb', color: currentStep >= step.num ? '#fff' : '#9ca3af' }}
+                    style={{ backgroundColor: currentStep >= step.num ? ACCENT : '#e5e7eb', color: currentStep >= step.num ? '#fff' : '#5f6673' }}
                   >
                     <step.icon className="w-5 h-5" />
                   </div>
-                  <span className="text-xs hidden sm:block" style={{ color: currentStep >= step.num ? ACCENT : '#9ca3af' }}>
+                  <span className="text-xs hidden sm:block" style={{ color: currentStep >= step.num ? ACCENT : '#5f6673' }}>
                     {step.label}
                   </span>
                 </div>
@@ -567,7 +567,7 @@ export default function MemberRegistration() {
                     ].map(item => (
                       <div key={item.label} className="flex items-center gap-2">
                         <CheckCircle className="w-4 h-4" style={{ color: item.ok ? '#22c55e' : '#d1d5db' }} />
-                        <span className="text-sm" style={{ color: item.ok ? '#374151' : '#9ca3af' }}>{item.label}</span>
+                        <span className="text-sm" style={{ color: item.ok ? '#374151' : '#5f6673' }}>{item.label}</span>
                         {item.ok && <span className="text-xs text-green-600 ml-auto">✓ Uploaded</span>}
                       </div>
                     ))}

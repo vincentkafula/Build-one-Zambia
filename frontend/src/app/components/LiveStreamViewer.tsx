@@ -84,19 +84,19 @@ function StreamCard({ stream, onClick, selected }: { stream: LiveStream; onClick
     >
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '6px' }}>
         <StatusBadge status={stream.status} />
-        <span style={{ fontSize: '10px', color: '#4b5563', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.05em' }}>
+        <span style={{ fontSize: '10px', color: '#aab2bd', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.05em' }}>
           {CATEGORY_LABELS[stream.category] || stream.category}
         </span>
       </div>
       <div style={{ fontFamily: 'Oswald, sans-serif', fontSize: '14px', color: '#e5e7eb', marginTop: '6px', marginBottom: '4px', lineHeight: '1.3' }}>
         {stream.title}
       </div>
-      <div style={{ fontSize: '11px', color: '#6b7280', display: 'flex', alignItems: 'center', gap: '4px' }}>
+      <div style={{ fontSize: '11px', color: '#aab2bd', display: 'flex', alignItems: 'center', gap: '4px' }}>
         <Calendar size={10} />
         {formatDate(stream.scheduledAt)}
       </div>
       {stream.location && (
-        <div style={{ fontSize: '11px', color: '#6b7280', marginTop: '2px' }}>{stream.location}</div>
+        <div style={{ fontSize: '11px', color: '#aab2bd', marginTop: '2px' }}>{stream.location}</div>
       )}
     </div>
   );
@@ -207,7 +207,7 @@ export function LiveStreamViewer() {
 
   if (loading) {
     return (
-      <div style={{ minHeight: '400px', display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#0d0d0d', color: '#4b5563', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.1em' }}>
+      <div style={{ minHeight: '400px', display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#0d0d0d', color: '#aab2bd', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.1em' }}>
         LOADING STREAMS...
       </div>
     );
@@ -221,17 +221,17 @@ export function LiveStreamViewer() {
           <Radio size={18} color="#dc2626" />
           <span style={{ fontFamily: 'Oswald, sans-serif', fontSize: '18px', letterSpacing: '0.12em', color: '#fff' }}>LIVE STREAMS</span>
         </div>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '11px', color: online ? '#10b981' : '#6b7280' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '11px', color: online ? '#10b981' : '#aab2bd' }}>
           {online ? <Wifi size={12} /> : <WifiOff size={12} />}
           {online ? 'CONNECTED' : 'OFFLINE'}
         </div>
       </div>
 
-      <div style={{ display: 'flex', minHeight: '600px' }}>
+      <div className="flex flex-col md:flex-row md:min-h-[600px]">
         {/* Sidebar — stream list */}
-        <div style={{ width: '280px', flexShrink: 0, borderRight: '1px solid #1f1f1f', overflowY: 'auto', maxHeight: '700px' }}>
+        <div className="w-full md:w-[280px] shrink-0 border-b md:border-b-0 md:border-r border-[#1f1f1f] overflow-y-auto max-h-[320px] md:max-h-[700px]">
           {streams.length === 0 ? (
-            <div style={{ padding: '32px 16px', textAlign: 'center', color: '#4b5563', fontSize: '13px' }}>
+            <div style={{ padding: '32px 16px', textAlign: 'center', color: '#aab2bd', fontSize: '13px' }}>
               No streams available at this time.<br />Check back soon.
             </div>
           ) : (
@@ -242,9 +242,9 @@ export function LiveStreamViewer() {
         </div>
 
         {/* Main content */}
-        <div style={{ flex: 1, display: 'flex', flexDirection: 'column' }}>
+        <div className="min-h-[320px] min-w-0" style={{ flex: 1, display: 'flex', flexDirection: 'column' }}>
           {!selected ? (
-            <div style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '12px', color: '#4b5563' }}>
+            <div style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '12px', color: '#aab2bd' }}>
               <Radio size={40} />
               <div style={{ fontFamily: 'Oswald, sans-serif', letterSpacing: '0.1em' }}>SELECT A STREAM TO WATCH</div>
             </div>
@@ -255,13 +255,13 @@ export function LiveStreamViewer() {
                 <div>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '4px' }}>
                     <StatusBadge status={selected.status} />
-                    <span style={{ fontSize: '11px', color: '#6b7280', fontFamily: 'Oswald, sans-serif' }}>
+                    <span style={{ fontSize: '11px', color: '#aab2bd', fontFamily: 'Oswald, sans-serif' }}>
                       {CATEGORY_LABELS[selected.category] || selected.category}
                     </span>
                   </div>
                   <div style={{ fontFamily: 'Oswald, sans-serif', fontSize: '20px', color: '#fff', lineHeight: '1.3' }}>{selected.title}</div>
-                  {selected.description && <div style={{ fontSize: '13px', color: '#6b7280', marginTop: '4px' }}>{selected.description}</div>}
-                  <div style={{ fontSize: '11px', color: '#4b5563', marginTop: '4px', display: 'flex', gap: '12px', alignItems: 'center' }}>
+                  {selected.description && <div style={{ fontSize: '13px', color: '#aab2bd', marginTop: '4px' }}>{selected.description}</div>}
+                  <div style={{ fontSize: '11px', color: '#aab2bd', marginTop: '4px', display: 'flex', gap: '12px', alignItems: 'center' }}>
                     <span style={{ display: 'flex', alignItems: 'center', gap: '4px' }}><Calendar size={10} />{formatDate(selected.scheduledAt)}</span>
                     {selected.location && <span>{selected.location}</span>}
                     {selected.status === 'live' && (
@@ -278,13 +278,13 @@ export function LiveStreamViewer() {
                 {selected.status === 'scheduled' ? (
                   <div style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '12px', background: '#050505' }}>
                     <Clock size={48} color="#374151" />
-                    <div style={{ fontFamily: 'Oswald, sans-serif', fontSize: '18px', color: '#6b7280', letterSpacing: '0.12em' }}>STREAM STARTS SOON</div>
-                    <div style={{ fontSize: '13px', color: '#4b5563' }}>{formatDate(selected.scheduledAt)}</div>
+                    <div style={{ fontFamily: 'Oswald, sans-serif', fontSize: '18px', color: '#aab2bd', letterSpacing: '0.12em' }}>STREAM STARTS SOON</div>
+                    <div style={{ fontSize: '13px', color: '#aab2bd' }}>{formatDate(selected.scheduledAt)}</div>
                   </div>
                 ) : selected.status === 'ended' ? (
                   <div style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '12px', background: '#050505' }}>
                     <Radio size={40} color="#374151" />
-                    <div style={{ fontFamily: 'Oswald, sans-serif', fontSize: '16px', color: '#6b7280', letterSpacing: '0.1em' }}>STREAM HAS ENDED</div>
+                    <div style={{ fontFamily: 'Oswald, sans-serif', fontSize: '16px', color: '#aab2bd', letterSpacing: '0.1em' }}>STREAM HAS ENDED</div>
                     {selected.embedUrl && (
                       <a href={selected.streamUrl} target="_blank" rel="noopener noreferrer"
                         style={{ display: 'flex', alignItems: 'center', gap: '6px', color: '#dc2626', fontSize: '13px', textDecoration: 'none', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.06em' }}>
@@ -316,11 +316,11 @@ export function LiveStreamViewer() {
               <div style={{ flex: 1, display: 'flex', flexDirection: 'column', minHeight: 0 }}>
                 <div style={{ padding: '10px 16px', borderBottom: '1px solid #1f1f1f', display: 'flex', alignItems: 'center', gap: '6px' }}>
                   <span style={{ fontFamily: 'Oswald, sans-serif', fontSize: '12px', letterSpacing: '0.1em', color: '#9ca3af' }}>LIVE COMMENTS</span>
-                  <span style={{ fontSize: '11px', color: '#4b5563' }}>({comments.length})</span>
+                  <span style={{ fontSize: '11px', color: '#aab2bd' }}>({comments.length})</span>
                 </div>
                 <div style={{ flex: 1, overflowY: 'auto', padding: '12px 16px', maxHeight: '200px', display: 'flex', flexDirection: 'column', gap: '10px' }}>
                   {comments.length === 0 ? (
-                    <div style={{ color: '#4b5563', fontSize: '13px', textAlign: 'center', paddingTop: '16px' }}>
+                    <div style={{ color: '#aab2bd', fontSize: '13px', textAlign: 'center', paddingTop: '16px' }}>
                       No comments yet. Be the first!
                     </div>
                   ) : (
@@ -332,7 +332,7 @@ export function LiveStreamViewer() {
                         <div>
                           <div style={{ fontSize: '12px', fontFamily: 'Oswald, sans-serif', color: '#e5e7eb', marginBottom: '2px' }}>
                             {c.name}
-                            <span style={{ fontFamily: 'Open Sans, sans-serif', color: '#4b5563', fontWeight: 'normal', marginLeft: '8px', fontSize: '10px' }}>
+                            <span style={{ fontFamily: 'Open Sans, sans-serif', color: '#aab2bd', fontWeight: 'normal', marginLeft: '8px', fontSize: '10px' }}>
                               {new Date(c.createdAt).toLocaleTimeString('en-ZM', { hour: '2-digit', minute: '2-digit' })}
                             </span>
                           </div>
