@@ -270,7 +270,7 @@ function ComparisonRow({ comp, onDelete, onEdit }: {
 
 function ECZEntryModal({ onClose }: { onClose: () => void }) {
   return (
-    <div className="fixed inset-0 z-50 bg-black/50 overflow-y-auto">
+    <div className="fixed inset-0 z-50 bg-[#14402A]/40 overflow-y-auto">
       <div className="min-h-full flex items-start justify-center p-4 py-8">
         <div className="bg-white rounded-2xl shadow-2xl w-full max-w-4xl overflow-hidden">
           <div className="flex items-center justify-between px-6 py-4 bg-gradient-to-r from-purple-700 to-purple-600 border-b border-purple-500">

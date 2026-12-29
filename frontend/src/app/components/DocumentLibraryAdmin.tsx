@@ -30,13 +30,13 @@ function formatBytes(bytes: number): string {
 
 function FormatIcon({ format, size = 18 }: { format: string; size?: number }) {
   if (format === 'pdf') return <FileText size={size} color="#dc2626" />;
-  if (format === 'xlsx' || format === 'xls' || format === 'csv') return <FileSpreadsheet size={size} color="#16a34a" />;
+  if (format === 'xlsx' || format === 'xls' || format === 'csv') return <FileSpreadsheet size={size} color="#007A30" />;
   return <FileText size={size} color="#6b7280" />;
 }
 
 const inp: React.CSSProperties = {
   width: '100%', boxSizing: 'border-box', padding: '10px 12px',
-  background: '#111', border: '1px solid #2a2a2a', color: '#fff',
+  background: '#ffffff', border: '1px solid #CBE6D4', color: '#14402A',
   fontSize: '14px', fontFamily: 'Open Sans, sans-serif', outline: 'none', marginBottom: '12px',
 };
 const lbl: React.CSSProperties = {
@@ -140,9 +140,9 @@ function UploadPanel({ onDone, editTarget, onCancel }: {
   };
 
   return (
-    <div style={{ background: '#0d0d0d', border: '1px solid #2a2a2a', padding: '24px', marginBottom: '20px' }}>
+    <div style={{ background: '#ffffff', border: '1px solid #CBE6D4', padding: '24px', marginBottom: '20px' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
-        <span style={{ fontFamily: 'Oswald, sans-serif', fontSize: '15px', letterSpacing: '0.1em', color: '#e5e7eb' }}>
+        <span style={{ fontFamily: 'Oswald, sans-serif', fontSize: '15px', letterSpacing: '0.1em', color: '#45604F' }}>
           {editTarget ? 'EDIT DOCUMENT' : 'UPLOAD DOCUMENT'}
         </span>
         <button onClick={onCancel} style={{ background: 'none', border: 'none', color: '#6b7280', cursor: 'pointer' }}>
@@ -151,7 +151,7 @@ function UploadPanel({ onDone, editTarget, onCancel }: {
       </div>
 
       {err && (
-        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', background: '#450a0a', border: '1px solid #7f1d1d', padding: '10px 14px', marginBottom: '16px', color: '#fca5a5', fontSize: '13px' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', background: '#B91C1C', border: '1px solid #7f1d1d', padding: '10px 14px', marginBottom: '16px', color: '#fca5a5', fontSize: '13px' }}>
           <AlertCircle size={14} /> {err}
         </div>
       )}
@@ -163,7 +163,7 @@ function UploadPanel({ onDone, editTarget, onCancel }: {
         onDrop={handleDrop}
         onClick={() => fileRef.current?.click()}
         style={{
-          border: `2px dashed ${dragOver ? '#dc2626' : file ? '#16a34a' : '#2a2a2a'}`,
+          border: `2px dashed ${dragOver ? '#dc2626' : file ? '#007A30' : '#2a2a2a'}`,
           background: dragOver ? 'rgba(220,38,38,0.05)' : file ? 'rgba(22,163,74,0.05)' : 'transparent',
           padding: '28px 16px', textAlign: 'center', cursor: 'pointer', marginBottom: '16px',
           transition: 'all 0.2s',
@@ -175,15 +175,15 @@ function UploadPanel({ onDone, editTarget, onCancel }: {
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '10px' }}>
             <FormatIcon format={file.name.split('.').pop() || ''} size={24} />
             <div style={{ textAlign: 'left' }}>
-              <div style={{ color: '#e5e7eb', fontSize: '14px' }}>{file.name}</div>
+              <div style={{ color: '#45604F', fontSize: '14px' }}>{file.name}</div>
               <div style={{ color: '#4b5563', fontSize: '12px' }}>{formatBytes(file.size)}</div>
             </div>
-            <Check size={16} color="#16a34a" />
+            <Check size={16} color="#007A30" />
           </div>
         ) : (
           <>
             <Upload size={32} color="#4b5563" style={{ margin: '0 auto 10px', display: 'block' }} />
-            <div style={{ color: '#9ca3af', fontSize: '13px', marginBottom: '4px' }}>
+            <div style={{ color: '#007A30', fontSize: '13px', marginBottom: '4px' }}>
               Drop your file here or <span style={{ color: '#dc2626' }}>click to browse</span>
             </div>
             <div style={{ color: '#4b5563', fontSize: '11px' }}>PDF, Excel (.xlsx/.xls), Word (.docx), CSV — max 25 MB</div>
@@ -225,7 +225,7 @@ function UploadPanel({ onDone, editTarget, onCancel }: {
         <div style={{ display: 'flex', alignItems: 'center', gap: '10px', paddingTop: '18px' }}>
           <input type="checkbox" id="featured" checked={form.featured} onChange={e => set('featured', e.target.checked)}
             style={{ accentColor: '#dc2626', width: '16px', height: '16px' }} />
-          <label htmlFor="featured" style={{ ...lbl, marginBottom: 0, cursor: 'pointer', color: '#9ca3af' }}>
+          <label htmlFor="featured" style={{ ...lbl, marginBottom: 0, cursor: 'pointer', color: '#007A30' }}>
             ★ FEATURE ON DOCUMENTS PAGE
           </label>
         </div>
@@ -233,12 +233,12 @@ function UploadPanel({ onDone, editTarget, onCancel }: {
 
       <div style={{ display: 'flex', gap: '10px', marginTop: '4px' }}>
         <button onClick={handleSave} disabled={uploading}
-          style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '10px 22px', background: '#dc2626', color: '#fff', border: 'none', fontFamily: 'Oswald, sans-serif', fontSize: '13px', letterSpacing: '0.1em', cursor: uploading ? 'default' : 'pointer', opacity: uploading ? 0.7 : 1 }}>
+          style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '10px 22px', background: '#DC2626', color: '#fff', border: 'none', fontFamily: 'Oswald, sans-serif', fontSize: '13px', letterSpacing: '0.1em', cursor: uploading ? 'default' : 'pointer', opacity: uploading ? 0.7 : 1 }}>
           {uploading ? <Loader2 size={14} className="animate-spin" /> : <Check size={14} />}
           {uploading ? 'SAVING...' : editTarget ? 'SAVE CHANGES' : 'UPLOAD DOCUMENT'}
         </button>
         <button onClick={onCancel}
-          style={{ padding: '10px 18px', background: 'transparent', color: '#6b7280', border: '1px solid #2a2a2a', fontFamily: 'Oswald, sans-serif', fontSize: '13px', cursor: 'pointer' }}>
+          style={{ padding: '10px 18px', background: 'transparent', color: '#6b7280', border: '1px solid #CBE6D4', fontFamily: 'Oswald, sans-serif', fontSize: '13px', cursor: 'pointer' }}>
           CANCEL
         </button>
       </div>
@@ -289,7 +289,7 @@ export function DocumentLibraryAdmin() {
   };
 
   return (
-    <div style={{ color: '#fff', fontFamily: 'Open Sans, sans-serif' }}>
+    <div style={{ color: '#14402A', fontFamily: 'Open Sans, sans-serif' }}>
       {/* Header */}
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '20px', flexWrap: 'wrap', gap: '12px' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
@@ -304,7 +304,7 @@ export function DocumentLibraryAdmin() {
             </div>
           )}
           <button onClick={() => { setShowUpload(true); setEditTarget(null); }}
-            style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '9px 18px', background: '#dc2626', color: '#fff', border: 'none', fontFamily: 'Oswald, sans-serif', fontSize: '13px', letterSpacing: '0.08em', cursor: 'pointer' }}>
+            style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '9px 18px', background: '#DC2626', color: '#fff', border: 'none', fontFamily: 'Oswald, sans-serif', fontSize: '13px', letterSpacing: '0.08em', cursor: 'pointer' }}>
             <Plus size={14} /> UPLOAD FILE
           </button>
         </div>
@@ -312,12 +312,12 @@ export function DocumentLibraryAdmin() {
 
       {/* Alerts */}
       {ok && (
-        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', background: '#052e16', border: '1px solid #14532d', padding: '10px 14px', marginBottom: '16px', color: '#86efac', fontSize: '13px' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', background: '#ffffff', border: '1px solid #CBE6D4', padding: '10px 14px', marginBottom: '16px', color: '#007A30', fontSize: '13px' }}>
           <Check size={14} /> {ok}
         </div>
       )}
       {err && (
-        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', background: '#450a0a', border: '1px solid #7f1d1d', padding: '10px 14px', marginBottom: '16px', color: '#fca5a5', fontSize: '13px' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', background: '#B91C1C', border: '1px solid #7f1d1d', padding: '10px 14px', marginBottom: '16px', color: '#fca5a5', fontSize: '13px' }}>
           <AlertCircle size={14} /> {err}
         </div>
       )}
@@ -342,22 +342,22 @@ export function DocumentLibraryAdmin() {
           <div style={{ fontSize: '13px', marginTop: '6px' }}>Upload your first PDF or Excel file using the button above.</div>
         </div>
       ) : (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '1px', background: '#1f1f1f', border: '1px solid #1f1f1f' }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '1px', background: '#ffffff', border: '1px solid #CBE6D4' }}>
           {documents.map(doc => (
-            <div key={doc.id} style={{ background: '#0d0d0d', padding: '16px 20px', display: 'grid', gridTemplateColumns: '1fr auto', gap: '16px', alignItems: 'center' }}>
+            <div key={doc.id} style={{ background: '#ffffff', padding: '16px 20px', display: 'grid', gridTemplateColumns: '1fr auto', gap: '16px', alignItems: 'center' }}>
               <div style={{ display: 'flex', gap: '14px', alignItems: 'flex-start', minWidth: 0 }}>
                 <div style={{ marginTop: '2px', flexShrink: 0 }}>
                   <FormatIcon format={doc.format} size={22} />
                 </div>
                 <div style={{ minWidth: 0 }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
-                    <span style={{ fontFamily: 'Oswald, sans-serif', fontSize: '15px', color: '#e5e7eb', letterSpacing: '0.04em' }}>{doc.title}</span>
-                    {doc.featured && <Star size={12} color="#f59e0b" fill="#f59e0b" />}
-                    <span style={{ fontSize: '10px', padding: '1px 7px', background: '#1f1f1f', color: '#6b7280', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.06em' }}>
+                    <span style={{ fontFamily: 'Oswald, sans-serif', fontSize: '15px', color: '#45604F', letterSpacing: '0.04em' }}>{doc.title}</span>
+                    {doc.featured && <Star size={12} color="#A84708" fill="#A84708" />}
+                    <span style={{ fontSize: '10px', padding: '1px 7px', background: '#007A30', color: '#6b7280', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.06em' }}>
                       {doc.format.toUpperCase()}
                     </span>
                     {!doc.hasContent && doc.externalUrl && (
-                      <span style={{ fontSize: '10px', padding: '1px 7px', background: '#1d4ed820', color: '#60a5fa', fontFamily: 'Oswald, sans-serif' }}>
+                      <span style={{ fontSize: '10px', padding: '1px 7px', background: '#007A3020', color: '#007A30', fontFamily: 'Oswald, sans-serif' }}>
                         EXTERNAL
                       </span>
                     )}
@@ -385,13 +385,13 @@ export function DocumentLibraryAdmin() {
                 {doc.hasContent ? (
                   <a href={documentsApi.viewUrl(doc.id)} target="_blank" rel="noopener noreferrer"
                     title="View file"
-                    style={{ padding: '6px 8px', background: 'transparent', color: '#6b7280', border: '1px solid #2a2a2a', cursor: 'pointer', display: 'flex', alignItems: 'center', textDecoration: 'none' }}>
+                    style={{ padding: '6px 8px', background: 'transparent', color: '#6b7280', border: '1px solid #CBE6D4', cursor: 'pointer', display: 'flex', alignItems: 'center', textDecoration: 'none' }}>
                     <Eye size={13} />
                   </a>
                 ) : doc.externalUrl ? (
                   <a href={doc.externalUrl} target="_blank" rel="noopener noreferrer"
                     title="Open external link"
-                    style={{ padding: '6px 8px', background: 'transparent', color: '#6b7280', border: '1px solid #2a2a2a', cursor: 'pointer', display: 'flex', alignItems: 'center', textDecoration: 'none' }}>
+                    style={{ padding: '6px 8px', background: 'transparent', color: '#6b7280', border: '1px solid #CBE6D4', cursor: 'pointer', display: 'flex', alignItems: 'center', textDecoration: 'none' }}>
                     <ExternalLink size={13} />
                   </a>
                 ) : null}
@@ -399,18 +399,18 @@ export function DocumentLibraryAdmin() {
                 {doc.hasContent && (
                   <a href={documentsApi.downloadUrl(doc.id)} download
                     title="Download file"
-                    style={{ padding: '6px 8px', background: 'transparent', color: '#6b7280', border: '1px solid #2a2a2a', cursor: 'pointer', display: 'flex', alignItems: 'center', textDecoration: 'none' }}>
+                    style={{ padding: '6px 8px', background: 'transparent', color: '#6b7280', border: '1px solid #CBE6D4', cursor: 'pointer', display: 'flex', alignItems: 'center', textDecoration: 'none' }}>
                     <Download size={13} />
                   </a>
                 )}
                 {/* Edit */}
                 <button title="Edit metadata" onClick={() => { setEditTarget(doc); setShowUpload(false); }}
-                  style={{ padding: '6px 8px', background: 'transparent', color: '#6b7280', border: '1px solid #2a2a2a', cursor: 'pointer', display: 'flex', alignItems: 'center' }}>
+                  style={{ padding: '6px 8px', background: 'transparent', color: '#6b7280', border: '1px solid #CBE6D4', cursor: 'pointer', display: 'flex', alignItems: 'center' }}>
                   <Edit3 size={13} />
                 </button>
                 {/* Delete */}
                 <button title="Delete" onClick={() => handleDelete(doc)}
-                  style={{ padding: '6px 8px', background: 'transparent', color: '#6b7280', border: '1px solid #2a2a2a', cursor: 'pointer', display: 'flex', alignItems: 'center' }}>
+                  style={{ padding: '6px 8px', background: 'transparent', color: '#6b7280', border: '1px solid #CBE6D4', cursor: 'pointer', display: 'flex', alignItems: 'center' }}>
                   <Trash2 size={13} />
                 </button>
               </div>

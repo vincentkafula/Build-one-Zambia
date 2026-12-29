@@ -197,7 +197,7 @@ function SubmissionRow({
     <div className={`rounded-xl border overflow-hidden ${sub.status === 'pending' ? 'border-amber-300' : sub.status === 'approved' ? 'border-green-300' : sub.status === 'rejected' ? 'border-red-300' : 'border-blue-300'}`}>
       {/* Summary row */}
       <div
-        className="flex items-center gap-3 px-4 py-3 cursor-pointer hover:/20 transition-colors" style={{ backgroundColor: "#0f2d4a", color: "#7dd3fc", border: "1px solid #3b82f6" }}
+        className="flex items-center gap-3 px-4 py-3 cursor-pointer hover:/20 transition-colors" style={{ backgroundColor: '#ffffff', color: '#1D4ED8', border: "1px solid #3b82f6" }}
         onClick={() => setExpanded(v => !v)}
       >
         <div className="flex-1 min-w-0 grid grid-cols-1 sm:grid-cols-4 gap-2 items-center">
@@ -232,7 +232,7 @@ function SubmissionRow({
       </div>
 
       {expanded && (
-        <div className="p-4 space-y-4 border-t border-border" style={{ backgroundColor: "#0b2136" }}>
+        <div className="p-4 space-y-4 border-t border-border" style={{ backgroundColor: '#ffffff' }}>
           {/* Chain of custody */}
           <div>
             <p className="text-xs text-muted-foreground mb-2">Chain of custody</p>
@@ -278,7 +278,7 @@ function SubmissionRow({
                 value={overrideLevel}
                 onChange={e => setOverrideLevel(e.target.value as VerificationLevel)}
                 className="px-2 py-1 text-sm rounded border"
-                style={{ backgroundColor: "#1e3a5f", color: "#ffffff", border: "1px solid #3b82f6" }}
+                style={{ backgroundColor: '#ffffff', color: '#14402A', border: "1px solid #3b82f6" }}
               >
                 {CHAIN.map(l => <option key={l} value={l}>{CHAIN_LABELS[l]}</option>)}
               </select>
@@ -291,7 +291,7 @@ function SubmissionRow({
               <textarea
                 value={notes}
                 onChange={e => setNotes(e.target.value)}
-                className="w-full px-3 py-2 border  rounded-lg text-sm  resize-none focus:outline-none focus:ring-2 focus:ring-primary" style={{ backgroundColor: "#1e3a5f", color: "#ffffff", border: "1px solid #3b82f6" }}
+                className="w-full px-3 py-2 border  rounded-lg text-sm  resize-none focus:outline-none focus:ring-2 focus:ring-primary" style={{ backgroundColor: '#ffffff', color: '#14402A', border: "1px solid #3b82f6" }}
                 rows={2}
                 placeholder="Reason for query or rejection…"
               />
@@ -412,13 +412,13 @@ export function ResultsApprovalQueue() {
             district → provincial → national approval in order before it counts toward Official Results.
           </p>
           {myLevel && !isOverride && (
-            <p className="text-xs mt-1 flex items-center gap-1.5" style={{ color: '#7dd3fc' }}>
+            <p className="text-xs mt-1 flex items-center gap-1.5" style={{ color: '#007A30' }}>
               <ShieldCheck className="w-3.5 h-3.5" />
               Signed in as {CHAIN_LABELS[myLevel]} Manager{electionUser?.scopeName ? ` — ${electionUser.scopeName}` : ''}
             </p>
           )}
           {isOverride && (
-            <p className="text-xs mt-1 flex items-center gap-1.5" style={{ color: '#7dd3fc' }}>
+            <p className="text-xs mt-1 flex items-center gap-1.5" style={{ color: '#007A30' }}>
               <ShieldCheck className="w-3.5 h-3.5" />
               Admin override — you can act at any level on any submission
             </p>
@@ -431,7 +431,7 @@ export function ResultsApprovalQueue() {
         </div>
         <div className="flex items-center gap-2">
           {lastRefresh && <span className="text-xs text-muted-foreground">Updated {lastRefresh.toLocaleTimeString()}</span>}
-          <button onClick={load} className="p-2 rounded-lg border  hover: transition-colors" style={{ backgroundColor: "#0f2d4a", color: "#7dd3fc", border: "1px solid #3b82f6" }}>
+          <button onClick={load} className="p-2 rounded-lg border  hover: transition-colors" style={{ backgroundColor: '#E3F4E9', color: '#007A30', border: '1px solid #CBE6D4' }}>
             <RefreshCw className={`w-4 h-4 text-muted-foreground ${loading ? 'animate-spin' : ''}`} />
           </button>
         </div>
@@ -475,7 +475,7 @@ export function ResultsApprovalQueue() {
         <select
           value={filterElection}
           onChange={e => setFilterElection(e.target.value)}
-          className="px-3 py-2 border  rounded-lg  text-sm focus:outline-none focus:ring-2 focus:ring-primary" style={{ backgroundColor: "#1e3a5f", color: "#ffffff", border: "1px solid #3b82f6" }}
+          className="px-3 py-2 border  rounded-lg  text-sm focus:outline-none focus:ring-2 focus:ring-primary" style={{ backgroundColor: '#ffffff', color: '#14402A', border: "1px solid #3b82f6" }}
         >
           <option value="">All Election Types</option>
           {Object.entries(ELECTION_LABELS).map(([k, v]) => (
@@ -495,10 +495,10 @@ export function ResultsApprovalQueue() {
             <div key={i} className="rounded-xl border border-border p-4 animate-pulse">
               <div className="flex items-center gap-4">
                 <div className="flex-1 space-y-2">
-                  <div className="h-4  rounded w-1/3" style={{ backgroundColor: "#0f2d4a", color: "#7dd3fc", border: "1px solid #3b82f6" }} />
-                  <div className="h-3  rounded w-1/5" style={{ backgroundColor: "#0f2d4a", color: "#7dd3fc", border: "1px solid #3b82f6" }} />
+                  <div className="h-4  rounded w-1/3" style={{ backgroundColor: '#E3F4E9', color: '#007A30', border: '1px solid #CBE6D4' }} />
+                  <div className="h-3  rounded w-1/5" style={{ backgroundColor: '#E3F4E9', color: '#007A30', border: '1px solid #CBE6D4' }} />
                 </div>
-                <div className="h-6  rounded w-24" style={{ backgroundColor: "#0f2d4a", color: "#7dd3fc", border: "1px solid #3b82f6" }} />
+                <div className="h-6  rounded w-24" style={{ backgroundColor: '#ffffff', color: '#1D4ED8', border: "1px solid #3b82f6" }} />
               </div>
             </div>
           ))}

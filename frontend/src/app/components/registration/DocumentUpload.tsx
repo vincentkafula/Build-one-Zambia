@@ -57,7 +57,7 @@ export function DocumentUpload({ label, description, file, onFileChange, accentC
       <label className="block mb-2 text-sm" style={{ color: '#374151', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.04em' }}>
         {label}
       </label>
-      <p className="text-xs mb-3" style={{ color: '#9ca3af' }}>{description}</p>
+      <p className="text-xs mb-3" style={{ color: '#007A30' }}>{description}</p>
 
       {!file ? (
         <div
@@ -69,7 +69,7 @@ export function DocumentUpload({ label, description, file, onFileChange, accentC
           className="relative cursor-pointer rounded-lg transition-all"
           style={{
             border: `2px dashed ${dragActive ? accentColor : '#d1d5db'}`,
-            backgroundColor: dragActive ? `${accentColor}08` : '#fafafa',
+            backgroundColor: dragActive ? `${accentColor}08` : '#F3FBF5',
             padding: '2rem',
           }}
         >
@@ -86,7 +86,7 @@ export function DocumentUpload({ label, description, file, onFileChange, accentC
             <p className="mb-2 text-sm" style={{ color: '#374151' }}>
               <span style={{ color: accentColor, fontWeight: 600 }}>Click to upload</span> or drag and drop
             </p>
-            <p className="text-xs" style={{ color: '#9ca3af' }}>
+            <p className="text-xs" style={{ color: '#5f6b64' }}>
               PDF, JPG, PNG (MAX. 5MB)
             </p>
           </div>
@@ -103,7 +103,7 @@ export function DocumentUpload({ label, description, file, onFileChange, accentC
             <div className="flex items-center gap-3 flex-1 min-w-0">
               <div className="flex-shrink-0">
                 <div className="w-10 h-10 rounded-lg flex items-center justify-center" style={{ backgroundColor: accentColor }}>
-                  <FileText className="w-5 h-5 text-white" />
+                  <FileText className="w-5 h-5 text-[#14402A]" />
                 </div>
               </div>
 
@@ -111,7 +111,7 @@ export function DocumentUpload({ label, description, file, onFileChange, accentC
                 <p className="text-sm font-medium truncate" style={{ color: '#374151' }}>
                   {file.name}
                 </p>
-                <p className="text-xs" style={{ color: '#9ca3af' }}>
+                <p className="text-xs" style={{ color: '#007A30' }}>
                   {formatFileSize(file.size)}
                 </p>
               </div>

@@ -60,7 +60,7 @@ export function PastDrillDownFilters({ drill, sel, onChange, unavailableLabel = 
   return (
     <div className="bg-gradient-to-br from-card to-card/80 border border-border rounded-xl p-6 shadow-md">
       <h3 className="font-semibold text-foreground mb-5 flex items-center gap-2">
-        <div className="w-1 h-5 bg-gradient-to-b from-[#198754] to-[#DC2626] rounded-full"></div>
+        <div className="w-1 h-5 bg-gradient-to-b from-[#007A30] to-[#DC2626] rounded-full"></div>
         Filter by Location
       </h3>
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
@@ -214,7 +214,7 @@ export function PastPresidentialBoard({ electionId }: { electionId: string }) {
             </p>
           </div>
           <div className="inline-flex items-center gap-2 rounded-full border border-border bg-muted px-4 py-2 self-start md:self-auto">
-            <History className="w-3.5 h-3.5 text-[#198754]" />
+            <History className="w-3.5 h-3.5 text-[#007A30]" />
             <span className="text-xs font-bold tracking-wide text-foreground">CONCLUDED ELECTION</span>
           </div>
         </div>
@@ -222,8 +222,8 @@ export function PastPresidentialBoard({ electionId }: { electionId: string }) {
 
       {/* Declared winner — same banner style as the 2026 runoff banner */}
       {winner && (
-        <div className="mb-6 rounded-2xl border-2 border-[#198754] bg-green-50 dark:bg-green-950/20 p-4 flex flex-wrap items-center gap-3">
-          <div className="px-3 py-1 rounded-full bg-[#198754] text-white text-xs font-bold uppercase tracking-wide flex items-center gap-1.5">
+        <div className="mb-6 rounded-2xl border-2 border-[#007A30] bg-green-50 dark:bg-green-950/20 p-4 flex flex-wrap items-center gap-3">
+          <div className="px-3 py-1 rounded-full bg-[#007A30] text-white text-xs font-bold uppercase tracking-wide flex items-center gap-1.5">
             <Award className="w-3.5 h-3.5" /> Declared Winner
           </div>
           <p className="text-sm text-foreground">
@@ -236,14 +236,14 @@ export function PastPresidentialBoard({ electionId }: { electionId: string }) {
       {/* Breadcrumb */}
       {crumbs.length > 0 && (
         <div className="flex flex-wrap items-center gap-1.5 text-sm mb-4">
-          <MapPin className="w-4 h-4 text-[#198754]" />
-          <button onClick={() => setSel({})} className="text-[#198754] hover:underline">Zambia</button>
+          <MapPin className="w-4 h-4 text-[#007A30]" />
+          <button onClick={() => setSel({})} className="text-[#007A30] hover:underline">Zambia</button>
           {crumbs.map((l, i) => (
             <span key={l} className="flex items-center gap-1.5">
               <ChevronRight className="w-3.5 h-3.5 text-muted-foreground" />
               {i === crumbs.length - 1
                 ? <span className="text-foreground font-medium">{sel[l]}</span>
-                : <button onClick={() => changeLevel(LEVELS[LEVELS.indexOf(l) + 1], '')} className="text-[#198754] hover:underline">{sel[l]}</button>}
+                : <button onClick={() => changeLevel(LEVELS[LEVELS.indexOf(l) + 1], '')} className="text-[#007A30] hover:underline">{sel[l]}</button>}
             </span>
           ))}
         </div>
@@ -265,7 +265,7 @@ export function PastPresidentialBoard({ electionId }: { electionId: string }) {
         <div className={showAllCandidates ? 'lg:col-span-2 space-y-5' : 'lg:col-span-3 space-y-5'}>
           <div className="flex items-center justify-between mb-2">
             <div className="flex items-center gap-3">
-              <div className="w-1 h-8 bg-gradient-to-b from-[#198754] to-[#DC2626] rounded-full"></div>
+              <div className="w-1 h-8 bg-gradient-to-b from-[#007A30] to-[#DC2626] rounded-full"></div>
               <h2 className="text-xl font-bold text-foreground">
                 {showAllCandidates ? 'All Candidates' : 'Top 4 Candidates'}
                 <span className="text-sm font-normal text-muted-foreground ml-2">· {resultsLabel}</span>
@@ -351,7 +351,7 @@ export function PastPresidentialBoard({ electionId }: { electionId: string }) {
           <div className="lg:col-span-1 lg:row-start-1 lg:col-start-3">
             <div className="bg-gradient-to-br from-card to-card/80 border-2 border-border rounded-2xl p-6 sticky top-20 shadow-xl">
               <h3 className="text-lg font-bold text-foreground mb-6 flex items-center gap-2">
-                <div className="w-1 h-6 bg-gradient-to-b from-[#198754] to-[#DC2626] rounded-full"></div>
+                <div className="w-1 h-6 bg-gradient-to-b from-[#007A30] to-[#DC2626] rounded-full"></div>
                 Vote Distribution
               </h3>
               <ResponsiveContainer width="100%" height={300}>
@@ -393,7 +393,7 @@ export function PastPresidentialBoard({ electionId }: { electionId: string }) {
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-5">
             <div>
               <h2 className="text-lg font-bold text-foreground flex items-center gap-2">
-                <div className="w-1 h-6 bg-gradient-to-b from-[#198754] to-[#F59E0B] rounded-full" />
+                <div className="w-1 h-6 bg-gradient-to-b from-[#007A30] to-[#F59E0B] rounded-full" />
                 {drill.children.some(c => c.hasResults !== false) ? `Results by ${LEVEL_LABEL[drill.childLevel]}` : LEVEL_PLURAL[drill.childLevel]}
               </h2>
               <p className="text-sm text-muted-foreground ml-3">
@@ -450,9 +450,9 @@ export function PastPresidentialBoard({ electionId }: { electionId: string }) {
           <h2 className="font-bold text-foreground mb-4">Polling Station Details</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {drill.children.map(st => (
-              <div key={st.name} onClick={() => changeLevel('station', st.name)} className="bg-card border border-border rounded-lg p-4 cursor-pointer hover:border-[#198754] transition-colors">
+              <div key={st.name} onClick={() => changeLevel('station', st.name)} className="bg-card border border-border rounded-lg p-4 cursor-pointer hover:border-[#007A30] transition-colors">
                 <div className="flex items-start gap-2 mb-1">
-                  <MapPin className="w-4 h-4 text-[#198754] mt-0.5" />
+                  <MapPin className="w-4 h-4 text-[#007A30] mt-0.5" />
                   <h3 className="font-semibold text-foreground">{st.name}</h3>
                 </div>
                 {st.note && <p className="text-xs text-muted-foreground mb-3 ml-6">Polling district: {st.note}</p>}
@@ -487,7 +487,7 @@ export function PastPresidentialBoard({ electionId }: { electionId: string }) {
         <p className="text-xs text-muted-foreground text-center max-w-md">
           Downloads the candidate results and the {drill?.childLevel ? LEVEL_LABEL[drill.childLevel].toLowerCase() : 'area'} breakdown for the currently selected location.
         </p>
-        <button onClick={exportCsv} className="flex items-center gap-2 px-5 py-2.5 rounded-xl border-2 border-[#198754] text-[#198754] font-semibold text-sm hover:bg-[#198754] hover:text-white transition-colors">
+        <button onClick={exportCsv} className="flex items-center gap-2 px-5 py-2.5 rounded-xl border-2 border-[#007A30] text-[#007A30] font-semibold text-sm hover:bg-[#007A30] hover:text-white transition-colors">
           <Download className="w-4 h-4" /> Download results (Excel / CSV)
         </button>
       </div>

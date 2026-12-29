@@ -18,7 +18,7 @@ const HAS: Record<ResultsRace, (e: PastElectionSummary) => boolean> = {
  * `renderPast(id)` instead of the live page; `?election=2021-general` keeps it
  * linkable. With no published past results, the live page shows on its own.
  */
-export function WithPastElections({ race, label, accent = '#198754', live, renderPast }: {
+export function WithPastElections({ race, label, accent = '#007A30', live, renderPast }: {
   race: ResultsRace;
   label: string;
   accent?: string;

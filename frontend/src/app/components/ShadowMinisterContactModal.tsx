@@ -67,11 +67,11 @@ export function ShadowMinisterContactModal({ minister, onClose }: Props) {
       >
         <div className="flex items-start justify-between px-6 pt-6 pb-4" style={{ borderBottom: '1px solid #f0f0f0' }}>
           <div>
-            <p className="text-xs mb-1" style={{ fontFamily: 'Oswald, sans-serif', letterSpacing: '0.1em', color: '#f97316' }}>CONTACT SHADOW MINISTER</p>
-            <h3 style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.15rem', letterSpacing: '0.02em', color: '#1e2d4a' }}>{minister.name}</h3>
-            <p className="text-xs mt-0.5" style={{ color: '#9ca3af' }}>{minister.role}{minister.constituency ? ` · ${minister.constituency}` : ''}</p>
+            <p className="text-xs mb-1" style={{ fontFamily: 'Oswald, sans-serif', letterSpacing: '0.1em', color: '#C2570C' }}>CONTACT SHADOW MINISTER</p>
+            <h3 style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.15rem', letterSpacing: '0.02em', color: '#14402A' }}>{minister.name}</h3>
+            <p className="text-xs mt-0.5" style={{ color: '#5f6b64' }}>{minister.role}{minister.constituency ? ` · ${minister.constituency}` : ''}</p>
           </div>
-          <button onClick={onClose} aria-label="Close" className="p-1 rounded-lg" style={{ color: '#9ca3af' }}>
+          <button onClick={onClose} aria-label="Close" className="p-1 rounded-lg" style={{ color: '#5f6b64' }}>
             <X size={18} />
           </button>
         </div>
@@ -86,12 +86,12 @@ export function ShadowMinisterContactModal({ minister, onClose }: Props) {
           )}
           {sent ? (
             <div className="text-center py-6">
-              <CheckCircle2 size={44} style={{ color: '#16a34a', margin: '0 auto 14px' }} />
-              <h4 style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.1rem', color: '#1e2d4a', marginBottom: 6 }}>Message sent</h4>
+              <CheckCircle2 size={44} style={{ color: '#007A30', margin: '0 auto 14px' }} />
+              <h4 style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.1rem', color: '#14402A', marginBottom: 6 }}>Message sent</h4>
               <p className="text-sm" style={{ color: '#6b7280' }}>
                 Your message has been forwarded to the office of {minister.name}. You'll receive a confirmation by email shortly.
               </p>
-              <button onClick={onClose} className="mt-5 px-5 py-2 rounded-lg text-sm text-white" style={{ backgroundColor: '#f97316', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.06em' }}>
+              <button onClick={onClose} className="mt-5 px-5 py-2 rounded-lg text-sm text-white" style={{ backgroundColor: '#C2570C', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.06em' }}>
                 CLOSE
               </button>
             </div>
@@ -139,7 +139,7 @@ export function ShadowMinisterContactModal({ minister, onClose }: Props) {
 
               <button type="submit" disabled={sending}
                 className="w-full mt-2 flex items-center justify-center gap-2 py-2.5 rounded-lg text-sm text-white"
-                style={{ backgroundColor: '#f97316', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.06em', opacity: sending ? 0.7 : 1 }}>
+                style={{ backgroundColor: '#C2570C', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.06em', opacity: sending ? 0.7 : 1 }}>
                 {sending ? <Loader2 size={15} className="animate-spin" /> : <Send size={15} />}
                 {sending ? 'SENDING…' : 'SEND MESSAGE'}
               </button>

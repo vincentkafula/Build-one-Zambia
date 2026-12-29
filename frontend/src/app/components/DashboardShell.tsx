@@ -72,12 +72,12 @@ export function DashboardShell({
   }
 
   return (
-    <div className="flex h-screen overflow-hidden" style={{ backgroundColor: '#04130c' }}>
+    <div className="flex h-screen overflow-hidden" style={{ backgroundColor: '#ffffff' }}>
       {/* Mobile overlay */}
       {sidebarOpen && (
         <div
           className="boz-overlay fixed inset-0 z-40 lg:hidden"
-          style={{ backgroundColor: 'rgba(0,0,0,0.65)', backdropFilter: 'blur(4px)' }}
+          style={{ backgroundColor: 'rgba(20,64,42,0.4)', backdropFilter: 'blur(4px)' }}
           onClick={() => setSidebarOpen(false)}
         />
       )}
@@ -87,15 +87,15 @@ export function DashboardShell({
         className={`fixed top-0 left-0 h-full z-50 flex flex-col lg:relative lg:translate-x-0 lg:visible transition-[translate,visibility] duration-300 overflow-hidden ${sidebarOpen ? '' : '-translate-x-full invisible'}`}
         style={{
           width: 264,
-          background: `linear-gradient(160deg, ${SIDEBAR_BG} 0%, #065A22 100%)`,
-          borderRight: `1px solid ${SIDEBAR_BORDER}`,
+          background: '#F3FBF5',
+          borderRight: '1px solid #CBE6D4',
           flexShrink: 0,
         }}
       >
         {/* Dotted world-map texture, matching the login panel */}
         <svg className="absolute inset-0 w-full h-full opacity-[0.1] pointer-events-none" style={{ zIndex: -1 }} preserveAspectRatio="xMidYMid slice">
           <pattern id={`dash-dots-${accentColor.replace('#', '')}`} width="14" height="14" patternUnits="userSpaceOnUse">
-            <circle cx="2" cy="2" r="1.4" fill="#ffffff" />
+            <circle cx="2" cy="2" r="1.4" fill="#007A30" />
           </pattern>
           <rect width="100%" height="100%" fill={`url(#dash-dots-${accentColor.replace('#', '')})`} />
         </svg>
@@ -103,23 +103,23 @@ export function DashboardShell({
         {/* Logo area */}
         <div
           className="flex items-center justify-between px-5 py-5"
-          style={{ borderBottom: `1px solid ${SIDEBAR_BORDER}` }}
+          style={{ borderBottom: '1px solid #CBE6D4' }}
         >
           <div className="flex items-center gap-3">
             <div
               className="w-8 h-8 rounded-lg flex items-center justify-center"
               style={{ background: `linear-gradient(135deg, ${accentColor}, ${accentColor}99)`, boxShadow: `0 0 16px ${accentColor}40` }}
             >
-              <Zap size={14} className="text-white" />
+              <Zap size={14} className="text-[#14402A]" />
             </div>
             <div>
               <p
-                style={{ fontFamily: 'Oswald, sans-serif', fontSize: '0.8rem', letterSpacing: '0.12em', color: 'rgba(255,255,255,0.86)' }}
+                style={{ fontFamily: 'Oswald, sans-serif', fontSize: '0.8rem', letterSpacing: '0.12em', color: '#45604F' }}
               >
                 BUILD ONE ZAMBIA
               </p>
               <p
-                style={{ fontFamily: 'Oswald, sans-serif', fontSize: '0.9rem', letterSpacing: '0.06em', color: '#fff' }}
+                style={{ fontFamily: 'Oswald, sans-serif', fontSize: '0.9rem', letterSpacing: '0.06em', color: '#14402A' }}
               >
                 {title.toUpperCase()}
               </p>
@@ -127,7 +127,7 @@ export function DashboardShell({
           </div>
           <button
             className="lg:hidden"
-            style={{ color: 'rgba(255,255,255,0.86)' }}
+            style={{ color: '#45604F' }}
             onClick={() => setSidebarOpen(false)}
           >
             <X size={18} />
@@ -135,14 +135,14 @@ export function DashboardShell({
         </div>
 
         {/* User chip */}
-        <div className="px-4 py-4" style={{ borderBottom: `1px solid ${SIDEBAR_BORDER}` }}>
-          <div className="flex items-center gap-3 px-2 py-2.5 rounded-xl" style={{ backgroundColor: 'rgba(255,255,255,0.04)' }}>
+        <div className="px-4 py-4" style={{ borderBottom: '1px solid #CBE6D4' }}>
+          <div className="flex items-center gap-3 px-2 py-2.5 rounded-xl" style={{ backgroundColor: '#ffffff' }}>
             <div
               className="w-9 h-9 rounded-full flex items-center justify-center shrink-0 text-sm"
               style={{
                 background: `linear-gradient(135deg, ${accentColor}60, ${accentColor}30)`,
                 border: `1.5px solid ${accentColor}60`,
-                color: '#fff',
+                color: '#14402A',
                 fontFamily: 'Oswald, sans-serif',
                 letterSpacing: '0.04em',
               }}
@@ -150,10 +150,10 @@ export function DashboardShell({
               {initials}
             </div>
             <div className="min-w-0">
-              <p className="truncate" style={{ color: '#fff', fontSize: '0.85rem', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.04em' }}>
+              <p className="truncate" style={{ color: '#14402A', fontSize: '0.85rem', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.04em' }}>
                 {user.name}
               </p>
-              <p className="truncate" style={{ color: 'rgba(255,255,255,0.86)', fontSize: '0.7rem' }}>
+              <p className="truncate" style={{ color: '#45604F', fontSize: '0.7rem' }}>
                 {user.role}
               </p>
             </div>
@@ -170,7 +170,7 @@ export function DashboardShell({
                   fontFamily: 'Oswald, sans-serif',
                   fontSize: '0.65rem',
                   letterSpacing: '0.14em',
-                  color: 'rgba(255,255,255,0.86)',
+                  color: '#45604F',
                 }}
               >
                 {group.group}
@@ -183,11 +183,11 @@ export function DashboardShell({
                     onClick={() => handleNav(item.key)}
                     className="relative w-full flex items-center gap-3 px-3 py-2.5 rounded-xl mb-0.5 text-left transition-all duration-150"
                     style={{
-                      backgroundColor: isActive ? 'rgba(0,0,0,0.22)' : 'transparent',
-                      color: isActive ? '#fff' : 'rgba(255,255,255,0.88)',
+                      backgroundColor: isActive ? '#E3F4E9' : 'transparent',
+                      color: isActive ? '#14402A' : '#45604F',
                     }}
                     onMouseEnter={(e) => {
-                      if (!isActive) (e.currentTarget as HTMLElement).style.backgroundColor = 'rgba(255,255,255,0.05)';
+                      if (!isActive) (e.currentTarget as HTMLElement).style.backgroundColor = '#E3F4E9';
                     }}
                     onMouseLeave={(e) => {
                       if (!isActive) (e.currentTarget as HTMLElement).style.backgroundColor = 'transparent';
@@ -201,7 +201,7 @@ export function DashboardShell({
                     )}
                     <span
                       className="shrink-0"
-                      style={{ color: isActive ? '#fff' : 'rgba(255,255,255,0.8)' }}
+                      style={{ color: isActive ? '#14402A' : '#45604F' }}
                     >
                       {item.icon}
                     </span>
@@ -222,18 +222,18 @@ export function DashboardShell({
         </nav>
 
         {/* Logout */}
-        <div className="px-3 py-4" style={{ borderTop: `1px solid ${SIDEBAR_BORDER}` }}>
+        <div className="px-3 py-4" style={{ borderTop: '1px solid #CBE6D4' }}>
           <button
             onClick={() => navigate('/dashboard-login')}
             className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl transition-all duration-150"
-            style={{ color: 'rgba(255,255,255,0.86)' }}
+            style={{ color: '#45604F' }}
             onMouseEnter={(e) => {
               (e.currentTarget as HTMLElement).style.backgroundColor = 'rgba(239,68,68,0.12)';
-              (e.currentTarget as HTMLElement).style.color = '#f87171';
+              (e.currentTarget as HTMLElement).style.color = '#B91C1C';
             }}
             onMouseLeave={(e) => {
               (e.currentTarget as HTMLElement).style.backgroundColor = 'transparent';
-              (e.currentTarget as HTMLElement).style.color = 'rgba(255,255,255,0.86)';
+              (e.currentTarget as HTMLElement).style.color = '#45604F';
             }}
           >
             <LogOut size={15} />
@@ -248,25 +248,25 @@ export function DashboardShell({
         <header
           className="shrink-0 flex items-center justify-between px-5 py-3.5"
           style={{
-            backgroundColor: TOPBAR_BG,
-            borderBottom: '1px solid rgba(255,255,255,0.06)',
+            backgroundColor: '#F3FBF5',
+            borderBottom: '1px solid #CBE6D4',
           }}
         >
           <div className="flex items-center gap-4">
             <button
               className="lg:hidden p-2 rounded-lg transition-colors"
-              style={{ color: 'rgba(255,255,255,0.86)', backgroundColor: 'rgba(255,255,255,0.05)' }}
+              style={{ color: '#45604F', backgroundColor: '#ffffff' }}
               onClick={() => setSidebarOpen(true)}
             >
               <Menu size={18} />
             </button>
             <div>
               {subtitle && (
-                <p style={{ fontFamily: 'Oswald, sans-serif', fontSize: '0.65rem', letterSpacing: '0.14em', color: 'rgba(255,255,255,0.86)' }}>
+                <p style={{ fontFamily: 'Oswald, sans-serif', fontSize: '0.65rem', letterSpacing: '0.14em', color: '#45604F' }}>
                   {subtitle}
                 </p>
               )}
-              <p style={{ fontFamily: 'Oswald, sans-serif', fontSize: '0.9rem', letterSpacing: '0.06em', color: 'rgba(255,255,255,0.85)' }}>
+              <p style={{ fontFamily: 'Oswald, sans-serif', fontSize: '0.9rem', letterSpacing: '0.06em', color: '#45604F' }}>
                 {activeLabel.toUpperCase()}
               </p>
             </div>
@@ -275,9 +275,9 @@ export function DashboardShell({
           <div className="flex items-center gap-2">
             <button
               className="relative p-2.5 rounded-xl transition-colors"
-              style={{ color: 'rgba(255,255,255,0.86)', backgroundColor: 'rgba(255,255,255,0.05)' }}
-              onMouseEnter={(e) => (e.currentTarget as HTMLElement).style.backgroundColor = 'rgba(255,255,255,0.09)'}
-              onMouseLeave={(e) => (e.currentTarget as HTMLElement).style.backgroundColor = 'rgba(255,255,255,0.05)'}
+              style={{ color: '#45604F', backgroundColor: '#ffffff' }}
+              onMouseEnter={(e) => (e.currentTarget as HTMLElement).style.backgroundColor = '#E3F4E9'}
+              onMouseLeave={(e) => (e.currentTarget as HTMLElement).style.backgroundColor = '#E3F4E9'}
             >
               <Bell size={16} />
               {notifications > 0 && (
@@ -293,7 +293,7 @@ export function DashboardShell({
               style={{
                 background: `linear-gradient(135deg, ${accentColor}80, ${accentColor}40)`,
                 border: `1.5px solid ${accentColor}60`,
-                color: '#fff',
+                color: '#14402A',
                 fontFamily: 'Oswald, sans-serif',
                 letterSpacing: '0.04em',
                 cursor: 'pointer',
@@ -308,7 +308,7 @@ export function DashboardShell({
         <main
           ref={contentRef}
           className="flex-1 overflow-y-auto p-5 md:p-7"
-          style={{ backgroundColor: '#04130c', scrollbarWidth: 'thin', scrollbarColor: 'rgba(255,255,255,0.1) transparent' }}
+          style={{ backgroundColor: '#ffffff', scrollbarWidth: 'thin', scrollbarColor: 'rgba(255,255,255,0.1) transparent' }}
         >
           {children}
         </main>
@@ -322,14 +322,14 @@ export function DashCard({ title, children, className = '' }: { title?: string; 
   return (
     <div
       className={`rounded-2xl overflow-hidden ${className}`}
-      style={{ backgroundColor: '#007A30', border: '1px solid rgba(255,255,255,0.07)' }}
+      style={{ backgroundColor: '#ffffff', border: '1px solid #CBE6D4' }}
     >
       {title && (
         <div
           className="px-6 py-4"
-          style={{ borderBottom: '1px solid rgba(255,255,255,0.06)' }}
+          style={{ borderBottom: '1px solid #CBE6D4' }}
         >
-          <p style={{ fontFamily: 'Oswald, sans-serif', fontSize: '0.85rem', letterSpacing: '0.1em', color: 'rgba(255,255,255,0.86)' }}>
+          <p style={{ fontFamily: 'Oswald, sans-serif', fontSize: '0.85rem', letterSpacing: '0.1em', color: '#45604F' }}>
             {title.toUpperCase()}
           </p>
         </div>
@@ -356,23 +356,23 @@ export function StatCard({
   return (
     <div
       className="rounded-2xl p-5"
-      style={{ backgroundColor: '#007A30', border: '1px solid rgba(255,255,255,0.07)' }}
+      style={{ backgroundColor: '#ffffff', border: '1px solid #CBE6D4' }}
     >
       <div className="flex items-start justify-between mb-3">
-        <p style={{ fontFamily: 'Oswald, sans-serif', fontSize: '0.7rem', letterSpacing: '0.1em', color: 'rgba(255,255,255,0.86)' }}>
+        <p style={{ fontFamily: 'Oswald, sans-serif', fontSize: '0.7rem', letterSpacing: '0.1em', color: '#45604F' }}>
           {label.toUpperCase()}
         </p>
         {icon && (
-          <span style={{ color: accentColor || 'rgba(255,255,255,0.25)', opacity: 0.7 }}>
+          <span style={{ color: accentColor || '#45604F', opacity: 0.7 }}>
             {icon}
           </span>
         )}
       </div>
-      <p style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.6rem', letterSpacing: '0.02em', color: '#fff' }}>
+      <p style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.6rem', letterSpacing: '0.02em', color: '#14402A' }}>
         {value}
       </p>
       {sub && (
-        <p className="mt-1" style={{ fontSize: '0.72rem', color: 'rgba(255,255,255,0.86)' }}>
+        <p className="mt-1" style={{ fontSize: '0.72rem', color: '#45604F' }}>
           {sub}
         </p>
       )}

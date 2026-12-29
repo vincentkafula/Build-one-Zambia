@@ -33,7 +33,7 @@ export function DrillDownFilters({
   return (
     <div className="bg-gradient-to-br from-card to-card/80 border border-border rounded-xl p-6 shadow-md">
       <h3 className="font-semibold text-foreground mb-5 flex items-center gap-2">
-        <div className="w-1 h-5 bg-gradient-to-b from-[#198754] to-[#DC2626] rounded-full"></div>
+        <div className="w-1 h-5 bg-gradient-to-b from-[#007A30] to-[#DC2626] rounded-full"></div>
         Filter by Location
       </h3>
 

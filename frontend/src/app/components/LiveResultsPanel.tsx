@@ -241,8 +241,8 @@ function ProvinceBreakdownBar({ coverage }: { coverage: CoverageStats }) {
         <XAxis type="number" tick={{ fontSize: 10 }} />
         <YAxis type="category" dataKey="name" tick={{ fontSize: 10 }} width={60} />
         <Tooltip />
-        <Bar dataKey="verified" fill="#16a34a" stackId="a" name="Verified" />
-        <Bar dataKey="pending"  fill="#ca8a04" stackId="a" name="Pending" radius={[0, 4, 4, 0]} />
+        <Bar dataKey="verified" fill="#007A30" stackId="a" name="Verified" />
+        <Bar dataKey="pending"  fill="#A84708" stackId="a" name="Pending" radius={[0, 4, 4, 0]} />
       </BarChart>
     </ResponsiveContainer>
   );
@@ -375,12 +375,12 @@ export function LiveResultsPanel({
       {/* Election countdown banner */}
       <div
         className="rounded-2xl overflow-hidden"
-        style={{ background: 'linear-gradient(135deg, #0f2027, #1e2d4a, #0f3020)' }}
+        style={{ background: '#ffffff' }}
       >
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4 px-6 py-5">
           <div className="flex items-center gap-4">
             <div className="flex flex-col items-center justify-center rounded-xl px-5 py-3 shrink-0"
-              style={{ background: electionPassed ? '#16a34a' : '#dc2626', minWidth: 80 }}>
+              style={{ background: electionPassed ? '#16a34a' : '#DC2626', minWidth: 80 }}>
               <span className="text-white font-bold" style={{ fontSize: '2.2rem', fontFamily: 'Oswald, sans-serif', lineHeight: 1 }}>
                 {electionPassed ? '✓' : daysLeft}
               </span>
@@ -391,10 +391,10 @@ export function LiveResultsPanel({
               )}
             </div>
             <div>
-              <p className="text-white font-bold" style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.1rem', letterSpacing: '0.06em' }}>
+              <p className="text-[#14402A] font-bold" style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.1rem', letterSpacing: '0.06em' }}>
                 {electionPassed ? 'ELECTION DAY HAS PASSED' : `${daysLeft} ${daysLeft === 1 ? 'DAY' : 'DAYS'} LEFT UNTIL ELECTION DAY`}
               </p>
-              <p className="text-gray-300 text-sm mt-0.5">
+              <p className="text-[#45604F] text-sm mt-0.5">
                 {electionPassed
                   ? 'Zambia 2026 General Election — 13 August 2026'
                   : 'Zambia 2026 General Election · 13 August 2026'}
@@ -407,10 +407,10 @@ export function LiveResultsPanel({
               { label: 'Minutes', value: electionPassed ? 0 : Math.floor((msLeft / (1000 * 60)) % 60) },
             ].map(({ label, value }) => (
               <div key={label} className="flex flex-col items-center">
-                <span className="text-white font-bold text-xl" style={{ fontFamily: 'Oswald, sans-serif' }}>
+                <span className="text-[#14402A] font-bold text-xl" style={{ fontFamily: 'Oswald, sans-serif' }}>
                   {String(value).padStart(2, '0')}
                 </span>
-                <span className="text-gray-400 text-xs">{label}</span>
+                <span className="text-[#45604F] text-xs">{label}</span>
               </div>
             ))}
           </div>
@@ -418,16 +418,16 @@ export function LiveResultsPanel({
         {/* Progress bar: days elapsed / total campaign days */}
         {!electionPassed && (
           <div className="px-6 pb-4">
-            <div className="flex justify-between text-xs text-gray-400 mb-1">
+            <div className="flex justify-between text-xs text-[#45604F] mb-1">
               <span>Campaign Start</span>
               <span>Election: 13 Aug 2026</span>
             </div>
-            <div className="h-1.5 rounded-full bg-white/10">
+            <div className="h-1.5 rounded-full bg-[#E3F4E9]">
               <div
                 className="h-1.5 rounded-full transition-all"
                 style={{
                   width: `${Math.min(100, Math.max(2, ((365 - daysLeft) / 365) * 100))}%`,
-                  background: 'linear-gradient(90deg, #16a34a, #4ade80)',
+                  background: '#007A30',
                 }}
               />
             </div>

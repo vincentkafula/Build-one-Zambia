@@ -9,7 +9,7 @@ import {
 import { DashboardShell, DashCard } from '../../components/DashboardShell';
 import { registrationApi, CoopCertificate, orgResourcesApi, EquipmentRecord, ExportRecord, InvestorRecord, securityApi } from '../../lib/api';
 
-const A = '#00712B';
+const A = '#007A30';
 const NAVY = '#ffffff'; // heading/value text on the dark green theme
 
 type SectionKey = 'overview' | 'equip-approved' | 'equip-applied' | 'exports' | 'investors' | 'documents' | 'personal-details' | 'security' | 'address-book';
@@ -48,11 +48,11 @@ const NAV: { group: string; items: { key: SectionKey; label: string; icon: React
 
 function StatusBadge({ status }: { status: string }) {
   const colors: Record<string, string> = {
-    Approved: '#00712B', Active: '#00712B', Delivered: '#00712B',
-    Pending: '#f59e0b', 'Under Review': A, Negotiating: A,
-    'In Transit': '#f97316', Processing: '#f97316', Interested: '#8b5cf6',
+    Approved: '#007A30', Active: '#007A30', Delivered: '#007A30',
+    Pending: '#A84708', 'Under Review': A, Negotiating: A,
+    'In Transit': '#C2570C', Processing: '#C2570C', Interested: '#A84708',
   };
-  const c = colors[status] || 'rgba(255,255,255,0.4)';
+  const c = colors[status] || '#6b7280';
   return (
     <span className="text-xs px-2 py-0.5 rounded-full" style={{ backgroundColor: `${c}18`, color: c, border: `1px solid ${c}30`, fontFamily: 'Oswald, sans-serif', letterSpacing: '0.06em' }}>
       {status}
@@ -63,7 +63,7 @@ function StatusBadge({ status }: { status: string }) {
 function Field({ label, value }: { label: string; value: string }) {
   return (
     <div>
-      <p className="text-xs mb-1" style={{ color: 'rgba(17,17,17,0.35)', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.08em' }}>{label}</p>
+      <p className="text-xs mb-1" style={{ color: '#5f6b64', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.08em' }}>{label}</p>
       <p style={{ color: 'rgba(17,17,17,0.85)', fontSize: '0.9rem' }}>{value}</p>
     </div>
   );
@@ -88,7 +88,7 @@ function CertificateVisual({ cert }: { cert: CoopCertificate }) {
   const issued = new Date(cert.dateOfIssue).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
   return (
     <div id="coop-cert-print" style={{
-      width: '100%', maxWidth: '900px', margin: '0 auto', background: '#fff', color: '#1a1a1a',
+      width: '100%', maxWidth: '900px', margin: '0 auto', background: '#fff', color: '#14402A',
       border: `3px double ${A}`, borderRadius: '6px', padding: '40px 48px', position: 'relative',
     }}>
       {cert.isSample && (
@@ -110,7 +110,7 @@ function CertificateVisual({ cert }: { cert: CoopCertificate }) {
       </div>
 
       <p style={{ textAlign: 'center', fontStyle: 'italic', color: '#555', marginBottom: '8px' }}>This is to certify that</p>
-      <p style={{ textAlign: 'center', fontFamily: 'Oswald, sans-serif', fontSize: '1.8rem', color: '#1a1a1a', margin: '0 0 6px', textTransform: 'uppercase' }}>{cert.cooperativeName}</p>
+      <p style={{ textAlign: 'center', fontFamily: 'Oswald, sans-serif', fontSize: '1.8rem', color: '#14402A', margin: '0 0 6px', textTransform: 'uppercase' }}>{cert.cooperativeName}</p>
       <p style={{ textAlign: 'center', color: '#555', marginBottom: '20px', fontSize: '0.9rem' }}>
         has been duly registered as a {cert.legalStatus} and is entitled to all rights, privileges and obligations conferred by law.
       </p>
@@ -138,7 +138,7 @@ function CertificateVisual({ cert }: { cert: CoopCertificate }) {
 
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', borderTop: '1px solid #ddd', paddingTop: '16px' }}>
         <div>
-          <div style={{ width: '140px', height: '1px', backgroundColor: '#111111', marginBottom: '6px' }} />
+          <div style={{ width: '140px', height: '1px', backgroundColor: '#ffffff', marginBottom: '6px' }} />
           <p style={{ fontSize: '0.7rem', color: '#555' }}>Registrar of Cooperatives</p>
         </div>
         <p style={{ fontSize: '0.68rem', color: '#888', textAlign: 'right' }}>
@@ -189,9 +189,9 @@ function EquipmentSection({ view }: { view: 'approved' | 'applied' }) {
   return (
     <div>
       <div className="flex items-center justify-between mb-6">
-        <h2 className="text-xl" style={{ color: NAVY }}>{view === 'approved' ? 'Equipment Approved' : 'Equipment Applied'}</h2>
+        <h2 className="text-xl" style={{ color: '#14402A' }}>{view === 'approved' ? 'Equipment Approved' : 'Equipment Applied'}</h2>
         {view === 'applied' && (
-          <button onClick={() => { setShowForm(s => !s); setSubmitMsg(''); }} className="flex items-center gap-2 px-4 py-2 rounded-lg text-white text-sm" style={{ background: A }}>
+          <button onClick={() => { setShowForm(s => !s); setSubmitMsg(''); }} className="flex items-center gap-2 px-4 py-2 rounded-lg text-white text-sm" style={{ background: '#007A30' }}>
             <PackagePlus size={16} /> Apply for Equipment
           </button>
         )}
@@ -204,8 +204,8 @@ function EquipmentSection({ view }: { view: 'approved' | 'applied' }) {
             <input placeholder="Category (e.g. Irrigation, Processing)" value={form.category} onChange={e => setForm(f => ({ ...f, category: e.target.value }))} className="px-3 py-2 rounded-lg text-sm" style={{ backgroundColor: '#fff', border: '1px solid #d1d5db', color: '#111' }} />
             <textarea placeholder="Why does your cooperative need this?" value={form.justification} onChange={e => setForm(f => ({ ...f, justification: e.target.value }))} className="px-3 py-2 rounded-lg text-sm md:col-span-2" style={{ backgroundColor: '#fff', border: '1px solid #d1d5db', color: '#111', minHeight: 70 }} />
           </div>
-          {submitMsg && <p className="text-sm mb-3" style={{ color: submitMsg.includes('success') ? A : '#dc2626' }}>{submitMsg}</p>}
-          <button onClick={submit} disabled={submitting} className="px-4 py-2 rounded-lg text-white text-sm" style={{ background: A }}>
+          {submitMsg && <p className="text-sm mb-3" style={{ color: submitMsg.includes('success') ? '#007A30' : '#dc2626' }}>{submitMsg}</p>}
+          <button onClick={submit} disabled={submitting} className="px-4 py-2 rounded-lg text-white text-sm" style={{ background: '#007A30' }}>
             {submitting ? 'Submitting…' : 'Submit Application'}
           </button>
         </DashCard>
@@ -214,35 +214,35 @@ function EquipmentSection({ view }: { view: 'approved' | 'applied' }) {
       <div className="mt-4">
         <DashCard title={`${filtered.length} ${view === 'approved' ? 'Items Approved' : 'Applications'}`}>
           {loading ? (
-            <div className="flex items-center gap-2 py-10 justify-center text-white/80"><Loader2 size={18} className="animate-spin" /> Loading…</div>
+            <div className="flex items-center gap-2 py-10 justify-center text-[#45604F]"><Loader2 size={18} className="animate-spin" /> Loading…</div>
           ) : error ? (
-            <p className="text-sm py-6 text-center" style={{ color: '#f87171' }}>{error}</p>
+            <p className="text-sm py-6 text-center" style={{ color: '#B91C1C' }}>{error}</p>
           ) : filtered.length === 0 ? (
-            <p className="text-sm py-10 text-center text-white/80">No {view === 'approved' ? 'approved equipment yet' : 'equipment applications yet'}.</p>
+            <p className="text-sm py-10 text-center text-[#45604F]">No {view === 'approved' ? 'approved equipment yet' : 'equipment applications yet'}.</p>
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
                 <thead>
                   <tr className="border-b border-gray-100">
                     {(view === 'approved' ? ['Equipment', 'Category', 'Approved Date', 'Condition', 'Assigned By'] : ['Equipment', 'Category', 'Applied Date', 'Status']).map(h => (
-                      <th key={h} className="text-left text-xs text-white/80 pb-2 pr-4">{h}</th>
+                      <th key={h} className="text-left text-xs text-[#45604F] pb-2 pr-4">{h}</th>
                     ))}
                   </tr>
                 </thead>
                 <tbody>
                   {filtered.map(eq => (
-                    <tr key={eq.id} className="border-b hover:bg-white/5" style={{ borderColor: 'rgba(255,255,255,0.05)' }}>
-                      <td className="py-3 pr-4 text-white/85">{eq.name}</td>
-                      <td className="py-3 pr-4 text-white/80">{eq.category}</td>
+                    <tr key={eq.id} className="border-b hover:bg-[#E3F4E9]" style={{ borderColor: '#CBE6D4' }}>
+                      <td className="py-3 pr-4 text-[#45604F]">{eq.name}</td>
+                      <td className="py-3 pr-4 text-[#45604F]">{eq.category}</td>
                       {view === 'approved' ? (
                         <>
-                          <td className="py-3 pr-4 text-white/80">{eq.approvedDate ? new Date(eq.approvedDate).toLocaleDateString() : '—'}</td>
+                          <td className="py-3 pr-4 text-[#45604F]">{eq.approvedDate ? new Date(eq.approvedDate).toLocaleDateString() : '—'}</td>
                           <td className="py-3 pr-4"><StatusBadge status={eq.condition} /></td>
-                          <td className="py-3 text-white/80">{eq.assignedBy || '—'}</td>
+                          <td className="py-3 text-[#45604F]">{eq.assignedBy || '—'}</td>
                         </>
                       ) : (
                         <>
-                          <td className="py-3 pr-4 text-white/80">{new Date(eq.appliedDate).toLocaleDateString()}</td>
+                          <td className="py-3 pr-4 text-[#45604F]">{new Date(eq.appliedDate).toLocaleDateString()}</td>
                           <td className="py-3"><StatusBadge status={eq.status === 'under_review' ? 'Under Review' : eq.status.charAt(0).toUpperCase() + eq.status.slice(1)} /></td>
                         </>
                       )}
@@ -299,8 +299,8 @@ function ExportsSection() {
   return (
     <div>
       <div className="flex items-center justify-between mb-6">
-        <h2 className="text-xl" style={{ color: NAVY }}>Products Exported</h2>
-        <button onClick={() => { setShowForm(s => !s); setSubmitMsg(''); }} className="flex items-center gap-2 px-4 py-2 rounded-lg text-white text-sm" style={{ background: A }}>
+        <h2 className="text-xl" style={{ color: '#14402A' }}>Products Exported</h2>
+        <button onClick={() => { setShowForm(s => !s); setSubmitMsg(''); }} className="flex items-center gap-2 px-4 py-2 rounded-lg text-white text-sm" style={{ background: '#007A30' }}>
           <Globe size={16} /> Log Export
         </button>
       </div>
@@ -313,8 +313,8 @@ function ExportsSection() {
             <input placeholder="Quantity (e.g. 500 kg)" value={form.quantity} onChange={e => setForm(f => ({ ...f, quantity: e.target.value }))} className="px-3 py-2 rounded-lg text-sm" style={{ backgroundColor: '#fff', border: '1px solid #d1d5db', color: '#111' }} />
             <input placeholder="Value (e.g. ZMW 45,000)" value={form.value} onChange={e => setForm(f => ({ ...f, value: e.target.value }))} className="px-3 py-2 rounded-lg text-sm" style={{ backgroundColor: '#fff', border: '1px solid #d1d5db', color: '#111' }} />
           </div>
-          {submitMsg && <p className="text-sm mb-3" style={{ color: submitMsg.includes('added') ? A : '#dc2626' }}>{submitMsg}</p>}
-          <button onClick={submit} disabled={submitting} className="px-4 py-2 rounded-lg text-white text-sm" style={{ background: A }}>
+          {submitMsg && <p className="text-sm mb-3" style={{ color: submitMsg.includes('added') ? '#007A30' : '#dc2626' }}>{submitMsg}</p>}
+          <button onClick={submit} disabled={submitting} className="px-4 py-2 rounded-lg text-white text-sm" style={{ background: '#007A30' }}>
             {submitting ? 'Saving…' : 'Save Export Record'}
           </button>
         </DashCard>
@@ -326,38 +326,38 @@ function ExportsSection() {
           { label: 'Total Value', value: `ZMW ${totalValue.toLocaleString()}` },
           { label: 'Delivered', value: delivered },
         ].map(s => (
-          <div key={s.label} className="rounded-xl p-4 text-center" style={{ backgroundColor: '#007A30', border: '1px solid rgba(255,255,255,0.07)' }}>
-            <p className="text-2xl" style={{ color: A }}>{s.value}</p>
-            <p className="text-xs text-white/80 mt-1">{s.label}</p>
+          <div key={s.label} className="rounded-xl p-4 text-center" style={{ backgroundColor: '#ffffff', border: '1px solid #CBE6D4' }}>
+            <p className="text-2xl" style={{ color: '#007A30' }}>{s.value}</p>
+            <p className="text-xs text-[#45604F] mt-1">{s.label}</p>
           </div>
         ))}
       </div>
 
       <DashCard title="Export Records">
         {loading ? (
-          <div className="flex items-center gap-2 py-10 justify-center text-white/80"><Loader2 size={18} className="animate-spin" /> Loading…</div>
+          <div className="flex items-center gap-2 py-10 justify-center text-[#45604F]"><Loader2 size={18} className="animate-spin" /> Loading…</div>
         ) : error ? (
-          <p className="text-sm py-6 text-center" style={{ color: '#f87171' }}>{error}</p>
+          <p className="text-sm py-6 text-center" style={{ color: '#B91C1C' }}>{error}</p>
         ) : items.length === 0 ? (
-          <p className="text-sm py-10 text-center text-white/80">No export records logged yet.</p>
+          <p className="text-sm py-10 text-center text-[#45604F]">No export records logged yet.</p>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead>
                 <tr className="border-b border-gray-100">
                   {['Product', 'Destination', 'Quantity', 'Value', 'Date', 'Status'].map(h => (
-                    <th key={h} className="text-left text-xs text-white/80 pb-2 pr-4">{h}</th>
+                    <th key={h} className="text-left text-xs text-[#45604F] pb-2 pr-4">{h}</th>
                   ))}
                 </tr>
               </thead>
               <tbody>
                 {items.map(ex => (
-                  <tr key={ex.id} className="border-b hover:bg-white/5" style={{ borderColor: 'rgba(255,255,255,0.05)' }}>
-                    <td className="py-3 pr-4 text-white/85">{ex.product}</td>
-                    <td className="py-3 pr-4 text-white/80">{ex.destination}</td>
-                    <td className="py-3 pr-4 text-white/80">{ex.quantity}</td>
-                    <td className="py-3 pr-4 text-white/85">{ex.value}</td>
-                    <td className="py-3 pr-4 text-white/80">{new Date(ex.date).toLocaleDateString()}</td>
+                  <tr key={ex.id} className="border-b hover:bg-[#E3F4E9]" style={{ borderColor: '#CBE6D4' }}>
+                    <td className="py-3 pr-4 text-[#45604F]">{ex.product}</td>
+                    <td className="py-3 pr-4 text-[#45604F]">{ex.destination}</td>
+                    <td className="py-3 pr-4 text-[#45604F]">{ex.quantity}</td>
+                    <td className="py-3 pr-4 text-[#45604F]">{ex.value}</td>
+                    <td className="py-3 pr-4 text-[#45604F]">{new Date(ex.date).toLocaleDateString()}</td>
                     <td className="py-3"><StatusBadge status={ex.status} /></td>
                   </tr>
                 ))}
@@ -382,33 +382,33 @@ function InvestorsSection({ source }: { source: 'coop' | 'chamber' }) {
 
   return (
     <div>
-      <h2 className="text-xl mb-6" style={{ color: NAVY }}>List of Investors</h2>
+      <h2 className="text-xl mb-6" style={{ color: '#14402A' }}>List of Investors</h2>
       {loading ? (
-        <div className="flex items-center gap-2 py-10 justify-center text-white/80"><Loader2 size={18} className="animate-spin" /> Loading…</div>
+        <div className="flex items-center gap-2 py-10 justify-center text-[#45604F]"><Loader2 size={18} className="animate-spin" /> Loading…</div>
       ) : error ? (
-        <p className="text-sm py-6 text-center" style={{ color: '#f87171' }}>{error}</p>
+        <p className="text-sm py-6 text-center" style={{ color: '#B91C1C' }}>{error}</p>
       ) : items.length === 0 ? (
-        <div className="rounded-2xl p-8 text-center" style={{ backgroundColor: '#007A30', border: '1px solid rgba(255,255,255,0.07)' }}>
-          <p className="text-sm text-white/80">No investors have been connected to you yet. BOZ's investor-relations team links real investor contacts here as they express interest.</p>
+        <div className="rounded-2xl p-8 text-center" style={{ backgroundColor: '#ffffff', border: '1px solid #CBE6D4' }}>
+          <p className="text-sm text-[#45604F]">No investors have been connected to you yet. BOZ's investor-relations team links real investor contacts here as they express interest.</p>
         </div>
       ) : (
         <div className="space-y-4">
           {items.map(inv => (
-            <div key={inv.id} className="rounded-2xl p-5" style={{ backgroundColor: '#007A30', border: '1px solid rgba(255,255,255,0.07)' }}>
+            <div key={inv.id} className="rounded-2xl p-5" style={{ backgroundColor: '#ffffff', border: '1px solid #CBE6D4' }}>
               <div className="flex items-start justify-between mb-3">
                 <div>
-                  <h4 className="text-white mb-0.5">{inv.name}</h4>
-                  <p className="text-xs text-white/80">{inv.country} · {inv.sector}</p>
+                  <h4 className="text-[#14402A] mb-0.5">{inv.name}</h4>
+                  <p className="text-xs text-[#45604F]">{inv.country} · {inv.sector}</p>
                 </div>
                 <StatusBadge status={inv.status} />
               </div>
               <div className="grid grid-cols-2 gap-3 mb-3">
-                <div className="flex items-center gap-2 text-sm text-white/80"><Users size={14} className="text-white/80" />{inv.contactPerson || '—'}</div>
-                <div className="flex items-center gap-2 text-sm text-white/80"><Phone size={14} className="text-white/80" />{inv.phone || '—'}</div>
-                <div className="flex items-center gap-2 text-sm text-white/80 col-span-2"><Mail size={14} className="text-white/80" />{inv.email || '—'}</div>
+                <div className="flex items-center gap-2 text-sm text-[#45604F]"><Users size={14} className="text-[#45604F]" />{inv.contactPerson || '—'}</div>
+                <div className="flex items-center gap-2 text-sm text-[#45604F]"><Phone size={14} className="text-[#45604F]" />{inv.phone || '—'}</div>
+                <div className="flex items-center gap-2 text-sm text-[#45604F] col-span-2"><Mail size={14} className="text-[#45604F]" />{inv.email || '—'}</div>
               </div>
               {inv.investmentInterest && (
-                <div className="rounded-lg px-3 py-2 text-sm" style={{ backgroundColor: '#007A30', color: '#479966' }}>
+                <div className="rounded-lg px-3 py-2 text-sm" style={{ backgroundColor: '#ffffff', color: '#007A30' }}>
                   <span className="text-green-600 mr-1">Interest:</span>{inv.investmentInterest}
                 </div>
               )}
@@ -440,32 +440,32 @@ function CertificateSection() {
 
   return (
     <div>
-      <h2 className="text-xl mb-6" style={{ color: NAVY }}>Registration Certificate</h2>
+      <h2 className="text-xl mb-6" style={{ color: '#14402A' }}>Registration Certificate</h2>
       <DashCard title="Cooperative Registration Certificate">
         {loading ? (
-          <div className="flex items-center gap-2 py-10 justify-center text-white/80">
+          <div className="flex items-center gap-2 py-10 justify-center text-[#45604F]">
             <Loader2 size={18} className="animate-spin" /> Loading your certificate…
           </div>
         ) : error ? (
           <div className="flex items-start gap-3 rounded-lg px-4 py-3" style={{ backgroundColor: 'rgba(220,38,38,0.08)', border: '1px solid rgba(220,38,38,0.25)' }}>
             <AlertCircle size={18} style={{ color: '#dc2626', flexShrink: 0, marginTop: 2 }} />
-            <p className="text-sm" style={{ color: '#f87171' }}>{error}</p>
+            <p className="text-sm" style={{ color: '#B91C1C' }}>{error}</p>
           </div>
         ) : cert ? (
           <>
             {cert.isSample ? (
               <div className="flex items-start gap-3 mb-5 rounded-lg px-4 py-3" style={{ backgroundColor: 'rgba(245,158,11,0.1)', border: '1px solid rgba(245,158,11,0.3)' }}>
-                <AlertCircle size={18} style={{ color: '#f59e0b', flexShrink: 0, marginTop: 2 }} />
-                <p className="text-sm" style={{ color: '#fbbf24' }}>
+                <AlertCircle size={18} style={{ color: '#A84708', flexShrink: 0, marginTop: 2 }} />
+                <p className="text-sm" style={{ color: '#A84708' }}>
                   <strong>Template preview only</strong> — no real application is linked to this account, so this is sample data
                   showing how the certificate will look. A real cooperative's certificate is populated from their actual
                   approved application.
                 </p>
               </div>
             ) : (
-              <div className="flex items-start gap-3 mb-5 rounded-lg px-4 py-3" style={{ backgroundColor: '#007A30', border: '1px solid rgba(0,113,43,0.3)' }}>
-                <ShieldCheck size={18} style={{ color: A, flexShrink: 0, marginTop: 2 }} />
-                <p className="text-sm" style={{ color: '#7fc99a' }}>
+              <div className="flex items-start gap-3 mb-5 rounded-lg px-4 py-3" style={{ backgroundColor: '#ffffff', border: '1px solid rgba(0,113,43,0.3)' }}>
+                <ShieldCheck size={18} style={{ color: '#007A30', flexShrink: 0, marginTop: 2 }} />
+                <p className="text-sm" style={{ color: '#007A30' }}>
                   Populated automatically from your online cooperative application — {cert.memberCount} registered members.
                 </p>
               </div>
@@ -474,7 +474,7 @@ function CertificateSection() {
               <CertificateVisual cert={cert} />
             </div>
             <div className="flex flex-wrap gap-3">
-              <button onClick={printCertificate} className="flex items-center gap-2 px-4 py-2 rounded-lg text-white text-sm" style={{ background: A }}>
+              <button onClick={printCertificate} className="flex items-center gap-2 px-4 py-2 rounded-lg text-white text-sm" style={{ background: '#007A30' }}>
                 <Download size={15} /> Download / Print Certificate
               </button>
             </div>
@@ -499,7 +499,7 @@ export default function CooperativeDashboard() {
     ...exportsList.items.map(x => ({
       text: `${x.product} export to ${x.destination}: ${x.status}`,
       time: x.date || '',
-      icon: <TrendingUp size={14} style={{ color: A }} />,
+      icon: <TrendingUp size={14} style={{ color: '#007A30' }} />,
     })),
   ].sort((a, b) => (Date.parse(b.time) || 0) - (Date.parse(a.time) || 0)).slice(0, 5);
   const [active, setActive] = useState<SectionKey>('overview');
@@ -592,21 +592,21 @@ export default function CooperativeDashboard() {
       case 'overview':
         return (
           <div>
-            <h2 className="text-xl mb-6" style={{ color: NAVY }}>Cooperative Overview</h2>
+            <h2 className="text-xl mb-6" style={{ color: '#14402A' }}>Cooperative Overview</h2>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
               {[
                 { label: 'Equipment Approved', value: equipment.count(approvedCount), icon: <Package size={20} />, color: A },
-                { label: 'Equipment Applied', value: equipment.count(equipment.items.length - approvedCount), icon: <PackagePlus size={20} />, color: '#00712B' },
-                { label: 'Products Exported', value: exportsList.count(), icon: <Globe size={20} />, color: '#00712B' },
-                { label: 'Investors', value: investors.count(), icon: <Users size={20} />, color: '#00712B' },
+                { label: 'Equipment Applied', value: equipment.count(equipment.items.length - approvedCount), icon: <PackagePlus size={20} />, color: '#007A30' },
+                { label: 'Products Exported', value: exportsList.count(), icon: <Globe size={20} />, color: '#007A30' },
+                { label: 'Investors', value: investors.count(), icon: <Users size={20} />, color: '#007A30' },
               ].map(s => (
-                <div key={s.label} className="rounded-xl p-4 flex items-center gap-3" style={{backgroundColor: "#007A30", border: "1px solid rgba(255,255,255,0.07)"}}>
+                <div key={s.label} className="rounded-xl p-4 flex items-center gap-3" style={{backgroundColor: '#ffffff', border: '1px solid #CBE6D4'}}>
                   <div className="w-10 h-10 rounded-lg flex items-center justify-center text-white" style={{ background: s.color }}>
                     {s.icon}
                   </div>
                   <div>
-                    <p className="text-xs text-white/80">{s.label}</p>
-                    <p className="text-xl" style={{ color: NAVY }}>{s.value}</p>
+                    <p className="text-xs text-[#45604F]">{s.label}</p>
+                    <p className="text-xl" style={{ color: '#14402A' }}>{s.value}</p>
                   </div>
                 </div>
               ))}
@@ -617,13 +617,13 @@ export default function CooperativeDashboard() {
                   <div key={i} className="flex items-start gap-3 py-2 border-b border-gray-100 last:border-0">
                     <div className="mt-0.5">{item.icon}</div>
                     <div className="flex-1">
-                      <p className="text-sm text-white/80">{item.text}</p>
-                      <p className="text-xs text-white/80">{Number.isNaN(Date.parse(item.time)) ? item.time : new Date(item.time).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}</p>
+                      <p className="text-sm text-[#45604F]">{item.text}</p>
+                      <p className="text-xs text-[#45604F]">{Number.isNaN(Date.parse(item.time)) ? item.time : new Date(item.time).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}</p>
                     </div>
                   </div>
                 ))}
                 {recentActivity.length === 0 && (
-                  <p className="text-sm text-white/80">
+                  <p className="text-sm text-[#45604F]">
                     {equipment.state === 'loading' ? 'Loading…' : equipment.state === 'failed' ? 'Your activity could not be loaded. Please try again later.' : 'No activity yet. Equipment applications and exports will appear here.'}
                   </p>
                 )}
@@ -651,12 +651,12 @@ export default function CooperativeDashboard() {
         return (
           <div>
             <div className="flex items-center justify-between mb-6">
-              <h2 className="text-xl" style={{ color: NAVY }}>Organisation Details</h2>
+              <h2 className="text-xl" style={{ color: '#14402A' }}>Organisation Details</h2>
               <button
                 onClick={() => (editing ? saveOrgDetails() : setEditing(true))}
                 disabled={savingOrg}
                 className="flex items-center gap-2 px-4 py-2 rounded-lg text-white text-sm"
-                style={{ background: A, opacity: savingOrg ? 0.6 : 1 }}
+                style={{ background: '#007A30', opacity: savingOrg ? 0.6 : 1 }}
               >
                 {editing ? <><Save size={14} /> {savingOrg ? 'Saving…' : 'Save'}</> : <><Edit2 size={14} /> Edit</>}
               </button>
@@ -671,9 +671,9 @@ export default function CooperativeDashboard() {
                   };
                   return editing ? (
                     <div key={k}>
-                      <label className="text-xs text-white/80 mb-1 block">{labels[k]}</label>
+                      <label className="text-xs text-[#45604F] mb-1 block">{labels[k]}</label>
                       <input
-                        className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm text-white/85 focus:outline-none"
+                        className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm text-[#45604F] focus:outline-none"
                         value={org[k]}
                         onChange={e => setOrg(prev => ({ ...prev, [k]: e.target.value }))}
                         style={{ '--tw-ring-color': A } as React.CSSProperties}
@@ -691,7 +691,7 @@ export default function CooperativeDashboard() {
       case 'security':
         return (
           <div>
-            <h2 className="text-xl mb-6" style={{ color: NAVY }}>Security Settings</h2>
+            <h2 className="text-xl mb-6" style={{ color: '#14402A' }}>Security Settings</h2>
             <DashCard title="Change Password">
               <div className="max-w-md space-y-4">
                 {[
@@ -700,13 +700,13 @@ export default function CooperativeDashboard() {
                   { label: 'Confirm New Password', value: pwConfirm, onChange: setPwConfirm },
                 ].map(({ label, value, onChange }) => (
                   <div key={label}>
-                    <label className="text-xs text-white/80 mb-1 block">{label}</label>
+                    <label className="text-xs text-[#45604F] mb-1 block">{label}</label>
                     <input type="password" className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none" placeholder="••••••••"
                       value={value} onChange={e => onChange(e.target.value)} />
                   </div>
                 ))}
-                {pwMsg && <p className="text-sm" style={{ color: pwMsg.type === 'success' ? A : '#dc2626' }}>{pwMsg.text}</p>}
-                <button onClick={submitPasswordChange} disabled={pwSaving} className="px-5 py-2 rounded-lg text-white text-sm" style={{ background: A, opacity: pwSaving ? 0.6 : 1 }}>
+                {pwMsg && <p className="text-sm" style={{ color: pwMsg.type === 'success' ? '#007A30' : '#dc2626' }}>{pwMsg.text}</p>}
+                <button onClick={submitPasswordChange} disabled={pwSaving} className="px-5 py-2 rounded-lg text-white text-sm" style={{ background: '#007A30', opacity: pwSaving ? 0.6 : 1 }}>
                   {pwSaving ? 'Updating…' : 'Update Password'}
                 </button>
               </div>
@@ -714,10 +714,10 @@ export default function CooperativeDashboard() {
             <DashCard title="Two-Factor Authentication">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-sm text-white/80 mb-1">SMS Authentication</p>
-                  <p className="text-xs text-white/80">Receive a code via SMS when signing in</p>
+                  <p className="text-sm text-[#45604F] mb-1">SMS Authentication</p>
+                  <p className="text-xs text-[#45604F]">Receive a code via SMS when signing in</p>
                 </div>
-                <div className="w-11 h-6 rounded-full relative cursor-pointer" style={{backgroundColor:"rgba(255,255,255,0.15)"}}>
+                <div className="w-11 h-6 rounded-full relative cursor-pointer" style={{backgroundColor:'#E3F4E9'}}>
                   <div className="w-4 h-4 rounded-full absolute top-1 left-1" style={{backgroundColor:"white"}} />
                 </div>
               </div>
@@ -728,7 +728,7 @@ export default function CooperativeDashboard() {
       case 'address-book':
         return (
           <div>
-            <h2 className="text-xl mb-6" style={{ color: NAVY }}>Address Book</h2>
+            <h2 className="text-xl mb-6" style={{ color: '#14402A' }}>Address Book</h2>
             <DashCard title="Primary Address">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {[
@@ -742,7 +742,7 @@ export default function CooperativeDashboard() {
                   <Field key={label} label={label} value={val} />
                 ))}
               </div>
-              <button className="mt-4 text-sm flex items-center gap-1" style={{ color: A }}>
+              <button className="mt-4 text-sm flex items-center gap-1" style={{ color: '#007A30' }}>
                 <Edit2 size={13} /> Edit Address
               </button>
             </DashCard>

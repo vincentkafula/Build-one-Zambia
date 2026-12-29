@@ -342,7 +342,7 @@ function LiveCouncillorPage() {
                 <div key={station.id} className="bg-card border border-border rounded-lg p-4">
                   <div className="flex items-start justify-between mb-3">
                     <div className="flex items-center gap-2">
-                      <MapPin className="w-4 h-4 text-[#198754]" />
+                      <MapPin className="w-4 h-4 text-[#007A30]" />
                       <h3 className="font-semibold text-foreground">{station.name}</h3>
                     </div>
                     {station.timestamp && (

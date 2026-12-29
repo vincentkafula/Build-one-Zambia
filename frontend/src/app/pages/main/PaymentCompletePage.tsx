@@ -55,7 +55,7 @@ export default function PaymentCompletePage() {
   }, []);
 
   return (
-    <div className="min-h-screen flex items-center justify-center px-4" style={{ backgroundColor: '#007A30' }}>
+    <div className="min-h-screen flex items-center justify-center px-4" style={{ backgroundColor: '#F3FBF5' }}>
       <div className="w-full max-w-md rounded-2xl bg-white p-8 text-center shadow-2xl">
         {state === 'checking' && (
           <>

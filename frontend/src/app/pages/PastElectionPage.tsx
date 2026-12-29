@@ -148,7 +148,7 @@ export default function PastElectionPage() {
               <div className="mt-8 bg-muted border border-border rounded-lg p-6">
                 {data.notes && <p className="text-sm text-muted-foreground whitespace-pre-line">{data.notes}</p>}
                 {data.sourceUrl && (
-                  <a href={data.sourceUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-sm text-[#198754] hover:underline mt-2">
+                  <a href={data.sourceUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-sm text-[#007A30] hover:underline mt-2">
                     Source document <ExternalLink className="w-3.5 h-3.5" />
                   </a>
                 )}

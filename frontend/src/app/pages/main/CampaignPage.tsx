@@ -21,14 +21,14 @@ const TABS = [
 function SectionLabel({ text }: { text: string }) {
   return (
     <div className="flex items-center gap-3 mb-4">
-      <span className="block w-8 h-0.5" style={{ backgroundColor: '#f97316' }} />
-      <span className="text-xs tracking-widest uppercase" style={{ color: '#c2410c', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.2em', fontWeight: 600 }}>{text}</span>
+      <span className="block w-8 h-0.5" style={{ backgroundColor: '#C2570C' }} />
+      <span className="text-xs tracking-widest uppercase" style={{ color: '#A84708', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.2em', fontWeight: 600 }}>{text}</span>
     </div>
   );
 }
 
 function H2({ children }: { children: React.ReactNode }) {
-  return <h2 className="mb-5" style={{ fontFamily: 'Oswald, sans-serif', fontSize: 'clamp(1.6rem, 3vw, 2.4rem)', fontWeight: 700, color: '#1a1a1a', lineHeight: 1.1 }}>{children}</h2>;
+  return <h2 className="mb-5" style={{ fontFamily: 'Oswald, sans-serif', fontSize: 'clamp(1.6rem, 3vw, 2.4rem)', fontWeight: 700, color: '#14402A', lineHeight: 1.1 }}>{children}</h2>;
 }
 
 function H3({ children }: { children: React.ReactNode }) {
@@ -44,7 +44,7 @@ function BulletList({ items }: { items: string[] }) {
     <ul className="space-y-2 my-4">
       {items.map((item, i) => (
         <li key={i} className="flex items-start gap-3">
-          <span className="w-2 h-2 rounded-full mt-2 shrink-0" style={{ backgroundColor: '#15803d' }} />
+          <span className="w-2 h-2 rounded-full mt-2 shrink-0" style={{ backgroundColor: '#007A30' }} />
           <span style={{ color: '#374151', fontSize: '14px', lineHeight: 1.75 }}>{item}</span>
         </li>
       ))}
@@ -54,7 +54,7 @@ function BulletList({ items }: { items: string[] }) {
 
 function Blockquote({ children }: { children: React.ReactNode }) {
   return (
-    <blockquote className="my-6 pl-5 italic" style={{ borderLeft: '3px solid #f97316', color: '#475569', fontSize: '15px', lineHeight: 1.8 }}>
+    <blockquote className="my-6 pl-5 italic" style={{ borderLeft: '3px solid #C2570C', color: '#475569', fontSize: '15px', lineHeight: 1.8 }}>
       {children}
     </blockquote>
   );
@@ -63,7 +63,7 @@ function Blockquote({ children }: { children: React.ReactNode }) {
 function ImpactBox({ text }: { text: string }) {
   return (
     <div className="mt-6 p-5" style={{ backgroundColor: '#fef3c7', border: '2px solid #f59e0b', borderRadius: '8px' }}>
-      <p style={{ color: '#92400e', fontSize: '14px', lineHeight: 1.8 }}><strong style={{ color: '#78350f' }}>What This Means for You:</strong> {text}</p>
+      <p style={{ color: '#A84708', fontSize: '14px', lineHeight: 1.8 }}><strong style={{ color: '#78350f' }}>What This Means for You:</strong> {text}</p>
     </div>
   );
 }
@@ -75,10 +75,10 @@ function Accordion({ title, children }: { title: string; children: React.ReactNo
       <button
         className="w-full flex items-center justify-between p-5 text-left"
         onClick={() => setOpen(o => !o)}
-        style={{ backgroundColor: open ? '#f0fdf4' : '#ffffff' }}
+        style={{ backgroundColor: open ? '#F3FBF5' : '#ffffff' }}
       >
         <span style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1rem', letterSpacing: '0.04em', color: '#111827' }}>{title}</span>
-        {open ? <ChevronUp className="w-4 h-4 shrink-0" style={{ color: '#15803d' }} /> : <ChevronDown className="w-4 h-4 shrink-0" style={{ color: '#15803d' }} />}
+        {open ? <ChevronUp className="w-4 h-4 shrink-0" style={{ color: '#007A30' }} /> : <ChevronDown className="w-4 h-4 shrink-0" style={{ color: '#007A30' }} />}
       </button>
       {open && <div className="px-5 pb-5" style={{ backgroundColor: '#f9fafb' }}>{children}</div>}
     </div>
@@ -112,7 +112,7 @@ function TransportPanel() {
         </div>
       </div>
 
-      <div className="mb-12 p-8" style={{ backgroundColor: '#f0fdf4', border: '2px solid #16a34a', borderRadius: '8px' }}>
+      <div className="mb-12 p-8" style={{ backgroundColor: '#F3FBF5', border: '2px solid #007A30', borderRadius: '8px' }}>
         <H3>Our People-Powered Infrastructure Strategy</H3>
         <BodyText className="mb-4">We offer a fundamentally different approach — one that places Zambians at the forefront of building their own country:</BodyText>
         <BulletList items={[
@@ -260,7 +260,7 @@ function AgriculturePanel() {
       ].map(item => (
         <div key={item.num} className="mb-6 p-7" style={{ backgroundColor: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '8px' }}>
           <div className="flex items-start gap-5">
-            <div className="w-10 h-10 flex items-center justify-center shrink-0 font-bold" style={{ backgroundColor: '#dc2626', fontFamily: 'Oswald, sans-serif', fontSize: '1.1rem', color: '#fff' }}>
+            <div className="w-10 h-10 flex items-center justify-center shrink-0 font-bold" style={{ backgroundColor: '#DC2626', fontFamily: 'Oswald, sans-serif', fontSize: '1.1rem', color: '#fff' }}>
               {item.num}
             </div>
             <div className="flex-1">
@@ -485,15 +485,15 @@ export function CampaignPage() {
     <div style={{ backgroundColor: '#f8fafc', fontFamily: 'Open Sans, sans-serif', color: '#1f2937' }}>
 
       {/* Hero */}
-      <section className="relative py-24 px-4 text-center overflow-hidden" style={{ background: 'linear-gradient(160deg, #14532d 0%, #166534 45%, #15803d 100%)' }}>
+      <section className="relative py-24 px-4 text-center overflow-hidden" style={{ background: 'linear-gradient(135deg, #F3FBF5 0%, #DFF4E6 60%, #FFF1E0 100%)' }}>
         {/* Radial glow */}
         <div className="absolute inset-0 opacity-20" style={{ backgroundImage: 'radial-gradient(circle at 50% 35%, #ffffff 0%, transparent 60%)' }} />
         <div className="relative max-w-4xl mx-auto">
-          <p className="text-xs tracking-widest mb-4" style={{ color: '#fef3c7', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.25em', fontWeight: 600 }}>2031 GENERAL ELECTION · 14 AUGUST 2031</p>
-          <h1 className="mb-6" style={{ fontFamily: 'Oswald, sans-serif', fontSize: 'clamp(2.5rem, 6vw, 4.5rem)', lineHeight: 1.1, letterSpacing: '0.03em', color: '#ffffff' }}>
-            OUR <span style={{ color: 'var(--boz-gold)' }}>CAMPAIGN</span> PLATFORM
+          <p className="text-xs tracking-widest mb-4" style={{ color: '#A84708', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.25em', fontWeight: 600 }}>2031 GENERAL ELECTION · 14 AUGUST 2031</p>
+          <h1 className="mb-6" style={{ fontFamily: 'Oswald, sans-serif', fontSize: 'clamp(2.5rem, 6vw, 4.5rem)', lineHeight: 1.1, letterSpacing: '0.03em', color: '#14402A' }}>
+            OUR <span style={{ color: '#A84708' }}>CAMPAIGN</span> PLATFORM
           </h1>
-          <p className="max-w-2xl mx-auto" style={{ color: '#f0fdf4', fontSize: '1.05rem', lineHeight: 1.85 }}>
+          <p className="max-w-2xl mx-auto" style={{ color: '#45604F', fontSize: '1.05rem', lineHeight: 1.85 }}>
             Build One Zambia is committed to a Zambia First development philosophy — practical, people-centred, and firmly opposed to the old system of endless contracts and corruption that drains our national resources.
           </p>
         </div>
@@ -514,9 +514,9 @@ export function CampaignPage() {
                 className="flex items-center gap-2 px-5 py-2.5 transition-all"
                 style={{
                   fontFamily: 'Oswald, sans-serif', fontSize: '13px', letterSpacing: '0.1em',
-                  backgroundColor: activeTab === t.id ? '#15803d' : '#f9fafb',
+                  backgroundColor: activeTab === t.id ? '#007A30' : '#f9fafb',
                   color: activeTab === t.id ? '#fff' : '#6b7280',
-                  border: `2px solid ${activeTab === t.id ? '#15803d' : '#e5e7eb'}`,
+                  border: `2px solid ${activeTab === t.id ? '#007A30' : '#e5e7eb'}`,
                   borderRadius: '6px'
                 }}
               >
@@ -536,18 +536,18 @@ export function CampaignPage() {
       </section>
 
       {/* CTA */}
-      <section className="py-20 px-4" style={{ background: 'linear-gradient(135deg, #c2570c 0%, #92400e 100%)' }}>
+      <section className="py-20 px-4" style={{ background: 'linear-gradient(135deg, #F3FBF5 0%, #DFF4E6 60%, #FFF1E0 100%)' }}>
         <div className="max-w-3xl mx-auto text-center">
-          <h2 className="mb-4 text-white" style={{ fontFamily: 'Oswald, sans-serif', fontSize: 'clamp(2rem, 4vw, 3rem)', letterSpacing: '0.03em' }}>
+          <h2 className="mb-4 text-[#14402A]" style={{ fontFamily: 'Oswald, sans-serif', fontSize: 'clamp(2rem, 4vw, 3rem)', letterSpacing: '0.03em' }}>
             We will build Zambia with Zambian hands, Zambian minds, and Zambian resources.
           </h2>
-          <p className="mb-8" style={{ fontSize: '15px', color: '#ffffff' }}>Vote Build One Zambia — 14 August 2031</p>
+          <p className="mb-8" style={{ fontSize: '15px', color: '#14402A' }}>Vote Build One Zambia — 14 August 2031</p>
           <div className="flex flex-wrap gap-4 justify-center">
-            <Link to="/register/member" className="boz-cta inline-flex items-center gap-2 px-8 py-4 font-bold bg-white" style={{ fontFamily: 'Oswald, sans-serif', fontSize: '14px', letterSpacing: '0.1em', color: '#b45309', borderRadius: '6px' }}>
+            <Link to="/register/member" className="boz-cta inline-flex items-center gap-2 px-8 py-4 font-bold bg-white" style={{ fontFamily: 'Oswald, sans-serif', fontSize: '14px', letterSpacing: '0.1em', color: '#A84708', borderRadius: '6px' }}>
               JOIN THE MOVEMENT <ArrowRight className="w-4 h-4" />
             </Link>
-            <Link to="/results" className="boz-cta inline-flex items-center gap-2 px-8 py-4 font-bold text-white" style={{ fontFamily: 'Oswald, sans-serif', fontSize: '14px', letterSpacing: '0.1em', border: '2px solid #ffffff', borderRadius: '6px' }}
-              onMouseEnter={e => (e.currentTarget as HTMLElement).style.backgroundColor = 'rgba(255,255,255,0.15)'}
+            <Link to="/results" className="boz-cta inline-flex items-center gap-2 px-8 py-4 font-bold text-[#14402A]" style={{ fontFamily: 'Oswald, sans-serif', fontSize: '14px', letterSpacing: '0.1em', border: '2px solid #CBE6D4', borderRadius: '6px' }}
+              onMouseEnter={e => (e.currentTarget as HTMLElement).style.backgroundColor = '#E3F4E9'}
               onMouseLeave={e => (e.currentTarget as HTMLElement).style.backgroundColor = 'transparent'}
             >
               VIEW RESULTS PORTAL

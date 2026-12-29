@@ -28,19 +28,19 @@ export function ContactDonatePage() {
   };
 
   return (
-    <div style={{ backgroundColor: '#007A30', fontFamily: 'Open Sans, sans-serif', color: '#fff' }}>
+    <div style={{ backgroundColor: '#F3FBF5', fontFamily: 'Open Sans, sans-serif', color: '#14402A' }}>
 
       {/* Hero */}
-      <section style={{ position: 'relative', padding: 'clamp(80px, 10vw, 112px) 16px', textAlign: 'center', overflow: 'hidden', background: 'linear-gradient(135deg, #007A30 0%, #006B28 40%, #1a0000 100%)' }}>
+      <section style={{ position: 'relative', padding: 'clamp(80px, 10vw, 112px) 16px', textAlign: 'center', overflow: 'hidden', background: 'linear-gradient(135deg, #F3FBF5 0%, #DFF4E6 60%, #FFF1E0 100%)' }}>
         <div style={{ position: 'absolute', inset: 0, backgroundImage: 'radial-gradient(circle at 50% 40%, rgba(220,38,38,0.1) 0%, transparent 60%)', pointerEvents: 'none' }} />
         <div style={{ position: 'relative', maxWidth: '700px', margin: '0 auto' }}>
-          <p style={{ fontSize: '11px', letterSpacing: '0.25em', color: 'var(--boz-cream)', fontFamily: 'Oswald, sans-serif', fontWeight: 600, marginBottom: '16px' }}>
+          <p style={{ fontSize: '11px', letterSpacing: '0.25em', color: '#007A30', fontFamily: 'Oswald, sans-serif', fontWeight: 600, marginBottom: '16px' }}>
             YOUR VOICE. YOUR VOTE. YOUR ZAMBIA.
           </p>
-          <h1 style={{ fontFamily: 'Oswald, sans-serif', fontSize: 'clamp(2.4rem, 6vw, 4rem)', lineHeight: 1.1, letterSpacing: '0.03em', marginBottom: '20px', color: '#fff' }}>
-            JOIN THE <span style={{ color: 'var(--boz-gold)' }}>MOVEMENT</span>
+          <h1 style={{ fontFamily: 'Oswald, sans-serif', fontSize: 'clamp(2.4rem, 6vw, 4rem)', lineHeight: 1.1, letterSpacing: '0.03em', marginBottom: '20px', color: '#14402A' }}>
+            JOIN THE <span style={{ color: '#A84708' }}>MOVEMENT</span>
           </h1>
-          <p style={{ color: 'rgba(255,255,255,0.92)', fontSize: '1.05rem', lineHeight: 1.85, maxWidth: '540px', margin: '0 auto' }}>
+          <p style={{ color: '#45604F', fontSize: '1.05rem', lineHeight: 1.85, maxWidth: '540px', margin: '0 auto' }}>
             The time for talk is over. This campaign is powered by people exactly like you — farmers, builders, teachers, families, and dreamers who refuse to accept the status quo.
           </p>
         </div>
@@ -51,9 +51,9 @@ export function ContactDonatePage() {
         <div style={{ maxWidth: '960px', margin: '0 auto' }}>
           <div style={{ textAlign: 'center', marginBottom: '48px' }}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '12px', marginBottom: '12px' }}>
-              <span style={{ display: 'block', width: '32px', height: '2px', backgroundColor: '#dc2626' }} />
+              <span style={{ display: 'block', width: '32px', height: '2px', backgroundColor: '#DC2626' }} />
               <span style={{ fontSize: '11px', letterSpacing: '0.2em', color: '#dc2626', fontFamily: 'Oswald, sans-serif', fontWeight: 600 }}>TAKE ACTION</span>
-              <span style={{ display: 'block', width: '32px', height: '2px', backgroundColor: '#dc2626' }} />
+              <span style={{ display: 'block', width: '32px', height: '2px', backgroundColor: '#DC2626' }} />
             </div>
             <h2 style={{ fontFamily: 'Oswald, sans-serif', fontSize: 'clamp(1.8rem, 3.5vw, 2.6rem)', fontWeight: 700, color: '#000', margin: 0 }}>
               How You Can Get Involved
@@ -62,7 +62,7 @@ export function ContactDonatePage() {
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '16px' }}>
             {INVOLVEMENT.map((item, i) => (
               <div key={item.label} style={{ padding: '28px', backgroundColor: '#fff', border: '1px solid #e5e7eb', borderTop: '3px solid #dc2626' }}>
-                <div style={{ width: 32, height: 32, display: 'flex', alignItems: 'center', justifyContent: 'center', backgroundColor: '#dc2626', fontFamily: 'Oswald, sans-serif', fontSize: '1rem', color: '#fff', marginBottom: '16px', fontWeight: 700 }}>
+                <div style={{ width: 32, height: 32, display: 'flex', alignItems: 'center', justifyContent: 'center', backgroundColor: '#DC2626', fontFamily: 'Oswald, sans-serif', fontSize: '1rem', color: '#fff', marginBottom: '16px', fontWeight: 700 }}>
                   {i + 1}
                 </div>
                 <h3 style={{ fontFamily: 'Oswald, sans-serif', letterSpacing: '0.04em', fontSize: '1rem', color: '#000', marginBottom: '8px' }}>{item.label}</h3>
@@ -77,9 +77,9 @@ export function ContactDonatePage() {
       <section style={{ padding: '72px 16px', backgroundColor: '#ffffff' }}>
         <div style={{ maxWidth: '800px', margin: '0 auto' }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '12px', marginBottom: '40px' }}>
-            <span style={{ display: 'block', width: '32px', height: '2px', backgroundColor: '#dc2626' }} />
+            <span style={{ display: 'block', width: '32px', height: '2px', backgroundColor: '#DC2626' }} />
             <span style={{ fontSize: '11px', letterSpacing: '0.2em', color: '#dc2626', fontFamily: 'Oswald, sans-serif', fontWeight: 600 }}>WHAT OUR SUPPORTERS SAY</span>
-            <span style={{ display: 'block', width: '32px', height: '2px', backgroundColor: '#dc2626' }} />
+            <span style={{ display: 'block', width: '32px', height: '2px', backgroundColor: '#DC2626' }} />
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '20px' }}>
             {TESTIMONIALS.map(t => (
@@ -103,7 +103,7 @@ export function ContactDonatePage() {
               style={{
                 padding: '10px 28px', cursor: 'pointer', border: 'none',
                 fontFamily: 'Oswald, sans-serif', fontSize: '13px', letterSpacing: '0.1em',
-                backgroundColor: tab === t ? '#dc2626' : '#f3f4f6',
+                backgroundColor: tab === t ? '#DC2626' : '#f3f4f6',
                 color: tab === t ? '#fff' : '#374151',
                 outline: `1px solid ${tab === t ? '#dc2626' : '#d1d5db'}`,
               }}
@@ -119,7 +119,7 @@ export function ContactDonatePage() {
         <section style={{ padding: '72px 16px' }}>
           <div style={{ maxWidth: '1100px', margin: '0 auto', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '64px' }}>
             <div>
-              <h2 style={{ fontFamily: 'Oswald, sans-serif', fontSize: 'clamp(1.8rem, 3vw, 2.2rem)', letterSpacing: '0.03em', marginBottom: '32px', color: '#fff' }}>REACH OUR TEAM</h2>
+              <h2 style={{ fontFamily: 'Oswald, sans-serif', fontSize: 'clamp(1.8rem, 3vw, 2.2rem)', letterSpacing: '0.03em', marginBottom: '32px', color: '#14402A' }}>REACH OUR TEAM</h2>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '24px', marginBottom: '40px' }}>
                 {[
                   { Icon: MapPin, label: 'Headquarters', val: 'Plot 3456, Independence Avenue, Lusaka, Zambia' },
@@ -127,12 +127,12 @@ export function ContactDonatePage() {
                   { Icon: Mail,   label: 'Email',        val: 'info@bozplans.org' },
                 ].map(({ Icon, label, val }) => (
                   <div key={label} style={{ display: 'flex', gap: '16px' }}>
-                    <div style={{ width: 48, height: 48, flexShrink: 0, backgroundColor: 'rgba(255,255,255,0.12)', borderRadius: '8px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                    <div style={{ width: 48, height: 48, flexShrink: 0, backgroundColor: '#E3F4E9', borderRadius: '8px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                       <Icon size={20} color="#dc2626" />
                     </div>
                     <div>
-                      <p style={{ fontSize: '11px', letterSpacing: '0.08em', color: 'var(--boz-cream)', fontFamily: 'Oswald, sans-serif', marginBottom: '4px' }}>{label.toUpperCase()}</p>
-                      <p style={{ color: '#ffffff', margin: 0 }}>{val}</p>
+                      <p style={{ fontSize: '11px', letterSpacing: '0.08em', color: '#007A30', fontFamily: 'Oswald, sans-serif', marginBottom: '4px' }}>{label.toUpperCase()}</p>
+                      <p style={{ color: '#14402A', margin: 0 }}>{val}</p>
                     </div>
                   </div>
                 ))}
@@ -143,7 +143,7 @@ export function ContactDonatePage() {
                 <p style={{ fontSize: '14px', color: '#000', margin: '4px 0' }}>Saturday: 09:00 – 13:00 hrs</p>
                 <p style={{ fontSize: '13px', color: '#6b7280', margin: '4px 0' }}>Closed on Sundays and public holidays</p>
               </div>
-              <p style={{ marginTop: '24px', fontSize: '13px', color: 'rgba(255,255,255,0.9)' }}>bozplans.org · Vote: 14 August 2031</p>
+              <p style={{ marginTop: '24px', fontSize: '13px', color: '#45604F' }}>bozplans.org · Vote: 14 August 2031</p>
             </div>
 
             <div style={{ backgroundColor: '#fff', color: '#000', padding: '32px', borderRadius: '4px' }}>
@@ -152,7 +152,7 @@ export function ContactDonatePage() {
                   <CheckCircle size={64} color="#dc2626" style={{ marginBottom: '24px' }} />
                   <h3 style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.5rem', letterSpacing: '0.04em', color: '#000', marginBottom: '12px' }}>MESSAGE RECEIVED</h3>
                   <p style={{ color: '#4b5563' }}>Our team will get back to you within 2 business days.</p>
-                  <button onClick={() => setSubmitted(false)} style={{ marginTop: '24px', padding: '10px 28px', backgroundColor: '#dc2626', color: '#fff', border: 'none', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.08em', cursor: 'pointer' }}>SEND ANOTHER</button>
+                  <button onClick={() => setSubmitted(false)} style={{ marginTop: '24px', padding: '10px 28px', backgroundColor: '#DC2626', color: '#fff', border: 'none', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.08em', cursor: 'pointer' }}>SEND ANOTHER</button>
                 </div>
               ) : (
                 <form
@@ -181,7 +181,7 @@ export function ContactDonatePage() {
                   <input required style={inp} placeholder="Subject" value={formData.subject} onChange={e => setFormData(p => ({ ...p, subject: e.target.value }))} />
                   <textarea required rows={5} style={{ ...inp, resize: 'none' }} placeholder="Your message…" value={formData.message} onChange={e => setFormData(p => ({ ...p, message: e.target.value }))} />
                   {sendError && <p style={{ color: '#dc2626', fontSize: '13px', margin: 0 }}>{sendError}</p>}
-                  <button type="submit" disabled={sending} className="boz-cta" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '12px 32px', backgroundColor: '#dc2626', color: '#fff', border: 'none', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.08em', fontSize: '14px', cursor: sending ? 'default' : 'pointer', alignSelf: 'flex-start', opacity: sending ? 0.7 : 1 }}>
+                  <button type="submit" disabled={sending} className="boz-cta" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '12px 32px', backgroundColor: '#DC2626', color: '#fff', border: 'none', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.08em', fontSize: '14px', cursor: sending ? 'default' : 'pointer', alignSelf: 'flex-start', opacity: sending ? 0.7 : 1 }}>
                     <Send size={15} /> {sending ? 'SENDING…' : 'SEND MESSAGE'}
                   </button>
                 </form>
@@ -196,8 +196,8 @@ export function ContactDonatePage() {
         <section style={{ padding: '72px 16px' }}>
           <div style={{ maxWidth: '800px', margin: '0 auto' }}>
             <div style={{ textAlign: 'center', marginBottom: '48px' }}>
-              <h2 style={{ fontFamily: 'Oswald, sans-serif', fontSize: 'clamp(1.8rem, 4vw, 2.8rem)', letterSpacing: '0.03em', color: '#fff', marginBottom: '16px' }}>JOIN AS A VOLUNTEER</h2>
-              <p style={{ color: '#9ca3af', lineHeight: 1.8, maxWidth: '580px', margin: '0 auto', fontSize: '15px' }}>
+              <h2 style={{ fontFamily: 'Oswald, sans-serif', fontSize: 'clamp(1.8rem, 4vw, 2.8rem)', letterSpacing: '0.03em', color: '#14402A', marginBottom: '16px' }}>JOIN AS A VOLUNTEER</h2>
+              <p style={{ color: '#007A30', lineHeight: 1.8, maxWidth: '580px', margin: '0 auto', fontSize: '15px' }}>
                 Change doesn't come from above — it rises from the grassroots. Join thousands of volunteers working across Zambia's constituencies, districts, and wards.
               </p>
             </div>
@@ -220,7 +220,7 @@ export function ContactDonatePage() {
                   <option>Legal Observer — report irregularities and uphold the vote</option>
                 </select>
                 <textarea rows={3} style={{ ...inp, resize: 'none' }} placeholder="Tell us more about yourself or your skills (optional)" />
-                <button type="submit" style={{ padding: '13px', backgroundColor: '#dc2626', color: '#fff', border: 'none', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.1em', fontSize: '14px', cursor: 'pointer' }}>
+                <button type="submit" style={{ padding: '13px', backgroundColor: '#DC2626', color: '#fff', border: 'none', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.1em', fontSize: '14px', cursor: 'pointer' }}>
                   JOIN THE MOVEMENT — VOTE 14 AUGUST 2031
                 </button>
               </form>
@@ -230,11 +230,11 @@ export function ContactDonatePage() {
       )}
 
       {/* Closing banner */}
-      <section style={{ padding: '72px 16px', backgroundColor: '#dc2626', textAlign: 'center' }}>
-        <h2 style={{ fontFamily: 'Oswald, sans-serif', fontSize: 'clamp(2rem, 4vw, 3rem)', letterSpacing: '0.03em', color: '#fff', marginBottom: '10px' }}>
+      <section style={{ padding: '72px 16px', background: 'linear-gradient(135deg, #F3FBF5 0%, #DFF4E6 60%, #FFF1E0 100%)', textAlign: 'center' }}>
+        <h2 style={{ fontFamily: 'Oswald, sans-serif', fontSize: 'clamp(2rem, 4vw, 3rem)', letterSpacing: '0.03em', color: '#14402A', marginBottom: '10px' }}>
           One Zambia. One Future. Built by Us.
         </h2>
-        <p style={{ color: '#ffffff', fontStyle: 'italic', fontSize: '15px', margin: 0 }}>Let us make history together.</p>
+        <p style={{ color: '#14402A', fontStyle: 'italic', fontSize: '15px', margin: 0 }}>Let us make history together.</p>
       </section>
     </div>
   );

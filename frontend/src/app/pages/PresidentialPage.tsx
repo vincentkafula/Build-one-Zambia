@@ -260,9 +260,9 @@ function LivePresidentialBoard() {
         )}
 
         {presConfig?.round === 'runoff' && (
-          <div className="mb-6 rounded-2xl border-2 border-[#198754] bg-green-50 dark:bg-green-950/20 p-4 flex flex-wrap items-center justify-between gap-3">
+          <div className="mb-6 rounded-2xl border-2 border-[#007A30] bg-green-50 dark:bg-green-950/20 p-4 flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-3">
-              <div className="px-3 py-1 rounded-full bg-[#198754] text-white text-xs font-bold uppercase tracking-wide">Runoff — Round 2</div>
+              <div className="px-3 py-1 rounded-full bg-[#007A30] text-white text-xs font-bold uppercase tracking-wide">Runoff — Round 2</div>
               <p className="text-sm text-foreground">
                 Voting is between the top two Round 1 finishers
                 {round1Leader ? <> — <strong>{round1Leader.candidate.name}</strong></> : null}
@@ -274,7 +274,7 @@ function LivePresidentialBoard() {
                 <button
                   key={r}
                   onClick={() => setViewRound(r)}
-                  className={`px-3 py-1.5 text-xs font-semibold transition-colors ${viewRound === r ? 'bg-[#198754] text-white' : 'bg-card hover:bg-muted text-foreground'}`}
+                  className={`px-3 py-1.5 text-xs font-semibold transition-colors ${viewRound === r ? 'bg-[#007A30] text-white' : 'bg-card hover:bg-muted text-foreground'}`}
                 >
                   {r === 'round1' ? 'View Round 1' : 'View Runoff'}
                 </button>
@@ -289,7 +289,7 @@ function LivePresidentialBoard() {
           <div className={showAllCandidates ? 'lg:col-span-2 space-y-5' : 'lg:col-span-3 space-y-5'}>
             <div className="flex items-center justify-between mb-2">
               <div className="flex items-center gap-3">
-                <div className="w-1 h-8 bg-gradient-to-b from-[#198754] to-[#DC2626] rounded-full"></div>
+                <div className="w-1 h-8 bg-gradient-to-b from-[#007A30] to-[#DC2626] rounded-full"></div>
                 <h2 className="text-xl font-bold text-foreground">
                   {showAllCandidates ? 'All Candidates' : 'Top 4 Candidates'}
                 </h2>
@@ -424,7 +424,7 @@ function LivePresidentialBoard() {
           <div className="lg:col-span-1">
             <div className="bg-gradient-to-br from-card to-card/80 border-2 border-border rounded-2xl p-6 sticky top-20 shadow-xl">
               <h3 className="text-lg font-bold text-foreground mb-6 flex items-center gap-2">
-                <div className="w-1 h-6 bg-gradient-to-b from-[#198754] to-[#DC2626] rounded-full"></div>
+                <div className="w-1 h-6 bg-gradient-to-b from-[#007A30] to-[#DC2626] rounded-full"></div>
                 Vote Distribution
               </h3>
               {totalValidVotes > 0 ? (
@@ -515,7 +515,7 @@ function LivePresidentialBoard() {
                 <div key={station.id} className="bg-card border border-border rounded-lg p-4">
                   <div className="flex items-start justify-between mb-3">
                     <div className="flex items-center gap-2">
-                      <MapPin className="w-4 h-4 text-[#198754]" />
+                      <MapPin className="w-4 h-4 text-[#007A30]" />
                       <h3 className="font-semibold text-foreground">{station.name}</h3>
                     </div>
                     {station.timestamp && (
@@ -580,7 +580,7 @@ function LivePresidentialBoard() {
             onClick={() => setShowArchive(v => !v)}
             className="flex items-center gap-2 text-lg font-bold text-foreground mb-4"
           >
-            <Archive className="w-5 h-5 text-[#198754]" />
+            <Archive className="w-5 h-5 text-[#007A30]" />
             Concluded Results Archive
             <ChevronDown className={`w-4 h-4 transition-transform ${showArchive ? 'rotate-180' : ''}`} />
           </button>

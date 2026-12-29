@@ -22,17 +22,17 @@ export function NationalConstituencyEntryPage() {
   const selectedConstituency = useMemo(() => constituencies.find(c => c.id === constituencyId), [constituencies, constituencyId]);
 
   const selectStyle: React.CSSProperties = {
-    backgroundColor: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.1)',
-    color: '#fff', outline: 'none', appearance: 'none',
+    backgroundColor: '#E3F4E9', border: '1px solid #CBE6D4',
+    color: '#14402A', outline: 'none', appearance: 'none',
   };
 
   return (
     <div className="space-y-5">
-      <div className="rounded-2xl p-6" style={{ backgroundColor: '#0A5D25', border: '1px solid rgba(255,255,255,0.07)' }}>
-        <h2 className="mb-1 flex items-center gap-2" style={{ color: '#fff', fontFamily: 'Oswald, sans-serif', fontSize: '1.05rem' }}>
-          <MapPin size={18} style={{ color: '#16a34a' }} /> Pick a Constituency
+      <div className="rounded-2xl p-6" style={{ backgroundColor: '#ffffff', border: '1px solid #CBE6D4' }}>
+        <h2 className="mb-1 flex items-center gap-2" style={{ color: '#14402A', fontFamily: 'Oswald, sans-serif', fontSize: '1.05rem' }}>
+          <MapPin size={18} style={{ color: '#007A30' }} /> Pick a Constituency
         </h2>
-        <p className="mb-4" style={{ color: 'rgba(255,255,255,0.5)', fontSize: '0.8rem', lineHeight: 1.5 }}>
+        <p className="mb-4" style={{ color: '#45604F', fontSize: '0.8rem', lineHeight: 1.5 }}>
           Choose any province, district, and constituency in the country to enter its ECZ-announced figures — for
           constituencies without their own assigned Constituency Manager, or where BOZ agents didn't cover every
           polling station.
@@ -47,7 +47,7 @@ export function NationalConstituencyEntryPage() {
             <option value="">Select province…</option>
             {provinces.map(p => <option key={p.id} value={p.id}>{p.name}</option>)}
           </select>
-          <ChevronRight size={14} style={{ color: 'rgba(255,255,255,0.25)' }} className="hidden sm:block" />
+          <ChevronRight size={14} style={{ color: '#45604F' }} className="hidden sm:block" />
           <select
             value={districtId}
             onChange={e => { setDistrictId(e.target.value); setConstituencyId(''); }}
@@ -58,7 +58,7 @@ export function NationalConstituencyEntryPage() {
             <option value="">Select district…</option>
             {districts.map(d => <option key={d.id} value={d.id}>{d.name}</option>)}
           </select>
-          <ChevronRight size={14} style={{ color: 'rgba(255,255,255,0.25)' }} className="hidden sm:block" />
+          <ChevronRight size={14} style={{ color: '#45604F' }} className="hidden sm:block" />
           <select
             value={constituencyId}
             onChange={e => setConstituencyId(e.target.value)}
@@ -79,9 +79,9 @@ export function NationalConstituencyEntryPage() {
           constituencyNameFallback={selectedConstituency.name}
         />
       ) : (
-        <div className="rounded-2xl p-6 flex flex-col items-center gap-2 text-center" style={{ backgroundColor: '#0A5D25', border: '1px solid rgba(255,255,255,0.07)' }}>
-          <MapPin size={28} style={{ color: 'rgba(255,255,255,0.25)' }} />
-          <p style={{ color: 'rgba(255,255,255,0.5)', fontSize: '0.85rem' }}>Select a province, district, and constituency above to begin.</p>
+        <div className="rounded-2xl p-6 flex flex-col items-center gap-2 text-center" style={{ backgroundColor: '#ffffff', border: '1px solid #CBE6D4' }}>
+          <MapPin size={28} style={{ color: '#45604F' }} />
+          <p style={{ color: '#45604F', fontSize: '0.85rem' }}>Select a province, district, and constituency above to begin.</p>
         </div>
       )}
     </div>

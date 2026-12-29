@@ -9,11 +9,11 @@ import { membershipApi, Member, MemberStatus, MemberTier, MemberStats } from '..
 // ─── Constants ────────────────────────────────────────────────────────────────
 
 const TIER_COLORS: Record<MemberTier, string> = {
-  basic: '#6b7280', standard: '#3b82f6', gold: '#f59e0b', platinum: '#8b5cf6',
+  basic: '#6b7280', standard: '#007A30', gold: '#f59e0b', platinum: '#A84708',
 };
 
 const STATUS_COLORS: Record<MemberStatus, string> = {
-  active: '#10b981', suspended: '#f59e0b', expired: '#ef4444', pending: '#6b7280',
+  active: '#007A30', suspended: '#f59e0b', expired: '#ef4444', pending: '#6b7280',
 };
 
 // ─── Sub-components ───────────────────────────────────────────────────────────
@@ -62,8 +62,8 @@ function MemberRow({ member, onGrant, onRevoke, onUpdateTier, onUpdateStatus, lo
     <div style={{ border: '1px solid #e5e7eb', borderRadius: '10px', backgroundColor: '#fff', overflow: 'hidden', marginBottom: '8px' }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '12px 16px' }}>
         {/* Avatar */}
-        <div style={{ width: '44px', height: '44px', borderRadius: '50%', backgroundColor: '#eff6ff', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-          <span style={{ fontSize: '16px', fontWeight: 700, color: '#1d4ed8' }}>{member.firstName[0]}{member.lastName[0]}</span>
+        <div style={{ width: '44px', height: '44px', borderRadius: '50%', backgroundColor: '#E3F4E9', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+          <span style={{ fontSize: '16px', fontWeight: 700, color: '#007A30' }}>{member.firstName[0]}{member.lastName[0]}</span>
         </div>
 
         {/* Info */}
@@ -73,7 +73,7 @@ function MemberRow({ member, onGrant, onRevoke, onUpdateTier, onUpdateStatus, lo
             <TierBadge tier={member.tier} />
             <StatusBadge status={member.status} />
             {member.adoptionGranted && (
-              <span style={{ display: 'inline-flex', alignItems: 'center', gap: '3px', padding: '2px 7px', borderRadius: '10px', fontSize: '10px', fontWeight: 700, backgroundColor: '#dcfce7', color: '#16a34a' }}>
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: '3px', padding: '2px 7px', borderRadius: '10px', fontSize: '10px', fontWeight: 700, backgroundColor: '#E3F4E9', color: '#007A30' }}>
                 <CheckCircle size={9} /> ADOPTED
               </span>
             )}
@@ -87,7 +87,7 @@ function MemberRow({ member, onGrant, onRevoke, onUpdateTier, onUpdateStatus, lo
         <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexShrink: 0 }}>
           {!member.adoptionGranted ? (
             <button onClick={() => setShowGrantForm(v => !v)} disabled={loading}
-              style={{ padding: '6px 12px', backgroundColor: '#16a34a', color: '#fff', border: 'none', borderRadius: '6px', fontSize: '12px', fontWeight: 600, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '5px' }}>
+              style={{ padding: '6px 12px', backgroundColor: '#007A30', color: '#fff', border: 'none', borderRadius: '6px', fontSize: '12px', fontWeight: 600, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '5px' }}>
               <Award size={12} /> Grant Adoption
             </button>
           ) : (
@@ -97,7 +97,7 @@ function MemberRow({ member, onGrant, onRevoke, onUpdateTier, onUpdateStatus, lo
             </button>
           )}
           <button onClick={() => setExpanded(v => !v)}
-            style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#9ca3af', padding: '6px' }}>
+            style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#5f6b64', padding: '6px' }}>
             {expanded ? <ChevronUp size={15} /> : <ChevronDown size={15} />}
           </button>
         </div>
@@ -105,11 +105,11 @@ function MemberRow({ member, onGrant, onRevoke, onUpdateTier, onUpdateStatus, lo
 
       {/* Grant reason form */}
       {showGrantForm && !member.adoptionGranted && (
-        <div style={{ padding: '12px 16px', backgroundColor: '#f0fdf4', borderTop: '1px solid #dcfce7' }}>
-          <p style={{ margin: '0 0 8px', fontSize: '12px', fontWeight: 600, color: '#15803d' }}>Grant Adoption Certificate</p>
+        <div style={{ padding: '12px 16px', backgroundColor: '#F3FBF5', borderTop: '1px solid #E3F4E9' }}>
+          <p style={{ margin: '0 0 8px', fontSize: '12px', fontWeight: 600, color: '#007A30' }}>Grant Adoption Certificate</p>
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px', marginBottom: '8px' }}>
             <select value={grantPosition} onChange={e => setGrantPosition(e.target.value as typeof grantPosition)}
-              style={{ padding: '8px 10px', border: '1px solid #bbf7d0', borderRadius: '6px', fontSize: '13px', outline: 'none', backgroundColor: '#fff' }}>
+              style={{ padding: '8px 10px', border: '1px solid #CBE6D4', borderRadius: '6px', fontSize: '13px', outline: 'none', backgroundColor: '#fff' }}>
               <option value="presidential">Presidential</option>
               <option value="mp">National Assembly (MP)</option>
               <option value="mayoral">Mayoral / Council Chairperson</option>
@@ -117,12 +117,12 @@ function MemberRow({ member, onGrant, onRevoke, onUpdateTier, onUpdateStatus, lo
             </select>
             <input value={grantedByName} onChange={e => setGrantedByName(e.target.value)}
               placeholder="Granted by (Secretary General)"
-              style={{ padding: '8px 10px', border: '1px solid #bbf7d0', borderRadius: '6px', fontSize: '13px', outline: 'none' }} />
+              style={{ padding: '8px 10px', border: '1px solid #CBE6D4', borderRadius: '6px', fontSize: '13px', outline: 'none' }} />
           </div>
           <div style={{ display: 'flex', gap: '8px' }}>
             <input value={grantReason} onChange={e => setGrantReason(e.target.value)}
               placeholder="Reason for granting adoption (optional) — e.g. Active participant, ward mobiliser…"
-              style={{ flex: 1, padding: '8px 12px', border: '1px solid #bbf7d0', borderRadius: '6px', fontSize: '13px', outline: 'none' }} />
+              style={{ flex: 1, padding: '8px 12px', border: '1px solid #CBE6D4', borderRadius: '6px', fontSize: '13px', outline: 'none' }} />
             <button
               onClick={() => {
                 if (!grantedByName.trim()) return;
@@ -130,7 +130,7 @@ function MemberRow({ member, onGrant, onRevoke, onUpdateTier, onUpdateStatus, lo
                 setShowGrantForm(false);
               }}
               disabled={loading || !grantedByName.trim()}
-              style={{ padding: '8px 16px', backgroundColor: '#16a34a', color: '#fff', border: 'none', borderRadius: '6px', fontSize: '13px', fontWeight: 600, cursor: 'pointer', opacity: !grantedByName.trim() ? 0.5 : 1 }}>
+              style={{ padding: '8px 16px', backgroundColor: '#007A30', color: '#fff', border: 'none', borderRadius: '6px', fontSize: '13px', fontWeight: 600, cursor: 'pointer', opacity: !grantedByName.trim() ? 0.5 : 1 }}>
               Confirm
             </button>
             <button onClick={() => setShowGrantForm(false)}
@@ -138,13 +138,13 @@ function MemberRow({ member, onGrant, onRevoke, onUpdateTier, onUpdateStatus, lo
               Cancel
             </button>
           </div>
-          {!grantedByName.trim() && <p style={{ margin: '6px 0 0', fontSize: '11px', color: '#b45309' }}>"Granted by" is required — this name appears on the certificate.</p>}
+          {!grantedByName.trim() && <p style={{ margin: '6px 0 0', fontSize: '11px', color: '#A84708' }}>"Granted by" is required — this name appears on the certificate.</p>}
         </div>
       )}
 
       {/* Expanded details */}
       {expanded && (
-        <div style={{ borderTop: '1px solid #f3f4f6', padding: '14px 16px', backgroundColor: '#fafafa' }}>
+        <div style={{ borderTop: '1px solid #f3f4f6', padding: '14px 16px', backgroundColor: '#F3FBF5' }}>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(180px, 1fr))', gap: '10px', marginBottom: '14px' }}>
             {[
               ['Phone',        member.phone],
@@ -157,14 +157,14 @@ function MemberRow({ member, onGrant, onRevoke, onUpdateTier, onUpdateStatus, lo
               ['Discount',     member.memberDiscountPct + '%'],
             ].map(([label, val]) => (
               <div key={label}>
-                <p style={{ margin: '0 0 2px', fontSize: '10px', color: '#9ca3af', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.06em' }}>{label}</p>
+                <p style={{ margin: '0 0 2px', fontSize: '10px', color: '#5f6b64', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.06em' }}>{label}</p>
                 <p style={{ margin: 0, fontSize: '13px', color: '#374151' }}>{val}</p>
               </div>
             ))}
           </div>
 
           {member.adoptionGranted && (
-            <div style={{ padding: '10px 12px', backgroundColor: '#f0fdf4', border: '1px solid #bbf7d0', borderRadius: '8px', marginBottom: '12px', fontSize: '12px', color: '#15803d' }}>
+            <div style={{ padding: '10px 12px', backgroundColor: '#F3FBF5', border: '1px solid #CBE6D4', borderRadius: '8px', marginBottom: '12px', fontSize: '12px', color: '#007A30' }}>
               <strong>Adoption granted</strong> by {member.adoptionGrantedBy} on {new Date(member.adoptionGrantedAt!).toLocaleDateString('en-ZM')}
               {member.adoptionReason && <> — "{member.adoptionReason}"</>}
             </div>
@@ -270,8 +270,8 @@ export function MembershipAdmin() {
 
   const tabStyle = (active: boolean): CSSProperties => ({
     padding: '10px 18px', border: 'none', background: 'none', cursor: 'pointer',
-    fontSize: '13px', fontWeight: 600, color: active ? '#1d4ed8' : '#6b7280',
-    borderBottom: active ? '2px solid #1d4ed8' : '2px solid transparent',
+    fontSize: '13px', fontWeight: 600, color: active ? '#007A30' : '#6b7280',
+    borderBottom: active ? '2px solid #007A30' : '2px solid transparent',
   });
 
   const pendingAdoption = members.filter(m => m.status === 'active' && !m.adoptionGranted).length;
@@ -281,8 +281,8 @@ export function MembershipAdmin() {
       {/* Header */}
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '20px' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-          <div style={{ width: '40px', height: '40px', borderRadius: '10px', backgroundColor: '#eff6ff', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-            <Users size={20} color="#1d4ed8" />
+          <div style={{ width: '40px', height: '40px', borderRadius: '10px', backgroundColor: '#E3F4E9', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <Users size={20} color="#007A30" />
           </div>
           <div>
             <h2 style={{ margin: 0, fontSize: '20px', fontWeight: 700, color: '#111827' }}>Membership Admin</h2>
@@ -302,15 +302,15 @@ export function MembershipAdmin() {
         </button>
         <button style={tabStyle(tab === 'adoption')} onClick={() => setTab('adoption')}>
           Adoption Queue
-          {pendingAdoption > 0 && <span style={{ marginLeft: '6px', padding: '1px 6px', borderRadius: '10px', fontSize: '10px', backgroundColor: '#fef3c7', color: '#d97706', fontWeight: 700 }}>{pendingAdoption}</span>}
+          {pendingAdoption > 0 && <span style={{ marginLeft: '6px', padding: '1px 6px', borderRadius: '10px', fontSize: '10px', backgroundColor: '#fef3c7', color: '#C2570C', fontWeight: 700 }}>{pendingAdoption}</span>}
         </button>
       </div>
 
       {/* Alert */}
       {msg && (
-        <div style={{ padding: '10px 14px', backgroundColor: '#f0fdf4', border: '1px solid #bbf7d0', borderRadius: '7px', fontSize: '13px', color: '#15803d', marginBottom: '14px', display: 'flex', justifyContent: 'space-between' }}>
+        <div style={{ padding: '10px 14px', backgroundColor: '#F3FBF5', border: '1px solid #CBE6D4', borderRadius: '7px', fontSize: '13px', color: '#007A30', marginBottom: '14px', display: 'flex', justifyContent: 'space-between' }}>
           <span style={{ display: 'flex', alignItems: 'center', gap: '6px' }}><CheckCircle size={14} /> {msg}</span>
-          <button onClick={() => setMsg('')} style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#15803d' }}><X size={14} /></button>
+          <button onClick={() => setMsg('')} style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#007A30' }}><X size={14} /></button>
         </div>
       )}
 
@@ -318,8 +318,8 @@ export function MembershipAdmin() {
       {tab === 'overview' && stats && (
         <div>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(160px, 1fr))', gap: '12px', marginBottom: '24px' }}>
-            <StatCard icon={<Users size={18} />}       label="Total Members"    value={stats.total}           color="#1d4ed8" />
-            <StatCard icon={<CheckCircle size={18} />} label="Active"           value={stats.active}          color="#10b981" />
+            <StatCard icon={<Users size={18} />}       label="Total Members"    value={stats.total}           color="#007A30" />
+            <StatCard icon={<CheckCircle size={18} />} label="Active"           value={stats.active}          color="#007A30" />
             <StatCard icon={<Award size={18} />}       label="Adoption Granted" value={stats.adoptionGranted} color="#f59e0b" />
             <StatCard icon={<Clock size={18} />}       label="Pending Adoption" value={pendingAdoption}       color="#6b7280" />
           </div>
@@ -338,10 +338,10 @@ export function MembershipAdmin() {
               {Object.entries(stats.byProvince ?? {}).slice(0, 8).map(([prov, count]) => (
                 <div key={prov} style={{ display: 'flex', justifyContent: 'space-between', padding: '5px 0', borderBottom: '1px solid #f3f4f6', fontSize: '12px' }}>
                   <span style={{ color: '#374151' }}>{prov}</span>
-                  <span style={{ fontWeight: 700, color: '#1d4ed8' }}>{count}</span>
+                  <span style={{ fontWeight: 700, color: '#007A30' }}>{count}</span>
                 </div>
               ))}
-              {Object.keys(stats.byProvince ?? {}).length === 0 && <p style={{ margin: 0, fontSize: '12px', color: '#9ca3af' }}>No data yet</p>}
+              {Object.keys(stats.byProvince ?? {}).length === 0 && <p style={{ margin: 0, fontSize: '12px', color: '#5f6b64' }}>No data yet</p>}
             </div>
           </div>
         </div>
@@ -352,7 +352,7 @@ export function MembershipAdmin() {
         <div>
           <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap', marginBottom: '16px' }}>
             <div style={{ position: 'relative', flex: 1, minWidth: '180px' }}>
-              <Search size={13} style={{ position: 'absolute', left: '10px', top: '50%', transform: 'translateY(-50%)', color: '#9ca3af' }} />
+              <Search size={13} style={{ position: 'absolute', left: '10px', top: '50%', transform: 'translateY(-50%)', color: '#5f6b64' }} />
               <input value={search} onChange={e => setSearch(e.target.value)} placeholder="Search by name, email, number…"
                 style={{ width: '100%', boxSizing: 'border-box', padding: '8px 12px 8px 30px', border: '1px solid #d1d5db', borderRadius: '7px', fontSize: '13px', outline: 'none' }} />
             </div>
@@ -375,16 +375,16 @@ export function MembershipAdmin() {
           </div>
 
           {loading ? (
-            <div style={{ textAlign: 'center', padding: '60px', color: '#9ca3af' }}><RefreshCw size={24} style={{ display: 'block', margin: '0 auto 12px', opacity: 0.4 }} />Loading…</div>
+            <div style={{ textAlign: 'center', padding: '60px', color: '#5f6b64' }}><RefreshCw size={24} style={{ display: 'block', margin: '0 auto 12px', opacity: 0.4 }} />Loading…</div>
           ) : filtered.length === 0 ? (
-            <div style={{ textAlign: 'center', padding: '60px', color: '#9ca3af', border: '2px dashed #e5e7eb', borderRadius: '10px' }}>
+            <div style={{ textAlign: 'center', padding: '60px', color: '#5f6b64', border: '2px dashed #e5e7eb', borderRadius: '10px' }}>
               <Users size={32} style={{ display: 'block', margin: '0 auto 12px', opacity: 0.3 }} />
               <p style={{ margin: 0, fontSize: '14px', fontWeight: 600 }}>No members found</p>
               <p style={{ margin: '6px 0 0', fontSize: '12px' }}>Members appear here once they register through the membership form.</p>
             </div>
           ) : (
             <div>
-              <p style={{ margin: '0 0 12px', fontSize: '12px', color: '#9ca3af' }}>{filtered.length} of {members.length} members</p>
+              <p style={{ margin: '0 0 12px', fontSize: '12px', color: '#5f6b64' }}>{filtered.length} of {members.length} members</p>
               {filtered.map(m => (
                 <MemberRow key={m.id} member={m}
                   onGrant={data => handleGrant(m.id, data)}
@@ -402,7 +402,7 @@ export function MembershipAdmin() {
       {/* ADOPTION QUEUE */}
       {tab === 'adoption' && (
         <div>
-          <div style={{ padding: '14px 16px', backgroundColor: '#fffbeb', border: '1px solid #fde68a', borderRadius: '10px', marginBottom: '16px', fontSize: '13px', color: '#92400e', display: 'flex', alignItems: 'flex-start', gap: '10px' }}>
+          <div style={{ padding: '14px 16px', backgroundColor: '#fffbeb', border: '1px solid #fde68a', borderRadius: '10px', marginBottom: '16px', fontSize: '13px', color: '#A84708', display: 'flex', alignItems: 'flex-start', gap: '10px' }}>
             <AlertCircle size={16} style={{ flexShrink: 0, marginTop: '1px' }} />
             <div>
               <strong>Adoption grants are permanent awards.</strong> Only grant adoption to members who have demonstrated active participation, community mobilisation, or outstanding contribution to the party's mission.
@@ -413,17 +413,17 @@ export function MembershipAdmin() {
           <div style={{ display: 'flex', gap: '8px', marginBottom: '16px' }}>
             {(['all', 'pending', 'granted'] as const).map(f => (
               <button key={f} onClick={() => setAdoptFilter(f)}
-                style={{ padding: '7px 14px', border: `1px solid ${adoptFilter === f ? '#1d4ed8' : '#d1d5db'}`, borderRadius: '7px', fontSize: '12px', fontWeight: 600, backgroundColor: adoptFilter === f ? '#eff6ff' : '#fff', color: adoptFilter === f ? '#1d4ed8' : '#6b7280', cursor: 'pointer', textTransform: 'capitalize' }}>
+                style={{ padding: '7px 14px', border: `1px solid ${adoptFilter === f ? '#007A30' : '#d1d5db'}`, borderRadius: '7px', fontSize: '12px', fontWeight: 600, backgroundColor: adoptFilter === f ? '#E3F4E9' : '#fff', color: adoptFilter === f ? '#007A30' : '#6b7280', cursor: 'pointer', textTransform: 'capitalize' }}>
                 {f === 'pending' ? '⏳ Not Yet Granted' : f === 'granted' ? '✅ Granted' : 'All'}
               </button>
             ))}
           </div>
 
           {loading ? (
-            <div style={{ textAlign: 'center', padding: '40px', color: '#9ca3af' }}>Loading…</div>
+            <div style={{ textAlign: 'center', padding: '40px', color: '#5f6b64' }}>Loading…</div>
           ) : (
             <div>
-              <p style={{ margin: '0 0 12px', fontSize: '12px', color: '#9ca3af' }}>
+              <p style={{ margin: '0 0 12px', fontSize: '12px', color: '#5f6b64' }}>
                 {adoptFilter === 'pending'
                   ? `${members.filter(m => m.status === 'active' && !m.adoptionGranted).length} active members not yet granted adoption`
                   : adoptFilter === 'granted'

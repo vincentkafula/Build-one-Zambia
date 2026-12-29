@@ -56,10 +56,10 @@ const REAL_PHOTOS: Record<number, string> = {
   22: kanyantaKapwepwePhoto,
 };
 
-const O    = '#f97316';
-const O_TEXT = '#c2410c'; // O, deepened so small text is readable on white
+const O    = '#C2570C';
+const O_TEXT = '#A84708'; // O, deepened so small text is readable on white
 const R    = '#ef4444';
-const NAVY = '#1e2d4a';
+const NAVY = '#14402A';
 
 const PHOTOS = [
   'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=600&h=800&fit=crop&auto=format&q=90',
@@ -358,7 +358,7 @@ const REDACTED_PHOTO = (
       <circle cx="40" cy="28" r="18" fill="#d1d5db" />
       <ellipse cx="40" cy="72" rx="30" ry="18" fill="#d1d5db" />
     </svg>
-    <span style={{ fontFamily: 'Oswald, sans-serif', fontSize: '9.5px', letterSpacing: '0.12em', color: '#5f6673' }}>IDENTITY PENDING</span>
+    <span style={{ fontFamily: 'Oswald, sans-serif', fontSize: '9.5px', letterSpacing: '0.12em', color: '#45604F' }}>IDENTITY PENDING</span>
   </div>
 );
 
@@ -508,17 +508,17 @@ export function MaleCandidatesPage() {
   const isRedacted = (idx: number) => idx !== 0;
 
   return (
-    <div style={{ backgroundColor: '#fafafa', fontFamily: 'Open Sans, sans-serif', color: NAVY }}>
+    <div style={{ backgroundColor: '#F3FBF5', fontFamily: 'Open Sans, sans-serif', color: NAVY }}>
 
       {/* Hero header */}
-      <section className="relative py-16 px-4 text-center overflow-hidden" style={{ background: 'linear-gradient(135deg, #007A30 0%, #006B28 40%, #1a0000 100%)' }}>
+      <section className="relative py-16 px-4 text-center overflow-hidden" style={{ background: 'linear-gradient(135deg, #F3FBF5 0%, #DFF4E6 60%, #FFF1E0 100%)' }}>
         <div className="absolute inset-0 opacity-10" style={{ backgroundImage: `radial-gradient(circle at 50% 40%, ${O} 0%, transparent 60%)` }} />
         <div className="relative max-w-4xl mx-auto">
-          <p className="text-xs tracking-widest mb-4" style={{ color: 'var(--boz-cream)', fontFamily: 'Oswald, sans-serif' }}>BUILD ONE ZAMBIA · SHADOW GOVERNMENT CABINET 2026–2031</p>
-          <h1 className="mb-4" style={{ fontFamily: 'Oswald, sans-serif', fontSize: 'clamp(2.2rem, 5vw, 4rem)', lineHeight: 1.1, letterSpacing: '0.03em', color: '#ffffff' }}>
-            MALE <span style={{ color: 'var(--boz-gold)' }}>CANDIDATES</span>
+          <p className="text-xs tracking-widest mb-4" style={{ color: '#007A30', fontFamily: 'Oswald, sans-serif' }}>BUILD ONE ZAMBIA · SHADOW GOVERNMENT CABINET 2026–2031</p>
+          <h1 className="mb-4" style={{ fontFamily: 'Oswald, sans-serif', fontSize: 'clamp(2.2rem, 5vw, 4rem)', lineHeight: 1.1, letterSpacing: '0.03em', color: '#14402A' }}>
+            MALE <span style={{ color: '#A84708' }}>CANDIDATES</span>
           </h1>
-          <p style={{ color: 'rgba(255,255,255,0.92)', fontSize: '1rem', lineHeight: 1.8, maxWidth: '560px', margin: '0 auto' }}>
+          <p style={{ color: '#45604F', fontSize: '1rem', lineHeight: 1.8, maxWidth: '560px', margin: '0 auto' }}>
             Meet the men of Build One Zambia's Shadow Government Cabinet — experienced, visionary, and committed to a better Zambia.
           </p>
         </div>
@@ -539,7 +539,7 @@ export function MaleCandidatesPage() {
 
             {/* Prev / Next + counter */}
             <div className="flex items-center gap-3">
-              <span style={{ fontFamily: 'Oswald, sans-serif', fontSize: '13px', color: '#5f6673', letterSpacing: '0.08em' }}>
+              <span style={{ fontFamily: 'Oswald, sans-serif', fontSize: '13px', color: '#45604F', letterSpacing: '0.08em' }}>
                 {String(featuredIdx + 1).padStart(2, '0')} / {String(CANDIDATES.length).padStart(2, '0')}
               </span>
               <button
@@ -587,7 +587,7 @@ export function MaleCandidatesPage() {
                 {isRedacted(featuredIdx) ? <RedactedName /> : c.name}
               </h3>
               <p className="mb-1 text-sm" style={{ color: O_TEXT, fontFamily: 'Oswald, sans-serif', letterSpacing: '0.06em' }}>{c.role}</p>
-              <p className="mb-6 text-xs italic" style={{ color: '#5f6673' }}>
+              <p className="mb-6 text-xs italic" style={{ color: '#45604F' }}>
                 {isRedacted(featuredIdx) ? 'Identity pending formal confirmation — to be announced' : c.credentials}
               </p>
               {isRedacted(featuredIdx) ? (
@@ -626,7 +626,7 @@ export function MaleCandidatesPage() {
                 key={i}
                 onClick={() => go(i)}
                 className="rounded-full transition-all duration-300"
-                style={{ width: i === featuredIdx ? '28px' : '8px', height: '8px', backgroundColor: i === featuredIdx ? O : '#e5e7eb', border: 'none', cursor: 'pointer' }}
+                style={{ width: i === featuredIdx ? '28px' : '8px', height: '8px', backgroundColor: i === featuredIdx ? '#C2570C' : '#e5e7eb', border: 'none', cursor: 'pointer' }}
                 aria-label={`Candidate ${i + 1}`}
               />
             ))}
@@ -635,7 +635,7 @@ export function MaleCandidatesPage() {
       </section>
 
       {/* Stats band */}
-      <section className="relative py-16 px-4 overflow-hidden" style={{ background: `linear-gradient(90deg, ${O} 0%, ${R} 100%)` }}>
+      <section className="relative py-16 px-4 overflow-hidden" style={{ background: 'linear-gradient(135deg, #F3FBF5 0%, #DFF4E6 60%, #FFF1E0 100%)' }}>
         <svg className="absolute inset-0 w-full h-full opacity-10" viewBox="0 0 1200 200" preserveAspectRatio="none" aria-hidden>
           <polygon points="0,0 200,80 100,200 0,160" fill="none" stroke="#fff" strokeWidth="1" />
           <polygon points="200,0 400,100 300,200 100,80" fill="none" stroke="#fff" strokeWidth="1" />
@@ -670,7 +670,7 @@ export function MaleCandidatesPage() {
                 <div className="w-20 h-20 rounded-full flex items-center justify-center" style={{ border: `2px solid ${O}` }}>
                   <card.icon className="w-8 h-8" style={{ color: O_TEXT }} />
                 </div>
-                <div className="absolute -top-1 -right-1 w-3 h-3 rounded-full" style={{ backgroundColor: O }} />
+                <div className="absolute -top-1 -right-1 w-3 h-3 rounded-full" style={{ backgroundColor: '#C2570C' }} />
               </div>
               <h3 className="mb-3" style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.2rem', letterSpacing: '0.04em', color: NAVY }}>{card.title}</h3>
               <p className="text-sm leading-relaxed" style={{ color: '#6b7280' }}>{card.desc}</p>
@@ -688,13 +688,13 @@ export function MaleCandidatesPage() {
           <div className="text-center mb-14">
             <p className="text-xs tracking-widest mb-3" style={{ color: O_TEXT, fontFamily: 'Oswald, sans-serif' }}>SHADOW CABINET</p>
             <h2 style={{ fontFamily: 'Oswald, sans-serif', fontSize: 'clamp(1.8rem, 4vw, 2.8rem)', letterSpacing: '0.03em', color: NAVY }}>MEET ALL CANDIDATES</h2>
-            <div className="w-16 h-1 mx-auto mt-4 rounded-full" style={{ backgroundColor: O }} />
+            <div className="w-16 h-1 mx-auto mt-4 rounded-full" style={{ backgroundColor: '#C2570C' }} />
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10">
             {CANDIDATES.map((cand, i) => (
               <div key={cand.name}
                 className="group flex flex-col items-center text-center rounded-2xl overflow-hidden transition-all cursor-pointer"
-                style={{ backgroundColor: i === featuredIdx ? `rgba(249,115,22,0.05)` : '#fafafa', border: `1px solid ${i === featuredIdx ? O : '#f0f0f0'}`, boxShadow: '0 2px 16px rgba(0,0,0,0.05)' }}
+                style={{ backgroundColor: i === featuredIdx ? `rgba(249,115,22,0.05)` : '#F3FBF5', border: `1px solid ${i === featuredIdx ? O : '#f0f0f0'}`, boxShadow: '0 2px 16px rgba(0,0,0,0.05)' }}
                 onClick={() => go(i)}
                 onMouseEnter={e => (e.currentTarget as HTMLElement).style.boxShadow = `0 8px 40px rgba(249,115,22,0.15)`}
                 onMouseLeave={e => (e.currentTarget as HTMLElement).style.boxShadow = '0 2px 16px rgba(0,0,0,0.05)'}
@@ -709,7 +709,7 @@ export function MaleCandidatesPage() {
                   <h3 className="mb-1" style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.05rem', letterSpacing: '0.04em', color: NAVY }}>
                     {isRedacted(i) ? <RedactedName /> : cand.name}
                   </h3>
-                  <p className="text-xs mb-3" style={{ color: '#5f6673' }}>{isRedacted(i) ? 'Pending confirmation' : cand.role}</p>
+                  <p className="text-xs mb-3" style={{ color: '#45604F' }}>{isRedacted(i) ? 'Pending confirmation' : cand.role}</p>
                   <div className="flex items-center justify-center gap-2 text-xs" style={{ color: O_TEXT }}>
                     <CheckCircle className="w-3.5 h-3.5" />
                     <span style={{ fontFamily: 'Oswald, sans-serif', letterSpacing: '0.06em' }}>{cand.focus}</span>
@@ -729,7 +729,7 @@ export function MaleCandidatesPage() {
             <div className="text-center mb-14">
               <p className="text-xs tracking-widest mb-3" style={{ color: '#F4C066', fontFamily: 'Oswald, sans-serif' }}>SHADOW CABINET</p>
               <h2 style={{ fontFamily: 'Oswald, sans-serif', fontSize: 'clamp(1.8rem, 4vw, 2.8rem)', letterSpacing: '0.03em', color: '#ffffff' }}>ADDITIONAL MALE SHADOW MINISTERS</h2>
-              <div className="w-16 h-1 mx-auto mt-4 rounded-full" style={{ backgroundColor: O }} />
+              <div className="w-16 h-1 mx-auto mt-4 rounded-full" style={{ backgroundColor: '#C2570C' }} />
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10">
               {shadowMembers.map(m => (
@@ -746,7 +746,7 @@ export function MaleCandidatesPage() {
                       </span>
                     )}
                     <h3 className="mb-1" style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.05rem', letterSpacing: '0.04em', color: NAVY }}>{m.name}</h3>
-                    <p className="text-xs mb-2" style={{ color: '#5f6673' }}>{m.role}</p>
+                    <p className="text-xs mb-2" style={{ color: '#45604F' }}>{m.role}</p>
                     {m.focus && (
                       <p className="text-xs mb-4" style={{ color: O_TEXT }}>{m.focus}</p>
                     )}
@@ -775,12 +775,12 @@ export function MaleCandidatesPage() {
 
       {/* Live candidates from Admin Panel */}
       {liveCandidates.length > 0 && (
-        <section className="py-20 px-4" style={{ backgroundColor: '#fafafa' }}>
+        <section className="py-20 px-4" style={{ backgroundColor: '#F3FBF5' }}>
           <div className="max-w-6xl mx-auto">
             <div className="text-center mb-14">
               <p className="text-xs tracking-widest mb-3" style={{ color: O_TEXT, fontFamily: 'Oswald, sans-serif' }}>ADDITIONAL CANDIDATES</p>
               <h2 style={{ fontFamily: 'Oswald, sans-serif', fontSize: 'clamp(1.8rem, 4vw, 2.8rem)', letterSpacing: '0.03em', color: NAVY }}>MORE MALE CANDIDATES</h2>
-              <div className="w-16 h-1 mx-auto mt-4 rounded-full" style={{ backgroundColor: O }} />
+              <div className="w-16 h-1 mx-auto mt-4 rounded-full" style={{ backgroundColor: '#C2570C' }} />
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10">
               {liveCandidates.map(c => (
@@ -794,7 +794,7 @@ export function MaleCandidatesPage() {
                       </span>
                     )}
                     <h3 className="mb-1" style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.05rem', letterSpacing: '0.04em', color: NAVY }}>{c.name}</h3>
-                    {c.title && <p className="text-xs mb-3" style={{ color: '#5f6673' }}>{c.title}</p>}
+                    {c.title && <p className="text-xs mb-3" style={{ color: '#45604F' }}>{c.title}</p>}
                     {c.bio && <p className="text-xs leading-relaxed" style={{ color: '#6b7280' }}>{c.bio.slice(0, 140)}{c.bio.length > 140 ? '…' : ''}</p>}
                   </div>
                 </div>
@@ -805,7 +805,7 @@ export function MaleCandidatesPage() {
       )}
 
       {/* CTA */}
-      <section className="py-16 px-4 text-center" style={{ background: `linear-gradient(135deg, ${O} 0%, ${R} 100%)` }}>
+      <section className="py-16 px-4 text-center" style={{ background: 'linear-gradient(135deg, #F3FBF5 0%, #DFF4E6 60%, #FFF1E0 100%)' }}>
         <div className="max-w-2xl mx-auto">
           <p className="text-xs tracking-widest mb-3" style={{ color: '#111111', fontFamily: 'Oswald, sans-serif' }}>GET INVOLVED</p>
           <h2 className="mb-4" style={{ fontFamily: 'Oswald, sans-serif', fontSize: 'clamp(1.5rem, 3vw, 2.2rem)', letterSpacing: '0.03em', color: '#111111' }}>STAND BEHIND YOUR CANDIDATE</h2>

@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router';
 import { Package, MapPin, Phone, Mail, LogOut, ShoppingBag, RotateCcw, Truck, CheckCircle2, XCircle, Pencil } from 'lucide-react';
 import { buyerApi, BuyerProfile, ShopOrder, ShopPayment, getToken, clearToken } from '../../lib/api';
 
-const INK = '#181C12';
+const INK = '#14402A';
 const RED = '#dc2626';
 const RED_DARK = '#98281A';
 const ORANGE = '#DE8A2A';
@@ -26,9 +26,9 @@ const s = {
   page: { minHeight: '100vh', backgroundColor: ORANGE, fontFamily: 'Open Sans, sans-serif', color: INK, paddingBottom: '60px' } as CSSProperties,
   topBar: { backgroundColor: '#fff', borderBottom: '1px solid rgba(0,0,0,0.08)', padding: '16px clamp(16px,4vw,48px)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '10px' } as CSSProperties,
   wrap: { maxWidth: '900px', margin: '0 auto', padding: '28px 16px' } as CSSProperties,
-  card: { background: '#fff', borderRadius: '4px', padding: '20px', marginBottom: '20px', boxShadow: '0 8px 20px -12px rgba(0,0,0,0.3)' } as CSSProperties,
-  label: { fontSize: '10.5px', letterSpacing: '0.1em', color: '#6b6455', fontFamily: 'Oswald, sans-serif', display: 'block', marginBottom: '4px', textTransform: 'uppercase' } as CSSProperties,
-  input: { width: '100%', boxSizing: 'border-box', padding: '9px 11px', background: '#F7F3E7', border: '1px solid #D8CDA9', color: INK, fontSize: '13.5px', outline: 'none', borderRadius: '2px', marginBottom: '10px', fontFamily: 'Open Sans, sans-serif' } as CSSProperties,
+  card: { background: '#fff', borderRadius: '4px', padding: '20px', marginBottom: '20px', boxShadow: '0 8px 20px -12px rgba(0,80,32,0.16)' } as CSSProperties,
+  label: { fontSize: '10.5px', letterSpacing: '0.1em', color: '#45604F', fontFamily: 'Oswald, sans-serif', display: 'block', marginBottom: '4px', textTransform: 'uppercase' } as CSSProperties,
+  input: { width: '100%', boxSizing: 'border-box', padding: '9px 11px', background: '#F7F3E7', border: '1px solid #CBE6D4', color: INK, fontSize: '13.5px', outline: 'none', borderRadius: '2px', marginBottom: '10px', fontFamily: 'Open Sans, sans-serif' } as CSSProperties,
   btn: { padding: '9px 16px', border: 'none', borderRadius: '2px', fontFamily: 'Oswald, sans-serif', fontSize: '11.5px', letterSpacing: '0.06em', cursor: 'pointer' } as CSSProperties,
 };
 
@@ -42,10 +42,10 @@ function StatusBadge({ order }: { order: ShopOrder }) {
       {STATUS_STEPS.map((step, i) => (
         <div key={step.key} style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
-            <div style={{ width: '9px', height: '9px', borderRadius: '50%', background: i <= idx ? RED : '#D8CDA9' }} />
+            <div style={{ width: '9px', height: '9px', borderRadius: '50%', background: i <= idx ? '#DC2626' : '#CBE6D4' }} />
             <span style={{ fontSize: '10px', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.04em', color: i <= idx ? INK : '#9c9683' }}>{step.label}</span>
           </div>
-          {i < STATUS_STEPS.length - 1 && <div style={{ width: '14px', height: '1px', background: i < idx ? RED : '#D8CDA9' }} />}
+          {i < STATUS_STEPS.length - 1 && <div style={{ width: '14px', height: '1px', background: i < idx ? '#DC2626' : '#CBE6D4' }} />}
         </div>
       ))}
     </div>
@@ -79,7 +79,7 @@ function OrderCard({ order, onReturnRequested }: { order: ShopOrder; onReturnReq
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '10px', marginBottom: '12px' }}>
         <div>
           <p style={{ fontFamily: 'Oswald, sans-serif', fontSize: '13px', margin: '0 0 2px' }}>ORDER #{order.id.slice(-8).toUpperCase()}</p>
-          <p style={{ fontSize: '11.5px', color: '#6b6455', margin: 0 }}>{new Date(order.submittedAt).toLocaleDateString('en-ZM', { day: 'numeric', month: 'short', year: 'numeric' })} · {order.items.length} item{order.items.length !== 1 ? 's' : ''}</p>
+          <p style={{ fontSize: '11.5px', color: '#45604F', margin: 0 }}>{new Date(order.submittedAt).toLocaleDateString('en-ZM', { day: 'numeric', month: 'short', year: 'numeric' })} · {order.items.length} item{order.items.length !== 1 ? 's' : ''}</p>
         </div>
         <p style={{ fontFamily: 'Oswald, sans-serif', fontSize: '16px', fontWeight: 700, margin: 0 }}>K{order.total.toLocaleString()}</p>
       </div>
@@ -88,12 +88,12 @@ function OrderCard({ order, onReturnRequested }: { order: ShopOrder; onReturnReq
 
       <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', marginBottom: order.returnStatus || canReturn || showReturnForm ? '12px' : 0 }}>
         {order.items.map(it => (
-          <span key={it.id} style={{ fontSize: '11px', background: '#F7F3E7', border: '1px solid #D8CDA9', borderRadius: '20px', padding: '4px 10px', color: '#6b6455' }}>{it.name} ×{it.qty}</span>
+          <span key={it.id} style={{ fontSize: '11px', background: '#F7F3E7', border: '1px solid #CBE6D4', borderRadius: '20px', padding: '4px 10px', color: '#45604F' }}>{it.name} ×{it.qty}</span>
         ))}
       </div>
 
       {order.returnStatus && (
-        <div style={{ background: '#F7F3E7', borderRadius: '2px', padding: '10px 12px', fontSize: '12px', color: '#6b6455' }}>
+        <div style={{ background: '#F7F3E7', borderRadius: '2px', padding: '10px 12px', fontSize: '12px', color: '#45604F' }}>
           <RotateCcw style={{ width: '12px', height: '12px', display: 'inline', marginRight: '6px', verticalAlign: '-2px' }} />
           Return {order.returnStatus === 'requested' ? 'requested — awaiting review' : order.returnStatus} {order.returnReason ? `— "${order.returnReason}"` : ''}
         </div>
@@ -114,10 +114,10 @@ function OrderCard({ order, onReturnRequested }: { order: ShopOrder; onReturnReq
           />
           {err && <p style={{ color: RED, fontSize: '11.5px', margin: '0 0 8px' }}>{err}</p>}
           <div style={{ display: 'flex', gap: '8px' }}>
-            <button style={{ ...s.btn, background: RED, color: '#fff' }} onClick={submitReturn} disabled={submitting}>
+            <button style={{ ...s.btn, background: '#DC2626', color: '#fff' }} onClick={submitReturn} disabled={submitting}>
               {submitting ? 'SENDING…' : 'SUBMIT REQUEST'}
             </button>
-            <button style={{ ...s.btn, background: 'transparent', color: '#6b6455', border: '1px solid #D8CDA9' }} onClick={() => setShowReturnForm(false)}>CANCEL</button>
+            <button style={{ ...s.btn, background: 'transparent', color: '#45604F', border: '1px solid #CBE6D4' }} onClick={() => setShowReturnForm(false)}>CANCEL</button>
           </div>
         </div>
       )}
@@ -185,8 +185,8 @@ export default function BuyerDashboard() {
         <div style={{ background: '#fff', borderRadius: '4px', padding: '36px 28px', maxWidth: '380px' }}>
           <Package style={{ width: '32px', height: '32px', color: RED, margin: '0 auto 14px' }} />
           <h1 style={{ fontFamily: 'Oswald, sans-serif', fontSize: '18px', margin: '0 0 8px' }}>You're not signed in</h1>
-          <p style={{ fontSize: '13px', color: '#6b6455', margin: '0 0 18px' }}>Sign in or create a buyer account from the shop to see your orders and account details.</p>
-          <button style={{ ...s.btn, background: RED, color: '#fff', padding: '11px 22px' }} onClick={() => navigate('/shop')}>GO TO SHOP</button>
+          <p style={{ fontSize: '13px', color: '#45604F', margin: '0 0 18px' }}>Sign in or create a buyer account from the shop to see your orders and account details.</p>
+          <button style={{ ...s.btn, background: '#DC2626', color: '#fff', padding: '11px 22px' }} onClick={() => navigate('/shop')}>GO TO SHOP</button>
         </div>
       </div>
     );
@@ -200,10 +200,10 @@ export default function BuyerDashboard() {
           <h1 style={{ fontFamily: 'Oswald, sans-serif', fontSize: '18px', margin: 0, color: INK }}>My Account</h1>
         </div>
         <div style={{ display: 'flex', gap: '10px' }}>
-          <button style={{ ...s.btn, background: ORANGE, color: '#fff', display: 'flex', alignItems: 'center', gap: '6px' }} onClick={() => navigate('/shop')}>
+          <button style={{ ...s.btn, background: '#DE8A2A', color: '#fff', display: 'flex', alignItems: 'center', gap: '6px' }} onClick={() => navigate('/shop')}>
             <ShoppingBag style={{ width: '14px', height: '14px' }} /> CONTINUE SHOPPING
           </button>
-          <button style={{ ...s.btn, background: 'transparent', border: '1px solid #D8CDA9', color: '#6b6455', display: 'flex', alignItems: 'center', gap: '6px' }} onClick={signOut}>
+          <button style={{ ...s.btn, background: 'transparent', border: '1px solid #CBE6D4', color: '#45604F', display: 'flex', alignItems: 'center', gap: '6px' }} onClick={signOut}>
             <LogOut style={{ width: '14px', height: '14px' }} /> SIGN OUT
           </button>
         </div>
@@ -215,7 +215,7 @@ export default function BuyerDashboard() {
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '14px' }}>
             <h2 style={{ fontFamily: 'Oswald, sans-serif', fontSize: '15px', margin: 0 }}>Your details</h2>
             {!editing && (
-              <button style={{ ...s.btn, background: 'transparent', border: '1px solid #D8CDA9', color: '#6b6455', display: 'flex', alignItems: 'center', gap: '5px' }} onClick={() => setEditing(true)}>
+              <button style={{ ...s.btn, background: 'transparent', border: '1px solid #CBE6D4', color: '#45604F', display: 'flex', alignItems: 'center', gap: '5px' }} onClick={() => setEditing(true)}>
                 <Pencil style={{ width: '12px', height: '12px' }} /> EDIT
               </button>
             )}
@@ -224,9 +224,9 @@ export default function BuyerDashboard() {
           {!editing ? (
             <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', fontSize: '13.5px' }}>
               <p style={{ margin: 0, fontWeight: 600 }}>{buyer.name}</p>
-              <p style={{ margin: 0, display: 'flex', alignItems: 'center', gap: '7px', color: '#6b6455' }}><Mail style={{ width: '13px', height: '13px' }} /> {buyer.email}</p>
-              <p style={{ margin: 0, display: 'flex', alignItems: 'center', gap: '7px', color: '#6b6455' }}><Phone style={{ width: '13px', height: '13px' }} /> {buyer.phone}</p>
-              <p style={{ margin: 0, display: 'flex', alignItems: 'center', gap: '7px', color: '#6b6455' }}><MapPin style={{ width: '13px', height: '13px' }} /> {[buyer.addressLine1, buyer.addressLine2, buyer.city, buyer.province].filter(Boolean).join(', ')}</p>
+              <p style={{ margin: 0, display: 'flex', alignItems: 'center', gap: '7px', color: '#45604F' }}><Mail style={{ width: '13px', height: '13px' }} /> {buyer.email}</p>
+              <p style={{ margin: 0, display: 'flex', alignItems: 'center', gap: '7px', color: '#45604F' }}><Phone style={{ width: '13px', height: '13px' }} /> {buyer.phone}</p>
+              <p style={{ margin: 0, display: 'flex', alignItems: 'center', gap: '7px', color: '#45604F' }}><MapPin style={{ width: '13px', height: '13px' }} /> {[buyer.addressLine1, buyer.addressLine2, buyer.city, buyer.province].filter(Boolean).join(', ')}</p>
             </div>
           ) : (
             <div>
@@ -249,8 +249,8 @@ export default function BuyerDashboard() {
                 </div>
               </div>
               <div style={{ display: 'flex', gap: '8px', marginTop: '4px' }}>
-                <button style={{ ...s.btn, background: RED, color: '#fff' }} onClick={saveProfile} disabled={saving}>{saving ? 'SAVING…' : 'SAVE'}</button>
-                <button style={{ ...s.btn, background: 'transparent', border: '1px solid #D8CDA9', color: '#6b6455' }} onClick={() => { setEditing(false); setForm(buyer); }}>CANCEL</button>
+                <button style={{ ...s.btn, background: '#DC2626', color: '#fff' }} onClick={saveProfile} disabled={saving}>{saving ? 'SAVING…' : 'SAVE'}</button>
+                <button style={{ ...s.btn, background: 'transparent', border: '1px solid #CBE6D4', color: '#45604F' }} onClick={() => { setEditing(false); setForm(buyer); }}>CANCEL</button>
               </div>
             </div>
           )}
@@ -264,9 +264,9 @@ export default function BuyerDashboard() {
 
         {orders.length === 0 ? (
           <div style={{ ...s.card, textAlign: 'center', padding: '36px 20px' }}>
-            <CheckCircle2 style={{ width: '26px', height: '26px', color: '#D8CDA9', margin: '0 auto 10px' }} />
-            <p style={{ fontSize: '13.5px', color: '#6b6455', margin: '0 0 14px' }}>You haven't placed any orders yet.</p>
-            <button style={{ ...s.btn, background: RED, color: '#fff' }} onClick={() => navigate('/shop')}>BROWSE THE STORE</button>
+            <CheckCircle2 style={{ width: '26px', height: '26px', color: '#CBE6D4', margin: '0 auto 10px' }} />
+            <p style={{ fontSize: '13.5px', color: '#45604F', margin: '0 0 14px' }}>You haven't placed any orders yet.</p>
+            <button style={{ ...s.btn, background: '#DC2626', color: '#fff' }} onClick={() => navigate('/shop')}>BROWSE THE STORE</button>
           </div>
         ) : (
           orders.map(order => <OrderCard key={order.id} order={order} onReturnRequested={handleReturn} />)

@@ -10,7 +10,7 @@ import {
 } from 'lucide-react';
 import { memberApi, registrationApi, type GeneratedCredentials } from '../../lib/api';
 
-const ACCENT = '#2563eb';
+const ACCENT = '#007A30';
 
 const inp = (accent = ACCENT) => ({
   border: '1px solid #d1d5db',
@@ -236,21 +236,21 @@ export default function MemberRegistration() {
 
   if (formComplete) {
     return (
-      <div className="min-h-screen flex items-center justify-center px-4 py-12" style={{ backgroundColor: '#fafafa' }}>
+      <div className="min-h-screen flex items-center justify-center px-4 py-12" style={{ backgroundColor: '#F3FBF5' }}>
         <div className="w-full max-w-xl">
           {activated ? (
             <div className="rounded-2xl overflow-hidden" style={{ boxShadow: '0 8px 32px rgba(0,0,0,0.1)' }}>
-              <div className="py-6 px-8 text-center" style={{ background: 'linear-gradient(135deg, #16a34a, #15803d)' }}>
-                <CheckCircle className="w-12 h-12 text-white mx-auto mb-3" />
-                <h1 style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.8rem', color: '#fff', letterSpacing: '0.04em' }}>
+              <div className="py-6 px-8 text-center" style={{ background: '#F3FBF5' }}>
+                <CheckCircle className="w-12 h-12 text-[#14402A] mx-auto mb-3" />
+                <h1 style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.8rem', color: '#14402A', letterSpacing: '0.04em' }}>
                   MEMBERSHIP APPROVED
                 </h1>
-                <p className="text-green-100 mt-1 text-sm">Welcome to Build One Zambia!</p>
+                <p className="text-green-700 mt-1 text-sm">Welcome to Build One Zambia!</p>
               </div>
               <div className="bg-white p-8 space-y-4">
                 <p className="text-sm text-gray-600">{activated.message}</p>
                 <div className="rounded-xl border border-gray-200 p-4">
-                  <p className="text-xs text-gray-400 mb-1">Your Username</p>
+                  <p className="text-xs text-gray-500 mb-1">Your Username</p>
                   <div className="flex items-center justify-between">
                     <code className="text-lg font-mono font-bold text-gray-900">{activated.username}</code>
                     <button onClick={() => copyText(activated.username, 'u')} className="flex items-center gap-1 text-xs px-3 py-1.5 rounded-lg border" style={{ color: ACCENT, borderColor: ACCENT }}>
@@ -259,23 +259,23 @@ export default function MemberRegistration() {
                   </div>
                 </div>
                 <p className="text-xs text-gray-500">Use the password and PIN you created when you applied.</p>
-                <button onClick={() => navigate('/dashboard-login')} className="w-full py-3 rounded-xl text-white font-semibold" style={{ background: ACCENT }}>
+                <button onClick={() => navigate('/dashboard-login')} className="w-full py-3 rounded-xl text-white font-semibold" style={{ background: '#007A30' }}>
                   Go to Dashboard Login →
                 </button>
               </div>
             </div>
           ) : !credentials ? (
             <div className="rounded-2xl p-10 text-center" style={{ backgroundColor: '#fff', boxShadow: '0 8px 32px rgba(0,0,0,0.08)' }}>
-              <div className="w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6" style={{ backgroundColor: '#fef3c715', border: '3px solid #d97706' }}>
-                <Clock className="w-10 h-10" style={{ color: '#d97706' }} />
+              <div className="w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6" style={{ backgroundColor: '#fef3c715', border: '3px solid #C2570C' }}>
+                <Clock className="w-10 h-10" style={{ color: '#C2570C' }} />
               </div>
-              <h1 className="mb-3" style={{ fontFamily: 'Oswald, sans-serif', fontSize: '2rem', letterSpacing: '0.03em', color: '#1e2d4a' }}>
+              <h1 className="mb-3" style={{ fontFamily: 'Oswald, sans-serif', fontSize: '2rem', letterSpacing: '0.03em', color: '#14402A' }}>
                 APPLICATION SUBMITTED
               </h1>
               <p className="mb-6 text-base" style={{ color: '#6b7280' }}>
                 Your membership application has been received and is under review.
               </p>
-              <div className="p-4 rounded-xl mb-4 text-left" style={{ backgroundColor: '#f0fdf4', border: '1px solid #bbf7d0' }}>
+              <div className="p-4 rounded-xl mb-4 text-left" style={{ backgroundColor: '#F3FBF5', border: '1px solid #CBE6D4' }}>
                 <p className="text-xs text-gray-500 mb-1">Application Reference</p>
                 <p className="font-mono text-sm text-gray-800 break-all">{registrationId || 'Submitted'}</p>
               </div>
@@ -297,7 +297,7 @@ export default function MemberRegistration() {
                     } catch { /* not yet approved */ }
                   }}
                   className="w-full py-3 rounded-xl text-white font-semibold mb-3"
-                  style={{ background: ACCENT }}
+                  style={{ background: '#007A30' }}
                 >
                   Check Application Status
                 </button>
@@ -308,19 +308,19 @@ export default function MemberRegistration() {
             </div>
           ) : (
             <div className="rounded-2xl overflow-hidden" style={{ boxShadow: '0 8px 32px rgba(0,0,0,0.1)' }}>
-              <div className="py-6 px-8 text-center" style={{ background: 'linear-gradient(135deg, #16a34a, #15803d)' }}>
-                <CheckCircle className="w-12 h-12 text-white mx-auto mb-3" />
-                <h1 style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.8rem', color: '#fff', letterSpacing: '0.04em' }}>
+              <div className="py-6 px-8 text-center" style={{ background: '#F3FBF5' }}>
+                <CheckCircle className="w-12 h-12 text-[#14402A] mx-auto mb-3" />
+                <h1 style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.8rem', color: '#14402A', letterSpacing: '0.04em' }}>
                   MEMBERSHIP APPROVED
                 </h1>
-                <p className="text-green-100 mt-1 text-sm">Welcome to Build One Zambia!</p>
+                <p className="text-green-700 mt-1 text-sm">Welcome to Build One Zambia!</p>
               </div>
               <div className="bg-white p-8 space-y-4">
                 <p className="text-sm text-amber-700 bg-amber-50 border border-amber-200 rounded-lg p-3">
                   <strong>Save these credentials now.</strong> Your password is only shown once.
                 </p>
                 <div className="rounded-xl border border-gray-200 p-4">
-                  <p className="text-xs text-gray-400 mb-1">Your Username</p>
+                  <p className="text-xs text-gray-500 mb-1">Your Username</p>
                   <div className="flex items-center justify-between">
                     <code className="text-lg font-mono font-bold text-gray-900">{credentials.username}</code>
                     <button onClick={() => copyText(credentials.username, 'u')} className="flex items-center gap-1 text-xs px-3 py-1.5 rounded-lg border" style={{ color: ACCENT, borderColor: ACCENT }}>
@@ -329,11 +329,11 @@ export default function MemberRegistration() {
                   </div>
                 </div>
                 <div className="rounded-xl border border-gray-200 p-4">
-                  <p className="text-xs text-gray-400 mb-1">Your Password</p>
+                  <p className="text-xs text-gray-500 mb-1">Your Password</p>
                   <div className="flex items-center justify-between gap-3">
                     <code className="text-lg font-mono font-bold text-gray-900">{showPass ? credentials.password : '••••••••••'}</code>
                     <div className="flex gap-2">
-                      <button onClick={() => setShowPass(s => !s)} className="p-2 rounded-lg border border-gray-200 text-gray-400">
+                      <button onClick={() => setShowPass(s => !s)} className="p-2 rounded-lg border border-gray-200 text-gray-500">
                         {showPass ? <EyeOff size={14} /> : <Eye size={14} />}
                       </button>
                       <button onClick={() => copyText(credentials.password, 'p')} className="flex items-center gap-1 text-xs px-3 py-1.5 rounded-lg border" style={{ color: ACCENT, borderColor: ACCENT }}>
@@ -349,7 +349,7 @@ export default function MemberRegistration() {
                 >
                   {copied === 'all' ? '✓ Copied!' : 'Copy Both Username & Password'}
                 </button>
-                <button onClick={() => navigate('/dashboard-login')} className="w-full py-3 rounded-xl text-white font-semibold" style={{ background: ACCENT }}>
+                <button onClick={() => navigate('/dashboard-login')} className="w-full py-3 rounded-xl text-white font-semibold" style={{ background: '#007A30' }}>
                   Go to Dashboard Login →
                 </button>
               </div>
@@ -369,11 +369,11 @@ export default function MemberRegistration() {
   const onBlur = (e: React.FocusEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => (e.target.style.borderColor = '#d1d5db');
 
   return (
-    <div className="min-h-screen px-4 py-12" style={{ backgroundColor: '#fafafa' }}>
+    <div className="min-h-screen px-4 py-12" style={{ backgroundColor: '#F3FBF5' }}>
       <div className="max-w-3xl mx-auto">
         {/* Header */}
         <div className="text-center mb-8">
-          <h1 className="mb-2" style={{ fontFamily: 'Oswald, sans-serif', fontSize: '2.5rem', letterSpacing: '0.03em', color: '#1e2d4a' }}>
+          <h1 className="mb-2" style={{ fontFamily: 'Oswald, sans-serif', fontSize: '2.5rem', letterSpacing: '0.03em', color: '#14402A' }}>
             MEMBER REGISTRATION
           </h1>
           <p className="text-sm" style={{ color: '#6b7280' }}>Build One Zambia Membership Application</p>
@@ -387,16 +387,16 @@ export default function MemberRegistration() {
                 <div className="flex flex-col items-center">
                   <div
                     className="w-11 h-11 rounded-full flex items-center justify-center mb-1 transition-all"
-                    style={{ backgroundColor: currentStep >= step.num ? ACCENT : '#e5e7eb', color: currentStep >= step.num ? '#fff' : '#5f6673' }}
+                    style={{ backgroundColor: currentStep >= step.num ? '#007A30' : '#e5e7eb', color: currentStep >= step.num ? '#fff' : '#45604F' }}
                   >
                     <step.icon className="w-5 h-5" />
                   </div>
-                  <span className="text-xs hidden sm:block" style={{ color: currentStep >= step.num ? ACCENT : '#5f6673' }}>
+                  <span className="text-xs hidden sm:block" style={{ color: currentStep >= step.num ? ACCENT : '#45604F' }}>
                     {step.label}
                   </span>
                 </div>
                 {idx < STEPS.length - 1 && (
-                  <div className="flex-1 h-1 mx-2 rounded mb-4" style={{ backgroundColor: currentStep > step.num ? ACCENT : '#e5e7eb' }} />
+                  <div className="flex-1 h-1 mx-2 rounded mb-4" style={{ backgroundColor: currentStep > step.num ? '#007A30' : '#e5e7eb' }} />
                 )}
               </div>
             ))}
@@ -410,7 +410,7 @@ export default function MemberRegistration() {
             {/* ── Step 1: Personal Info ── */}
             {currentStep === 1 && (
               <form onSubmit={handleSubmit(onStep1Submit)}>
-                <h2 className="mb-6" style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.5rem', letterSpacing: '0.03em', color: '#1e2d4a' }}>
+                <h2 className="mb-6" style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.5rem', letterSpacing: '0.03em', color: '#14402A' }}>
                   Step 1: Personal Information
                 </h2>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
@@ -464,7 +464,7 @@ export default function MemberRegistration() {
                     {errors.physicalAddress && <p className="text-red-500 text-xs mt-1">Required</p>}
                   </div>
                 </div>
-                <button type="submit" className="w-full mt-8 flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg text-white" style={{ backgroundColor: ACCENT, fontFamily: 'Oswald, sans-serif', letterSpacing: '0.08em', fontSize: '14px' }}>
+                <button type="submit" className="w-full mt-8 flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg text-white" style={{ backgroundColor: '#007A30', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.08em', fontSize: '14px' }}>
                   CONTINUE TO LOCATION <ArrowRight className="w-4 h-4" />
                 </button>
               </form>
@@ -473,7 +473,7 @@ export default function MemberRegistration() {
             {/* ── Step 2: Location ── */}
             {currentStep === 2 && (
               <form onSubmit={e => { e.preventDefault(); onStep2Submit(); }}>
-                <h2 className="mb-6" style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.5rem', letterSpacing: '0.03em', color: '#1e2d4a' }}>
+                <h2 className="mb-6" style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.5rem', letterSpacing: '0.03em', color: '#14402A' }}>
                   Step 2: Location Details
                 </h2>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
@@ -517,7 +517,7 @@ export default function MemberRegistration() {
                   <button type="button" onClick={() => setCurrentStep(1)} className="flex items-center gap-2 px-6 py-3.5 rounded-lg" style={{ border: `2px solid ${ACCENT}`, color: ACCENT, fontFamily: 'Oswald, sans-serif', letterSpacing: '0.08em', fontSize: '14px' }}>
                     <ArrowLeft className="w-4 h-4" /> BACK
                   </button>
-                  <button type="submit" className="flex-1 flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg text-white" style={{ backgroundColor: ACCENT, fontFamily: 'Oswald, sans-serif', letterSpacing: '0.08em', fontSize: '14px' }}>
+                  <button type="submit" className="flex-1 flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg text-white" style={{ backgroundColor: '#007A30', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.08em', fontSize: '14px' }}>
                     CONTINUE TO DOCUMENTS <ArrowRight className="w-4 h-4" />
                   </button>
                 </div>
@@ -527,7 +527,7 @@ export default function MemberRegistration() {
             {/* ── Step 3: Documents ── */}
             {currentStep === 3 && (
               <div>
-                <h2 className="mb-2" style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.5rem', letterSpacing: '0.03em', color: '#1e2d4a' }}>
+                <h2 className="mb-2" style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.5rem', letterSpacing: '0.03em', color: '#14402A' }}>
                   Step 3: Document Upload
                 </h2>
                 <p className="text-sm mb-6" style={{ color: '#6b7280' }}>
@@ -557,7 +557,7 @@ export default function MemberRegistration() {
                 />
 
                 {/* Upload status */}
-                <div className="mb-6 p-4 rounded-lg" style={{ backgroundColor: '#fafafa', border: '1px solid #e5e7eb' }}>
+                <div className="mb-6 p-4 rounded-lg" style={{ backgroundColor: '#F3FBF5', border: '1px solid #e5e7eb' }}>
                   <p className="text-sm mb-3" style={{ color: '#374151', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.04em' }}>UPLOAD STATUS</p>
                   <div className="space-y-2">
                     {[
@@ -567,7 +567,7 @@ export default function MemberRegistration() {
                     ].map(item => (
                       <div key={item.label} className="flex items-center gap-2">
                         <CheckCircle className="w-4 h-4" style={{ color: item.ok ? '#22c55e' : '#d1d5db' }} />
-                        <span className="text-sm" style={{ color: item.ok ? '#374151' : '#5f6673' }}>{item.label}</span>
+                        <span className="text-sm" style={{ color: item.ok ? '#374151' : '#45604F' }}>{item.label}</span>
                         {item.ok && <span className="text-xs text-green-600 ml-auto">✓ Uploaded</span>}
                       </div>
                     ))}
@@ -582,7 +582,7 @@ export default function MemberRegistration() {
                     type="button"
                     onClick={onStep3Next}
                     className="flex-1 flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg text-white"
-                    style={{ backgroundColor: ACCENT, fontFamily: 'Oswald, sans-serif', letterSpacing: '0.08em', fontSize: '14px' }}
+                    style={{ backgroundColor: '#007A30', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.08em', fontSize: '14px' }}
                   >
                     CONTINUE TO SELFIE <ArrowRight className="w-4 h-4" />
                   </button>
@@ -593,7 +593,7 @@ export default function MemberRegistration() {
             {/* ── Step 4: Selfie ── */}
             {currentStep === 4 && (
               <div>
-                <h2 className="mb-2" style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.5rem', letterSpacing: '0.03em', color: '#1e2d4a' }}>
+                <h2 className="mb-2" style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.5rem', letterSpacing: '0.03em', color: '#14402A' }}>
                   Step 4: Identity Selfie
                 </h2>
                 <p className="text-sm mb-6" style={{ color: '#6b7280' }}>
@@ -609,7 +609,7 @@ export default function MemberRegistration() {
                 </div>
 
                 {selfieDataUrl && (
-                  <div className="mb-4 p-3 rounded-lg flex items-center gap-2 text-sm" style={{ backgroundColor: '#f0fdf4', border: '1px solid #bbf7d0', color: '#166534' }}>
+                  <div className="mb-4 p-3 rounded-lg flex items-center gap-2 text-sm" style={{ backgroundColor: '#F3FBF5', border: '1px solid #CBE6D4', color: '#007A30' }}>
                     <CheckCircle size={16} />
                     Selfie captured successfully
                   </div>
@@ -629,7 +629,7 @@ export default function MemberRegistration() {
                     type="button"
                     onClick={() => setCurrentStep(5)}
                     className="flex-1 flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg text-white"
-                    style={{ backgroundColor: selfieDataUrl ? '#16a34a' : '#6b7280', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.08em', fontSize: '14px' }}
+                    style={{ backgroundColor: selfieDataUrl ? '#007A30' : '#007A30', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.08em', fontSize: '14px' }}
                   >
                     {selfieDataUrl ? <>CONTINUE <ArrowRight className="w-4 h-4" /></> : 'SKIP & CONTINUE'}
                   </button>
@@ -640,7 +640,7 @@ export default function MemberRegistration() {
             {/* ── Step 5: Account Security ── */}
             {currentStep === 5 && (
               <div>
-                <h2 className="mb-2" style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.5rem', letterSpacing: '0.03em', color: '#1e2d4a' }}>
+                <h2 className="mb-2" style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.5rem', letterSpacing: '0.03em', color: '#14402A' }}>
                   Step 5: Create Your Login
                 </h2>
                 <p className="text-sm mb-6" style={{ color: '#6b7280' }}>
@@ -660,7 +660,7 @@ export default function MemberRegistration() {
                         style={{ border: '1px solid #d1d5db' }}
                         placeholder="At least 8 characters"
                       />
-                      <button type="button" onClick={() => setShowPass(s => !s)} className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400">
+                      <button type="button" onClick={() => setShowPass(s => !s)} className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500">
                         {showPass ? <EyeOff size={16} /> : <Eye size={16} />}
                       </button>
                     </div>
@@ -724,7 +724,7 @@ export default function MemberRegistration() {
                     onClick={onStep5Submit}
                     disabled={submitting}
                     className="flex-1 flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg text-white disabled:opacity-60"
-                    style={{ backgroundColor: '#16a34a', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.08em', fontSize: '14px' }}
+                    style={{ backgroundColor: '#007A30', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.08em', fontSize: '14px' }}
                   >
                     {submitting ? 'SUBMITTING…' : <><CheckCircle className="w-4 h-4" /> SUBMIT APPLICATION</>}
                   </button>

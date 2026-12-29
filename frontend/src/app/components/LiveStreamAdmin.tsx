@@ -33,7 +33,7 @@ const PROVINCES = [
 
 const inp: React.CSSProperties = {
   width: '100%', boxSizing: 'border-box', padding: '10px 12px',
-  background: '#111', border: '1px solid #2a2a2a', color: '#fff',
+  background: '#ffffff', border: '1px solid #CBE6D4', color: '#14402A',
   fontSize: '14px', fontFamily: 'Open Sans, sans-serif', outline: 'none', marginBottom: '12px',
 };
 const lbl: React.CSSProperties = {
@@ -43,7 +43,7 @@ const lbl: React.CSSProperties = {
 
 function StatusPill({ status }: { status: LiveStream['status'] }) {
   const map: Record<string, { bg: string; color: string }> = {
-    scheduled: { bg: '#1d4ed820', color: '#60a5fa' },
+    scheduled: { bg: '#007A3020', color: '#60a5fa' },
     live: { bg: '#dc262620', color: '#f87171' },
     ended: { bg: '#37415120', color: '#6b7280' },
     cancelled: { bg: '#37415120', color: '#4b5563' },
@@ -93,9 +93,9 @@ function StreamForm({ initial, onSave, onCancel }: {
   };
 
   return (
-    <div style={{ background: '#111', border: '1px solid #2a2a2a', padding: '24px', marginBottom: '20px' }}>
+    <div style={{ background: '#ffffff', border: '1px solid #CBE6D4', padding: '24px', marginBottom: '20px' }}>
       {err && (
-        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', background: '#450a0a', border: '1px solid #7f1d1d', padding: '10px 14px', marginBottom: '16px', color: '#fca5a5', fontSize: '13px' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', background: '#B91C1C', border: '1px solid #7f1d1d', padding: '10px 14px', marginBottom: '16px', color: '#fca5a5', fontSize: '13px' }}>
           <AlertCircle size={14} /> {err}
         </div>
       )}
@@ -148,16 +148,16 @@ function StreamForm({ initial, onSave, onCancel }: {
         </div>
         <div style={{ gridColumn: '1 / -1', display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '16px' }}>
           <input type="checkbox" id="featured" checked={form.featured} onChange={e => set('featured', e.target.checked)} style={{ accentColor: '#dc2626', width: '16px', height: '16px' }} />
-          <label htmlFor="featured" style={{ ...lbl, marginBottom: 0, cursor: 'pointer', color: '#9ca3af' }}>
+          <label htmlFor="featured" style={{ ...lbl, marginBottom: 0, cursor: 'pointer', color: '#007A30' }}>
             FEATURE THIS STREAM (shown first on homepage)
           </label>
         </div>
       </div>
       <div style={{ display: 'flex', gap: '10px' }}>
-        <button onClick={handleSave} disabled={saving} style={{ padding: '10px 24px', background: '#dc2626', color: '#fff', border: 'none', fontFamily: 'Oswald, sans-serif', fontSize: '13px', letterSpacing: '0.1em', cursor: saving ? 'default' : 'pointer', opacity: saving ? 0.7 : 1, display: 'flex', alignItems: 'center', gap: '6px' }}>
+        <button onClick={handleSave} disabled={saving} style={{ padding: '10px 24px', background: '#DC2626', color: '#fff', border: 'none', fontFamily: 'Oswald, sans-serif', fontSize: '13px', letterSpacing: '0.1em', cursor: saving ? 'default' : 'pointer', opacity: saving ? 0.7 : 1, display: 'flex', alignItems: 'center', gap: '6px' }}>
           <Check size={14} /> {saving ? 'SAVING...' : 'SAVE STREAM'}
         </button>
-        <button onClick={onCancel} style={{ padding: '10px 20px', background: 'transparent', color: '#6b7280', border: '1px solid #2a2a2a', fontFamily: 'Oswald, sans-serif', fontSize: '13px', letterSpacing: '0.08em', cursor: 'pointer' }}>
+        <button onClick={onCancel} style={{ padding: '10px 20px', background: 'transparent', color: '#6b7280', border: '1px solid #CBE6D4', fontFamily: 'Oswald, sans-serif', fontSize: '13px', letterSpacing: '0.08em', cursor: 'pointer' }}>
           CANCEL
         </button>
       </div>
@@ -233,7 +233,7 @@ export function LiveStreamAdmin() {
   });
 
   return (
-    <div style={{ color: '#fff', fontFamily: 'Open Sans, sans-serif' }}>
+    <div style={{ color: '#14402A', fontFamily: 'Open Sans, sans-serif' }}>
       {/* Header */}
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '20px' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
@@ -242,7 +242,7 @@ export function LiveStreamAdmin() {
         </div>
         <button
           onClick={() => { setShowForm(true); setEditTarget(null); }}
-          style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '9px 18px', background: '#dc2626', color: '#fff', border: 'none', fontFamily: 'Oswald, sans-serif', fontSize: '13px', letterSpacing: '0.08em', cursor: 'pointer' }}
+          style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '9px 18px', background: '#DC2626', color: '#fff', border: 'none', fontFamily: 'Oswald, sans-serif', fontSize: '13px', letterSpacing: '0.08em', cursor: 'pointer' }}
         >
           <Plus size={14} /> NEW STREAM
         </button>
@@ -250,12 +250,12 @@ export function LiveStreamAdmin() {
 
       {/* Alerts */}
       {actionOk && (
-        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', background: '#052e16', border: '1px solid #14532d', padding: '10px 14px', marginBottom: '16px', color: '#86efac', fontSize: '13px' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', background: '#ffffff', border: '1px solid #CBE6D4', padding: '10px 14px', marginBottom: '16px', color: '#007A30', fontSize: '13px' }}>
           <Check size={14} /> {actionOk}
         </div>
       )}
       {actionErr && (
-        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', background: '#450a0a', border: '1px solid #7f1d1d', padding: '10px 14px', marginBottom: '16px', color: '#fca5a5', fontSize: '13px' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', background: '#B91C1C', border: '1px solid #7f1d1d', padding: '10px 14px', marginBottom: '16px', color: '#fca5a5', fontSize: '13px' }}>
           <AlertCircle size={14} /> {actionErr}
         </div>
       )}
@@ -283,7 +283,7 @@ export function LiveStreamAdmin() {
         <div style={{ border: '1px solid #1f1f1f' }}>
           <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '13px' }}>
             <thead>
-              <tr style={{ borderBottom: '1px solid #1f1f1f', background: '#0a0a0a' }}>
+              <tr style={{ borderBottom: '1px solid #CBE6D4', background: '#ffffff' }}>
                 {['Title', 'Platform', 'Category', 'Scheduled', 'Status', 'Actions'].map(h => (
                   <th key={h} style={{ padding: '10px 14px', textAlign: 'left', fontFamily: 'Oswald, sans-serif', fontSize: '11px', letterSpacing: '0.1em', color: '#6b7280', fontWeight: 400 }}>{h}</th>
                 ))}
@@ -297,9 +297,9 @@ export function LiveStreamAdmin() {
                     {s.featured && <span style={{ fontSize: '10px', color: '#f59e0b', fontFamily: 'Oswald, sans-serif' }}>★ FEATURED</span>}
                     {s.location && <div style={{ fontSize: '11px', color: '#4b5563' }}>{s.location}</div>}
                   </td>
-                  <td style={{ padding: '12px 14px', color: '#9ca3af' }}>{s.platform}</td>
-                  <td style={{ padding: '12px 14px', color: '#9ca3af' }}>{CATEGORY_LABELS[s.category] || s.category}</td>
-                  <td style={{ padding: '12px 14px', color: '#9ca3af', fontSize: '12px', whiteSpace: 'nowrap' }}>
+                  <td style={{ padding: '12px 14px', color: '#5f6b64' }}>{s.platform}</td>
+                  <td style={{ padding: '12px 14px', color: '#5f6b64' }}>{CATEGORY_LABELS[s.category] || s.category}</td>
+                  <td style={{ padding: '12px 14px', color: '#5f6b64', fontSize: '12px', whiteSpace: 'nowrap' }}>
                     {new Date(s.scheduledAt).toLocaleString('en-ZM', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' })}
                   </td>
                   <td style={{ padding: '12px 14px' }}><StatusPill status={s.status} /></td>
@@ -311,7 +311,7 @@ export function LiveStreamAdmin() {
                         </button>
                       )}
                       {s.status === 'live' && (
-                        <button title="End Stream" onClick={() => handleStatus(s.id, 'ended')} style={{ padding: '5px 8px', background: '#37415120', color: '#9ca3af', border: '1px solid #374151', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '4px', fontSize: '11px', fontFamily: 'Oswald, sans-serif' }}>
+                        <button title="End Stream" onClick={() => handleStatus(s.id, 'ended')} style={{ padding: '5px 8px', background: '#37415120', color: '#5f6b64', border: '1px solid #374151', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '4px', fontSize: '11px', fontFamily: 'Oswald, sans-serif' }}>
                           <Square size={11} /> END
                         </button>
                       )}

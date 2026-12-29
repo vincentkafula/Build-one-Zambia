@@ -97,7 +97,7 @@ export function ECZComparisonPanel({
         style={{ outline: 'none' }}
       >
         <div className="flex items-center gap-3">
-          <Scale className="w-5 h-5" style={{ color: '#7C3AED' }} />
+          <Scale className="w-5 h-5" style={{ color: '#A84708' }} />
           <div className="text-left">
             <div className="font-bold text-gray-800" style={{ fontSize: 14 }}>
               Agent vs ECZ Announced Figures
@@ -122,7 +122,7 @@ export function ECZComparisonPanel({
             </span>
           )}
         </div>
-        {expanded ? <ChevronUp className="w-4 h-4 text-gray-400" /> : <ChevronDown className="w-4 h-4 text-gray-400" />}
+        {expanded ? <ChevronUp className="w-4 h-4 text-gray-500" /> : <ChevronDown className="w-4 h-4 text-gray-500" />}
       </button>
 
       {expanded && (
@@ -142,7 +142,7 @@ export function ECZComparisonPanel({
                 <tr
                   key={row.candidate.id}
                   style={{
-                    background: row.diff !== null && row.diff !== 0 ? '#FFF7F7' : i % 2 === 0 ? '#FFFFFF' : '#FAFAFA',
+                    background: row.diff !== null && row.diff !== 0 ? '#FFF7F7' : i % 2 === 0 ? '#FFFFFF' : '#F3FBF5',
                     borderBottom: '1px solid #F3F4F6',
                   }}
                 >
@@ -157,13 +157,13 @@ export function ECZComparisonPanel({
                     {row.agentVotes.toLocaleString()}
                   </td>
                   <td className="px-4 py-2.5 text-right font-mono font-semibold text-purple-800">
-                    {row.eczVotes !== null ? row.eczVotes.toLocaleString() : <span className="text-gray-300 font-normal">—</span>}
+                    {row.eczVotes !== null ? row.eczVotes.toLocaleString() : <span className="text-gray-500 font-normal">—</span>}
                   </td>
                   <td className="px-4 py-2.5 text-right">
                     {row.diff !== null ? (
                       <DiscrepancyBadge diff={row.diff} />
                     ) : (
-                      <span className="text-gray-300" style={{ fontSize: 11 }}>—</span>
+                      <span className="text-gray-500" style={{ fontSize: 11 }}>—</span>
                     )}
                   </td>
                 </tr>
@@ -176,10 +176,10 @@ export function ECZComparisonPanel({
                   {agentTotalVotes.toLocaleString()}
                 </td>
                 <td className="px-4 py-2.5 text-right font-mono font-bold text-purple-800">
-                  {eczTotalVotes !== null ? eczTotalVotes.toLocaleString() : <span className="text-gray-300 font-normal">—</span>}
+                  {eczTotalVotes !== null ? eczTotalVotes.toLocaleString() : <span className="text-gray-500 font-normal">—</span>}
                 </td>
                 <td className="px-4 py-2.5 text-right">
-                  {totalVotesDiff !== null ? <DiscrepancyBadge diff={totalVotesDiff} /> : <span className="text-gray-300">—</span>}
+                  {totalVotesDiff !== null ? <DiscrepancyBadge diff={totalVotesDiff} /> : <span className="text-gray-500">—</span>}
                 </td>
               </tr>
 
@@ -190,10 +190,10 @@ export function ECZComparisonPanel({
                   {agentRejectedBallots.toLocaleString()}
                 </td>
                 <td className="px-4 py-2.5 text-right font-mono font-semibold text-purple-700">
-                  {eczRejected !== null ? eczRejected.toLocaleString() : <span className="text-gray-300 font-normal">—</span>}
+                  {eczRejected !== null ? eczRejected.toLocaleString() : <span className="text-gray-500 font-normal">—</span>}
                 </td>
                 <td className="px-4 py-2.5 text-right">
-                  {rejectedDiff !== null ? <DiscrepancyBadge diff={rejectedDiff} /> : <span className="text-gray-300">—</span>}
+                  {rejectedDiff !== null ? <DiscrepancyBadge diff={rejectedDiff} /> : <span className="text-gray-500">—</span>}
                 </td>
               </tr>
             </tbody>
@@ -215,14 +215,14 @@ export function ECZComparisonPanel({
             <a
               href="/ecz-entry"
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-white font-semibold transition"
-              style={{ background: '#7C3AED', fontSize: 12 }}
+              style={{ background: '#007A30', fontSize: 12 }}
             >
               Enter / Update ECZ Figures →
             </a>
           </div>
 
           {eczData && (
-            <div className="px-5 py-2 bg-gray-50 border-t border-gray-100 text-gray-400" style={{ fontSize: 11 }}>
+            <div className="px-5 py-2 bg-gray-50 border-t border-gray-100 text-gray-500" style={{ fontSize: 11 }}>
               ECZ figures entered by <strong>{eczData.enteredBy || 'Unknown'}</strong> on {new Date(eczData.timestamp).toLocaleString()}
             </div>
           )}

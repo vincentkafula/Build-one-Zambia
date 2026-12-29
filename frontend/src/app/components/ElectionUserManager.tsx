@@ -44,10 +44,10 @@ async function api<T>(method: string, path: string, body?: unknown): Promise<T> 
 
 const ROLE_CONFIG = {
   super_admin:          { label: 'Super National Manager', color: '#7c3aed', icon: Shield,       target: 1,     scope: null },
-  national_manager:     { label: 'National Manager',       color: '#0ea5e9', icon: BarChart2,    target: 10,    scope: null },
+  national_manager:     { label: 'National Manager',       color: '#0B7285', icon: BarChart2,    target: 10,    scope: null },
   provincial_manager:   { label: 'Provincial Manager',     color: '#0891b2', icon: Building2,    target: 10,    scope: 'province' },
-  district_manager:     { label: 'District Manager',       color: '#059669', icon: Building2,    target: 116,   scope: 'district' },
-  constituency_manager: { label: 'Constituency Manager',   color: '#16a34a', icon: MapPin,       target: 226,   scope: 'constituency' },
+  district_manager:     { label: 'District Manager',       color: '#007A30', icon: Building2,    target: 116,   scope: 'district' },
+  constituency_manager: { label: 'Constituency Manager',   color: '#007A30', icon: MapPin,       target: 226,   scope: 'constituency' },
   ward_manager:         { label: 'Ward Manager',           color: '#65a30d', icon: MapPin,       target: 1858,  scope: 'ward' },
   agent:                { label: 'Polling Agent',          color: '#dc2626', icon: ClipboardList, target: 13529, scope: 'polling_station' },
 } as const;
@@ -104,7 +104,7 @@ function RoleCard({ role, stats, selected, onClick }: {
       </div>
       <p className="text-2xl font-bold mb-1" style={{ color: cfg.color }}>{count.toLocaleString()}</p>
       <p className="text-xs text-muted-foreground mb-2">of {cfg.target.toLocaleString()} target</p>
-      <div className="h-1.5  rounded-full overflow-hidden" style={{ backgroundColor: "#0f2d4a", color: "#7dd3fc", border: "1px solid #3b82f6" }}>
+      <div className="h-1.5  rounded-full overflow-hidden" style={{ backgroundColor: '#E3F4E9', color: '#007A30', border: '1px solid #CBE6D4' }}>
         <div className="h-full rounded-full transition-all" style={{ width: `${pct}%`, backgroundColor: cfg.color }} />
       </div>
     </button>
@@ -263,7 +263,7 @@ function CreateUserForm({ onCreated, defaultRole, users }: { onCreated: () => vo
 
       {/* ECZ Geography — Province (all scoped roles) */}
       {roleScope && roleScope !== null && (
-        <div className="space-y-3 p-4 rounded-xl border  /20" style={{ backgroundColor: "#0f2d4a", color: "#7dd3fc", border: "1px solid #3b82f6" }}>
+        <div className="space-y-3 p-4 rounded-xl border  /20" style={{ backgroundColor: '#ffffff', color: '#1D4ED8', border: "1px solid #3b82f6" }}>
           <p className="text-xs font-bold text-foreground uppercase tracking-wider">Assignment Area</p>
 
           <div>
@@ -512,7 +512,7 @@ function UserRow({ user, onRefresh }: { user: ElectionUser; onRefresh: () => voi
 
   return (
     <div className={`rounded-xl border overflow-hidden ${!user.active ? 'opacity-50' : ''}`} style={{ borderColor: `${cfg.color}30` }}>
-      <div className="flex items-center gap-3 px-4 py-3 cursor-pointer hover:/10" style={{ backgroundColor: "#0f2d4a", color: "#7dd3fc", border: "1px solid #3b82f6" }} onClick={() => setExpanded(v => !v)}>
+      <div className="flex items-center gap-3 px-4 py-3 cursor-pointer hover:/10" style={{ backgroundColor: '#ffffff', color: '#1D4ED8', border: "1px solid #3b82f6" }} onClick={() => setExpanded(v => !v)}>
         <div className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0" style={{ backgroundColor: `${cfg.color}15` }}>
           <span className="text-xs font-bold" style={{ color: cfg.color }}>{user.name.charAt(0)}</span>
         </div>
@@ -526,7 +526,7 @@ function UserRow({ user, onRefresh }: { user: ElectionUser; onRefresh: () => voi
       </div>
 
       {expanded && (
-        <div className="border-t  px-4 py-3 space-y-3 /10" style={{ backgroundColor: "#0f2d4a", color: "#7dd3fc", border: "1px solid #3b82f6" }}>
+        <div className="border-t  px-4 py-3 space-y-3 /10" style={{ backgroundColor: '#ffffff', color: '#1D4ED8', border: "1px solid #3b82f6" }}>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
             {[
               { label: 'Email', value: user.email || '—' },
@@ -545,7 +545,7 @@ function UserRow({ user, onRefresh }: { user: ElectionUser; onRefresh: () => voi
               <Edit2 className="w-3 h-3" /> {editingScope ? 'Close' : 'Fix Location'}
             </button>
             <div className="flex gap-1">
-              <input value={newPwd} onChange={e => setNewPwd(e.target.value)} type="password" placeholder="New password" className="px-2 py-1.5 border  rounded-lg text-xs  w-36 focus:outline-none focus:ring-1 focus:ring-primary" style={{ backgroundColor: "#1e3a5f", color: "#ffffff", border: "1px solid #3b82f6" }} />
+              <input value={newPwd} onChange={e => setNewPwd(e.target.value)} type="password" placeholder="New password" className="px-2 py-1.5 border  rounded-lg text-xs  w-36 focus:outline-none focus:ring-1 focus:ring-primary" style={{ backgroundColor: '#ffffff', color: '#14402A', border: "1px solid #3b82f6" }} />
               <button onClick={resetPassword} disabled={resetting} className="flex items-center gap-1 px-3 py-1.5 bg-blue-600 text-white rounded-lg text-xs font-medium disabled:opacity-50">
                 {resetting ? <Loader2 className="w-3 h-3 animate-spin" /> : <KeyRound className="w-3 h-3" />} Reset
               </button>
@@ -643,7 +643,7 @@ export function ElectionUserManager() {
             Manage all {(13529 + 1858 + 226 + 116 + 10 + 10 + 1).toLocaleString()} election system users across 7 access tiers.
           </p>
         </div>
-        <button onClick={load} disabled={loading} className="p-2 rounded-lg border  hover:" style={{ backgroundColor: "#0f2d4a", color: "#7dd3fc", border: "1px solid #3b82f6" }}>
+        <button onClick={load} disabled={loading} className="p-2 rounded-lg border  hover:" style={{ backgroundColor: '#E3F4E9', color: '#007A30', border: '1px solid #CBE6D4' }}>
           <RefreshCw className={`w-4 h-4 text-muted-foreground ${loading ? 'animate-spin' : ''}`} />
         </button>
       </div>
@@ -671,7 +671,7 @@ export function ElectionUserManager() {
             <div className="grid grid-cols-3 gap-3">
               {[
                 { label: 'Total Users', value: stats.total ?? 0, color: '#7c3aed' },
-                { label: 'Active', value: stats.active ?? 0, color: '#16a34a' },
+                { label: 'Active', value: stats.active ?? 0, color: '#007A30' },
                 { label: 'Inactive', value: (stats.total ?? 0) - (stats.active ?? 0), color: '#dc2626' },
               ].map(({ label, value, color }) => (
                 <div key={label} className="bg-card border border-border rounded-xl p-4 text-center">
@@ -689,11 +689,11 @@ export function ElectionUserManager() {
               <h3 className="text-sm font-bold text-foreground">Bulk Import Users</h3>
             </div>
             <p className="text-xs text-muted-foreground mb-3">
-              One user per line: <code className="px-1 rounded" style={{ backgroundColor: "#0f2d4a", color: "#7dd3fc", border: "1px solid #3b82f6" }}>username, password, full name, scopeId, scopeName</code>
+              One user per line: <code className="px-1 rounded" style={{ backgroundColor: '#ffffff', color: '#1D4ED8', border: "1px solid #3b82f6" }}>username, password, full name, scopeId, scopeName</code>
             </p>
             <div className="flex gap-2 mb-3 flex-wrap">
               <select value={bulkRole} onChange={e => setBulkRole(e.target.value as RoleKey)}
-                className="px-3 py-2 border  rounded-lg text-sm  focus:outline-none focus:ring-2 focus:ring-primary" style={{ backgroundColor: "#1e3a5f", color: "#ffffff", border: "1px solid #3b82f6" }}>
+                className="px-3 py-2 border  rounded-lg text-sm  focus:outline-none focus:ring-2 focus:ring-primary" style={{ backgroundColor: '#ffffff', color: '#14402A', border: "1px solid #3b82f6" }}>
                 {(Object.keys(ROLE_CONFIG) as RoleKey[]).filter(r => r !== 'super_admin').map(r => (
                   <option key={r} value={r}>{ROLE_CONFIG[r].label}</option>
                 ))}
@@ -701,7 +701,7 @@ export function ElectionUserManager() {
             </div>
             <textarea value={bulkText} onChange={e => setBulkText(e.target.value)} rows={6}
               placeholder={`agent001, SecurePass123, John Mwale, ps-lusaka-001, Lusaka Primary School\nagent002, SecurePass456, Mary Banda, ps-lusaka-002, Chilenje Hall`}
-              className="w-full px-3 py-2 border  rounded-lg text-sm  font-mono resize-none focus:outline-none focus:ring-2 focus:ring-primary mb-3" style={{ backgroundColor: "#1e3a5f", color: "#ffffff", border: "1px solid #3b82f6" }} />
+              className="w-full px-3 py-2 border  rounded-lg text-sm  font-mono resize-none focus:outline-none focus:ring-2 focus:ring-primary mb-3" style={{ backgroundColor: '#ffffff', color: '#14402A', border: "1px solid #3b82f6" }} />
             {bulkResult && <p className={`text-sm mb-3 ${bulkResult.startsWith('✓') ? 'text-green-700' : 'text-red-700'}`}>{bulkResult}</p>}
             <button onClick={handleBulkImport} disabled={bulking || !bulkText.trim()}
               className="flex items-center gap-2 px-4 py-2 bg-primary hover:bg-primary/90 text-primary-foreground rounded-lg text-sm font-semibold disabled:opacity-50">
@@ -719,10 +719,10 @@ export function ElectionUserManager() {
             <div className="relative flex-1 min-w-52">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
               <input type="text" value={search} onChange={e => setSearch(e.target.value)} placeholder="Search by name, username, or area…"
-                className="w-full pl-9 pr-3 py-2 border  rounded-lg  text-sm focus:outline-none focus:ring-2 focus:ring-primary" style={{ backgroundColor: "#1e3a5f", color: "#ffffff", border: "1px solid #3b82f6" }} />
+                className="w-full pl-9 pr-3 py-2 border  rounded-lg  text-sm focus:outline-none focus:ring-2 focus:ring-primary" style={{ backgroundColor: '#ffffff', color: '#14402A', border: "1px solid #3b82f6" }} />
             </div>
             <select value={filterRole} onChange={e => setFilterRole(e.target.value as RoleKey | 'all')}
-              className="px-3 py-2 border  rounded-lg  text-sm focus:outline-none focus:ring-2 focus:ring-primary" style={{ backgroundColor: "#1e3a5f", color: "#ffffff", border: "1px solid #3b82f6" }}>
+              className="px-3 py-2 border  rounded-lg  text-sm focus:outline-none focus:ring-2 focus:ring-primary" style={{ backgroundColor: '#ffffff', color: '#14402A', border: "1px solid #3b82f6" }}>
               <option value="all">All Roles</option>
               {(Object.keys(ROLE_CONFIG) as RoleKey[]).map(r => (
                 <option key={r} value={r}>{ROLE_CONFIG[r].label}</option>
@@ -735,7 +735,7 @@ export function ElectionUserManager() {
           </p>
 
           {loading ? (
-            <div className="space-y-3">{[...Array(5)].map((_, i) => <div key={i} className="h-14  animate-pulse rounded-xl" style={{ backgroundColor: "#0f2d4a", color: "#7dd3fc", border: "1px solid #3b82f6" }} />)}</div>
+            <div className="space-y-3">{[...Array(5)].map((_, i) => <div key={i} className="h-14  animate-pulse rounded-xl" style={{ backgroundColor: '#ffffff', color: '#1D4ED8', border: "1px solid #3b82f6" }} />)}</div>
           ) : filtered.length === 0 ? (
             <div className="py-12 text-center text-muted-foreground">
               <Users className="w-10 h-10 mx-auto mb-2 opacity-20" />

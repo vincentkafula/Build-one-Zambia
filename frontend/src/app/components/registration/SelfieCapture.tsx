@@ -82,7 +82,7 @@ export function SelfieCapture({ onCapture, captured }: SelfieCaptureProps) {
   return (
     <div className="flex flex-col items-center gap-4">
       <div
-        className="relative rounded-2xl overflow-hidden bg-gray-900 flex items-center justify-center"
+        className="relative rounded-2xl overflow-hidden bg-white flex items-center justify-center"
         style={{ width: 240, height: 240, border: streaming ? '3px solid #22c55e' : '2px dashed #d1d5db' }}
       >
         <video
@@ -93,7 +93,7 @@ export function SelfieCapture({ onCapture, captured }: SelfieCaptureProps) {
           playsInline
         />
         {!streaming && (
-          <div className="flex flex-col items-center gap-2 text-gray-400">
+          <div className="flex flex-col items-center gap-2 text-[#45604F]">
             <Camera size={40} />
             <span className="text-xs text-center px-4">Click below to open camera</span>
           </div>

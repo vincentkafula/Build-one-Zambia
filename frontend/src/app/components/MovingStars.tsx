@@ -33,30 +33,30 @@ export function MovingStars() {
 
     // 24 ultra-vivid neon colours
     const COLORS = [
-      '255, 50,  50',    // neon red
-      '255, 0,   120',   // hot pink
-      '255, 80,  0',     // neon orange
-      '255, 220, 0',     // electric yellow
-      '180, 255, 0',     // neon lime
-      '0,   255, 80',    // neon green
-      '0,   255, 200',   // neon mint
-      '0,   220, 255',   // neon cyan
-      '0,   140, 255',   // electric blue
-      '80,  80,  255',   // neon indigo
-      '180, 0,   255',   // neon purple
-      '255, 0,   200',   // neon magenta
-      '255, 140, 200',   // pastel pink
-      '140, 255, 255',   // ice blue
-      '255, 255, 180',   // warm white
-      '255, 200, 100',   // amber
-      '100, 255, 140',   // spring green
-      '255, 100, 255',   // orchid
-      '0,   255, 255',   // aqua
-      '255, 255, 255',   // pure white
-      '200, 100, 255',   // lavender
-      '255, 160, 0',     // deep gold
-      '0,   255, 160',   // seafoam
-      '255, 60,  160',   // raspberry
+      '0, 122, 48',    
+      '244, 121, 32',   // hot pink
+      '220, 38, 38',     
+      '71, 153, 102',     // electric yellow
+      '0, 122, 48',     
+      '244, 121, 32',    
+      '220, 38, 38',   
+      '71, 153, 102',   
+      '0, 122, 48',   // electric blue
+      '244, 121, 32',   
+      '220, 38, 38',   
+      '71, 153, 102',   
+      '0, 122, 48',   // pastel pink
+      '244, 121, 32',   // ice blue
+      '220, 38, 38',   // warm white
+      '71, 153, 102',   // amber
+      '0, 122, 48',   // spring green
+      '244, 121, 32',   // orchid
+      '220, 38, 38',   // aqua
+      '71, 153, 102',   // pure white
+      '0, 122, 48',   // lavender
+      '244, 121, 32',     // deep gold
+      '220, 38, 38',   // seafoam
+      '71, 153, 102',   // raspberry
     ];
 
     const stars: Star[] = [];
