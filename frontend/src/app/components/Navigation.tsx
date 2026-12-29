@@ -1,7 +1,7 @@
 import { Link, useLocation } from 'react-router';
 import { useState, useEffect } from 'react';
 import { BarChart3, Home, Users, Building2, MapPin, Radio, WifiOff } from 'lucide-react';
-import buildOneZambiaLogo from '../../imports/One_Zambia_Logo.png';
+import buildOneZambiaLogo from '../../assets/photos/One_Zambia_Logo.webp';
 
 const navItems = [
   {
@@ -87,7 +87,8 @@ export function Navigation() {
                 <Link
                   key={item.path}
                   to={item.path}
-                  className="flex items-center gap-1.5 px-3 py-2 rounded-lg transition-all duration-200"
+                  className="flex items-center gap-1.5 px-3 py-2 rounded-lg transition-all duration-300 hover:-translate-y-0.5"
+                  aria-current={isActive ? 'page' : undefined}
                   style={{
                     background: isActive ? item.bg : 'transparent',
                     color: isActive ? item.color : '#374151',
@@ -122,7 +123,7 @@ export function Navigation() {
               style={{ background: '#FEE2E2', border: '1.5px solid #EF4444' }}>
               <Radio className="w-3 h-3" style={{ color: '#DC2626' }} />
               <div className="w-2 h-2 rounded-full animate-pulse" style={{ background: '#DC2626' }} />
-              <span className="text-xs font-bold hidden sm:inline" style={{ color: '#DC2626' }}>LIVE</span>
+              <span className="text-xs font-bold hidden sm:inline" style={{ color: '#B91C1C' }}>LIVE</span>
             </div>
           </div>
         </div>

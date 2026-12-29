@@ -242,25 +242,25 @@ export function DonatePage() {
 
           {/* Form card */}
           <div style={{ backgroundColor: '#fff', borderRadius: '0 0 16px 16px', padding: '40px 32px', boxShadow: '0 20px 50px rgba(14,42,27,0.12)' }}>
-            <p style={{ fontFamily: MONO, fontSize: '11px', letterSpacing: '0.2em', color: GOLD, marginBottom: '8px' }}>MAKE A DONATION</p>
+            <p style={{ fontFamily: MONO, fontSize: '11px', letterSpacing: '0.2em', color: '#84610f', marginBottom: '8px' }}>MAKE A DONATION</p>
             <h2 style={{ fontFamily: SERIF, fontSize: '1.6rem', fontWeight: 700, color: '#1a1a1a', marginBottom: '8px' }}>Donate now</h2>
             <p style={{ color: '#7a7566', fontSize: '13px', marginBottom: '24px' }}>Your contribution funds election monitoring agents on the ground.</p>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', marginBottom: '20px' }}>
               <div>
-                <label style={{ display: 'block', fontFamily: MONO, fontSize: '10.5px', letterSpacing: '0.08em', color: '#8a8470', marginBottom: '6px' }}>YOUR NAME*</label>
+                <label style={{ display: 'block', fontFamily: MONO, fontSize: '10.5px', letterSpacing: '0.08em', color: '#655f4a', marginBottom: '6px' }}>YOUR NAME*</label>
                 <input style={inputStyle} value={name} onChange={e => setName(e.target.value)} placeholder="e.g. Vincent Kafula" />
               </div>
               <div>
-                <label style={{ display: 'block', fontFamily: MONO, fontSize: '10.5px', letterSpacing: '0.08em', color: '#8a8470', marginBottom: '6px' }}>YOUR EMAIL ADDRESS*</label>
+                <label style={{ display: 'block', fontFamily: MONO, fontSize: '10.5px', letterSpacing: '0.08em', color: '#655f4a', marginBottom: '6px' }}>YOUR EMAIL ADDRESS*</label>
                 <input type="email" style={inputStyle} value={email} onChange={e => setEmail(e.target.value)} placeholder="you@example.com" />
               </div>
               <div>
-                <label style={{ display: 'block', fontFamily: MONO, fontSize: '10.5px', letterSpacing: '0.08em', color: '#8a8470', marginBottom: '6px' }}>YOUR CELLPHONE*</label>
+                <label style={{ display: 'block', fontFamily: MONO, fontSize: '10.5px', letterSpacing: '0.08em', color: '#655f4a', marginBottom: '6px' }}>YOUR CELLPHONE*</label>
                 <input style={inputStyle} value={phone} onChange={e => setPhone(e.target.value)} placeholder="+260 9XX XXX XXX" />
               </div>
               <div>
-                <label style={{ display: 'block', fontFamily: MONO, fontSize: '10.5px', letterSpacing: '0.08em', color: '#8a8470', marginBottom: '6px' }}>YOUR NRC NUMBER</label>
+                <label style={{ display: 'block', fontFamily: MONO, fontSize: '10.5px', letterSpacing: '0.08em', color: '#655f4a', marginBottom: '6px' }}>YOUR NRC NUMBER</label>
                 <input style={inputStyle} value={nrc} onChange={e => setNrc(e.target.value)} placeholder="XXXXXX/XX/X" />
               </div>
 
@@ -285,8 +285,8 @@ export function DonatePage() {
             </div>
 
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '10px' }}>
-              <label style={{ fontFamily: MONO, fontSize: '10.5px', letterSpacing: '0.08em', color: '#8a8470' }}>SELECT AMOUNT (ZMW)</label>
-              <span style={{ fontSize: '11px', color: '#b5ae98' }}>tap to choose</span>
+              <label style={{ fontFamily: MONO, fontSize: '10.5px', letterSpacing: '0.08em', color: '#655f4a' }}>SELECT AMOUNT (ZMW)</label>
+              <span style={{ fontSize: '11px', color: '#736c54' }}>tap to choose</span>
             </div>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '10px', marginBottom: '14px' }}>
               {TIERS.map(t => {
@@ -303,7 +303,7 @@ export function DonatePage() {
                     }}
                   >
                     <p style={{ fontFamily: SERIF, fontWeight: 700, fontSize: '0.95rem', color: '#1a1a1a', margin: 0 }}>K{t.amount.toLocaleString()}</p>
-                    <p style={{ fontFamily: MONO, fontSize: '9.5px', letterSpacing: '0.05em', color: '#8a8470', margin: '3px 0 0' }}>{t.name.toUpperCase()}</p>
+                    <p style={{ fontFamily: MONO, fontSize: '9.5px', letterSpacing: '0.05em', color: '#655f4a', margin: '3px 0 0' }}>{t.name.toUpperCase()}</p>
                   </button>
                 );
               })}
@@ -363,10 +363,10 @@ export function DonatePage() {
               {processing ? <Loader2 size={15} className="animate-spin" /> : null}
               {processing ? 'PROCESSING…' : 'DONATE NOW →'}
             </button>
-            <p style={{ textAlign: 'center', fontSize: '11.5px', color: '#9a9482', marginTop: '12px' }}>
+            <p style={{ textAlign: 'center', fontSize: '11.5px', color: '#6b654f', marginTop: '12px' }}>
               Processed securely by Flutterwave. Build One Zambia does not store your card details.
             </p>
-            <p style={{ textAlign: 'center', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px', fontSize: '11px', color: '#b5ae98', marginTop: '6px' }}>
+            <p style={{ textAlign: 'center', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px', fontSize: '11px', color: '#736c54', marginTop: '6px' }}>
               <Lock size={11} /> 256-BIT ENCRYPTED CHECKOUT
             </p>
           </div>
@@ -437,7 +437,7 @@ export function DonatePage() {
                     <p style={{ margin: '2px 0', color: '#7a7566' }}>Branch: {b.branch} · SWIFT: {b.swift}</p>
                   </div>
                 ))}
-                <p style={{ fontSize: '12px', color: '#8a8470', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                <p style={{ fontSize: '12px', color: '#655f4a', display: 'flex', alignItems: 'center', gap: '6px' }}>
                   <ShieldCheck size={13} /> Please email your deposit slip to info@bozplans.org for a receipt.
                 </p>
               </div>

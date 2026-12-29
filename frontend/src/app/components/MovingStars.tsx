@@ -21,12 +21,15 @@ export function MovingStars() {
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    const STAR_COUNT = 800;
+    // Fewer stars on small screens, and none moving for people who ask for less
+    // motion. Drawing 800 glowing stars per frame was heavy on phones.
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const STAR_COUNT = window.innerWidth < 768 ? 140 : 380;
     const SPEED = 0.85;
     const STAR_MAX_SIZE = 4;
     let width = 0;
     let height = 0;
-    let animId: number;
+    let animId = 0;
 
     // 24 ultra-vivid neon colours
     const COLORS = [
@@ -57,6 +60,28 @@ export function MovingStars() {
     ];
 
     const stars: Star[] = [];
+
+    const sprites = new Map<string, HTMLCanvasElement>();
+    function sprite(color: string) {
+      let s = sprites.get(color);
+      if (s) return s;
+      s = document.createElement('canvas');
+      s.width = s.height = 64;
+      const c = s.getContext('2d')!;
+      const glow = c.createRadialGradient(32, 32, 0, 32, 32, 32);
+      glow.addColorStop(0, `rgba(${color}, 0.4)`);
+      glow.addColorStop(1, `rgba(${color}, 0)`);
+      c.fillStyle = glow;
+      c.fillRect(0, 0, 64, 64);
+      const halo = c.createRadialGradient(32, 32, 0, 32, 32, 12.8);
+      halo.addColorStop(0, 'rgba(255, 255, 255, 1)');
+      halo.addColorStop(0.4, `rgba(${color}, 0.9)`);
+      halo.addColorStop(1, `rgba(${color}, 0)`);
+      c.fillStyle = halo;
+      c.fillRect(0, 0, 64, 64);
+      sprites.set(color, s);
+      return s;
+    }
 
     function randomColor() {
       return COLORS[Math.floor(Math.random() * COLORS.length)];
@@ -147,24 +172,12 @@ export function MovingStars() {
           }
         }
 
-        // Outer glow (large, soft)
-        const outerGlow = ctx!.createRadialGradient(curr.sx, curr.sy, 0, curr.sx, curr.sy, size * 5);
-        outerGlow.addColorStop(0, `rgba(${star.color}, ${opacity * 0.4})`);
-        outerGlow.addColorStop(1, `rgba(${star.color}, 0)`);
-        ctx!.beginPath();
-        ctx!.arc(curr.sx, curr.sy, size * 5, 0, Math.PI * 2);
-        ctx!.fillStyle = outerGlow;
-        ctx!.fill();
-
-        // Inner halo
-        const innerGlow = ctx!.createRadialGradient(curr.sx, curr.sy, 0, curr.sx, curr.sy, size * 2);
-        innerGlow.addColorStop(0, `rgba(255, 255, 255, ${opacity})`);
-        innerGlow.addColorStop(0.4, `rgba(${star.color}, ${opacity * 0.9})`);
-        innerGlow.addColorStop(1, `rgba(${star.color}, 0)`);
-        ctx!.beginPath();
-        ctx!.arc(curr.sx, curr.sy, size * 2, 0, Math.PI * 2);
-        ctx!.fillStyle = innerGlow;
-        ctx!.fill();
+        // Glow and halo come from one pre-drawn sprite per colour, instead of
+        // building two new gradients for every star on every frame.
+        const r = size * 5;
+        ctx!.globalAlpha = opacity;
+        ctx!.drawImage(sprite(star.color), curr.sx - r, curr.sy - r, r * 2, r * 2);
+        ctx!.globalAlpha = 1;
 
         // Bright white core
         ctx!.beginPath();
@@ -176,7 +189,7 @@ export function MovingStars() {
         star.py = curr.sy;
       }
 
-      animId = requestAnimationFrame(draw);
+      if (!reduced) animId = requestAnimationFrame(draw);
     }
 
     const resizeObserver = new ResizeObserver(() => {

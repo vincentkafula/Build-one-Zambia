@@ -194,12 +194,15 @@ export function SiteSearch({ open, onClose }: SiteSearchProps) {
   return (
     <div
       ref={overlayRef}
-      className="fixed inset-0 z-[9999] flex items-start justify-center pt-[10vh] px-4"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Search the site"
+      className="boz-overlay fixed inset-0 z-[9999] flex items-start justify-center pt-[10vh] px-4"
       style={{ backgroundColor: 'rgba(0,0,0,0.7)', backdropFilter: 'blur(4px)' }}
       onClick={e => { if (e.target === overlayRef.current) onClose(); }}
     >
       <div
-        className="w-full max-w-2xl rounded-2xl overflow-hidden shadow-2xl"
+        className="boz-panel w-full max-w-2xl rounded-2xl overflow-hidden shadow-2xl"
         style={{ backgroundColor: '#007A30', border: '1px solid rgba(0,200,80,0.2)' }}
       >
         {/* Search input */}
@@ -212,18 +215,18 @@ export function SiteSearch({ open, onClose }: SiteSearchProps) {
             onChange={e => setQuery(e.target.value)}
             onKeyDown={handleKeyDown}
             placeholder="Search candidates, policies, pages…"
-            className="flex-1 bg-transparent outline-none text-white placeholder-gray-500"
+            className="flex-1 bg-transparent outline-none text-white placeholder-white/80"
             style={{ fontFamily: 'Open Sans, sans-serif', fontSize: '16px' }}
           />
           {query && (
             <button onClick={() => setQuery('')} className="p-1 rounded-full hover:bg-white/10 transition-colors">
-              <X className="w-4 h-4" style={{ color: 'rgba(255,255,255,0.4)' }} />
+              <X className="w-4 h-4" style={{ color: 'rgba(255,255,255,0.85)' }} />
             </button>
           )}
           <button
             onClick={onClose}
             className="text-xs px-2 py-1 rounded border transition-colors"
-            style={{ borderColor: 'rgba(255,255,255,0.15)', color: 'rgba(255,255,255,0.4)' }}
+            style={{ borderColor: 'rgba(255,255,255,0.15)', color: 'rgba(255,255,255,0.85)' }}
           >
             ESC
           </button>
@@ -234,7 +237,7 @@ export function SiteSearch({ open, onClose }: SiteSearchProps) {
           {!query ? (
             /* Quick links when no query */
             <div className="p-4">
-              <p className="text-xs mb-3 px-1" style={{ color: 'rgba(255,255,255,0.3)', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.12em' }}>QUICK LINKS</p>
+              <p className="text-xs mb-3 px-1" style={{ color: 'rgba(255,255,255,0.85)', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.12em' }}>QUICK LINKS</p>
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
                 {QUICK_LINKS.map(item => (
                   <button
@@ -245,8 +248,8 @@ export function SiteSearch({ open, onClose }: SiteSearchProps) {
                     onMouseEnter={e => (e.currentTarget as HTMLElement).style.backgroundColor = 'rgba(0,200,80,0.08)'}
                     onMouseLeave={e => (e.currentTarget as HTMLElement).style.backgroundColor = 'rgba(255,255,255,0.04)'}
                   >
-                    <span style={{ color: CATEGORY_COLORS[item.category] ?? '#4ade80' }} className="shrink-0">{item.icon}</span>
-                    <span className="text-sm truncate" style={{ color: 'rgba(255,255,255,0.75)', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.04em' }}>
+                    <span style={{ color: 'var(--boz-gold)' }} className="shrink-0">{item.icon}</span>
+                    <span className="text-sm truncate" style={{ color: '#ffffff', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.04em' }}>
                       {item.title}
                     </span>
                     <ChevronRight className="w-3 h-3 ml-auto shrink-0 opacity-0 group-hover:opacity-50 transition-opacity" style={{ color: '#4ade80' }} />
@@ -255,7 +258,7 @@ export function SiteSearch({ open, onClose }: SiteSearchProps) {
               </div>
             </div>
           ) : results.length === 0 ? (
-            <div className="py-12 text-center" style={{ color: 'rgba(255,255,255,0.3)' }}>
+            <div className="py-12 text-center" style={{ color: 'rgba(255,255,255,0.85)' }}>
               <Search className="w-10 h-10 mx-auto mb-3 opacity-30" />
               <p style={{ fontFamily: 'Oswald, sans-serif', letterSpacing: '0.04em' }}>No results for "{query}"</p>
               <p className="text-sm mt-1">Try different keywords or browse the navigation above</p>
@@ -264,7 +267,7 @@ export function SiteSearch({ open, onClose }: SiteSearchProps) {
             <div className="p-3 space-y-4">
               {Object.entries(grouped).map(([category, items]) => (
                 <div key={category}>
-                  <p className="text-xs px-2 mb-1.5" style={{ color: CATEGORY_COLORS[category] ?? '#4ade80', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.12em' }}>
+                  <p className="text-xs px-2 mb-1.5" style={{ color: 'var(--boz-cream)', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.12em' }}>
                     {category.toUpperCase()}
                   </p>
                   <div className="space-y-1">
@@ -282,14 +285,14 @@ export function SiteSearch({ open, onClose }: SiteSearchProps) {
                           }}
                           onMouseEnter={() => setSelected(globalIdx)}
                         >
-                          <span className="mt-0.5 shrink-0" style={{ color: CATEGORY_COLORS[item.category] ?? '#4ade80' }}>
+                          <span className="mt-0.5 shrink-0" style={{ color: 'var(--boz-gold)' }}>
                             {item.icon ?? <FileText className="w-4 h-4" />}
                           </span>
                           <div className="flex-1 min-w-0">
                             <p className="text-sm font-medium truncate" style={{ color: 'rgba(255,255,255,0.9)', fontFamily: 'Open Sans, sans-serif' }}>
                               {item.title}
                             </p>
-                            <p className="text-xs truncate mt-0.5" style={{ color: 'rgba(255,255,255,0.4)' }}>
+                            <p className="text-xs truncate mt-0.5" style={{ color: 'rgba(255,255,255,0.85)' }}>
                               {item.description}
                             </p>
                           </div>
@@ -305,7 +308,7 @@ export function SiteSearch({ open, onClose }: SiteSearchProps) {
         </div>
 
         {/* Footer hint */}
-        <div className="px-4 py-2.5 border-t flex items-center gap-4 text-xs" style={{ borderColor: 'rgba(255,255,255,0.06)', color: 'rgba(255,255,255,0.25)' }}>
+        <div className="px-4 py-2.5 border-t flex items-center gap-4 text-xs" style={{ borderColor: 'rgba(255,255,255,0.06)', color: 'rgba(255,255,255,0.85)' }}>
           <span>↑↓ Navigate</span>
           <span>↵ Open</span>
           <span>ESC Close</span>

@@ -38,13 +38,15 @@ export function WaveBackground({ fixed = false }: { fixed?: boolean }) {
 
       {/* faint echo ribbon for layered depth */}
       <path d="M 1536,260 C 1280,210 1120,430 940,560 C 760,690 640,650 500,800 C 400,910 330,960 240,1024 L 1536,1024 Z"
-        fill="#0d4322" opacity="0.55" />
+        fill="#0d4322" opacity="0.55" className="boz-wave-drift slow" />
 
       {/* main flowing orange sweep */}
+      <g className="boz-wave-drift">
       <path d="M 1536,360 C 1300,300 1160,520 970,650 C 780,780 660,730 520,880 C 420,990 350,1010 260,1024 L 1536,1024 Z"
         fill="url(#bozWaveOrange)" />
       <path d="M 1536,360 C 1300,300 1160,520 970,650 C 780,780 660,730 520,880 C 420,990 350,1010 260,1024"
         fill="none" stroke="#F4C066" strokeWidth="2.5" opacity="0.8" />
+      </g>
 
       {/* small orange bulge, bottom-left */}
       <path d="M 0,760 C 90,820 190,900 130,1024 L 0,1024 Z" fill="url(#bozWaveOrangeSmall)" />

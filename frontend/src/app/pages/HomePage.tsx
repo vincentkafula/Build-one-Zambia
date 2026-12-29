@@ -332,7 +332,7 @@ export function HomePage() {
           {[
             { to: '/results/parliament', label: 'National Assembly', sub: 'MP results by constituency', bg: 'from-[#DC2626] via-[#DC2626] to-[#B91C1C]' },
             { to: '/results/mayoral',    label: 'Mayoral Elections', sub: 'City & district council leaders', bg: 'from-[#198754] via-[#198754] to-[#146644]' },
-            { to: '/results/councillor', label: 'Ward Councillors',  sub: 'Local government representatives', bg: 'from-[#F59E0B] via-[#F59E0B] to-[#D97706]' },
+            { to: '/results/councillor', label: 'Ward Councillors',  sub: 'Local government representatives', bg: 'from-[#B45309] via-[#B45309] to-[#92400E]' },
           ].map(({ to, label, sub, bg }) => (
             <Link
               key={to}

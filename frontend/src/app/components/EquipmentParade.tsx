@@ -139,7 +139,7 @@ export function EquipmentParade() {
           style={{
             fontFamily: 'Open Sans, sans-serif',
             fontSize: '14px',
-            color: '#d1fae5',
+            color: '#ffffff',
             opacity: 0.9,
             textShadow: '0 1px 6px rgba(0,0,0,0.5)',
           }}
@@ -177,7 +177,7 @@ export function EquipmentParade() {
           right: '24px',
           fontFamily: 'Oswald, sans-serif',
           fontSize: '13px',
-          color: 'rgba(255,255,255,0.7)',
+          color: '#ffffff',
           letterSpacing: '0.12em',
         }}
       >

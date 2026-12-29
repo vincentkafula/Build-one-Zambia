@@ -118,8 +118,8 @@ function StatusBadge({ status }: { status: string }) {
 function Field({ label, value }: { label: string; value: string }) {
   return (
     <div>
-      <p className="text-xs mb-1" style={{ color: 'rgba(255,255,255,0.35)', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.08em' }}>{label}</p>
-      <p style={{ color: 'rgba(255,255,255,0.85)', fontSize: '0.9rem' }}>{value}</p>
+      <p className="text-xs mb-1" style={{ color: 'rgba(255,255,255,0.88)', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.08em' }}>{label}</p>
+      <p style={{ color: 'rgba(255,255,255,0.88)', fontSize: '0.9rem' }}>{value}</p>
     </div>
   );
 }
@@ -139,7 +139,7 @@ function VoterTurnoutSection() {
       <div className="flex items-center justify-between mb-2">
         <div>
           <h2 style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.4rem', letterSpacing: '0.04em', color: '#fff' }}>Voter Turnout by Provinces</h2>
-          <p style={{ color: 'rgba(255,255,255,0.38)', fontSize: '0.8rem', marginTop: 3 }}>2026 Zambian General Elections — Admin only · ECZ Electoral Register</p>
+          <p style={{ color: 'rgba(255,255,255,0.88)', fontSize: '0.8rem', marginTop: 3 }}>2026 Zambian General Elections — Admin only · ECZ Electoral Register</p>
         </div>
         <button
           onClick={() => setEditMode(v => !v)}
@@ -156,7 +156,7 @@ function VoterTurnoutSection() {
           { label: 'National Turnout', value: `${overallPct.toFixed(1)}%`, color: turnoutColor(overallPct) },
         ].map(s => (
           <div key={s.label} className="rounded-2xl p-4" style={{ backgroundColor: '#007A30', border: '1px solid rgba(255,255,255,0.07)' }}>
-            <p style={{ color: 'rgba(255,255,255,0.38)', fontSize: '0.72rem', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.1em' }}>{s.label}</p>
+            <p style={{ color: 'rgba(255,255,255,0.88)', fontSize: '0.72rem', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.1em' }}>{s.label}</p>
             <p style={{ color: s.color, fontFamily: 'Oswald, sans-serif', fontSize: '1.4rem', letterSpacing: '0.04em', marginTop: 4 }}>{s.value}</p>
           </div>
         ))}
@@ -164,7 +164,7 @@ function VoterTurnoutSection() {
       <div className="rounded-2xl overflow-hidden" style={{ backgroundColor: '#007A30', border: '1px solid rgba(255,255,255,0.07)' }}>
         <div className="grid grid-cols-12 px-5 py-3" style={{ borderBottom: '1px solid rgba(255,255,255,0.06)' }}>
           {['Province', 'Votes Cast / Registered', 'Turnout %', 'Status'].map(h => (
-            <p key={h} className="text-xs col-span-3" style={{ color: 'rgba(255,255,255,0.3)', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.1em' }}>{h}</p>
+            <p key={h} className="text-xs col-span-3" style={{ color: 'rgba(255,255,255,0.88)', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.1em' }}>{h}</p>
           ))}
         </div>
         {PROVINCES_TURNOUT.map((p, idx) => {
@@ -175,7 +175,7 @@ function VoterTurnoutSection() {
           return (
             <div key={p.name} className="grid grid-cols-12 items-center px-5 py-4" style={{ borderBottom: isLast ? 'none' : '1px solid rgba(255,255,255,0.04)' }}>
               <div className="col-span-3">
-                <p style={{ color: 'rgba(255,255,255,0.85)', fontSize: '0.88rem' }}>{p.name}</p>
+                <p style={{ color: 'rgba(255,255,255,0.88)', fontSize: '0.88rem' }}>{p.name}</p>
               </div>
               <div className="col-span-3 pr-4">
                 {editMode ? (
@@ -187,7 +187,7 @@ function VoterTurnoutSection() {
                   />
                 ) : (
                   <div>
-                    <p style={{ color: 'rgba(255,255,255,0.55)', fontSize: '0.75rem' }}>{cast.toLocaleString()} / {p.registered.toLocaleString()}</p>
+                    <p style={{ color: 'rgba(255,255,255,0.88)', fontSize: '0.75rem' }}>{cast.toLocaleString()} / {p.registered.toLocaleString()}</p>
                     <div className="h-1.5 rounded-full overflow-hidden mt-1.5" style={{ backgroundColor: 'rgba(255,255,255,0.07)' }}>
                       <div className="h-1.5 rounded-full transition-all duration-700" style={{ width: `${pct}%`, background: color, boxShadow: `0 0 6px ${color}60` }} />
                     </div>
@@ -327,7 +327,7 @@ export default function ManagerDashboard() {
                 </div>
                 <div>
                   <p className="text-sm font-bold text-white">{ROLE_LABELS[electionUser.role] ?? electionUser.role}</p>
-                  <p className="text-xs" style={{ color: 'rgba(255,255,255,0.5)' }}>
+                  <p className="text-xs" style={{ color: 'rgba(255,255,255,0.88)' }}>
                     {electionUser.name} · Scope: {electionUser.scopeName ?? 'National'} · @{electionUser.username}
                   </p>
                 </div>
@@ -344,7 +344,7 @@ export default function ManagerDashboard() {
             )}
             <div className="mb-6">
               <h2 style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.4rem', letterSpacing: '0.04em', color: '#fff' }}>Manager Dashboard</h2>
-              <p style={{ color: 'rgba(255,255,255,0.38)', fontSize: '0.82rem', marginTop: 4 }}>2026 Zambian General Elections — National Electoral Register (ECZ Official)</p>
+              <p style={{ color: 'rgba(255,255,255,0.88)', fontSize: '0.82rem', marginTop: 4 }}>2026 Zambian General Elections — National Electoral Register (ECZ Official)</p>
             </div>
             <div className="grid grid-cols-2 md:grid-cols-3 gap-4 mb-6">
               <StatCard label="Registered Voters" value={totalRegistered.toLocaleString()} sub="ECZ Electoral Register 2026" accentColor={A} icon={<Users size={16} />} />
@@ -358,11 +358,11 @@ export default function ManagerDashboard() {
               <div className="space-y-3">
                 {provinceStats.map(p => (
                   <div key={p.id} className="flex items-center gap-3 py-1">
-                    <p className="w-36 shrink-0" style={{ color: 'rgba(255,255,255,0.7)', fontSize: '0.82rem' }}>{p.name}</p>
+                    <p className="w-36 shrink-0" style={{ color: 'rgba(255,255,255,0.88)', fontSize: '0.82rem' }}>{p.name}</p>
                     <div className="flex-1 rounded-full h-1.5 overflow-hidden" style={{ backgroundColor: 'rgba(255,255,255,0.07)' }}>
                       <div className="h-1.5 rounded-full" style={{ width: `${(p.registeredVoters / totalRegistered) * 100}%`, background: A, boxShadow: `0 0 6px ${A}60` }} />
                     </div>
-                    <p className="w-24 text-right shrink-0" style={{ color: 'rgba(255,255,255,0.45)', fontSize: '0.75rem' }}>{p.registeredVoters.toLocaleString()}</p>
+                    <p className="w-24 text-right shrink-0" style={{ color: 'rgba(255,255,255,0.88)', fontSize: '0.75rem' }}>{p.registeredVoters.toLocaleString()}</p>
                   </div>
                 ))}
               </div>
@@ -418,12 +418,12 @@ export default function ManagerDashboard() {
           <div className="space-y-6">
             <div>
               <h2 className="text-xl font-bold" style={{ color: 'rgba(255,255,255,0.9)' }}>Live Results Engine</h2>
-              <p className="text-sm mt-1" style={{ color: 'rgba(255,255,255,0.4)' }}>Auto-calculated aggregations from all polling station submissions. Refreshes every 30 seconds.</p>
+              <p className="text-sm mt-1" style={{ color: 'rgba(255,255,255,0.88)' }}>Auto-calculated aggregations from all polling station submissions. Refreshes every 30 seconds.</p>
             </div>
             <div className="grid grid-cols-1 gap-8">
               {(['presidential', 'parliament', 'mayoral', 'councillor'] as const).map(et => (
                 <div key={et} className="rounded-2xl p-6" style={{ backgroundColor: '#007A30', border: '1px solid rgba(255,255,255,0.07)' }}>
-                  <h3 className="text-base font-semibold capitalize mb-4 pb-3" style={{ color: 'rgba(255,255,255,0.7)', borderBottom: '1px solid rgba(255,255,255,0.07)' }}>
+                  <h3 className="text-base font-semibold capitalize mb-4 pb-3" style={{ color: 'rgba(255,255,255,0.88)', borderBottom: '1px solid rgba(255,255,255,0.07)' }}>
                     {et === 'parliament' ? 'Parliamentary' : et.charAt(0).toUpperCase() + et.slice(1)} Election
                   </h3>
                   <Suspense fallback={<SectionLoader />}>
@@ -440,25 +440,25 @@ export default function ManagerDashboard() {
           <div>
             <div className="mb-6">
               <h2 style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.4rem', letterSpacing: '0.04em', color: '#fff' }}>Electoral Register by Province</h2>
-              <p style={{ color: 'rgba(255,255,255,0.38)', fontSize: '0.82rem', marginTop: 4 }}>Source: ECZ — 2026 General Elections official register</p>
+              <p style={{ color: 'rgba(255,255,255,0.88)', fontSize: '0.82rem', marginTop: 4 }}>Source: ECZ — 2026 General Elections official register</p>
             </div>
             <div className="overflow-x-auto">
               <table className="w-full text-sm rounded-2xl overflow-hidden" style={{ backgroundColor: '#007A30', border: '1px solid rgba(255,255,255,0.07)' }}>
                 <thead>
                   <tr style={{ borderBottom: '1px solid rgba(255,255,255,0.07)' }}>
                     {['Province', 'Districts', 'Constituencies', 'Wards', 'Polling Stations', 'Registered Voters'].map(h => (
-                      <th key={h} className="text-left px-4 py-3" style={{ color: 'rgba(255,255,255,0.35)', fontFamily: 'Oswald, sans-serif', fontSize: '0.7rem', letterSpacing: '0.1em' }}>{h}</th>
+                      <th key={h} className="text-left px-4 py-3" style={{ color: 'rgba(255,255,255,0.88)', fontFamily: 'Oswald, sans-serif', fontSize: '0.7rem', letterSpacing: '0.1em' }}>{h}</th>
                     ))}
                   </tr>
                 </thead>
                 <tbody>
                   {provinceStats.map(p => (
                     <tr key={p.id} style={{ borderBottom: '1px solid rgba(255,255,255,0.04)' }}>
-                      <td className="px-4 py-3" style={{ color: 'rgba(255,255,255,0.85)' }}>{p.name} Province</td>
-                      <td className="px-4 py-3" style={{ color: 'rgba(255,255,255,0.5)' }}>{p.districts}</td>
-                      <td className="px-4 py-3" style={{ color: 'rgba(255,255,255,0.5)' }}>{p.constituencies}</td>
-                      <td className="px-4 py-3" style={{ color: 'rgba(255,255,255,0.5)' }}>{p.wards.toLocaleString()}</td>
-                      <td className="px-4 py-3" style={{ color: 'rgba(255,255,255,0.5)' }}>{p.pollingStations.toLocaleString()}</td>
+                      <td className="px-4 py-3" style={{ color: 'rgba(255,255,255,0.88)' }}>{p.name} Province</td>
+                      <td className="px-4 py-3" style={{ color: 'rgba(255,255,255,0.88)' }}>{p.districts}</td>
+                      <td className="px-4 py-3" style={{ color: 'rgba(255,255,255,0.88)' }}>{p.constituencies}</td>
+                      <td className="px-4 py-3" style={{ color: 'rgba(255,255,255,0.88)' }}>{p.wards.toLocaleString()}</td>
+                      <td className="px-4 py-3" style={{ color: 'rgba(255,255,255,0.88)' }}>{p.pollingStations.toLocaleString()}</td>
                       <td className="px-4 py-3" style={{ color: A, fontFamily: 'Oswald, sans-serif' }}>{p.registeredVoters.toLocaleString()}</td>
                     </tr>
                   ))}
@@ -482,7 +482,7 @@ export default function ManagerDashboard() {
             <div>
               <div className="mb-6">
                 <h2 style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.4rem', letterSpacing: '0.04em', color: '#fff' }}>Admin Panel — Management Hub</h2>
-                <p style={{ color: 'rgba(255,255,255,0.38)', fontSize: '0.82rem', marginTop: 4 }}>Manage all content, users, candidates, and system settings</p>
+                <p style={{ color: 'rgba(255,255,255,0.88)', fontSize: '0.82rem', marginTop: 4 }}>Manage all content, users, candidates, and system settings</p>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                 {[
@@ -521,7 +521,7 @@ export default function ManagerDashboard() {
                     </div>
                     <div>
                       <p style={{ color: '#fff', fontSize: '0.88rem', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.04em' }}>{card.label}</p>
-                      <p className="mt-1" style={{ color: 'rgba(255,255,255,0.38)', fontSize: '0.73rem', lineHeight: 1.4 }}>{card.desc}</p>
+                      <p className="mt-1" style={{ color: 'rgba(255,255,255,0.88)', fontSize: '0.73rem', lineHeight: 1.4 }}>{card.desc}</p>
                     </div>
                   </button>
                 ))}
@@ -550,7 +550,7 @@ export default function ManagerDashboard() {
                   };
                   return editing ? (
                     <div key={k}>
-                      <label className="block text-xs mb-1" style={{ color: 'rgba(255,255,255,0.35)', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.1em' }}>{labels[k]}</label>
+                      <label className="block text-xs mb-1" style={{ color: 'rgba(255,255,255,0.88)', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.1em' }}>{labels[k]}</label>
                       <input className="w-full px-3 py-2.5 rounded-xl text-sm" value={manager[k]}
                         onChange={e => setManager(p => ({ ...p, [k]: e.target.value }))}
                         style={{ backgroundColor: 'rgba(255,255,255,0.06)', border: `1px solid ${A}40`, color: '#fff', outline: 'none' }} />
@@ -576,7 +576,7 @@ export default function ManagerDashboard() {
                   { label: 'Confirm New Password', value: pwConfirm, onChange: setPwConfirm },
                 ].map(({ label, value, onChange }) => (
                   <div key={label}>
-                    <label className="text-xs mb-1 block" style={{ color: 'rgba(255,255,255,0.35)', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.1em' }}>{label.toUpperCase()}</label>
+                    <label className="text-xs mb-1 block" style={{ color: 'rgba(255,255,255,0.88)', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.1em' }}>{label.toUpperCase()}</label>
                     <input type="password" className="w-full px-3 py-2.5 rounded-xl text-sm" placeholder="••••••••"
                       value={value} onChange={e => onChange(e.target.value)}
                       style={{ backgroundColor: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.1)', color: '#fff', outline: 'none' }} />

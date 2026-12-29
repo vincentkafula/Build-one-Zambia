@@ -4,7 +4,7 @@ import { useForm } from 'react-hook-form';
 import { Building, Lock, ArrowRight, ArrowLeft, CheckCircle, Eye, EyeOff, Copy, Loader2 } from 'lucide-react';
 import { registrationApi } from '../../lib/api';
 
-const ACCENT_COLOR = '#16a34a';
+const ACCENT_COLOR = '#15803d';
 
 interface ChamberFormData {
   chamberName: string;
@@ -149,7 +149,7 @@ export default function ChamberRegistration() {
               </button>
             )}
 
-            <button onClick={() => navigate('/')} className="text-sm underline" style={{ color: '#9ca3af' }}>
+            <button onClick={() => navigate('/')} className="text-sm underline" style={{ color: '#5f6673' }}>
               Return to home page
             </button>
           </div>
@@ -183,12 +183,12 @@ export default function ChamberRegistration() {
                     className="w-10 h-10 rounded-full flex items-center justify-center mb-2 transition-all"
                     style={{
                       backgroundColor: currentStep >= step.num ? ACCENT_COLOR : '#e5e7eb',
-                      color: currentStep >= step.num ? '#fff' : '#9ca3af',
+                      color: currentStep >= step.num ? '#fff' : '#5f6673',
                     }}
                   >
                     <step.icon className="w-4 h-4" />
                   </div>
-                  <span className="text-xs text-center" style={{ color: currentStep >= step.num ? ACCENT_COLOR : '#9ca3af' }}>
+                  <span className="text-xs text-center" style={{ color: currentStep >= step.num ? ACCENT_COLOR : '#5f6673' }}>
                     {step.label}
                   </span>
                 </div>

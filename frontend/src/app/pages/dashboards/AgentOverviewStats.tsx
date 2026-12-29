@@ -29,7 +29,7 @@ function StatCard({ label, value }: { label: string; value: string | number; col
   return (
     <div className="rounded-2xl p-4 text-center" style={{ backgroundColor: CARD_BG }}>
       <p style={{ color: '#fff', fontSize: '1.8rem', fontFamily: 'Oswald, sans-serif', lineHeight: 1 }}>{value}</p>
-      <p style={{ color: 'rgba(255,255,255,0.85)', fontSize: '0.7rem', marginTop: 6 }}>{label}</p>
+      <p style={{ color: 'rgba(255,255,255,0.88)', fontSize: '0.7rem', marginTop: 6 }}>{label}</p>
     </div>
   );
 }

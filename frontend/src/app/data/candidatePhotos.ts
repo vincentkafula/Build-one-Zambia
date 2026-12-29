@@ -1,17 +1,17 @@
-import mundubilePhoto from '../../imports/Mundubile.jpg';
-import kalabaPhoto from '../../imports/kalaba-hary-2-e1775812899198-1068x757.jpeg';
+import mundubilePhoto from '../../assets/photos/Mundubile.webp';
+import kalabaPhoto from '../../assets/photos/kalaba-hary-2-e1775812899198-1068x757.webp';
 import hhPhoto from '../../imports/Picture1.jpg';
-import mmembePhoto from '../../imports/image-3.png';
-import kbfPhoto from '../../imports/image-4.png';
+import mmembePhoto from '../../assets/photos/image-3.webp';
+import kbfPhoto from '../../assets/photos/image-4.webp';
 import kundaPhoto from '../../imports/image-5.png';
-import mushimbaPhoto from '../../imports/image-6.png';
+import mushimbaPhoto from '../../assets/photos/image-6.webp';
 import chunguPhoto from '../../imports/image-7.png';
-import katutaPhoto from '../../imports/image-8.png';
-import pulePhoto from '../../imports/image-9.png';
-import siamunenePhoto from '../../imports/image-10.png';
-import njobvuPhoto from '../../imports/image-11.png';
-import silumbePhoto from '../../imports/image-12.png';
-import chansaPhoto from '../../imports/image-13.png';
+import katutaPhoto from '../../assets/photos/image-8.webp';
+import pulePhoto from '../../assets/photos/image-9.webp';
+import siamunenePhoto from '../../assets/photos/image-10.webp';
+import njobvuPhoto from '../../assets/photos/image-11.webp';
+import silumbePhoto from '../../assets/photos/image-12.webp';
+import chansaPhoto from '../../assets/photos/image-13.webp';
 
 export const candidatePhotos: Record<string, string> = {
   bm:     mundubilePhoto,

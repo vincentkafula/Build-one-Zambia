@@ -1,0 +1,385 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   BOZ motion system
+   One set of timings and curves for the whole site. Scroll reveals live in
+   src/app/motion/reveal.ts; everything here is hover, press, open/close,
+   ambient and hero motion. Only transform, translate, scale, opacity and
+   clip-path are animated on a loop or on scroll, so it stays on the GPU.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+:root {
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --t-fast: 180ms;
+  --t-base: 320ms;
+  --t-slow: 900ms;
+
+  /* Text accents that stay readable on the brand green */
+  --boz-gold: #ffc947;
+  --boz-cream: #ffeecb;
+}
+
+/* ── Scroll progress ─────────────────────────────────────────────────────── */
+
+.boz-progress { display: none; }
+
+@supports (animation-timeline: scroll()) {
+  .boz-progress {
+    display: block;
+    position: fixed;
+    inset: 0 0 auto;
+    height: 3px;
+    z-index: 60;
+    pointer-events: none;
+    background: linear-gradient(90deg, #dc2626, #f47920 60%, var(--boz-gold));
+    transform-origin: 0 50%;
+    animation: boz-progress linear both;
+    animation-timeline: scroll(root block);
+  }
+}
+@keyframes boz-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* ── Page change: three flag stripes cross the top edge ──────────────────── */
+
+.boz-wipe { position: fixed; inset: 0 0 auto; height: 6px; z-index: 70; pointer-events: none; overflow: hidden; }
+.boz-wipe i {
+  position: absolute;
+  inset: 0;
+  transform: translateX(-101%);
+  animation: boz-wipe 900ms var(--ease-in-out) both;
+}
+.boz-wipe i:nth-child(1) { background: #dc2626; }
+.boz-wipe i:nth-child(2) { background: #111111; animation-delay: 70ms; }
+.boz-wipe i:nth-child(3) { background: #f47920; animation-delay: 140ms; }
+@keyframes boz-wipe {
+  0% { transform: translateX(-101%); }
+  50% { transform: translateX(0); }
+  100% { transform: translateX(101%); }
+}
+
+/* ── Loader: the flag stripes, being built ───────────────────────────────── */
+
+/* Quick loads never show it, so pages don't flash */
+.boz-loader { animation: boz-fade 300ms 220ms ease-out both; }
+.boz-loader-bars { display: flex; align-items: flex-end; gap: 6px; height: 44px; }
+.boz-loader-bars i {
+  width: 11px;
+  height: 100%;
+  border-radius: 2px;
+  transform-origin: 50% 100%;
+  animation: boz-build 1.3s var(--ease-in-out) infinite alternate both;
+}
+.boz-loader-bars i:nth-child(1) { background: #dc2626; }
+.boz-loader-bars i:nth-child(2) { background: #111111; animation-delay: 160ms; }
+.boz-loader-bars i:nth-child(3) { background: #f47920; animation-delay: 320ms; }
+@keyframes boz-build { from { transform: scaleY(0.18); } to { transform: scaleY(1); } }
+@keyframes boz-fade { from { opacity: 0; } }
+
+/* ── Calls to action ─────────────────────────────────────────────────────── */
+
+.boz-cta {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  translate: var(--mx, 0) var(--my, 0);
+  transition: translate 500ms var(--ease-out), scale var(--t-fast) var(--ease-out),
+    box-shadow var(--t-base) var(--ease-out), background-color var(--t-fast) ease, opacity var(--t-fast) ease;
+}
+.boz-cta[data-pointer] { transition-duration: 120ms, 180ms, 320ms, 180ms, 180ms; }
+.boz-cta::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(105deg, transparent 35%, rgb(255 255 255 / 0.28) 50%, transparent 65%);
+  transform: translateX(-110%);
+}
+.boz-cta svg { transition: translate var(--t-base) var(--ease-out); }
+.boz-cta:active { scale: 0.97; }
+@media (hover: hover) {
+  .boz-cta:hover { box-shadow: 0 14px 30px -10px rgb(0 0 0 / 0.45); }
+  .boz-cta:hover::after { transform: translateX(110%); transition: transform 750ms var(--ease-out); }
+  .boz-cta:hover svg { translate: 5px 0; }
+}
+
+button:not(:disabled):active,
+[data-slot='button']:not(:disabled):active { scale: 0.98; }
+
+/* Text links with an arrow */
+.boz-link { position: relative; }
+.boz-link::after {
+  content: '';
+  position: absolute;
+  left: 0; right: 0; bottom: -4px;
+  height: 2px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: 100% 50%;
+  transition: transform 450ms var(--ease-out);
+}
+.boz-link svg { transition: translate var(--t-base) var(--ease-out); }
+@media (hover: hover) {
+  .boz-link:hover::after { transform: scaleX(1); transform-origin: 0 50%; }
+  .boz-link:hover svg { translate: 5px 0; }
+}
+
+/* ── Cards ───────────────────────────────────────────────────────────────── */
+/* data-card is added by the reveal script to bordered or raised grid items.
+   `translate` is used so a card's own transform still works. */
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  [data-card] {
+    transition: translate 450ms var(--ease-out), scale 450ms var(--ease-out), box-shadow 450ms var(--ease-out),
+      background-color var(--t-base) ease, border-color var(--t-base) ease, transform 450ms var(--ease-out);
+  }
+  [data-card]:hover { translate: 0 -5px; box-shadow: 0 22px 40px -20px rgb(0 30 12 / 0.38); }
+  [data-card] img { transition: scale 900ms var(--ease-out); }
+  [data-card]:hover img { scale: 1.035; }
+
+  [data-tilt] {
+    transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    transition: transform 600ms var(--ease-out), translate 450ms var(--ease-out), box-shadow 450ms var(--ease-out),
+      background-color var(--t-base) ease, border-color var(--t-base) ease;
+  }
+  [data-tilt][data-pointer] { transition-duration: 140ms, 450ms, 450ms, 320ms, 320ms; }
+}
+
+/* Soft light that follows the cursor across dark panels */
+[data-glow] { position: relative; }
+[data-glow]::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(320px circle at var(--gx, 50%) var(--gy, 50%), rgb(255 201 71 / 0.16), transparent 70%);
+  transition: opacity 400ms ease;
+}
+[data-glow][data-pointer]::before { opacity: 1; }
+
+/* ── Figures ─────────────────────────────────────────────────────────────── */
+
+.boz-count { display: inline-grid; font-variant-numeric: tabular-nums; }
+.boz-count-size, .boz-count-live { grid-area: 1 / 1; }
+.boz-count-size { visibility: hidden; }
+
+/* ── Main navigation ─────────────────────────────────────────────────────── */
+
+.boz-nav-item { position: relative; }
+.boz-nav-item::after {
+  content: '';
+  position: absolute;
+  left: 1rem; right: 1rem; bottom: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--boz-gold);
+  transform: scaleX(0);
+  transform-origin: 100% 50%;
+  transition: transform 420ms var(--ease-out);
+}
+.boz-nav-item:hover::after,
+.boz-nav-item[data-active='true']::after,
+.boz-nav-item[data-open='true']::after { transform: scaleX(1); transform-origin: 0 50%; }
+
+.boz-drop {
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(-8px) scale(0.985);
+  transform-origin: 20% 0;
+  transition: opacity 200ms ease, transform 300ms var(--ease-out), visibility 0s 300ms;
+}
+.boz-drop[data-open='true'] { visibility: visible; opacity: 1; transform: none; transition-delay: 0s; }
+.boz-drop > a {
+  position: relative;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 200ms ease, transform 380ms var(--ease-out), background-color var(--t-fast) ease;
+}
+.boz-drop[data-open='true'] > a { opacity: 1; transform: none; transition-delay: calc(var(--i) * 28ms + 40ms), calc(var(--i) * 28ms + 40ms), 0s; }
+.boz-drop > a::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 10px; bottom: 10px;
+  width: 3px;
+  background: var(--boz-gold);
+  transform: scaleY(0);
+  transition: transform 300ms var(--ease-out);
+}
+.boz-drop > a:hover, .boz-drop > a:focus-visible { background-color: rgb(255 255 255 / 0.08); }
+.boz-drop > a:hover::before, .boz-drop > a:focus-visible::before { transform: scaleY(1); }
+
+/* Height animation without measuring anything */
+.boz-fold { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows 420ms var(--ease-out), visibility 0s 420ms; }
+.boz-fold[data-open='true'] { grid-template-rows: 1fr; visibility: visible; transition-delay: 0s; }
+.boz-fold > * { min-height: 0; overflow: hidden; }
+
+/* ── Overlays ────────────────────────────────────────────────────────────── */
+
+.boz-overlay { animation: boz-fade 280ms ease-out both; }
+.boz-panel { animation: boz-panel 520ms var(--ease-out) both; }
+@keyframes boz-panel { from { opacity: 0; transform: translateY(22px) scale(0.975); } }
+.boz-sheet-up { animation: boz-sheet-up 600ms 300ms var(--ease-out) both; }
+@keyframes boz-sheet-up { from { transform: translateY(100%); } }
+
+/* ── Homepage hero ───────────────────────────────────────────────────────── */
+
+.boz-hero { isolation: isolate; }
+
+.boz-hero-light { position: absolute; border-radius: 50%; pointer-events: none; z-index: -1; will-change: transform; }
+.boz-hero-light.a {
+  width: 70vmax; height: 70vmax; left: -28vmax; top: -34vmax;
+  background: radial-gradient(closest-side, rgb(38 176 88 / 0.55), transparent);
+  animation: boz-drift-a 22s ease-in-out infinite alternate;
+}
+.boz-hero-light.b {
+  width: 60vmax; height: 60vmax; right: -18vmax; bottom: -30vmax;
+  background: radial-gradient(closest-side, rgb(244 121 32 / 0.34), transparent);
+  animation: boz-drift-b 27s ease-in-out infinite alternate;
+}
+@keyframes boz-drift-a { to { transform: translate(16vmax, 12vmax) scale(1.15); } }
+@keyframes boz-drift-b { to { transform: translate(-14vmax, -10vmax) scale(1.2); } }
+
+/* Entrance: rule → headline → copy → button, while the portrait is built up */
+.boz-in { animation: boz-in 900ms calc(var(--d, 0) * 1ms) var(--ease-out) both; }
+@keyframes boz-in { from { opacity: 0; transform: translateY(22px); } }
+
+.boz-rule { transform-origin: 0 50%; animation: boz-rule 700ms calc(var(--d, 0) * 1ms) var(--ease-out) both; }
+@keyframes boz-rule { from { transform: scaleX(0); } }
+
+/* Each headline line rises from behind its own edge */
+.boz-line { display: block; overflow: hidden; padding-bottom: 0.12em; margin-bottom: -0.12em; }
+.boz-line > span { display: block; animation: boz-line 1100ms calc(var(--d, 0) * 1ms) var(--ease-out) both; }
+@keyframes boz-line { from { transform: translateY(108%) rotate(2.5deg); } }
+.boz-line > span { transform-origin: 0 100%; }
+
+.boz-stage { position: relative; display: flex; align-items: flex-end; justify-content: center; height: 440px; }
+.boz-stage-inner { position: relative; width: 340px; height: 440px; --s: 0.76; }
+.boz-disc {
+  position: absolute;
+  left: 50%; bottom: 0;
+  width: calc(480px * var(--s)); height: calc(480px * var(--s));
+  margin-left: calc(-240px * var(--s));
+  border-radius: 50%;
+  background: #c41a1a;
+  animation: boz-disc 1200ms 150ms var(--ease-out) both;
+}
+@keyframes boz-disc { from { transform: scale(0); } }
+.boz-ring {
+  position: absolute;
+  left: 50%; bottom: calc(-26px * var(--s));
+  width: calc(532px * var(--s)); height: calc(532px * var(--s));
+  margin-left: calc(-266px * var(--s));
+  overflow: visible;
+}
+.boz-ring circle {
+  fill: none;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: var(--len) 100;
+  transform-origin: 50% 50%;
+  animation: boz-ring 1600ms 450ms var(--ease-out) both, boz-turn 48s linear infinite;
+}
+@keyframes boz-ring { from { stroke-dasharray: 0 100; } }
+@keyframes boz-turn { to { transform: rotate(360deg); } }
+.boz-portrait {
+  position: absolute;
+  left: 50%; bottom: 0;
+  width: calc(340px * var(--s)); height: calc(540px * var(--s));
+  margin-left: calc(-170px * var(--s));
+  overflow: hidden;
+  border-radius: 50% 50% 0 0 / 30% 30% 0 0;
+  animation: boz-portrait 1300ms 380ms var(--ease-out) both;
+}
+@keyframes boz-portrait { from { opacity: 0; transform: translateY(70px); } }
+.boz-portrait img {
+  position: absolute;
+  inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  object-position: top;
+  opacity: 0;
+  transform: scale(1.05);
+  transform-origin: 50% 100%;
+  transition: opacity 900ms ease, transform 4500ms var(--ease-out);
+}
+.boz-portrait img[data-on='true'] { opacity: 1; transform: none; }
+
+.boz-dot { width: 24px; height: 24px; display: grid; place-items: center; }
+.boz-dot::before {
+  content: '';
+  width: 8px; height: 8px;
+  border-radius: 99px;
+  background: rgb(255 255 255 / 0.5);
+  transition: transform 350ms var(--ease-out), background-color 200ms ease;
+}
+.boz-dot[data-on='true']::before { background: #fff; transform: scaleX(2.2); }
+
+.boz-badge { animation: boz-badge 900ms 1000ms var(--ease-out) both; }
+@keyframes boz-badge { from { opacity: 0; transform: translateX(-34px); } }
+
+@media (min-width: 1024px) {
+  .boz-stage { height: 92vh; }
+  .boz-stage-inner { width: 480px; height: 600px; margin-bottom: 60px; --s: 1; }
+}
+@media (min-width: 1024px) and (max-height: 740px) {
+  .boz-stage-inner { height: 480px; margin-bottom: 30px; --s: 0.82; }
+}
+
+/* ── Scroll-linked depth (browsers without support simply stay still) ────── */
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .boz-parallax { overflow: hidden; view-timeline: --boz-scene block; }
+    .boz-parallax > img, .boz-parallax > .boz-parallax-layer {
+      animation: boz-parallax linear both;
+      animation-timeline: --boz-scene;
+    }
+    @keyframes boz-parallax {
+      from { transform: scale(1.18) translateY(-6%); }
+      to { transform: scale(1.18) translateY(6%); }
+    }
+
+    /* The hero recedes as the page moves on */
+    @media (min-width: 1024px) {
+      .boz-hero { view-timeline: --boz-hero block; }
+      .boz-hero-copy { animation: boz-recede linear both; animation-timeline: --boz-hero; animation-range: exit 0% exit 90%; }
+      .boz-hero-art { animation: boz-recede-art linear both; animation-timeline: --boz-hero; animation-range: exit 0% exit 100%; }
+      @keyframes boz-recede { to { transform: translateY(90px); opacity: 0.15; } }
+      @keyframes boz-recede-art { to { transform: translateY(150px) scale(0.96); } }
+    }
+  }
+}
+
+/* ── Wave backdrop (shop, leadership, shadow cabinet) ────────────────────── */
+
+.boz-wave-drift { animation: boz-wave 26s ease-in-out infinite alternate; transform-origin: 100% 100%; }
+.boz-wave-drift.slow { animation-duration: 38s; animation-direction: alternate-reverse; }
+@keyframes boz-wave { from { transform: scale(1); } to { transform: scale(1.05, 1.09); } }
+
+/* ── Shared UI kit (forms, tabs, accordions) ─────────────────────────────── */
+
+[data-slot='tabs-content'][data-state='active'] { animation: boz-in 420ms var(--ease-out) both; }
+input:not([type='checkbox']):not([type='radio']):focus, select:focus, textarea:focus {
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--ring) 18%, transparent);
+}
+
+/* ── Reduced motion: everything arrives in place, nothing loops ──────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    transition-delay: 0ms !important;
+  }
+  .boz-wipe, .boz-progress { display: none; }
+  .boz-hero-light, .boz-ring circle, .boz-wave-drift { animation: none !important; }
+}
+
+/* Cart button acknowledges each item added */
+.boz-cart-pop { animation: boz-cart-pop 520ms var(--ease-out) both; }
+@keyframes boz-cart-pop { from { opacity: 0; transform: translateX(24px); } }
+
+.boz-drawer { animation: boz-drawer 560ms var(--ease-out) both; }
+@keyframes boz-drawer { from { transform: translateX(100%); } }

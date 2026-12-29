@@ -3,7 +3,7 @@ import { Link, useLocation } from 'react-router';
 import { ArrowRight, ChevronDown } from 'lucide-react';
 import { ImageWithFallback } from '../../components/figma/ImageWithFallback';
 import { mukubesaMundia, mulazaKaira, scartChansa, garyNkombo, willahMudolo, christopherKangombe, josephKalimbwe } from '../../data/leaderPhotos';
-import vincentKafulaLeaderPhoto from '../../../imports/vincent_kafula_leadership.jpg';
+import vincentKafulaLeaderPhoto from '../../../assets/photos/vincent_kafula_leadership.webp';
 import { leadershipApi, Leader } from '../../lib/api';
 import { WaveBackground } from '../../components/WaveBackground';
 import {
@@ -17,28 +17,29 @@ import {
 const COMMUNITY_IMG = 'https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?w=800&h=600&fit=crop&auto=format';
 const YOUTH_IMG     = 'https://images.unsplash.com/photo-1509062522246-3755977927d7?w=700&h=500&fit=crop&auto=format';
 
-function SectionLabel({ text }: { text: string }) {
+/** onLight: used inside the white leadership panel; everywhere else sits on green. */
+function SectionLabel({ text, onLight }: { text: string; onLight?: boolean }) {
   return (
     <div className="flex items-center gap-3 mb-4">
       <span className="block w-8 h-0.5" style={{ backgroundColor: '#dc2626' }} />
-      <span className="text-xs tracking-widest uppercase" style={{ color: '#dc2626', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.2em', fontWeight: 600 }}>
+      <span className="text-xs tracking-widest uppercase" style={{ color: onLight ? '#dc2626' : 'var(--boz-cream)', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.2em', fontWeight: 600 }}>
         {text}
       </span>
     </div>
   );
 }
 
-function H2({ children }: { children: React.ReactNode }) {
+function H2({ children, onLight }: { children: React.ReactNode; onLight?: boolean }) {
   return (
-    <h2 className="mb-6" style={{ fontFamily: 'Oswald, sans-serif', fontSize: 'clamp(1.8rem, 3.5vw, 2.6rem)', fontWeight: 700, color: '#111111', lineHeight: 1.1 }}>
+    <h2 className="mb-6" style={{ fontFamily: 'Oswald, sans-serif', fontSize: 'clamp(1.8rem, 3.5vw, 2.6rem)', fontWeight: 700, color: onLight ? '#111111' : '#ffffff', lineHeight: 1.1 }}>
       {children}
     </h2>
   );
 }
 
-function BodyText({ children, className = '' }: { children: React.ReactNode; className?: string }) {
+function BodyText({ children, className = '', onLight }: { children: React.ReactNode; className?: string; onLight?: boolean }) {
   return (
-    <p className={`leading-relaxed ${className}`} style={{ color: '#9ca3af', fontSize: '15px', lineHeight: 1.85 }}>
+    <p className={`leading-relaxed ${className}`} style={{ color: onLight ? '#4b5563' : 'rgba(255,255,255,0.9)', fontSize: '15px', lineHeight: 1.85 }}>
       {children}
     </p>
   );
@@ -49,8 +50,8 @@ function BulletList({ items }: { items: string[] }) {
     <ul className="space-y-3 my-4">
       {items.map(item => (
         <li key={item} className="flex items-start gap-3">
-          <span className="w-2 h-2 rounded-full mt-2 shrink-0" style={{ backgroundColor: '#dc2626' }} />
-          <span style={{ color: '#d1d5db', fontSize: '15px', lineHeight: 1.7 }}>{item}</span>
+          <span className="w-2 h-2 rounded-full mt-2 shrink-0" style={{ backgroundColor: 'var(--boz-gold)' }} />
+          <span style={{ color: 'rgba(255,255,255,0.92)', fontSize: '15px', lineHeight: 1.7 }}>{item}</span>
         </li>
       ))}
     </ul>
@@ -59,7 +60,7 @@ function BulletList({ items }: { items: string[] }) {
 
 function Blockquote({ children }: { children: React.ReactNode }) {
   return (
-    <blockquote className="my-6 pl-5 italic" style={{ borderLeft: '3px solid #dc2626', color: '#d1d5db', fontSize: '15px', lineHeight: 1.8 }}>
+    <blockquote className="my-6 pl-5 italic" style={{ borderLeft: '3px solid var(--boz-gold)', color: 'rgba(255,255,255,0.92)', fontSize: '15px', lineHeight: 1.8 }}>
       {children}
     </blockquote>
   );
@@ -93,7 +94,7 @@ function LeaderCard({ leader }: { leader: Leader }) {
                 <circle cx="40" cy="28" r="18" fill="#d1d5db" />
                 <ellipse cx="40" cy="72" rx="30" ry="18" fill="#d1d5db" />
               </svg>
-              <span style={{ fontFamily: 'Oswald, sans-serif', fontSize: '9.5px', letterSpacing: '0.12em', color: '#9ca3af' }}>IDENTITY PENDING</span>
+              <span style={{ fontFamily: 'Oswald, sans-serif', fontSize: '9.5px', letterSpacing: '0.12em', color: '#5f6673' }}>IDENTITY PENDING</span>
             </div>
           ) : (
             <ImageWithFallback
@@ -760,10 +761,10 @@ export function AboutPage() {
         <div className="absolute inset-0 opacity-10" style={{ backgroundImage: 'radial-gradient(circle at 50% 40%, #dc2626 0%, transparent 60%)' }} />
         <div className="relative max-w-4xl mx-auto">
           <SectionLabel text="WHO WE ARE" />
-          <h1 className="mb-6" style={{ fontFamily: 'Oswald, sans-serif', fontSize: 'clamp(2.5rem, 6vw, 4.5rem)', lineHeight: 1.1, letterSpacing: '0.03em' }}>
-            ABOUT <span style={{ color: '#dc2626' }}>BUILD ONE ZAMBIA</span>
+          <h1 className="mb-6" style={{ fontFamily: 'Oswald, sans-serif', fontSize: 'clamp(2.5rem, 6vw, 4.5rem)', lineHeight: 1.1, letterSpacing: '0.03em', color: '#ffffff' }}>
+            ABOUT <span style={{ color: 'var(--boz-gold)' }}>BUILD ONE ZAMBIA</span>
           </h1>
-          <p className="max-w-2xl mx-auto" style={{ color: '#9ca3af', fontSize: '1.1rem', lineHeight: 1.8 }}>
+          <p className="max-w-2xl mx-auto" style={{ color: 'rgba(255,255,255,0.92)', fontSize: '1.1rem', lineHeight: 1.8 }}>
             A national movement rooted in the belief that Zambians have everything it takes to transform this country.
           </p>
         </div>
@@ -798,7 +799,7 @@ export function AboutPage() {
       </section>
 
       {/* Taking the First Step */}
-      <section className="py-24 px-4" style={{ backgroundcolor: '#111111' }}>
+      <section className="py-24 px-4">
         <div className="max-w-4xl mx-auto">
           <SectionLabel text="OUR STRATEGY" />
           <H2>Taking the First Step</H2>
@@ -853,9 +854,9 @@ export function AboutPage() {
         <WaveBackground />
         <div className="max-w-4xl mx-auto" style={{ position: 'relative', zIndex: 1 }}>
           <div className="rounded-2xl p-8 sm:p-12" style={{ backgroundColor: '#ffffff', boxShadow: '0 20px 50px -12px rgba(0,0,0,0.4)' }}>
-            <SectionLabel text="OUR LEADERSHIP" />
-            <H2>Leadership</H2>
-            <BodyText className="mb-10">
+            <SectionLabel text="OUR LEADERSHIP" onLight />
+            <H2 onLight>Leadership</H2>
+            <BodyText className="mb-10" onLight>
               Build One Zambia is led by dedicated leaders at every level — from national to branch — working together to bring our vision to life across the country.
             </BodyText>
 
@@ -865,7 +866,7 @@ export function AboutPage() {
       </section>
 
       {/* Membership */}
-      <section className="py-24 px-4" style={{ backgroundcolor: '#111111' }}>
+      <section className="py-24 px-4">
         <div className="max-w-4xl mx-auto">
           <SectionLabel text="GET INVOLVED" />
           <H2>Membership</H2>
@@ -888,9 +889,9 @@ export function AboutPage() {
                 content: 'The Constitution of Zambia remains the foundational policy document of Build One Zambia.',
               },
             ].map(item => (
-              <div key={item.heading} className="p-7" style={{ backgroundcolor: '#111111', border: '1px solid #1f1f1f' }}>
-                <h3 className="mb-3 text-white" style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.1rem', letterSpacing: '0.06em', color: '#dc2626' }}>{item.heading}</h3>
-                <p style={{ color: '#9ca3af', fontSize: '14px', lineHeight: 1.8 }}>{item.content}</p>
+              <div key={item.heading} className="p-7" style={{ backgroundColor: 'rgba(0,0,0,0.16)', border: '1px solid rgba(255,255,255,0.18)', borderRadius: '8px' }}>
+                <h3 className="mb-3 text-white" style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.1rem', letterSpacing: '0.06em', color: 'var(--boz-cream)' }}>{item.heading}</h3>
+                <p style={{ color: 'rgba(255,255,255,0.9)', fontSize: '14px', lineHeight: 1.8 }}>{item.content}</p>
               </div>
             ))}
           </div>
@@ -920,10 +921,10 @@ export function AboutPage() {
               { colour: '#14532d', name: 'Green', border: '#166534', desc: "Celebrates Zambia's rich land and natural fertility — the life-giving soil that has sustained our families for centuries, yet has too often been underutilised or exploited under past systems." },
               { colour: '#854d0e', name: 'Gold', border: '#92400e', desc: "Represents our country's vast mineral wealth — copper, emeralds, and other resources — as well as the broader natural riches of our nation. This wealth belongs to all Zambians, not to a privileged elite." },
             ].map(c => (
-              <div key={c.name} className="p-6" style={{ backgroundcolor: '#111111', border: '1px solid #1f1f1f' }}>
+              <div key={c.name} className="p-6" style={{ backgroundColor: 'rgba(0,0,0,0.16)', border: '1px solid rgba(255,255,255,0.18)', borderRadius: '8px' }}>
                 <div className="w-10 h-10 rounded-full mb-4" style={{ backgroundColor: c.colour, border: `2px solid ${c.border}` }} />
                 <h4 className="mb-2 text-white font-bold" style={{ fontFamily: 'Oswald, sans-serif', letterSpacing: '0.06em' }}>{c.name}</h4>
-                <p style={{ color: '#9ca3af', fontSize: '14px', lineHeight: 1.8 }}>{c.desc}</p>
+                <p style={{ color: 'rgba(255,255,255,0.9)', fontSize: '14px', lineHeight: 1.8 }}>{c.desc}</p>
               </div>
             ))}
           </div>
@@ -947,7 +948,7 @@ export function AboutPage() {
           <p className="text-red-100 mb-8" style={{ fontSize: '15px' }}>Vote Build One Zambia — 14 August 2031</p>
           <Link
             to="/contact"
-            className="inline-flex items-center gap-2 px-8 py-4 font-bold bg-white transition-all duration-200 hover:opacity-90"
+            className="boz-cta inline-flex items-center gap-2 px-8 py-4 font-bold bg-white"
             style={{ fontFamily: 'Oswald, sans-serif', fontSize: '14px', letterSpacing: '0.1em', color: '#dc2626' }}
           >
             GET INVOLVED <ArrowRight className="w-4 h-4" />

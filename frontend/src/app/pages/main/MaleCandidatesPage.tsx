@@ -6,28 +6,28 @@ import { ShadowMinisterContactModal } from '../../components/ShadowMinisterConta
 import { WaveBackground } from '../../components/WaveBackground';
 import { ShadowMinisterProfileModal } from '../../components/ShadowMinisterProfileModal';
 import vincentKafulaPhoto from '../../../imports/vincent_6-1.png';
-import sishuwaPhoto from '../../../imports/Dr_Sishuwa_Sishuwa.jpg';
-import makebiZuluPhoto from '../../../imports/Hon._Makebi_Zulu.jpg';
-import kanyantaKapwepwePhoto from '../../../imports/kanyanta_Kapwepwe.jpg';
-import sililoMwalaPhoto from '../../../imports/Sililo_Mwala.jpg';
+import sishuwaPhoto from '../../../assets/photos/Dr_Sishuwa_Sishuwa.webp';
+import makebiZuluPhoto from '../../../assets/photos/Hon_Makebi_Zulu.webp';
+import kanyantaKapwepwePhoto from '../../../assets/photos/kanyanta_Kapwepwe.webp';
+import sililoMwalaPhoto from '../../../assets/photos/Sililo_Mwala.webp';
 import greyfordMondePhoto from '../../../imports/Hon._Greyford_Monde.jpg';
 import kbfPhoto from '../../../imports/Kelvin_Bwalya_Fube.jpg';
 import garyNkomboPhoto from '../../../imports/Hon._Garry_Nkombo.jpg';
-import kangombePhoto from '../../../imports/Christopher_Kang_ombe.jpg';
+import kangombePhoto from '../../../assets/photos/Christopher_Kang_ombe.webp';
 import binwellMpunduPhoto from '../../../imports/KITWE-District-Commissioner-Binwell-Mpundu.jpg';
 import johnKapilaPhoto from '../../../imports/John_Kapila.jpg';
-import harryKalabaPhoto from '../../../imports/Harry_Kalaba.png';
-import fredMmembePhoto from '../../../imports/Fred_Mm.png';
+import harryKalabaPhoto from '../../../assets/photos/Harry_Kalaba.webp';
+import fredMmembePhoto from '../../../assets/photos/Fred_Mm.webp';
 import bobSichingaPhoto from '../../../imports/Bob_shichinga.png';
-import milesSampaPhoto from '../../../imports/mile_sampa.png';
-import johnSangwaPhoto from '../../../imports/John_Sangwa.png';
-import sakwibaSikotaPhoto from '../../../imports/sikota.png';
-import seanTemboPhoto from '../../../imports/sean_te-1.png';
-import kasondePhoto from '../../../imports/image-21.png';
+import milesSampaPhoto from '../../../assets/photos/mile_sampa.webp';
+import johnSangwaPhoto from '../../../assets/photos/John_Sangwa.webp';
+import sakwibaSikotaPhoto from '../../../assets/photos/sikota.webp';
+import seanTemboPhoto from '../../../assets/photos/sean_te-1.webp';
+import kasondePhoto from '../../../assets/photos/image-21.webp';
 import hamududuPhoto from '../../../imports/image-22.png';
-import haabazookaPhoto from '../../../imports/image-23.png';
+import haabazookaPhoto from '../../../assets/photos/image-23.webp';
 import franklynLuandoPhoto from '../../../imports/frackling_luando.jpg';
-import givenLubindaPhoto from '../../../imports/image-25.png';
+import givenLubindaPhoto from '../../../assets/photos/image-25.webp';
 
 // Real photos keyed by candidate index (0-based)
 const REAL_PHOTOS: Record<number, string> = {
@@ -57,6 +57,7 @@ const REAL_PHOTOS: Record<number, string> = {
 };
 
 const O    = '#f97316';
+const O_TEXT = '#c2410c'; // O, deepened so small text is readable on white
 const R    = '#ef4444';
 const NAVY = '#1e2d4a';
 
@@ -357,7 +358,7 @@ const REDACTED_PHOTO = (
       <circle cx="40" cy="28" r="18" fill="#d1d5db" />
       <ellipse cx="40" cy="72" rx="30" ry="18" fill="#d1d5db" />
     </svg>
-    <span style={{ fontFamily: 'Oswald, sans-serif', fontSize: '9.5px', letterSpacing: '0.12em', color: '#9ca3af' }}>IDENTITY PENDING</span>
+    <span style={{ fontFamily: 'Oswald, sans-serif', fontSize: '9.5px', letterSpacing: '0.12em', color: '#5f6673' }}>IDENTITY PENDING</span>
   </div>
 );
 
@@ -513,11 +514,11 @@ export function MaleCandidatesPage() {
       <section className="relative py-16 px-4 text-center overflow-hidden" style={{ background: 'linear-gradient(135deg, #007A30 0%, #006B28 40%, #1a0000 100%)' }}>
         <div className="absolute inset-0 opacity-10" style={{ backgroundImage: `radial-gradient(circle at 50% 40%, ${O} 0%, transparent 60%)` }} />
         <div className="relative max-w-4xl mx-auto">
-          <p className="text-xs tracking-widest mb-4" style={{ color: O, fontFamily: 'Oswald, sans-serif' }}>BUILD ONE ZAMBIA · SHADOW GOVERNMENT CABINET 2026–2031</p>
-          <h1 className="mb-4" style={{ fontFamily: 'Oswald, sans-serif', fontSize: 'clamp(2.2rem, 5vw, 4rem)', lineHeight: 1.1, letterSpacing: '0.03em', color: '#111111' }}>
-            MALE <span style={{ color: O }}>CANDIDATES</span>
+          <p className="text-xs tracking-widest mb-4" style={{ color: 'var(--boz-cream)', fontFamily: 'Oswald, sans-serif' }}>BUILD ONE ZAMBIA · SHADOW GOVERNMENT CABINET 2026–2031</p>
+          <h1 className="mb-4" style={{ fontFamily: 'Oswald, sans-serif', fontSize: 'clamp(2.2rem, 5vw, 4rem)', lineHeight: 1.1, letterSpacing: '0.03em', color: '#ffffff' }}>
+            MALE <span style={{ color: 'var(--boz-gold)' }}>CANDIDATES</span>
           </h1>
-          <p style={{ color: '#9ca3af', fontSize: '1rem', lineHeight: 1.8, maxWidth: '560px', margin: '0 auto' }}>
+          <p style={{ color: 'rgba(255,255,255,0.92)', fontSize: '1rem', lineHeight: 1.8, maxWidth: '560px', margin: '0 auto' }}>
             Meet the men of Build One Zambia's Shadow Government Cabinet — experienced, visionary, and committed to a better Zambia.
           </p>
         </div>
@@ -530,7 +531,7 @@ export function MaleCandidatesPage() {
           {/* Section label + controls */}
           <div className="flex items-center justify-between mb-12 flex-wrap gap-4">
             <div>
-              <p className="text-xs tracking-widest mb-1" style={{ color: O, fontFamily: 'Oswald, sans-serif' }}>ABOUT THE CANDIDATE</p>
+              <p className="text-xs tracking-widest mb-1" style={{ color: O_TEXT, fontFamily: 'Oswald, sans-serif' }}>ABOUT THE CANDIDATE</p>
               <h2 style={{ fontFamily: 'Oswald, sans-serif', fontSize: 'clamp(1.4rem, 3vw, 2rem)', letterSpacing: '0.03em', color: NAVY }}>
                 IN THEIR OWN WORDS
               </h2>
@@ -538,13 +539,13 @@ export function MaleCandidatesPage() {
 
             {/* Prev / Next + counter */}
             <div className="flex items-center gap-3">
-              <span style={{ fontFamily: 'Oswald, sans-serif', fontSize: '13px', color: '#9ca3af', letterSpacing: '0.08em' }}>
+              <span style={{ fontFamily: 'Oswald, sans-serif', fontSize: '13px', color: '#5f6673', letterSpacing: '0.08em' }}>
                 {String(featuredIdx + 1).padStart(2, '0')} / {String(CANDIDATES.length).padStart(2, '0')}
               </span>
               <button
                 onClick={() => go(featuredIdx - 1)}
                 className="w-10 h-10 flex items-center justify-center rounded-full transition-colors"
-                style={{ border: `2px solid ${O}`, color: O, backgroundColor: 'transparent' }}
+                style={{ border: `2px solid ${O}`, color: O_TEXT, backgroundColor: 'transparent' }}
                 onMouseEnter={e => { (e.currentTarget as HTMLElement).style.backgroundColor = O; (e.currentTarget as HTMLElement).style.color = '#fff'; }}
                 onMouseLeave={e => { (e.currentTarget as HTMLElement).style.backgroundColor = 'transparent'; (e.currentTarget as HTMLElement).style.color = O; }}
                 aria-label="Previous candidate"
@@ -554,7 +555,7 @@ export function MaleCandidatesPage() {
               <button
                 onClick={() => go(featuredIdx + 1)}
                 className="w-10 h-10 flex items-center justify-center rounded-full transition-colors"
-                style={{ border: `2px solid ${O}`, color: O, backgroundColor: 'transparent' }}
+                style={{ border: `2px solid ${O}`, color: O_TEXT, backgroundColor: 'transparent' }}
                 onMouseEnter={e => { (e.currentTarget as HTMLElement).style.backgroundColor = O; (e.currentTarget as HTMLElement).style.color = '#fff'; }}
                 onMouseLeave={e => { (e.currentTarget as HTMLElement).style.backgroundColor = 'transparent'; (e.currentTarget as HTMLElement).style.color = O; }}
                 aria-label="Next candidate"
@@ -578,15 +579,15 @@ export function MaleCandidatesPage() {
             <div>
               <span
                 className="inline-block text-xs px-3 py-1 rounded-full mb-5"
-                style={{ backgroundColor: `rgba(249,115,22,0.1)`, color: O, fontFamily: 'Oswald, sans-serif', letterSpacing: '0.08em' }}
+                style={{ backgroundColor: `rgba(249,115,22,0.1)`, color: O_TEXT, fontFamily: 'Oswald, sans-serif', letterSpacing: '0.08em' }}
               >
                 {c.constituency}
               </span>
               <h3 className="mb-1" style={{ fontFamily: 'Georgia, serif', fontSize: 'clamp(1.6rem, 3vw, 2.4rem)', lineHeight: 1.2, color: NAVY }}>
                 {isRedacted(featuredIdx) ? <RedactedName /> : c.name}
               </h3>
-              <p className="mb-1 text-sm" style={{ color: O, fontFamily: 'Oswald, sans-serif', letterSpacing: '0.06em' }}>{c.role}</p>
-              <p className="mb-6 text-xs italic" style={{ color: '#9ca3af' }}>
+              <p className="mb-1 text-sm" style={{ color: O_TEXT, fontFamily: 'Oswald, sans-serif', letterSpacing: '0.06em' }}>{c.role}</p>
+              <p className="mb-6 text-xs italic" style={{ color: '#5f6673' }}>
                 {isRedacted(featuredIdx) ? 'Identity pending formal confirmation — to be announced' : c.credentials}
               </p>
               {isRedacted(featuredIdx) ? (
@@ -606,7 +607,7 @@ export function MaleCandidatesPage() {
               )}
               <div className="flex items-center justify-between flex-wrap gap-6">
                 <div>
-                  <p style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.1rem', color: O, letterSpacing: '0.04em' }}>
+                  <p style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.1rem', color: O_TEXT, letterSpacing: '0.04em' }}>
                     {isRedacted(featuredIdx) ? <RedactedName /> : c.name}
                   </p>
                   <p className="text-sm mt-1" style={{ color: '#6b7280' }}>{c.focus}</p>
@@ -649,7 +650,7 @@ export function MaleCandidatesPage() {
               <div style={{ fontFamily: 'Oswald, sans-serif', fontSize: 'clamp(2.5rem, 5vw, 3.5rem)', color: '#111111', lineHeight: 1 }}>
                 {s.value}<span style={{ fontSize: '0.55em', marginLeft: '2px' }}>{s.unit}</span>
               </div>
-              <p className="mt-3 text-sm leading-snug" style={{ color: 'rgba(17,17,17,0.85)' }}>{s.label}</p>
+              <p className="mt-3 text-sm leading-snug" style={{ color: '#111111' }}>{s.label}</p>
             </div>
           ))}
         </div>
@@ -667,13 +668,13 @@ export function MaleCandidatesPage() {
             >
               <div className="relative mb-6">
                 <div className="w-20 h-20 rounded-full flex items-center justify-center" style={{ border: `2px solid ${O}` }}>
-                  <card.icon className="w-8 h-8" style={{ color: O }} />
+                  <card.icon className="w-8 h-8" style={{ color: O_TEXT }} />
                 </div>
                 <div className="absolute -top-1 -right-1 w-3 h-3 rounded-full" style={{ backgroundColor: O }} />
               </div>
               <h3 className="mb-3" style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.2rem', letterSpacing: '0.04em', color: NAVY }}>{card.title}</h3>
               <p className="text-sm leading-relaxed" style={{ color: '#6b7280' }}>{card.desc}</p>
-              <div className="mt-5 flex items-center gap-1 text-xs" style={{ color: O, fontFamily: 'Oswald, sans-serif', letterSpacing: '0.08em' }}>
+              <div className="mt-5 flex items-center gap-1 text-xs" style={{ color: O_TEXT, fontFamily: 'Oswald, sans-serif', letterSpacing: '0.08em' }}>
                 LEARN MORE <ArrowRight className="w-3.5 h-3.5" />
               </div>
             </Link>
@@ -685,7 +686,7 @@ export function MaleCandidatesPage() {
       <section className="py-20 px-4" style={{ backgroundColor: '#ffffff' }}>
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-14">
-            <p className="text-xs tracking-widest mb-3" style={{ color: O, fontFamily: 'Oswald, sans-serif' }}>SHADOW CABINET</p>
+            <p className="text-xs tracking-widest mb-3" style={{ color: O_TEXT, fontFamily: 'Oswald, sans-serif' }}>SHADOW CABINET</p>
             <h2 style={{ fontFamily: 'Oswald, sans-serif', fontSize: 'clamp(1.8rem, 4vw, 2.8rem)', letterSpacing: '0.03em', color: NAVY }}>MEET ALL CANDIDATES</h2>
             <div className="w-16 h-1 mx-auto mt-4 rounded-full" style={{ backgroundColor: O }} />
           </div>
@@ -702,14 +703,14 @@ export function MaleCandidatesPage() {
                   <SmallGeometry img={REAL_PHOTOS[i] ?? CARD_PHOTOS[i % CARD_PHOTOS.length]} name={cand.name} redacted={isRedacted(i)} />
                 </div>
                 <div className="px-6 pb-8 pt-2 w-full">
-                  <span className="inline-block text-xs px-3 py-1 rounded-full mb-3" style={{ backgroundColor: 'rgba(249,115,22,0.1)', color: O, fontFamily: 'Oswald, sans-serif', letterSpacing: '0.06em' }}>
+                  <span className="inline-block text-xs px-3 py-1 rounded-full mb-3" style={{ backgroundColor: 'rgba(249,115,22,0.1)', color: O_TEXT, fontFamily: 'Oswald, sans-serif', letterSpacing: '0.06em' }}>
                     {cand.constituency}
                   </span>
                   <h3 className="mb-1" style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.05rem', letterSpacing: '0.04em', color: NAVY }}>
                     {isRedacted(i) ? <RedactedName /> : cand.name}
                   </h3>
-                  <p className="text-xs mb-3" style={{ color: '#9ca3af' }}>{isRedacted(i) ? 'Pending confirmation' : cand.role}</p>
-                  <div className="flex items-center justify-center gap-2 text-xs" style={{ color: O }}>
+                  <p className="text-xs mb-3" style={{ color: '#5f6673' }}>{isRedacted(i) ? 'Pending confirmation' : cand.role}</p>
+                  <div className="flex items-center justify-center gap-2 text-xs" style={{ color: O_TEXT }}>
                     <CheckCircle className="w-3.5 h-3.5" />
                     <span style={{ fontFamily: 'Oswald, sans-serif', letterSpacing: '0.06em' }}>{cand.focus}</span>
                   </div>
@@ -740,19 +741,19 @@ export function MaleCandidatesPage() {
                   <div className="px-6 pb-8 pt-5 w-full">
                     {m.constituency && (
                       <span className="inline-block text-xs px-3 py-1 rounded-full mb-3"
-                        style={{ backgroundColor: 'rgba(249,115,22,0.1)', color: O, fontFamily: 'Oswald, sans-serif', letterSpacing: '0.06em' }}>
+                        style={{ backgroundColor: 'rgba(249,115,22,0.1)', color: O_TEXT, fontFamily: 'Oswald, sans-serif', letterSpacing: '0.06em' }}>
                         {m.constituency}
                       </span>
                     )}
                     <h3 className="mb-1" style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.05rem', letterSpacing: '0.04em', color: NAVY }}>{m.name}</h3>
-                    <p className="text-xs mb-2" style={{ color: '#9ca3af' }}>{m.role}</p>
+                    <p className="text-xs mb-2" style={{ color: '#5f6673' }}>{m.role}</p>
                     {m.focus && (
-                      <p className="text-xs mb-4" style={{ color: O }}>{m.focus}</p>
+                      <p className="text-xs mb-4" style={{ color: O_TEXT }}>{m.focus}</p>
                     )}
                     <button
                       onClick={e => { e.stopPropagation(); setContactTarget({ name: m.name, role: m.role, constituency: m.constituency, email: m.email }); }}
                       className="px-5 py-2 rounded-lg text-xs"
-                      style={{ border: `1px solid ${O}`, color: O, fontFamily: 'Oswald, sans-serif', letterSpacing: '0.08em', backgroundColor: 'transparent' }}
+                      style={{ border: `1px solid ${O}`, color: O_TEXT, fontFamily: 'Oswald, sans-serif', letterSpacing: '0.08em', backgroundColor: 'transparent' }}
                     >
                       CONTACT
                     </button>
@@ -777,7 +778,7 @@ export function MaleCandidatesPage() {
         <section className="py-20 px-4" style={{ backgroundColor: '#fafafa' }}>
           <div className="max-w-6xl mx-auto">
             <div className="text-center mb-14">
-              <p className="text-xs tracking-widest mb-3" style={{ color: O, fontFamily: 'Oswald, sans-serif' }}>ADDITIONAL CANDIDATES</p>
+              <p className="text-xs tracking-widest mb-3" style={{ color: O_TEXT, fontFamily: 'Oswald, sans-serif' }}>ADDITIONAL CANDIDATES</p>
               <h2 style={{ fontFamily: 'Oswald, sans-serif', fontSize: 'clamp(1.8rem, 4vw, 2.8rem)', letterSpacing: '0.03em', color: NAVY }}>MORE MALE CANDIDATES</h2>
               <div className="w-16 h-1 mx-auto mt-4 rounded-full" style={{ backgroundColor: O }} />
             </div>
@@ -788,12 +789,12 @@ export function MaleCandidatesPage() {
                   <LiveCandidatePhoto id={c.id} name={c.name} />
                   <div className="px-6 pb-8 pt-5 w-full">
                     {c.scopeName && (
-                      <span className="inline-block text-xs px-3 py-1 rounded-full mb-3" style={{ backgroundColor: 'rgba(249,115,22,0.1)', color: O, fontFamily: 'Oswald, sans-serif', letterSpacing: '0.06em' }}>
+                      <span className="inline-block text-xs px-3 py-1 rounded-full mb-3" style={{ backgroundColor: 'rgba(249,115,22,0.1)', color: O_TEXT, fontFamily: 'Oswald, sans-serif', letterSpacing: '0.06em' }}>
                         {c.scopeName}
                       </span>
                     )}
                     <h3 className="mb-1" style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.05rem', letterSpacing: '0.04em', color: NAVY }}>{c.name}</h3>
-                    {c.title && <p className="text-xs mb-3" style={{ color: '#9ca3af' }}>{c.title}</p>}
+                    {c.title && <p className="text-xs mb-3" style={{ color: '#5f6673' }}>{c.title}</p>}
                     {c.bio && <p className="text-xs leading-relaxed" style={{ color: '#6b7280' }}>{c.bio.slice(0, 140)}{c.bio.length > 140 ? '…' : ''}</p>}
                   </div>
                 </div>
@@ -806,13 +807,13 @@ export function MaleCandidatesPage() {
       {/* CTA */}
       <section className="py-16 px-4 text-center" style={{ background: `linear-gradient(135deg, ${O} 0%, ${R} 100%)` }}>
         <div className="max-w-2xl mx-auto">
-          <p className="text-xs tracking-widest mb-3" style={{ color: 'rgba(17,17,17,0.75)', fontFamily: 'Oswald, sans-serif' }}>GET INVOLVED</p>
+          <p className="text-xs tracking-widest mb-3" style={{ color: '#111111', fontFamily: 'Oswald, sans-serif' }}>GET INVOLVED</p>
           <h2 className="mb-4" style={{ fontFamily: 'Oswald, sans-serif', fontSize: 'clamp(1.5rem, 3vw, 2.2rem)', letterSpacing: '0.03em', color: '#111111' }}>STAND BEHIND YOUR CANDIDATE</h2>
-          <p className="mb-8 text-sm leading-relaxed" style={{ color: 'rgba(17,17,17,0.85)' }}>
+          <p className="mb-8 text-sm leading-relaxed" style={{ color: '#111111' }}>
             Volunteer, donate, or simply spread the word. Every act of support brings Zambia one step closer to the change it deserves.
           </p>
-          <Link to="/register/member" className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full transition-all"
-            style={{ fontFamily: 'Oswald, sans-serif', fontSize: '13px', letterSpacing: '0.12em', backgroundColor: '#ffffff', color: O, textDecoration: 'none' }}
+          <Link to="/register/member" className="boz-cta inline-flex items-center gap-2 px-8 py-3.5 rounded-full"
+            style={{ fontFamily: 'Oswald, sans-serif', fontSize: '13px', letterSpacing: '0.12em', backgroundColor: '#ffffff', color: O_TEXT, textDecoration: 'none' }}
             onMouseEnter={e => { (e.currentTarget as HTMLElement).style.backgroundColor = NAVY; (e.currentTarget as HTMLElement).style.color = '#fff'; }}
             onMouseLeave={e => { (e.currentTarget as HTMLElement).style.backgroundColor = '#fff'; (e.currentTarget as HTMLElement).style.color = O; }}
           >

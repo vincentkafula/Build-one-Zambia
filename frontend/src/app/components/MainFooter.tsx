@@ -1,6 +1,6 @@
 import { Link } from 'react-router';
 import { Facebook, Twitter, Youtube, Instagram, Mail, Phone, MapPin, ArrowRight } from 'lucide-react';
-import bozLogo from '../../imports/One_Zambia_Logo.png';
+import bozLogo from '../../assets/photos/One_Zambia_Logo.webp';
 
 const SOCIALS = [
   { icon: Facebook, label: 'Facebook', href: 'https://www.facebook.com/www.bozplans.org/' },
@@ -75,12 +75,12 @@ function StoreBadge({ icon, topLine, bottomLine }: { icon: React.ReactNode; topL
         {icon}
       </div>
       <div className="leading-none">
-        <p className="text-[9px] tracking-wide" style={{ color: 'rgba(255,255,255,0.55)' }}>{topLine}</p>
+        <p className="text-[9px] tracking-wide" style={{ color: 'rgba(255,255,255,0.9)' }}>{topLine}</p>
         <p className="text-white font-semibold mt-0.5" style={{ fontSize: '12.5px', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.01em' }}>{bottomLine}</p>
       </div>
       <span
         className="absolute -top-2.5 -right-2 flex items-center gap-1 text-[8px] font-bold pl-1.5 pr-2 py-1 rounded-full"
-        style={{ background: 'linear-gradient(135deg, #f97316, #dc2626)', color: '#fff', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.05em', boxShadow: '0 2px 6px rgba(220,38,38,0.5)' }}
+        style={{ background: 'linear-gradient(135deg, #c2410c, #b91c1c)', color: '#fff', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.05em', boxShadow: '0 2px 6px rgba(220,38,38,0.5)' }}
       >
         <span className="w-1.5 h-1.5 rounded-full animate-pulse" style={{ backgroundColor: '#fff' }} />
         SOON
@@ -103,7 +103,7 @@ export function MainFooter() {
           </div>
           <Link
             to="/donate"
-            className="flex items-center gap-2 px-6 py-3 bg-white rounded font-bold shrink-0 transition-opacity hover:opacity-90"
+            className="boz-cta flex items-center gap-2 px-6 py-3 bg-white rounded font-bold shrink-0"
             style={{ fontFamily: 'Oswald, sans-serif', color: '#dc2626', fontSize: '14px', letterSpacing: '0.08em' }}
           >
             DONATE TODAY <ArrowRight className="w-4 h-4" />
@@ -123,7 +123,7 @@ export function MainFooter() {
                 <div className="text-white font-bold" style={{ fontFamily: 'Oswald, sans-serif', letterSpacing: '0.06em' }}>BUILD ONE ZAMBIA</div>
               </div>
             </div>
-            <p className="text-sm leading-relaxed mb-6" style={{ color: '#9ca3af' }}>
+            <p className="text-sm leading-relaxed mb-6" style={{ color: 'rgba(255,255,255,0.9)' }}>
               Committed to transparency, accountability, and building a better Zambia for every citizen through democratic participation.
             </p>
             <div className="flex gap-3 mb-6">
@@ -133,9 +133,9 @@ export function MainFooter() {
                   href={href}
                   aria-label={label}
                   className="w-9 h-9 rounded flex items-center justify-center transition-colors"
-                  style={{ backgroundColor: '#007A30', color: '#9ca3af' }}
+                  style={{ backgroundColor: 'rgba(0,0,0,0.18)', color: '#ffffff' }}
                   onMouseEnter={e => { (e.currentTarget as HTMLElement).style.backgroundColor = '#dc2626'; (e.currentTarget as HTMLElement).style.color = '#fff'; }}
-                  onMouseLeave={e => { (e.currentTarget as HTMLElement).style.backgroundColor = '#007A30'; (e.currentTarget as HTMLElement).style.color = '#9ca3af'; }}
+                  onMouseLeave={e => { (e.currentTarget as HTMLElement).style.backgroundColor = 'rgba(0,0,0,0.18)'; (e.currentTarget as HTMLElement).style.color = '#ffffff'; }}
                 >
                   <Icon className="w-4 h-4" />
                 </a>
@@ -153,12 +153,12 @@ export function MainFooter() {
                 <li key={link.label}>
                   <Link
                     to={link.path}
-                    className="flex items-center gap-2 text-sm transition-colors"
-                    style={{ color: '#9ca3af' }}
-                    onMouseEnter={e => (e.currentTarget as HTMLElement).style.color = '#dc2626'}
-                    onMouseLeave={e => (e.currentTarget as HTMLElement).style.color = '#9ca3af'}
+                    className="flex items-center gap-2 text-sm transition-[color,translate] duration-300 hover:translate-x-1"
+                    style={{ color: 'rgba(255,255,255,0.9)' }}
+                    onMouseEnter={e => (e.currentTarget as HTMLElement).style.color = 'var(--boz-gold)'}
+                    onMouseLeave={e => (e.currentTarget as HTMLElement).style.color = 'rgba(255,255,255,0.9)'}
                   >
-                    <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{ backgroundColor: '#dc2626' }} />
+                    <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{ backgroundColor: 'var(--boz-gold)' }} />
                     {link.label}
                   </Link>
                 </li>
@@ -176,12 +176,12 @@ export function MainFooter() {
                 <li key={link.label}>
                   <Link
                     to={link.path}
-                    className="flex items-center gap-2 text-sm transition-colors"
-                    style={{ color: '#9ca3af' }}
-                    onMouseEnter={e => (e.currentTarget as HTMLElement).style.color = '#dc2626'}
-                    onMouseLeave={e => (e.currentTarget as HTMLElement).style.color = '#9ca3af'}
+                    className="flex items-center gap-2 text-sm transition-[color,translate] duration-300 hover:translate-x-1"
+                    style={{ color: 'rgba(255,255,255,0.9)' }}
+                    onMouseEnter={e => (e.currentTarget as HTMLElement).style.color = 'var(--boz-gold)'}
+                    onMouseLeave={e => (e.currentTarget as HTMLElement).style.color = 'rgba(255,255,255,0.9)'}
                   >
-                    <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{ backgroundColor: '#dc2626' }} />
+                    <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{ backgroundColor: 'var(--boz-gold)' }} />
                     {link.label}
                   </Link>
                 </li>
@@ -200,20 +200,20 @@ export function MainFooter() {
                 { icon: Phone, text: '+260 571 224 074' },
                 { icon: Mail, text: 'info@bozplans.org' },
               ].map(({ icon: Icon, text }) => (
-                <li key={text} className="flex gap-3 text-sm" style={{ color: '#9ca3af' }}>
-                  <Icon className="w-4 h-4 shrink-0 mt-0.5" style={{ color: '#dc2626' }} />
+                <li key={text} className="flex gap-3 text-sm" style={{ color: 'rgba(255,255,255,0.9)' }}>
+                  <Icon className="w-4 h-4 shrink-0 mt-0.5" style={{ color: 'var(--boz-gold)' }} />
                   <span>{text}</span>
                 </li>
               ))}
               <li>
                 <Link
                   to="/pages#transparency"
-                  className="flex items-center gap-2 text-sm transition-colors"
-                  style={{ color: '#9ca3af' }}
-                  onMouseEnter={e => (e.currentTarget as HTMLElement).style.color = '#dc2626'}
-                  onMouseLeave={e => (e.currentTarget as HTMLElement).style.color = '#9ca3af'}
+                  className="flex items-center gap-2 text-sm transition-[color,translate] duration-300 hover:translate-x-1"
+                  style={{ color: 'rgba(255,255,255,0.9)' }}
+                  onMouseEnter={e => (e.currentTarget as HTMLElement).style.color = 'var(--boz-gold)'}
+                  onMouseLeave={e => (e.currentTarget as HTMLElement).style.color = 'rgba(255,255,255,0.9)'}
                 >
-                  <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{ backgroundColor: '#dc2626' }} />
+                  <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{ backgroundColor: 'var(--boz-gold)' }} />
                   Transparency Principles
                 </Link>
               </li>
@@ -222,7 +222,7 @@ export function MainFooter() {
             {/* App download badges — mobile app isn't published yet, so these
                 are intentionally non-clickable and marked "Coming Soon"
                 rather than linking to store pages that don't exist. */}
-            <p className="text-xs font-semibold mt-6 mb-3" style={{ color: '#9ca3af', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.06em' }}>
+            <p className="text-xs font-semibold mt-6 mb-3" style={{ color: 'rgba(255,255,255,0.9)', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.06em' }}>
               GET THE APP
             </p>
             <div className="flex flex-row flex-nowrap gap-2.5">
@@ -244,17 +244,17 @@ export function MainFooter() {
       {/* Bottom bar */}
       <div className="border-t" style={{ borderColor: '#007A30' }}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-2">
-          <p className="text-xs" style={{ color: '#4b5563' }}>
+          <p className="text-xs" style={{ color: 'rgba(255,255,255,0.88)' }}>
             © 2026 Build One Zambia. All rights reserved.
           </p>
-          <div className="flex items-center gap-4 text-xs" style={{ color: '#4b5563' }}>
+          <div className="flex items-center gap-4 text-xs" style={{ color: 'rgba(255,255,255,0.88)' }}>
             <span>Transparency · Accountability · Democracy</span>
             <span style={{ color: '#1a5c30' }}>·</span>
             <Link
               to="/terms"
-              style={{ color: '#4b5563', textDecoration: 'none' }}
-              onMouseEnter={e => (e.currentTarget as HTMLElement).style.color = '#dc2626'}
-              onMouseLeave={e => (e.currentTarget as HTMLElement).style.color = '#4b5563'}
+              style={{ color: 'rgba(255,255,255,0.88)', textDecoration: 'none' }}
+              onMouseEnter={e => (e.currentTarget as HTMLElement).style.color = 'var(--boz-gold)'}
+              onMouseLeave={e => (e.currentTarget as HTMLElement).style.color = 'rgba(255,255,255,0.88)'}
             >
               Terms of Service
             </Link>

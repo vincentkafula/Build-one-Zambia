@@ -22,7 +22,7 @@ function SectionLabel({ text }: { text: string }) {
   return (
     <div className="flex items-center gap-3 mb-4">
       <span className="block w-8 h-0.5" style={{ backgroundColor: '#f97316' }} />
-      <span className="text-xs tracking-widest uppercase" style={{ color: '#f97316', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.2em', fontWeight: 600 }}>{text}</span>
+      <span className="text-xs tracking-widest uppercase" style={{ color: '#c2410c', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.2em', fontWeight: 600 }}>{text}</span>
     </div>
   );
 }
@@ -44,7 +44,7 @@ function BulletList({ items }: { items: string[] }) {
     <ul className="space-y-2 my-4">
       {items.map((item, i) => (
         <li key={i} className="flex items-start gap-3">
-          <span className="w-2 h-2 rounded-full mt-2 shrink-0" style={{ backgroundColor: '#16a34a' }} />
+          <span className="w-2 h-2 rounded-full mt-2 shrink-0" style={{ backgroundColor: '#15803d' }} />
           <span style={{ color: '#374151', fontSize: '14px', lineHeight: 1.75 }}>{item}</span>
         </li>
       ))}
@@ -71,14 +71,14 @@ function ImpactBox({ text }: { text: string }) {
 function Accordion({ title, children }: { title: string; children: React.ReactNode }) {
   const [open, setOpen] = useState(false);
   return (
-    <div style={{ backgroundcolor: '#111111', border: '2px solid #e5e7eb', marginBottom: '12px', borderRadius: '8px', overflow: 'hidden' }}>
+    <div style={{ backgroundColor: '#ffffff', border: '2px solid #e5e7eb', marginBottom: '12px', borderRadius: '8px', overflow: 'hidden' }}>
       <button
         className="w-full flex items-center justify-between p-5 text-left"
         onClick={() => setOpen(o => !o)}
         style={{ backgroundColor: open ? '#f0fdf4' : '#ffffff' }}
       >
         <span style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1rem', letterSpacing: '0.04em', color: '#111827' }}>{title}</span>
-        {open ? <ChevronUp className="w-4 h-4 shrink-0" style={{ color: '#16a34a' }} /> : <ChevronDown className="w-4 h-4 shrink-0" style={{ color: '#16a34a' }} />}
+        {open ? <ChevronUp className="w-4 h-4 shrink-0" style={{ color: '#15803d' }} /> : <ChevronDown className="w-4 h-4 shrink-0" style={{ color: '#15803d' }} />}
       </button>
       {open && <div className="px-5 pb-5" style={{ backgroundColor: '#f9fafb' }}>{children}</div>}
     </div>
@@ -94,7 +94,7 @@ function TransportPanel() {
         <div>
           <SectionLabel text="ZAMBIA FIRST" />
           <H2>Transport Infrastructure</H2>
-          <p className="text-xs mb-5 px-3 py-2 inline-block" style={{ backgroundColor: 'rgba(220,38,38,0.12)', color: '#dc2626', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.06em' }}>
+          <p className="text-xs mb-5 px-3 py-2 inline-block" style={{ backgroundColor: 'rgba(220,38,38,0.12)', color: '#b91c1c', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.06em' }}>
             ELECTION DATE: 13 AUGUST 2026
           </p>
           <BodyText className="mb-4">
@@ -258,7 +258,7 @@ function AgriculturePanel() {
           ],
         },
       ].map(item => (
-        <div key={item.num} className="mb-6 p-7" style={{ backgroundcolor: '#111111', border: '1px solid #1f1f1f' }}>
+        <div key={item.num} className="mb-6 p-7" style={{ backgroundColor: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '8px' }}>
           <div className="flex items-start gap-5">
             <div className="w-10 h-10 flex items-center justify-center shrink-0 font-bold" style={{ backgroundColor: '#dc2626', fontFamily: 'Oswald, sans-serif', fontSize: '1.1rem', color: '#fff' }}>
               {item.num}
@@ -298,7 +298,7 @@ function HousingPanel() {
         </div>
       </div>
 
-      <div className="mb-8 p-7" style={{ backgroundcolor: '#111111', border: '1px solid #1f1f1f' }}>
+      <div className="mb-8 p-7" style={{ backgroundColor: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '8px' }}>
         <H3>Redeveloping Unplanned Settlements with Dignity</H3>
         <BodyText className="mb-4">We will redevelop unplanned settlements and informal compounds across Zambia — not by displacing residents, but by replacing small, unsafe structures with tall, modern buildings that offer proper sanitation, clean water, reliable electricity, and genuine dignity for all families.</BodyText>
         <BulletList items={[
@@ -310,7 +310,7 @@ function HousingPanel() {
         <Blockquote>No Zambian should live in rented accommodation indefinitely. Home ownership is a right, not a privilege.</Blockquote>
       </div>
 
-      <div className="mb-8 p-7" style={{ backgroundcolor: '#111111', border: '1px solid #1f1f1f' }}>
+      <div className="mb-8 p-7" style={{ backgroundColor: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '8px' }}>
         <H3>Going Further — Infrastructure for Dignity</H3>
         <BulletList items={[
           'Construct tourism hotels owned and operated by Zambian entrepreneurs to create jobs and strengthen our economy.',
@@ -330,9 +330,9 @@ function HousingPanel() {
           { title: 'Concrete Batching Plants — Quality Concrete, Made in Zambia', desc: 'Positioned across the country, we reduce dependence on distant suppliers, lower transport costs, maintain material quality for every high-rise and public facility, and accelerate construction timelines.' },
           { title: "Stone Crushers — Turning Zambia's Resources into Homes", desc: 'Stone crushers process raw rock and recycled materials into the sand, gravel, and crushed stone required for concrete, foundations, and roads. Locally positioned crushers cut import costs and create community employment.' },
         ].map(m => (
-          <div key={m.title} className="p-6" style={{ backgroundcolor: '#111111', border: '1px solid #1f1f1f' }}>
+          <div key={m.title} className="p-6" style={{ backgroundColor: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '8px' }}>
             <h4 className="mb-2 text-white" style={{ fontFamily: 'Oswald, sans-serif', fontSize: '0.95rem', letterSpacing: '0.04em' }}>{m.title}</h4>
-            <p style={{ color: '#9ca3af', fontSize: '14px', lineHeight: 1.75 }}>{m.desc}</p>
+            <p style={{ color: '#4b5563', fontSize: '14px', lineHeight: 1.75 }}>{m.desc}</p>
           </div>
         ))}
       </div>
@@ -363,7 +363,7 @@ function MiningPanel() {
         </div>
       </div>
 
-      <div className="mb-8 p-7" style={{ backgroundcolor: '#111111', border: '1px solid #1f1f1f' }}>
+      <div className="mb-8 p-7" style={{ backgroundColor: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '8px' }}>
         <H3>Our Plan</H3>
         <BulletList items={[
           'All new mines will be 100% Zambian-owned.',
@@ -392,7 +392,7 @@ function MiningPanel() {
           body: "Zambia's gold, manganese, and world-class gemstones represent enormous potential for rural development and export diversification. Zambia is the world's largest emerald producer, led by the iconic Kagem mine. Manganese output in Luapula Province has more than doubled over the past decade. Our strategy ends exploitation. New mines and processing facilities will be Zambian-owned. Partnerships with Chinese and American investors will bring polishing and jewellery-making technology without surrendering ownership.",
         },
       ].map(s => (
-        <div key={s.title} className="mb-6 p-7" style={{ backgroundcolor: '#111111', border: '1px solid #1f1f1f' }}>
+        <div key={s.title} className="mb-6 p-7" style={{ backgroundColor: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '8px' }}>
           <H3>{s.title}</H3>
           <BodyText>{s.body}</BodyText>
         </div>
@@ -427,14 +427,14 @@ function GovernancePanel() {
           { sphere: 'Provincial Parliaments', desc: "Newly established in each of Zambia's ten provinces, these bodies will manage regional development — from infrastructure and education to health and agriculture. The provincial leader will be appointed by the paramount chief, honouring our traditional structures." },
           { sphere: 'Local Council Chambers', desc: 'Strengthened at the municipal level, these councils will focus on the day-to-day services that matter most to citizens: water supply, sanitation, community facilities, and local economic development.' },
         ].map(s => (
-          <div key={s.sphere} className="p-7" style={{ backgroundColor: '#ffffff', border: '1px solid #1f1f1f', borderTop: '3px solid #dc2626' }}>
+          <div key={s.sphere} className="p-7" style={{ backgroundColor: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '8px', borderTop: '3px solid #dc2626' }}>
             <h3 className="mb-3 text-white" style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1rem', letterSpacing: '0.06em' }}>{s.sphere}</h3>
-            <p style={{ color: '#9ca3af', fontSize: '14px', lineHeight: 1.8 }}>{s.desc}</p>
+            <p style={{ color: '#4b5563', fontSize: '14px', lineHeight: 1.8 }}>{s.desc}</p>
           </div>
         ))}
       </div>
 
-      <div className="p-7 mb-8" style={{ backgroundcolor: '#111111', border: '1px solid #1f1f1f' }}>
+      <div className="p-7 mb-8" style={{ backgroundColor: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '8px' }}>
         <H3>Strategic Development in Every Province</H3>
         <BulletList items={[
           'Power plants to end load-shedding and support economic growth.',
@@ -458,9 +458,9 @@ function GovernancePanel() {
           { title: 'International-Standard Stadiums', desc: 'Modern stadiums and sports complexes in every province — venues capable of hosting national league matches, international tournaments, concerts, and community events — nurturing the next Chipolopolo champions.' },
           { title: 'Recreation Parks, Libraries & Cultural Museums', desc: 'Beautiful public parks in every urban centre, well-stocked public libraries in every constituency, and dedicated cultural museums honouring all 73 of Zambia\'s tribes — preserving our heritage while embracing progress.' },
         ].map(p => (
-          <div key={p.title} className="p-6" style={{ backgroundcolor: '#111111', border: '1px solid #1f1f1f' }}>
+          <div key={p.title} className="p-6" style={{ backgroundColor: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '8px' }}>
             <h4 className="mb-2 text-white" style={{ fontFamily: 'Oswald, sans-serif', fontSize: '0.95rem', letterSpacing: '0.04em' }}>{p.title}</h4>
-            <p style={{ color: '#9ca3af', fontSize: '14px', lineHeight: 1.75 }}>{p.desc}</p>
+            <p style={{ color: '#4b5563', fontSize: '14px', lineHeight: 1.75 }}>{p.desc}</p>
           </div>
         ))}
       </div>
@@ -485,13 +485,13 @@ export function CampaignPage() {
     <div style={{ backgroundColor: '#f8fafc', fontFamily: 'Open Sans, sans-serif', color: '#1f2937' }}>
 
       {/* Hero */}
-      <section className="relative py-24 px-4 text-center overflow-hidden" style={{ background: 'linear-gradient(160deg, #166534 0%, #15803d 45%, #16a34a 100%)' }}>
+      <section className="relative py-24 px-4 text-center overflow-hidden" style={{ background: 'linear-gradient(160deg, #14532d 0%, #166534 45%, #15803d 100%)' }}>
         {/* Radial glow */}
         <div className="absolute inset-0 opacity-20" style={{ backgroundImage: 'radial-gradient(circle at 50% 35%, #ffffff 0%, transparent 60%)' }} />
         <div className="relative max-w-4xl mx-auto">
           <p className="text-xs tracking-widest mb-4" style={{ color: '#fef3c7', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.25em', fontWeight: 600 }}>2031 GENERAL ELECTION · 14 AUGUST 2031</p>
-          <h1 className="mb-6" style={{ fontFamily: 'Oswald, sans-serif', fontSize: 'clamp(2.5rem, 6vw, 4.5rem)', lineHeight: 1.1, letterSpacing: '0.03em', color: '#111111' }}>
-            OUR <span style={{ color: '#fbbf24' }}>CAMPAIGN</span> PLATFORM
+          <h1 className="mb-6" style={{ fontFamily: 'Oswald, sans-serif', fontSize: 'clamp(2.5rem, 6vw, 4.5rem)', lineHeight: 1.1, letterSpacing: '0.03em', color: '#ffffff' }}>
+            OUR <span style={{ color: 'var(--boz-gold)' }}>CAMPAIGN</span> PLATFORM
           </h1>
           <p className="max-w-2xl mx-auto" style={{ color: '#f0fdf4', fontSize: '1.05rem', lineHeight: 1.85 }}>
             Build One Zambia is committed to a Zambia First development philosophy — practical, people-centred, and firmly opposed to the old system of endless contracts and corruption that drains our national resources.
@@ -503,7 +503,7 @@ export function CampaignPage() {
       <EquipmentParade />
 
       {/* Tab bar */}
-      <div className="sticky top-20 z-20 py-4 px-4" style={{ backgroundcolor: '#111111', borderBottom: '2px solid #e5e7eb', boxShadow: '0 2px 4px rgba(0,0,0,0.05)' }}>
+      <div className="sticky top-20 z-20 py-4 px-4" style={{ backgroundColor: 'rgba(248,250,252,0.94)', backdropFilter: 'blur(10px)', borderBottom: '1px solid #e5e7eb', boxShadow: '0 2px 4px rgba(0,0,0,0.05)' }}>
         <div className="max-w-4xl mx-auto flex flex-wrap justify-center gap-2">
           {TABS.map(t => {
             const Icon = t.icon;
@@ -514,9 +514,9 @@ export function CampaignPage() {
                 className="flex items-center gap-2 px-5 py-2.5 transition-all"
                 style={{
                   fontFamily: 'Oswald, sans-serif', fontSize: '13px', letterSpacing: '0.1em',
-                  backgroundColor: activeTab === t.id ? '#16a34a' : '#f9fafb',
+                  backgroundColor: activeTab === t.id ? '#15803d' : '#f9fafb',
                   color: activeTab === t.id ? '#fff' : '#6b7280',
-                  border: `2px solid ${activeTab === t.id ? '#16a34a' : '#e5e7eb'}`,
+                  border: `2px solid ${activeTab === t.id ? '#15803d' : '#e5e7eb'}`,
                   borderRadius: '6px'
                 }}
               >
@@ -536,17 +536,17 @@ export function CampaignPage() {
       </section>
 
       {/* CTA */}
-      <section className="py-20 px-4" style={{ background: 'linear-gradient(135deg, #f59e0b 0%, #d97706 100%)' }}>
+      <section className="py-20 px-4" style={{ background: 'linear-gradient(135deg, #c2570c 0%, #92400e 100%)' }}>
         <div className="max-w-3xl mx-auto text-center">
           <h2 className="mb-4 text-white" style={{ fontFamily: 'Oswald, sans-serif', fontSize: 'clamp(2rem, 4vw, 3rem)', letterSpacing: '0.03em' }}>
             We will build Zambia with Zambian hands, Zambian minds, and Zambian resources.
           </h2>
-          <p className="mb-8" style={{ fontSize: '15px', color: '#fef3c7' }}>Vote Build One Zambia — 14 August 2031</p>
+          <p className="mb-8" style={{ fontSize: '15px', color: '#ffffff' }}>Vote Build One Zambia — 14 August 2031</p>
           <div className="flex flex-wrap gap-4 justify-center">
-            <Link to="/register/member" className="inline-flex items-center gap-2 px-8 py-4 font-bold bg-white transition-all hover:opacity-90" style={{ fontFamily: 'Oswald, sans-serif', fontSize: '14px', letterSpacing: '0.1em', color: '#d97706', borderRadius: '6px' }}>
+            <Link to="/register/member" className="boz-cta inline-flex items-center gap-2 px-8 py-4 font-bold bg-white" style={{ fontFamily: 'Oswald, sans-serif', fontSize: '14px', letterSpacing: '0.1em', color: '#b45309', borderRadius: '6px' }}>
               JOIN THE MOVEMENT <ArrowRight className="w-4 h-4" />
             </Link>
-            <Link to="/results" className="inline-flex items-center gap-2 px-8 py-4 font-bold text-white transition-all" style={{ fontFamily: 'Oswald, sans-serif', fontSize: '14px', letterSpacing: '0.1em', border: '2px solid #ffffff', borderRadius: '6px' }}
+            <Link to="/results" className="boz-cta inline-flex items-center gap-2 px-8 py-4 font-bold text-white" style={{ fontFamily: 'Oswald, sans-serif', fontSize: '14px', letterSpacing: '0.1em', border: '2px solid #ffffff', borderRadius: '6px' }}
               onMouseEnter={e => (e.currentTarget as HTMLElement).style.backgroundColor = 'rgba(255,255,255,0.15)'}
               onMouseLeave={e => (e.currentTarget as HTMLElement).style.backgroundColor = 'transparent'}
             >

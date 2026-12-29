@@ -25,7 +25,7 @@ const NAV: { group: string; items: { key: SectionKey; label: string; icon: React
 function Field({ label, value }: { label: string; value: string }) {
   return (
     <div>
-      <p className="text-xs mb-1" style={{ color: 'rgba(255,255,255,0.7)', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.08em' }}>{label}</p>
+      <p className="text-xs mb-1" style={{ color: 'rgba(255,255,255,0.88)', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.08em' }}>{label}</p>
       <p style={{ color: 'rgba(255,255,255,0.9)', fontSize: '0.9rem' }}>{value || '—'}</p>
     </div>
   );
@@ -84,7 +84,7 @@ export default function IntlPartyDashboard() {
                   <h2 style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.4rem', letterSpacing: '0.04em', color: '#fff' }}>
                     Welcome, {party.name}
                   </h2>
-                  <p style={{ color: 'rgba(255,255,255,0.75)', fontSize: '0.82rem' }}>
+                  <p style={{ color: 'rgba(255,255,255,0.88)', fontSize: '0.82rem' }}>
                     International Political Party Partner · Build One Zambia
                   </p>
                 </div>
@@ -95,22 +95,22 @@ export default function IntlPartyDashboard() {
               <div className="rounded-2xl p-4 text-center" style={{ backgroundColor: A }}>
                 <CheckCircle2 className="w-6 h-6 mx-auto mb-2" style={{ color: '#fff' }} />
                 <p style={{ color: '#fff', fontSize: '1rem', fontFamily: 'Oswald, sans-serif' }}>{party.status}</p>
-                <p style={{ color: 'rgba(255,255,255,0.85)', fontSize: '0.7rem', marginTop: 4 }}>Partnership Status</p>
+                <p style={{ color: 'rgba(255,255,255,0.88)', fontSize: '0.7rem', marginTop: 4 }}>Partnership Status</p>
               </div>
               <div className="rounded-2xl p-4 text-center" style={{ backgroundColor: A }}>
                 <Globe2 className="w-6 h-6 mx-auto mb-2" style={{ color: '#fff' }} />
                 <p style={{ color: '#fff', fontSize: '1rem', fontFamily: 'Oswald, sans-serif' }}>{party.country}</p>
-                <p style={{ color: 'rgba(255,255,255,0.85)', fontSize: '0.7rem', marginTop: 4 }}>Country / Region</p>
+                <p style={{ color: 'rgba(255,255,255,0.88)', fontSize: '0.7rem', marginTop: 4 }}>Country / Region</p>
               </div>
               <div className="rounded-2xl p-4 text-center" style={{ backgroundColor: A }}>
                 <Clock className="w-6 h-6 mx-auto mb-2" style={{ color: '#fff' }} />
                 <p style={{ color: '#fff', fontSize: '1rem', fontFamily: 'Oswald, sans-serif' }}>Pending Review</p>
-                <p style={{ color: 'rgba(255,255,255,0.85)', fontSize: '0.7rem', marginTop: 4 }}>Next Milestone</p>
+                <p style={{ color: 'rgba(255,255,255,0.88)', fontSize: '0.7rem', marginTop: 4 }}>Next Milestone</p>
               </div>
             </div>
 
             <DashCard title="About this Partnership">
-              <p className="text-sm" style={{ color: 'rgba(255,255,255,0.85)', lineHeight: 1.7 }}>
+              <p className="text-sm" style={{ color: 'rgba(255,255,255,0.88)', lineHeight: 1.7 }}>
                 This dashboard is where your party's designated contact manages your affiliation profile with
                 Build One Zambia — party details, delegation contacts, and the status of your application. Once
                 fully approved, your BOZ liaison will reach out to coordinate next steps (delegation visits,
@@ -132,7 +132,7 @@ export default function IntlPartyDashboard() {
                 <Field label="Contact Email" value={party.email} />
                 <Field label="Contact Phone" value={party.phone} />
               </div>
-              <p className="text-xs mt-5" style={{ color: 'rgba(255,255,255,0.7)' }}>
+              <p className="text-xs mt-5" style={{ color: 'rgba(255,255,255,0.88)' }}>
                 To update these details, contact info@bozplans.org — changes to a registered party's official
                 information are reviewed by our team before being applied.
               </p>
@@ -152,7 +152,7 @@ export default function IntlPartyDashboard() {
                   { label: 'Confirm New Password', value: pwConfirm, onChange: setPwConfirm },
                 ].map(({ label, value, onChange }) => (
                   <div key={label}>
-                    <label className="text-xs mb-1 block" style={{ color: 'rgba(255,255,255,0.7)' }}>{label}</label>
+                    <label className="text-xs mb-1 block" style={{ color: 'rgba(255,255,255,0.88)' }}>{label}</label>
                     <input type="password" className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none" placeholder="••••••••"
                       value={value} onChange={e => onChange(e.target.value)} />
                   </div>
@@ -175,7 +175,7 @@ export default function IntlPartyDashboard() {
                 <Field label="Country" value={party.country} />
                 <Field label="Contact Email" value={party.email} />
               </div>
-              <p className="text-xs mt-5" style={{ color: 'rgba(255,255,255,0.7)' }}>
+              <p className="text-xs mt-5" style={{ color: 'rgba(255,255,255,0.88)' }}>
                 Full headquarters address is on file from your application and visible to BOZ administrators.
               </p>
             </DashCard>

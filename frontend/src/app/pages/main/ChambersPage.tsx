@@ -381,7 +381,7 @@ export function ChambersPage() {
             <div className="flex flex-wrap justify-center gap-4">
               <a
                 href="/contact"
-                className="inline-flex items-center gap-2 px-8 py-4 rounded-lg font-semibold transition-all"
+                className="boz-cta inline-flex items-center gap-2 px-8 py-4 rounded-lg font-semibold"
                 style={{ fontFamily: 'Oswald, sans-serif', backgroundColor: '#dc2626', color: '#ffffff', letterSpacing: '0.05em' }}
                 onMouseEnter={(e) => e.currentTarget.style.backgroundColor = '#b91c1c'}
                 onMouseLeave={(e) => e.currentTarget.style.backgroundColor = '#dc2626'}
@@ -390,7 +390,7 @@ export function ChambersPage() {
               </a>
               <a
                 href="/register/internship"
-                className="inline-flex items-center gap-2 px-8 py-4 rounded-lg font-semibold transition-all"
+                className="boz-cta inline-flex items-center gap-2 px-8 py-4 rounded-lg font-semibold"
                 style={{ fontFamily: 'Oswald, sans-serif', backgroundColor: 'transparent', color: '#ffffff', border: '1px solid #dc2626', letterSpacing: '0.05em' }}
                 onMouseEnter={(e) => {
                   e.currentTarget.style.backgroundColor = '#dc2626';

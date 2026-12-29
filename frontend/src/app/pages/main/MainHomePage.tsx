@@ -2,33 +2,22 @@ import { useState, useEffect } from 'react';
 import { Link } from 'react-router';
 import { ArrowRight, CheckCircle, Home, Zap, Wheat, Building2 } from 'lucide-react';
 import { ImageWithFallback } from '../../components/figma/ImageWithFallback';
-import heroSlide1 from '../../../imports/vincent_1.png';
-import heroSlide2 from '../../../imports/vincent_2.png';
-import heroSlide3 from '../../../imports/vincent_3.png';
-import heroSlide4 from '../../../imports/vincent_4.png';
-import heroSlide5 from '../../../imports/vincent_5.png';
-import heroSlide6 from '../../../imports/vincent_6.png';
-import heroSlide7 from '../../../imports/vincent_7.png';
-import heroSlide8 from '../../../imports/vincent_8.png';
-import rallyImg from '../../../imports/rally_zambian_flags_engen.png';
-
-const HERO_SLIDES = [
-  heroSlide1, heroSlide2, heroSlide3, heroSlide4,
-  heroSlide5, heroSlide6, heroSlide7, heroSlide8,
-];
+import { HeroPortrait } from '../../components/HeroPortrait';
+import { CountUp } from '../../motion';
+import rallyImg from '../../../assets/hero/rally.webp';
 
 const RALLY_IMG     = rallyImg;
 // Images for the "ABOUT THE MOVEMENT" section — slides through these one
 // after another. Add more image paths here as they come in; nothing else
 // needs to change for a new one to start appearing in the rotation.
 const COMMUNITY_IMAGES = [
-  '/images/tower-crane-v2.png',
-  '/images/tractor-harvester.png',
-  '/images/road-grader.png',
-  '/images/tractor-prow.png',
-  '/images/jaw-crusher.png',
-  '/images/processing-plant.png',
-  '/images/power-plant.png',
+  '/images/tower-crane-v2.webp',
+  '/images/tractor-harvester.webp',
+  '/images/road-grader.webp',
+  '/images/tractor-prow.webp',
+  '/images/jaw-crusher.webp',
+  '/images/processing-plant.webp',
+  '/images/power-plant.webp',
 ];
 
 const PROMISES = [
@@ -55,21 +44,27 @@ const PROMISES = [
 ];
 
 export default function MainHomePage() {
-  const [slideIndex, setSlideIndex] = useState(0);
   const [communityIndex, setCommunityIndex] = useState(0);
-  const [showElectionPopup, setShowElectionPopup] = useState(true);
+  const [showElectionPopup, setShowElectionPopup] = useState(false);
+
+  // The notice waits for the hero to finish its entrance, so the first thing
+  // a visitor sees is the message rather than a dialog covering it.
+  useEffect(() => {
+    const timer = setTimeout(() => setShowElectionPopup(true), 3200);
+    return () => clearTimeout(timer);
+  }, []);
 
   useEffect(() => {
-    const timer = setInterval(() => {
-      setSlideIndex(i => (i + 1) % HERO_SLIDES.length);
-    }, 3500);
-    return () => clearInterval(timer);
-  }, []);
+    if (!showElectionPopup) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setShowElectionPopup(false); };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [showElectionPopup]);
 
   useEffect(() => {
     if (COMMUNITY_IMAGES.length <= 1) return;
     const timer = setInterval(() => {
-      setCommunityIndex(i => (i + 1) % COMMUNITY_IMAGES.length);
+      if (!document.hidden) setCommunityIndex(i => (i + 1) % COMMUNITY_IMAGES.length);
     }, 4000);
     return () => clearInterval(timer);
   }, []);
@@ -83,12 +78,15 @@ export default function MainHomePage() {
 
       {showElectionPopup && (
         <div
-          className="fixed inset-0 z-[100] flex items-start justify-center p-4 pt-6 sm:pt-10 overflow-y-auto"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Zambia Elections 2026"
+          className="boz-overlay fixed inset-0 z-[100] flex items-start justify-center p-4 pt-6 sm:pt-10 overflow-y-auto"
           style={{ backgroundColor: 'rgba(0,0,0,0.6)' }}
           onClick={dismissElectionPopup}
         >
           <div
-            className="relative w-full max-w-md rounded-2xl overflow-hidden shadow-2xl"
+            className="boz-panel relative w-full max-w-md rounded-2xl overflow-hidden shadow-2xl"
             style={{ backgroundColor: '#ffffff' }}
             onClick={e => e.stopPropagation()}
           >
@@ -128,16 +126,18 @@ export default function MainHomePage() {
       )}
 
       {/* ── HERO — do not change this message ─────────────────────────── */}
-      <section className="relative overflow-hidden" style={{ minHeight: '92vh', background: 'linear-gradient(160deg, #007A30 0%, #006B28 60%, #005A22 100%)' }}>
+      <section data-hero className="boz-hero relative overflow-hidden" style={{ background: 'linear-gradient(160deg, #007A30 0%, #006B28 60%, #005A22 100%)' }}>
+        <div className="boz-hero-light a" aria-hidden="true" />
+        <div className="boz-hero-light b" aria-hidden="true" />
         <div className="max-w-7xl mx-auto px-6 lg:px-12 relative z-10 h-full">
-          <div className="grid lg:grid-cols-2 gap-0 items-center" style={{ minHeight: '92vh' }}>
+          <div className="grid lg:grid-cols-2 gap-0 items-center lg:min-h-[92vh]">
 
             {/* Left: text */}
-            <div className="flex flex-col justify-center py-24 lg:py-0 pr-0 lg:pr-12">
+            <div className="boz-hero-copy flex flex-col justify-center pt-16 pb-10 lg:py-0 pr-0 lg:pr-12">
 
               <div className="flex items-center gap-3 mb-6">
-                <span className="block w-8 h-0.5" style={{ backgroundColor: '#dc2626' }} />
-                <span className="text-xs tracking-widest uppercase" style={{ color: '#dc2626', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.25em', fontWeight: 600 }}>
+                <span className="boz-rule block w-8 h-0.5" style={{ backgroundColor: '#dc2626', '--d': 100 } as React.CSSProperties} />
+                <span className="boz-in text-xs tracking-widest uppercase" style={{ color: 'var(--boz-cream)', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.25em', fontWeight: 600, '--d': 180 } as React.CSSProperties}>
                   WE ARE WAITING FOR YOU
                 </span>
               </div>
@@ -153,19 +153,22 @@ export default function MainHomePage() {
                   lineHeight: 1.08,
                 }}
               >
-                Lets Build<br />
-                Zambia<br />
-                Together
+                {/* Spaces keep the headline readable as one sentence to search engines and screen readers */}
+                {['Lets Build', 'Zambia', 'Together'].map((line, i) => (
+                  <span key={line} className="boz-line">
+                    <span style={{ '--d': 220 + i * 110 } as React.CSSProperties}>{line}{' '}</span>
+                  </span>
+                ))}
               </h1>
 
-              <p className="mb-10 leading-relaxed max-w-md" style={{ color: 'rgba(255,255,255,0.72)', fontSize: '15px', lineHeight: 1.85 }}>
+              <p className="boz-in mb-10 leading-relaxed max-w-md" style={{ color: 'rgba(255,255,255,0.92)', fontSize: '16px', lineHeight: 1.85, '--d': 620 } as React.CSSProperties}>
                 We can start by taking small steps and making small changes that can have a big impact in the country.
               </p>
 
-              <div>
+              <div className="boz-in" style={{ '--d': 740 } as React.CSSProperties}>
                 <Link
                   to="/campaign"
-                  className="inline-flex items-center gap-2 px-8 py-4 font-bold text-white transition-all duration-200 hover:opacity-90"
+                  className="boz-cta inline-flex items-center gap-2 px-8 py-4 font-bold text-white"
                   style={{ fontFamily: 'Oswald, sans-serif', fontSize: '14px', letterSpacing: '0.12em', backgroundColor: '#dc2626', borderRadius: '4px' }}
                 >
                   JOIN THE CAMPAIGN
@@ -173,74 +176,17 @@ export default function MainHomePage() {
               </div>
 
               <div className="mt-12 flex flex-wrap gap-6">
-                {['Transparency', 'Accountability', 'Democracy'].map(val => (
-                  <div key={val} className="flex items-center gap-2 text-sm" style={{ color: 'rgba(255,255,255,0.5)' }}>
-                    <CheckCircle className="w-3.5 h-3.5 shrink-0" style={{ color: '#dc2626' }} />
+                {['Transparency', 'Accountability', 'Democracy'].map((val, i) => (
+                  <div key={val} className="boz-in flex items-center gap-2 text-sm" style={{ color: 'rgba(255,255,255,0.9)', '--d': 860 + i * 80 } as React.CSSProperties}>
+                    <CheckCircle className="w-3.5 h-3.5 shrink-0" style={{ color: 'var(--boz-gold)' }} />
                     {val}
                   </div>
                 ))}
               </div>
             </div>
 
-            {/* Right: speaker image over solid red circle */}
-            <div className="hidden lg:flex items-end justify-center relative" style={{ height: '92vh' }}>
-              <div
-                className="absolute"
-                style={{
-                  width: '480px', height: '480px',
-                  borderRadius: '50%',
-                  backgroundColor: '#c41a1a',
-                  bottom: '60px',
-                  left: '50%',
-                  transform: 'translateX(-50%)',
-                }}
-              />
-              <div className="absolute w-4 h-4 rounded-full" style={{ backgroundColor: '#dc2626', top: '18%', right: '8%' }} />
-              <div className="absolute w-2 h-2 rounded-full" style={{ backgroundColor: '#dc2626', opacity: 0.5, top: '24%', right: '5%' }} />
-              <div
-                className="relative z-10"
-                style={{
-                  width: '340px', height: '540px', marginBottom: '60px',
-                  overflow: 'hidden',
-                  borderRadius: '50% 50% 0 0 / 30% 30% 0 0',
-                }}
-              >
-                {HERO_SLIDES.map((src, i) => (
-                  <img
-                    key={src}
-                    src={src}
-                    alt="Build One Zambia"
-                    className="absolute inset-0 w-full h-full object-cover object-top"
-                    style={{
-                      opacity: i === slideIndex ? 1 : 0,
-                      transition: 'opacity 0.9s ease-in-out',
-                    }}
-                  />
-                ))}
-
-                {/* Dot indicators */}
-                <div className="absolute bottom-4 left-0 right-0 flex justify-center gap-2 z-10">
-                  {HERO_SLIDES.map((_, i) => (
-                    <button
-                      key={i}
-                      onClick={() => setSlideIndex(i)}
-                      className="w-2 h-2 rounded-full transition-all"
-                      style={{
-                        backgroundColor: i === slideIndex ? '#fff' : 'rgba(255,255,255,0.4)',
-                        transform: i === slideIndex ? 'scale(1.3)' : 'scale(1)',
-                      }}
-                    />
-                  ))}
-                </div>
-              </div>
-              <div
-                className="absolute z-20 px-5 py-3 rounded"
-                style={{ backgroundColor: '#006B28', border: '1px solid rgba(220,38,38,0.5)', bottom: '140px', left: '0' }}
-              >
-                <div className="text-white text-2xl font-bold" style={{ fontFamily: 'Oswald, sans-serif' }}>14 AUG</div>
-                <div className="text-xs" style={{ color: '#9ca3af' }}>Election Day 2031</div>
-              </div>
-            </div>
+            {/* Portrait over solid red circle */}
+            <HeroPortrait />
 
           </div>
         </div>
@@ -265,25 +211,30 @@ export default function MainHomePage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             <div className="relative">
-              <div className="overflow-hidden relative" style={{ height: '480px' }}>
+              <div className="boz-parallax overflow-hidden relative" style={{ height: 'clamp(280px, 60vw, 480px)' }}>
+                <div className="boz-parallax-layer absolute inset-0">
                 {COMMUNITY_IMAGES.map((src, i) => (
                   <ImageWithFallback
                     key={src}
                     src={src}
                     alt="Build One Zambia — building a better tomorrow"
                     className="w-full h-full object-cover absolute inset-0"
-                    style={{ opacity: i === communityIndex ? 1 : 0, transition: 'opacity 1s ease' }}
+                    loading="lazy"
+                    aria-hidden={i !== communityIndex}
+                    style={{ opacity: i === communityIndex ? 1 : 0, transform: i === communityIndex ? 'none' : 'translateX(28px)', transition: 'opacity 1s ease, transform 1.2s var(--ease-out)' }}
                   />
                 ))}
+                </div>
                 <div className="absolute inset-0" style={{ background: 'linear-gradient(135deg, rgba(220,38,38,0.25) 0%, transparent 60%)' }} />
                 {COMMUNITY_IMAGES.length > 1 && (
-                  <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2">
+                  <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex rounded-full px-2" style={{ backgroundColor: 'rgba(0,60,22,0.55)' }}>
                     {COMMUNITY_IMAGES.map((_, i) => (
                       <button
                         key={i}
                         onClick={() => setCommunityIndex(i)}
                         aria-label={`Show image ${i + 1}`}
-                        style={{ width: '8px', height: '8px', borderRadius: '50%', border: 'none', cursor: 'pointer', backgroundColor: i === communityIndex ? '#fff' : 'rgba(255,255,255,0.45)' }}
+                        className="boz-dot"
+                        data-on={i === communityIndex}
                       />
                     ))}
                   </div>
@@ -310,7 +261,7 @@ export default function MainHomePage() {
               </p>
               <Link
                 to="/about"
-                className="inline-flex items-center gap-2 font-semibold transition-colors"
+                className="boz-link inline-flex items-center gap-2 font-semibold"
                 style={{ fontFamily: 'Oswald, sans-serif', color: '#dc2626', fontSize: '14px', letterSpacing: '0.1em' }}
                 onMouseEnter={e => (e.currentTarget as HTMLElement).style.color = '#b91c1c'}
                 onMouseLeave={e => (e.currentTarget as HTMLElement).style.color = '#dc2626'}
@@ -343,7 +294,8 @@ export default function MainHomePage() {
             {PROMISES.map(({ icon: Icon, title, desc }) => (
               <div
                 key={title}
-                className="p-7 transition-all duration-300"
+                data-tilt
+                className="p-7"
                 style={{ backgroundColor: '#ffffff', borderTop: '1px solid #e5e7eb', borderRight: '1px solid #e5e7eb', borderBottom: '1px solid #e5e7eb', borderLeft: '1px solid #e5e7eb', borderRadius: '8px' }}
                 onMouseEnter={e => { (e.currentTarget as HTMLElement).style.borderColor = 'rgba(220,38,38,0.4)'; (e.currentTarget as HTMLElement).style.backgroundColor = '#fef2f2'; }}
                 onMouseLeave={e => { (e.currentTarget as HTMLElement).style.borderColor = '#e5e7eb'; (e.currentTarget as HTMLElement).style.backgroundColor = '#ffffff'; }}
@@ -360,7 +312,7 @@ export default function MainHomePage() {
           <div className="text-center mt-10">
             <Link
               to="/campaign"
-              className="inline-flex items-center gap-2 px-8 py-4 font-bold text-white transition-all duration-200 hover:opacity-90"
+              className="boz-cta inline-flex items-center gap-2 px-8 py-4 font-bold text-white"
               style={{ fontFamily: 'Oswald, sans-serif', fontSize: '14px', letterSpacing: '0.1em', backgroundColor: '#dc2626', borderRadius: '4px' }}
             >
               VIEW FULL CAMPAIGN PLATFORM <ArrowRight className="w-4 h-4" />
@@ -376,13 +328,13 @@ export default function MainHomePage() {
           <div className="text-center mb-16">
             <div className="flex items-center justify-center gap-3 mb-4">
               <span className="block w-8 h-0.5" style={{ backgroundColor: '#dc2626' }} />
-              <span className="text-xs tracking-widest uppercase" style={{ color: '#dc2626', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.2em', fontWeight: 600 }}>GLOBAL STRATEGY</span>
+              <span className="text-xs tracking-widest uppercase" style={{ color: 'var(--boz-cream)', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.2em', fontWeight: 600 }}>GLOBAL STRATEGY</span>
               <span className="block w-8 h-0.5" style={{ backgroundColor: '#dc2626' }} />
             </div>
             <h2 className="mb-6 text-white" style={{ fontFamily: 'Oswald, sans-serif', fontSize: 'clamp(2rem, 4vw, 3.5rem)', fontWeight: 700, lineHeight: 1.1 }}>
               A ZAMBIA FULLY CONNECTED<br />TO THE WORLD
             </h2>
-            <p className="max-w-3xl mx-auto leading-relaxed" style={{ color: '#9ca3af', fontSize: '16px', lineHeight: 1.85 }}>
+            <p className="max-w-3xl mx-auto leading-relaxed" style={{ color: 'rgba(255,255,255,0.9)', fontSize: '16px', lineHeight: 1.85 }}>
               We will connect Zambia's <strong style={{ color: '#ffffff' }}>1,858 wards</strong> with over <strong style={{ color: '#ffffff' }}>7,000 U.S. local chambers of commerce</strong>, a growing network of Chinese business associations, and international trade partners from every corner of the globe. Together, this powerful network drives economic growth, expands opportunity, and strengthens Zambia's place in the world.
             </p>
           </div>
@@ -390,53 +342,53 @@ export default function MainHomePage() {
           {/* Partner blocs */}
           <div className="grid sm:grid-cols-3 gap-6 mb-14">
             {/* USA */}
-            <div className="p-8 rounded-xl" style={{ backgroundColor: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.1)' }}>
+            <div data-glow className="p-8 rounded-xl" style={{ backgroundColor: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.1)' }}>
               <div className="flex items-center gap-3 mb-5">
                 <div className="w-12 h-12 rounded-full flex items-center justify-center text-2xl" style={{ backgroundColor: 'rgba(59,130,246,0.15)', border: '1px solid rgba(59,130,246,0.3)' }}>🇺🇸</div>
                 <div>
                   <p className="font-bold text-white" style={{ fontFamily: 'Oswald, sans-serif', fontSize: '18px' }}>United States</p>
-                  <p className="text-xs" style={{ color: '#6b7280' }}>7,000+ Local Chambers</p>
+                  <p className="text-xs" style={{ color: 'rgba(255,255,255,0.85)' }}>7,000+ Local Chambers</p>
                 </div>
               </div>
-              <p className="text-sm leading-relaxed" style={{ color: '#9ca3af' }}>
+              <p className="text-sm leading-relaxed" style={{ color: 'rgba(255,255,255,0.9)' }}>
                 Every Zambian ward paired with a U.S. chamber of commerce — opening doors to American markets, investors, and business networks.
               </p>
             </div>
 
             {/* China */}
-            <div className="p-8 rounded-xl" style={{ backgroundColor: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.1)' }}>
+            <div data-glow className="p-8 rounded-xl" style={{ backgroundColor: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.1)' }}>
               <div className="flex items-center gap-3 mb-5">
                 <div className="w-12 h-12 rounded-full flex items-center justify-center text-2xl" style={{ backgroundColor: 'rgba(220,38,38,0.15)', border: '1px solid rgba(220,38,38,0.3)' }}>🇨🇳</div>
                 <div>
                   <p className="font-bold text-white" style={{ fontFamily: 'Oswald, sans-serif', fontSize: '18px' }}>China</p>
-                  <p className="text-xs" style={{ color: '#6b7280' }}>Business Associations</p>
+                  <p className="text-xs" style={{ color: 'rgba(255,255,255,0.85)' }}>Business Associations</p>
                 </div>
               </div>
-              <p className="text-sm leading-relaxed" style={{ color: '#9ca3af' }}>
+              <p className="text-sm leading-relaxed" style={{ color: 'rgba(255,255,255,0.9)' }}>
                 A growing network of Chinese business associations bringing manufacturing partnerships, infrastructure finance, and trade relationships to Zambia's local economy.
               </p>
             </div>
 
             {/* Global */}
-            <div className="p-8 rounded-xl" style={{ backgroundColor: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.1)' }}>
+            <div data-glow className="p-8 rounded-xl" style={{ backgroundColor: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.1)' }}>
               <div className="flex items-center gap-3 mb-5">
                 <div className="w-12 h-12 rounded-full flex items-center justify-center text-2xl" style={{ backgroundColor: 'rgba(25,135,84,0.15)', border: '1px solid rgba(25,135,84,0.3)' }}>🌍</div>
                 <div>
                   <p className="font-bold text-white" style={{ fontFamily: 'Oswald, sans-serif', fontSize: '18px' }}>Global Partners</p>
-                  <p className="text-xs" style={{ color: '#6b7280' }}>Every Corner of the Globe</p>
+                  <p className="text-xs" style={{ color: 'rgba(255,255,255,0.85)' }}>Every Corner of the Globe</p>
                 </div>
               </div>
-              <p className="text-sm leading-relaxed" style={{ color: '#9ca3af' }}>
+              <p className="text-sm leading-relaxed" style={{ color: 'rgba(255,255,255,0.9)' }}>
                 International trade partners from Europe, Asia, and beyond — giving every local entrepreneur a global stage to sell, grow, and compete.
               </p>
             </div>
           </div>
 
           {/* Impact statement */}
-          <div className="rounded-2xl p-10" style={{ background: 'linear-gradient(135deg, rgba(220,38,38,0.15) 0%, rgba(25,135,84,0.15) 100%)', border: '1px solid rgba(255,255,255,0.1)' }}>
+          <div data-glow className="rounded-2xl p-6 sm:p-10" style={{ background: 'linear-gradient(135deg, rgba(220,38,38,0.15) 0%, rgba(25,135,84,0.15) 100%)', border: '1px solid rgba(255,255,255,0.1)' }}>
             <div className="grid md:grid-cols-2 gap-10 items-center">
               <div>
-                <p className="leading-relaxed" style={{ color: '#e5e7eb', fontSize: '16px', lineHeight: 1.85 }}>
+                <p className="leading-relaxed" style={{ color: '#ffffff', fontSize: '16px', lineHeight: 1.85 }}>
                   Through these strategic partnerships, every Zambian ward gains a <strong style={{ color: '#ffffff' }}>direct link to the United States, China, and beyond</strong> — unlocking export markets, attracting investment, and empowering local entrepreneurs to compete on a global stage.
                 </p>
               </div>
@@ -448,8 +400,8 @@ export default function MainHomePage() {
                   { num: '∞', label: 'Opportunities' },
                 ].map(({ num, label }) => (
                   <div key={label} className="text-center p-4 rounded-lg" style={{ backgroundColor: 'rgba(255,255,255,0.06)' }}>
-                    <p className="font-bold" style={{ fontFamily: 'Oswald, sans-serif', fontSize: '2rem', color: '#dc2626', lineHeight: 1 }}>{num}</p>
-                    <p className="text-xs mt-1" style={{ color: '#9ca3af' }}>{label}</p>
+                    <p className="font-bold" style={{ fontFamily: 'Oswald, sans-serif', fontSize: '2rem', color: 'var(--boz-gold)', lineHeight: 1 }}><CountUp value={num} /></p>
+                    <p className="text-xs mt-1" style={{ color: 'rgba(255,255,255,0.9)' }}>{label}</p>
                   </div>
                 ))}
               </div>
@@ -459,31 +411,31 @@ export default function MainHomePage() {
       </section>
 
       {/* ── RALLY / RESULTS CTA ───────────────────────────────────────── */}
-      <section className="relative overflow-hidden" style={{ height: '480px' }}>
+      <section className="boz-parallax relative overflow-hidden" style={{ height: '480px' }}>
         <ImageWithFallback
           src={RALLY_IMG}
           alt="Build One Zambia campaign rally"
           className="w-full h-full object-cover"
           style={{ objectPosition: 'center 22%' }}
         />
-        <div className="absolute inset-0" style={{ background: 'linear-gradient(to right, rgba(0,0,0,0.65) 40%, rgba(0,0,0,0.18) 100%)' }} />
+        <div className="absolute inset-0" style={{ background: 'linear-gradient(to right, rgba(0,0,0,0.78) 30%, rgba(0,0,0,0.25) 100%)' }} />
         <div className="absolute inset-0 flex items-center">
           <div className="max-w-7xl mx-auto px-6 lg:px-12 w-full">
             <div className="max-w-xl">
               <div className="flex items-center gap-3 mb-4">
                 <span className="block w-8 h-0.5" style={{ backgroundColor: '#dc2626' }} />
-                <span className="text-xs tracking-widest uppercase" style={{ color: '#dc2626', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.2em', fontWeight: 600 }}>ELECTION RESULTS PORTAL</span>
+                <span className="text-xs tracking-widest uppercase" style={{ color: 'var(--boz-cream)', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.2em', fontWeight: 600 }}>ELECTION RESULTS PORTAL</span>
               </div>
               <h2 className="text-white mb-4" style={{ fontFamily: 'Oswald, sans-serif', fontSize: 'clamp(2rem, 4vw, 3.5rem)', fontWeight: 700, lineHeight: 1.1 }}>
                 Real-Time Results.<br />Station by Station.
               </h2>
-              <p className="mb-8" style={{ color: '#d1d5db', fontSize: '15px', lineHeight: 1.75, maxWidth: '460px' }}>
+              <p className="mb-8" style={{ color: '#f3f4f6', fontSize: '15px', lineHeight: 1.75, maxWidth: '460px' }}>
                 Our trained agents cover all 13,529 polling stations across Zambia's 10 provinces on 14 August 2031. Every result captured, verified, and published in real time.
               </p>
               <Link
                 to="/results"
-                className="inline-flex items-center gap-2 px-7 py-4 font-bold text-white transition-all duration-200 hover:opacity-90"
-                style={{ fontFamily: 'Oswald, sans-serif', fontSize: '14px', letterSpacing: '0.1em', backgroundColor: '#dc2626' }}
+                className="boz-cta inline-flex items-center gap-2 px-7 py-4 font-bold text-white"
+                style={{ fontFamily: 'Oswald, sans-serif', fontSize: '14px', letterSpacing: '0.1em', backgroundColor: '#dc2626', borderRadius: '4px' }}
               >
                 VIEW LIVE RESULTS <ArrowRight className="w-4 h-4" />
               </Link>
@@ -529,14 +481,14 @@ export default function MainHomePage() {
             <div className="flex flex-wrap gap-4 justify-center">
               <Link
                 to="/campaign"
-                className="inline-flex items-center gap-2 px-8 py-4 font-bold text-white transition-all duration-200 hover:opacity-90"
+                className="boz-cta inline-flex items-center gap-2 px-8 py-4 font-bold text-white"
                 style={{ fontFamily: 'Oswald, sans-serif', fontSize: '14px', letterSpacing: '0.1em', backgroundColor: '#dc2626', borderRadius: '4px' }}
               >
                 JOIN THE CAMPAIGN <ArrowRight className="w-4 h-4" />
               </Link>
               <Link
                 to="/contact"
-                className="inline-flex items-center gap-2 px-8 py-4 font-bold transition-all duration-200"
+                className="boz-cta inline-flex items-center gap-2 px-8 py-4 font-bold"
                 style={{ fontFamily: 'Oswald, sans-serif', fontSize: '14px', letterSpacing: '0.1em', border: '2px solid #dc2626', color: '#dc2626', borderRadius: '4px', backgroundColor: '#ffffff' }}
                 onMouseEnter={e => { (e.currentTarget as HTMLElement).style.backgroundColor = '#fef2f2'; }}
                 onMouseLeave={e => { (e.currentTarget as HTMLElement).style.backgroundColor = '#ffffff'; }}
