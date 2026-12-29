@@ -5,16 +5,16 @@ import { candidatesApi, shadowCabinetApi, type BackendCandidate, type ShadowMemb
 import { ShadowMinisterContactModal } from '../../components/ShadowMinisterContactModal';
 import { WaveBackground } from '../../components/WaveBackground';
 import { ShadowMinisterProfileModal } from '../../components/ShadowMinisterProfileModal';
-import chilesheKapwepwePhoto from '../../../assets/photos/Chileshe.webp';
-import mwituaMushibwePhoto from '../../../assets/photos/image-26.webp';
-import margaretMwanakatwePhoto from '../../../assets/photos/image-27.webp';
-import dolikaBandaPhoto from '../../../assets/photos/Dolika_Banda.webp';
-import chishalaKatekaPhoto from '../../../imports/Chishala_Kateka.jpg';
-import nkanduLuoPhoto from '../../../assets/photos/Nkandu_Luo.webp';
-import tasilaLunguPhoto from '../../../imports/Mrs_Tasila_Lungu-Mwansa_2.jpg';
-import saboiImboelaPhoto from '../../../assets/photos/Saboi_Imboela-1.webp';
-import doraSiliyaPhoto from '../../../imports/Dora-1.jpeg';
-import kampambaMulengaPhoto from '../../../imports/kampamba_mulenga.jpg';
+import chilesheKapwepwePhoto from '../../../assets/photos/Chileshe.png';
+import mwituaMushibwePhoto from '../../../assets/photos/image-26.png';
+import margaretMwanakatwePhoto from '../../../assets/photos/image-27.png';
+import dolikaBandaPhoto from '../../../assets/photos/Dolika_Banda.png';
+import chishalaKatekaPhoto from '../../../assets/photos/Chishala_Kateka.png';
+import nkanduLuoPhoto from '../../../assets/photos/Nkandu_Luo.png';
+import tasilaLunguPhoto from '../../../assets/photos/Mrs_Tasila_Lungu-Mwansa_2.png';
+import saboiImboelaPhoto from '../../../assets/photos/Saboi_Imboela-1.png';
+import doraSiliyaPhoto from '../../../assets/photos/Dora-1.png';
+import kampambaMulengaPhoto from '../../../assets/photos/kampamba_mulenga.png';
 
 // Real photos keyed by candidate index (0-based)
 const REAL_PHOTOS: Record<number, string> = {

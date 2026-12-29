@@ -1,12 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
-import slide1 from '../../assets/hero/portrait-1.webp';
-import slide2 from '../../assets/hero/portrait-2.webp';
-import slide3 from '../../assets/hero/portrait-3.webp';
-import slide4 from '../../assets/hero/portrait-4.webp';
-import slide5 from '../../assets/hero/portrait-5.webp';
-import slide6 from '../../assets/hero/portrait-6.webp';
-import slide7 from '../../assets/hero/portrait-7.webp';
-import slide8 from '../../assets/hero/portrait-8.webp';
+import slide1 from '../../assets/hero/portrait-1.png';
+import slide2 from '../../assets/hero/portrait-2.png';
+import slide3 from '../../assets/hero/portrait-3.png';
+import slide4 from '../../assets/hero/portrait-4.png';
+import slide5 from '../../assets/hero/portrait-5.png';
+import slide6 from '../../assets/hero/portrait-6.png';
+import slide7 from '../../assets/hero/portrait-7.png';
+import slide8 from '../../assets/hero/portrait-8.png';
 
 const SLIDES = [slide1, slide2, slide3, slide4, slide5, slide6, slide7, slide8];
 const HOLD_MS = 3500;
