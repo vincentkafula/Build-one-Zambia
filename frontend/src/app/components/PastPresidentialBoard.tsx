@@ -4,6 +4,7 @@ import { ShieldCheck, MapPin, ChevronRight, Search, Award, Download, History } f
 import { CandidateCard } from './CandidateCard';
 import { CandidateCardCompact } from './CandidateCardCompact';
 import { StatCard } from './StatCard';
+import { pastCandidateId } from '../data/pastCandidatePhotos';
 import { presidentialCandidates, type Candidate } from '../data/mockData';
 import {
   pastElectionsApi, type PastElectionDetail, type PastDrillDown, type PastLevel, type PastCandidateResult,
@@ -39,7 +40,7 @@ export function useCandidateMapper() {
       let color = HISTORIC_PARTY_COLORS[party] || partyColor.get(party) || used.get(party);
       if (!color) { color = FALLBACK[used.size % FALLBACK.length]; used.set(party, color); }
       return {
-        id: match ? match.id : `past-${nm(r.candidate)}`, // 2026 id → photo shows on the card
+        id: match ? match.id : pastCandidateId(nm(r.candidate)) ?? `past-${nm(r.candidate)}`, // known id → photo shows on the card
         name: r.candidate,
         party: r.party,
         partyColor: color,
