@@ -525,7 +525,7 @@ export default function MemberDashboard() {
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
               {[
                 { label: 'MEMBERSHIP', value: profile.status, color: '#ffc947' },
-                { label: 'MEMBER NO.', value: profile.membershipNumber, color: A },
+                { label: 'MEMBER NO.', value: profile.membershipNumber, color: '#ffc947' },
                 { label: 'ORDERS', value: String(orders.length), color: '#ffc947' },
                 { label: 'WARD', value: profile.ward, color: '#ffc947' },
               ].map(s => (
