@@ -116,6 +116,7 @@ const ZAMBIA_PROVINCES = [
   'Western', 'Northern', 'Luapula', 'North-Western', 'Muchinga',
 ];
 
+// Keep in step with backend/src/shopPricing.js.
 const SHIPPING_RATES: Record<string, number> = {
   'Lusaka': 50, 'Copperbelt': 75, 'Central': 80, 'Eastern': 100,
   'Southern': 90, 'Western': 120, 'Northern': 110, 'Luapula': 110,
@@ -212,7 +213,7 @@ export function ShopCheckout({ cart, onClose, onUpdateQty, onRemove, buyer }: Pr
       items: cart.map(i => ({ id: String(i.id), name: i.name, price: i.price, priceNum: i.priceNum, qty: i.qty })),
       subtotal, shippingCost, total,
       customerName: name, customerEmail: email, customerPhone: phone,
-      deliveryAddress, paymentMethod: method,
+      deliveryAddress, province, paymentMethod: method,
     });
     const created = res.order as { id: string };
     orderId.current = created.id;

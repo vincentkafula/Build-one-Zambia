@@ -605,9 +605,9 @@ export default function MemberDashboard() {
             {showCheckout && (
               <ShopCheckout
                 cart={cart}
-                onClose={() => {
+                onClose={(ordered) => {
                   setShowCheckout(false);
-                  setCart([]);
+                  if (ordered) setCart([]);
                   refreshOrders();
                 }}
                 onUpdateQty={(id, qty) => setCart(prev => prev.map(i => i.id === id ? { ...i, qty } : i))}
