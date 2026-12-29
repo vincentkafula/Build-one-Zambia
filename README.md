@@ -103,7 +103,9 @@ FLUTTERWAVE_SECRET_KEY=
 # Lets Flutterwave confirm payments directly, even if the customer closes the page.
 # Any long random text; enter the same value in Flutterwave > Settings > Webhooks
 # (Secret hash) with this URL, and turn on webhook retries:
-#   https://<backend address>/make-server-8fca9621/gateway/webhook
+#   https://www.bozplans.org/make-server-8fca9621/gateway/webhook
+# (Not the backend's own railway.app address: Railway can show a browser check
+# there, which Flutterwave cannot pass.)
 # Open that URL in a browser to check: it shows {"ready":true} once both keys are set.
 FLUTTERWAVE_SECRET_HASH=
 
