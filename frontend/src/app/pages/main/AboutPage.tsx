@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { Link, useLocation } from 'react-router';
 import { ArrowRight, ChevronDown } from 'lucide-react';
+import youthClassroomImg from '../../../assets/hero/youth-classroom.webp';
 import nationalAssemblyImg from '../../../assets/hero/national-assembly.webp';
 import { ImageWithFallback } from '../../components/figma/ImageWithFallback';
 import { mukubesaMundia, mulazaKaira, scartChansa, garyNkombo, willahMudolo, christopherKangombe, josephKalimbwe } from '../../data/leaderPhotos';
@@ -16,7 +17,7 @@ import {
 } from '../../data/zambiaWards';
 
 const COMMUNITY_IMG = nationalAssemblyImg;
-const YOUTH_IMG     = 'https://images.unsplash.com/photo-1509062522246-3755977927d7?w=700&h=500&fit=crop&auto=format';
+const YOUTH_IMG     = youthClassroomImg;
 
 /** onLight: used inside the white leadership panel; everywhere else sits on green. */
 function SectionLabel({ text, onLight }: { text: string; onLight?: boolean }) {
@@ -826,16 +827,15 @@ export function AboutPage() {
 
       {/* Our Path Forward */}
       <section className="py-24 px-4">
-        <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-16 items-center">
-          <div className="relative overflow-hidden" style={{ height: '420px' }}>
+        <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-10 lg:gap-16 items-stretch">
+          <div className="relative overflow-hidden rounded-2xl aspect-[3/2] lg:aspect-auto lg:min-h-[420px]">
             <ImageWithFallback
               src={YOUTH_IMG}
-              alt="Zambian youth learning"
-              className="w-full h-full object-cover"
+              alt="Teacher talking with students in a classroom"
+              className="absolute inset-0 w-full h-full object-cover"
             />
-            <div className="absolute inset-0" style={{ background: 'linear-gradient(to bottom, transparent 40%, rgba(0,0,0,0.6) 100%)' }} />
           </div>
-          <div>
+          <div className="lg:self-center">
             <SectionLabel text="THE ROAD AHEAD" />
             <H2>Our Path Forward</H2>
             <BodyText className="mb-5">
