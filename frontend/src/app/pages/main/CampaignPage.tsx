@@ -490,11 +490,11 @@ export function CampaignPage() {
 
       {/* Hero: heading on top of the full-width slideshow */}
       <EquipmentParade>
-        <p className="mb-3 w-fit px-3 py-1.5 rounded text-[12px] sm:text-[13px]" style={{ backgroundColor: '#007F3D', color: '#ffffff', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.14em', fontWeight: 600 }}>2031 GENERAL ELECTION · 14 AUGUST 2031</p>
-        <h1 className="mb-3" style={{ fontFamily: 'Oswald, sans-serif', fontSize: 'clamp(2.3rem, 5vw, 4rem)', lineHeight: 1.1, letterSpacing: '0.02em', color: '#ffffff' }}>
+        <p className="mb-2 text-[12px] sm:text-[13px]" style={{ color: '#fef3c7', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.14em', fontWeight: 600 }}>2031 GENERAL ELECTION · 14 AUGUST 2031</p>
+        <h1 className="mb-3" style={{ fontFamily: 'Oswald, sans-serif', fontSize: 'clamp(1.75rem, 3.4vw, 2.6rem)', lineHeight: 1.1, letterSpacing: '0.02em', color: '#ffffff' }}>
           OUR <span style={{ color: 'var(--boz-gold)' }}>CAMPAIGN</span> PLATFORM
         </h1>
-        <p style={{ color: '#ffffff', fontSize: '1rem', lineHeight: 1.65, textWrap: 'pretty' }}>
+        <p style={{ color: '#ffffff', fontSize: '15px', lineHeight: 1.6, textWrap: 'pretty' }}>
           Build One Zambia is committed to a Zambia First development philosophy — practical, people-centred, and firmly opposed to the old system of endless contracts and corruption that drains our national resources.
         </p>
       </EquipmentParade>
