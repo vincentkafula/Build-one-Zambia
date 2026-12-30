@@ -4,7 +4,7 @@ import { MovingStars } from '../components/MovingStars';
 import { StatCard } from '../components/StatCard';
 import { CandidateCardCompact } from '../components/CandidateCardCompact';
 import { PreviousElections } from '../components/PreviousElections';
-import { presidentialCandidates } from '../data/mockData';
+import { presidentialCandidates, type Candidate } from '../data/mockData';
 import { Users, Vote, FileX, TrendingUp, ArrowRight, Calendar, Trophy } from 'lucide-react';
 
 /** Start of polling day in Zambia (UTC+2). */
@@ -12,11 +12,15 @@ const ELECTION_START = new Date('2031-08-14T00:00:00+02:00').getTime();
 const ELECTION_END = ELECTION_START + 24 * 60 * 60 * 1000;
 
 /**
- * Nobody has been nominated for 2031 yet, so the dashboard lists the people who
- * were on the 2026 ballot, each with no votes. Xavier Chungu is left out because
+ * Vincent Kafula is Build One Zambia's candidate for 2031. ECZ has not taken
+ * nominations yet, so the others are the people on the 2026 ballot. All have no votes.
+ * He is added here only: the shared list is also used for the 2026 results. Xavier Chungu is left out because
  * he is not in the ECZ 2026 result. Replace this list after the 2031 nominations.
  */
-const CANDIDATES = presidentialCandidates.filter(c => c.id !== 'xc');
+const CANDIDATES: Candidate[] = [
+  { id: 'vk', name: 'Mr Vincent Kafula', party: 'Build One Zambia', partyColor: '#007F3D' },
+  ...presidentialCandidates.filter(c => c.id !== 'xc'),
+];
 
 function ElectionCountdown() {
   const [now, setNow] = useState(() => Date.now());
@@ -81,7 +85,7 @@ export function HomePage() {
             Presidential Election 2031
           </h2>
           <p className="text-sm text-muted-foreground ml-3 mb-6">
-            No votes have been cast yet. These are the candidates from the 2026 election. The list will change once ECZ confirms the 2031 candidates.
+            No votes have been cast yet. Vincent Kafula is the Build One Zambia candidate for 2031. The others are the candidates from the 2026 election. The list will change once ECZ confirms the 2031 candidates.
           </p>
           <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4">
             {CANDIDATES.map(c => <CandidateCardCompact key={c.id} candidate={c} votes={0} totalVotes={0} />)}

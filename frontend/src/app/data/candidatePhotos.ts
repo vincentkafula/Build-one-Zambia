@@ -13,9 +13,11 @@ import siamunenePhoto from '../../assets/photos/image-10.png';
 import njobvuPhoto from '../../assets/photos/image-11.png';
 import silumbePhoto from '../../assets/photos/image-12.png';
 import chansaPhoto from '../../assets/photos/image-13.png';
+import vincentKafulaPhoto from '../../assets/photos/vincent_kafula_leadership.png';
 
 export const candidatePhotos: Record<string, string> = {
   ...pastCandidatePhotos,
+  vk:     vincentKafulaPhoto,
   bm:     mundubilePhoto,
   hk:     kalabaPhoto,
   hh:     hhPhoto,
