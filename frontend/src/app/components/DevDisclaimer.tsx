@@ -13,6 +13,13 @@ export function DevDisclaimer() {
     }
   }, []);
 
+  // Leave room under the page, so the bar never covers the links at the very bottom.
+  useEffect(() => {
+    if (!visible) return;
+    document.body.style.paddingBottom = '64px';
+    return () => { document.body.style.paddingBottom = ''; };
+  }, [visible]);
+
   const dismiss = () => {
     sessionStorage.setItem(STORAGE_KEY, '1');
     setVisible(false);
