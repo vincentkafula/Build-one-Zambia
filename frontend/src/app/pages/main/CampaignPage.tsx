@@ -296,7 +296,7 @@ function HousingPanel() {
           <SectionLabel text="HOMES FOR ZAMBIANS" />
           <H2>Housing Revolution</H2>
           <BodyText className="mb-4">
-            A Home for Every Zambian Family — Our Promise for 2026 and Beyond. For too long, Zambian families have faced preventable disease, lived in unsafe and unplanned settlements, paid unaffordable rents, and watched a privileged few grow wealthy from corrupt contracts while many remain homeless or without security.
+            A Home for Every Zambian Family — Our Promise for 2031 and Beyond. For too long, Zambian families have faced preventable disease, lived in unsafe and unplanned settlements, paid unaffordable rents, and watched a privileged few grow wealthy from corrupt contracts while many remain homeless or without security.
           </BodyText>
           <p style={{ color: '#dc2626', fontFamily: 'Oswald, sans-serif', fontSize: '1.1rem', letterSpacing: '0.04em' }}>That ends now.</p>
           <BodyText className="mt-4">
