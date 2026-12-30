@@ -488,23 +488,16 @@ export function CampaignPage() {
   return (
     <div style={{ backgroundColor: '#f8fafc', fontFamily: 'Open Sans, sans-serif', color: '#1f2937' }}>
 
-      {/* Hero */}
-      <section className="relative py-12 sm:py-14 px-4 text-center overflow-hidden" style={{ background: 'linear-gradient(160deg, #007F3D 0%, #007F3D 45%, #007F3D 100%)' }}>
-        {/* Radial glow */}
-        <div className="absolute inset-0 opacity-20" style={{ backgroundImage: 'radial-gradient(circle at 50% 35%, #ffffff 0%, transparent 60%)' }} />
-        <div className="relative max-w-4xl mx-auto">
-          <p className="text-xs tracking-widest mb-4" style={{ color: '#fef3c7', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.25em', fontWeight: 600 }}>2031 GENERAL ELECTION · 14 AUGUST 2031</p>
-          <h1 className="mb-6" style={{ fontFamily: 'Oswald, sans-serif', fontSize: 'clamp(2.5rem, 6vw, 4.5rem)', lineHeight: 1.1, letterSpacing: '0.03em', color: '#ffffff' }}>
-            OUR <span style={{ color: 'var(--boz-gold)' }}>CAMPAIGN</span> PLATFORM
-          </h1>
-          <p className="max-w-2xl mx-auto" style={{ color: '#f0fdf4', fontSize: '1.05rem', lineHeight: 1.85 }}>
-            Build One Zambia is committed to a Zambia First development philosophy — practical, people-centred, and firmly opposed to the old system of endless contracts and corruption that drains our national resources.
-          </p>
-        </div>
-      </section>
-
-      {/* Equipment slideshow — full width below hero text */}
-      <EquipmentParade />
+      {/* Hero: heading on top of the full-width slideshow */}
+      <EquipmentParade>
+        <p className="mb-3 w-fit px-3 py-1.5 rounded text-[12px] sm:text-[13px]" style={{ backgroundColor: '#007F3D', color: '#ffffff', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.14em', fontWeight: 600 }}>2031 GENERAL ELECTION · 14 AUGUST 2031</p>
+        <h1 className="mb-3" style={{ fontFamily: 'Oswald, sans-serif', fontSize: 'clamp(2.3rem, 5vw, 4rem)', lineHeight: 1.1, letterSpacing: '0.02em', color: '#ffffff' }}>
+          OUR <span style={{ color: 'var(--boz-gold)' }}>CAMPAIGN</span> PLATFORM
+        </h1>
+        <p style={{ color: '#ffffff', fontSize: '1rem', lineHeight: 1.65, textWrap: 'pretty' }}>
+          Build One Zambia is committed to a Zambia First development philosophy — practical, people-centred, and firmly opposed to the old system of endless contracts and corruption that drains our national resources.
+        </p>
+      </EquipmentParade>
 
       {/* Tab bar */}
       <div className="sticky top-20 z-20 py-4 px-4" style={{ backgroundColor: 'rgba(248,250,252,0.94)', backdropFilter: 'blur(10px)', borderBottom: '1px solid #e5e7eb', boxShadow: '0 2px 4px rgba(0,0,0,0.05)' }}>
