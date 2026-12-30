@@ -4,8 +4,8 @@
  *   draft → review → approved → scheduled → publishing → published
  *                  ↘ rejected                          ↘ problem
  *
- * Nothing can be published without a person's approval, and changing an
- * approved post makes it a draft again.
+ * How much approval a post needs is a setting: none, one person, or a second
+ * person. Changing an approved post makes it a draft again.
  */
 import { randomBytes } from 'crypto';
 import { kv } from '../db.js';
@@ -28,9 +28,10 @@ const put = (p) => { const u = { ...p, updatedAt: now() }; kv.set(KEY(p.id), u);
 const log = (p, what, by, note = '') => ({ ...p, history: [...(p.history || []), { at: now(), what, by, ...(note ? { note } : {}) }].slice(-60) });
 const need = (id) => { const p = get(id); if (!p) throw new Error('This post no longer exists.'); return p; };
 
-const DEFAULTS = { secondPerson: false };
+// approval: 'none' (the one who writes a post may publish it), 'one' or 'two' people.
+const DEFAULTS = { approval: 'none' };
 export const settings = () => ({ ...DEFAULTS, ...(kv.get('boz:post:settings') || {}) });
-export const saveSettings = (s) => kv.set('boz:post:settings', { secondPerson: !!s.secondPerson });
+export const saveSettings = (s) => kv.set('boz:post:settings', { approval: ['none', 'one', 'two'].includes(s.approval) ? s.approval : 'one' });
 
 // ─── Checks ──────────────────────────────────────────────────────────────────
 
@@ -128,8 +129,18 @@ export function decide(id, { approve, note, checked, languageChecked }, by) {
   if (stop.length) throw new Error(stop[0]);
   if (!checked) throw new Error('Please confirm that you read the post and checked its facts and pictures.');
   if (p.language !== 'en' && !languageChecked) throw new Error('Please confirm that someone who speaks the language has read it.');
-  if (settings().secondPerson && [p.createdBy, p.submittedBy].includes(by)) throw new Error('A second person must approve this post, because you wrote it or sent it for approval.');
+  if (settings().approval === 'two' && [p.createdBy, p.submittedBy].includes(by)) throw new Error('A second person must approve this post, because you wrote it or sent it for approval.');
   return view(put(log({ ...p, status: 'approved', approvedBy: by, approvedAt: now(), notedAtApproval: look }, 'Approved', by, str(note, 500))));
+}
+/** Publishes or plans a draft in one step, when the office works without a separate approval. The checks that stop a post still stop it. */
+export function release(id, at, by, how = 'Published without a separate approval') {
+  const p = need(id);
+  if (settings().approval !== 'none') throw new Error('Posts need approval. Change this under Accounts and setup.');
+  if (!['draft', 'rejected', 'review'].includes(p.status)) throw new Error('This post is not a draft.');
+  const { stop, look } = check(p);
+  if (stop.length) throw new Error(stop[0]);
+  put(log({ ...p, status: 'approved', approvedBy: null, approvedAt: now(), notedAtApproval: look }, how, by));
+  try { return schedule(id, at, by); } catch (e) { put(p); throw e; }
 }
 export function schedule(id, at, by) {
   const p = need(id);

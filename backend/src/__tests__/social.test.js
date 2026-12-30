@@ -13,6 +13,7 @@ const platforms = await import('../social/platforms.js');
 const media = await import('../social/media.js');
 const facts = await import('../social/facts.js');
 const ai = await import('../social/ai.js');
+const autopilot = await import('../social/autopilot.js');
 const stock = await import('../stock.js');
 const shop = await import('../shop.js');
 
@@ -45,9 +46,10 @@ test('tokens are stored encrypted and never listed', async () => {
   await assert.rejects(platforms.finishConnect('meta', { code: 'x', state: 'made-up' }), /expired/);
 });
 
-test('nothing is published without approval, and a change cancels the approval', async () => {
-  await connect();
+test('with approval switched on, nothing goes out without it, and a change cancels the approval', async () => {
+  await connect(); posts.saveSettings({ approval: 'one' });
   const p = posts.create({ title: 'A', platforms: ['facebook'], texts: T('Hello Zambia') }, 'a');
+  assert.throws(() => posts.release(p.id, null, 'a'), /need approval/);
   assert.throws(() => posts.schedule(p.id, null, 'a'), /approved/);
   posts.submit(p.id, 'a');
   assert.throws(() => posts.decide(p.id, { approve: true }, 'b'), /confirm/);
@@ -60,7 +62,7 @@ test('nothing is published without approval, and a change cancels the approval',
 });
 
 test('second person rule', () => {
-  posts.saveSettings({ secondPerson: true });
+  posts.saveSettings({ approval: 'two' });
   const p = posts.create({ title: 'A', platforms: ['facebook'], texts: T('Hello') }, 'a');
   posts.submit(p.id, 'a');
   assert.throws(() => posts.decide(p.id, { approve: true, checked: true }, 'a'), /second person/);
@@ -177,4 +179,43 @@ test('stock goes down once when paid, and back when cancelled', () => {
   assert.throws(() => stock.checkStock({ items }), /only 1/);
   shop.updateOrder(o.id, { status: 'cancelled' }); shop.updateOrder(o.id, { status: 'cancelled' });
   assert.equal(left(), 3);
+});
+
+test('without approval a draft goes out in one step, but the hard checks stay', async () => {
+  await connect();
+  const p = posts.create({ title: 'A', platforms: ['facebook'], texts: T('Hello') }, 'a');
+  assert.equal(posts.release(p.id, null, 'a').status, 'scheduled');
+  const q = posts.create({ title: 'B', platforms: ['instagram'], texts: T('No picture') }, 'a');
+  assert.throws(() => posts.release(q.id, null, 'a'), /picture/);
+  assert.equal(posts.get(q.id).status, 'draft');
+});
+
+async function auto(text) {
+  await connect();
+  const f = facts.save(null, { title: 'Tractors for farmers', text: 'Cooperatives of 20 members will receive tractors.', category: 'agriculture' }, 'a');
+  facts.approve([f.id], 'a');
+  const m = await jpg();
+  reply = (c) => (c.url.includes('/v1/messages') ? ok({ content: [{ type: 'text', text: JSON.stringify([{ title: 'T', facebook: text, instagram: text, threads: text, infoIds: [] }]) }] }) : ok({ id: '1' }));
+  autopilot.save({ on: true, times: ['08:00'], platforms: ['facebook', 'instagram', 'threads'], pictures: { agriculture: [m.id] } });
+  calls = [];
+  const day = new Date(Date.now() + 86_400_000 + 7_200_000).toISOString().slice(0, 10), at = Date.parse(`${day}T08:00:00+02:00`);
+  await autopilot.tick(at - 3 * 3_600_000);
+  assert.equal(posts.list().total, 0);
+  await autopilot.tick(at - 1_800_000); await autopilot.tick(at - 1_700_000);
+  return { at, p: posts.list({ all: true }).posts };
+}
+test('automatic posting plans one clean post for its time', async () => {
+  const { at, p } = await auto('Cooperatives of 20 members will receive tractors.');
+  assert.equal(p.length, 1);
+  assert.equal(p[0].status, 'scheduled'); assert.equal(Date.parse(p[0].scheduledAt), at); assert.equal(p[0].mediaIds.length, 1);
+  assert.deepEqual(Object.keys(p[0].targets), ['facebook', 'instagram', 'threads']);
+});
+test('automatic posting keeps back anything with a warning', async () => {
+  const { p } = await auto('Harvests will grow by 45% for cooperatives of 20 members.');
+  assert.equal(p.length, 1); assert.equal(p[0].status, 'draft');
+  assert.match(autopilot.status().last.text, /45/);
+});
+test('automatic posting cannot be switched on before everything is ready', () => {
+  assert.throws(() => autopilot.save({ on: true, times: ['08:00'], platforms: ['facebook'] }), /not switched on/);
+  assert.equal(autopilot.status().settings.on, false);
 });

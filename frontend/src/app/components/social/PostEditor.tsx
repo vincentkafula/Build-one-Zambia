@@ -44,6 +44,9 @@ export function PostEditor({ id, overview, onBack, onOpen, start }: { id: string
   const checks = dirty ? null : post?.checks;
   const cur = same ? m.platforms[0] || 'facebook' : show;
   const rule = overview.platforms[cur];
+  const free = overview.settings.approval === 'none' && ['draft', 'rejected', 'review'].includes(status);
+  const goOut = (at?: string) => step(at ? 'plan' : 'now', free ? 'release' : 'schedule', at ? { at } : {}, at ? 'It is on the calendar.' : 'Publishing has started.');
+  const sure = () => window.confirm([`Publish now on ${m.platforms.map(p => overview.platforms[p].label).join(', ')}?`, ...(dirty ? [] : post?.checks?.look || [])].join('\n\n'));
   const manual = m.platforms.filter(p => !overview.platforms[p].auto);
 
   return (
@@ -91,7 +94,7 @@ export function PostEditor({ id, overview, onBack, onOpen, start }: { id: string
           <Card title="Next step">
             {checks && !!checks.stop.length && <div className="space-y-2 mb-4">{checks.stop.map(s => <Notice key={s}>{s}</Notice>)}</div>}
             {checks && !!checks.look.length && <ul className="mb-4 space-y-1.5 text-sm p-3 rounded-lg" style={{ backgroundColor: '#fff7ed', color: '#7c2d12' }}>{checks.look.map(s => <li key={s}>{s}</li>)}</ul>}
-            {dirty && post && <p className="text-sm text-gray-700 mb-3">You have changes that are not saved.{['approved', 'scheduled'].includes(status) && ' Saving them means the post needs approval again.'}</p>}
+            {dirty && post && <p className="text-sm text-gray-700 mb-3">You have changes that are not saved.{['approved', 'scheduled'].includes(status) && ' Saving them takes the post back to a draft.'}</p>}
             {post?.targets && status !== 'approved' && (
               <ul className="space-y-3 mb-4">
                 {(Object.entries(post.targets) as [Platform, Target_][]).map(([p, t]) => (
@@ -114,9 +117,10 @@ export function PostEditor({ id, overview, onBack, onOpen, start }: { id: string
             )}
             <div className="flex flex-wrap gap-2">
               {!locked && (dirty || !post) && <Btn busy={busy === 'save'} onClick={() => act('save', async () => { await save(); return 'Saved.'; })}>Save</Btn>}
-              {['draft', 'rejected'].includes(status) && <Btn color={RED} busy={busy === 'submit'} onClick={() => step('submit', 'submit', {}, 'Sent for approval.')}><Send className="w-4 h-4" />Send for approval</Btn>}
-              {status === 'review' && !dirty && <Btn color={RED} onClick={() => { setForm({ ...form, note: '', checked: false, spoken: false }); setNotice(null); setDialog('approve'); }}>Read and decide</Btn>}
-              {status === 'approved' && !dirty && <><Btn color={RED} busy={busy === 'now'} onClick={() => { if (window.confirm(`Publish now on ${m.platforms.map(p => overview.platforms[p].label).join(', ')}?`)) step('now', 'schedule', {}, 'Publishing has started.'); }}>Publish now</Btn><Btn outline onClick={() => setDialog('plan')}>Plan for later</Btn></>}
+              {free && <><Btn color={RED} busy={busy === 'now'} onClick={() => { if (sure()) goOut(); }}><Send className="w-4 h-4" />Publish now</Btn><Btn outline onClick={() => setDialog('plan')}>Plan for later</Btn></>}
+              {!free && ['draft', 'rejected'].includes(status) && <Btn color={RED} busy={busy === 'submit'} onClick={() => step('submit', 'submit', {}, 'Sent for approval.')}><Send className="w-4 h-4" />Send for approval</Btn>}
+              {!free && status === 'review' && !dirty && <Btn color={RED} onClick={() => { setForm({ ...form, note: '', checked: false, spoken: false }); setNotice(null); setDialog('approve'); }}>Read and decide</Btn>}
+              {status === 'approved' && !dirty && <><Btn color={RED} busy={busy === 'now'} onClick={() => { if (sure()) goOut(); }}>Publish now</Btn><Btn outline onClick={() => setDialog('plan')}>Plan for later</Btn></>}
               {status === 'scheduled' && !dirty && <Btn outline onClick={() => step('un', 'unschedule', {}, 'Taken off the calendar.')}>Take off the calendar</Btn>}
               {post && m.language === 'en' && !dirty && <Btn outline onClick={() => setDialog('translate')}><Languages className="w-4 h-4" />Translate</Btn>}
               {post && <Btn outline onClick={() => act('copy2', async () => { const r = await social<{ post: Post }>('POST', '/posts', { ...m, title: `${m.title} (copy)` }); onOpen(r.post.id); return 'Copied to a new draft.'; })}><Copy className="w-4 h-4" />Copy</Btn>}
@@ -146,7 +150,7 @@ export function PostEditor({ id, overview, onBack, onOpen, start }: { id: string
           <div className="flex flex-wrap justify-end gap-2 mt-5"><Btn outline color={RED} disabled={!form.note.trim()} onClick={() => step('no', 'decide', { approve: false, note: form.note }, 'Sent back to the writer.')}>Send back</Btn><Btn busy={busy === 'yes'} disabled={!form.checked || (post.language !== 'en' && !form.spoken)} onClick={() => step('yes', 'decide', { approve: true, note: form.note, checked: true, languageChecked: form.spoken }, 'Approved. You can publish it now or plan it.')}>Approve</Btn></div>
         </Dialog>
       )}
-      {dialog === 'plan' && <Dialog title="Plan for later" onClose={() => setDialog('')}><Field label="Date and time (on your device's clock)"><input type="datetime-local" className={field} value={form.at} onChange={e => setForm({ ...form, at: e.target.value })} /></Field>{shown && <div className="mt-3">{shown}</div>}<div className="flex justify-end mt-5"><Btn disabled={!form.at} busy={busy === 'plan'} onClick={() => step('plan', 'schedule', { at: new Date(form.at).toISOString() }, 'It is on the calendar.')}>Plan it</Btn></div></Dialog>}
+      {dialog === 'plan' && <Dialog title="Plan for later" onClose={() => setDialog('')}><Field label="Date and time (on your device's clock)"><input type="datetime-local" className={field} value={form.at} onChange={e => setForm({ ...form, at: e.target.value })} /></Field>{shown && <div className="mt-3">{shown}</div>}<div className="flex justify-end mt-5"><Btn disabled={!form.at} busy={busy === 'plan'} onClick={() => goOut(new Date(form.at).toISOString())}>Plan it</Btn></div></Dialog>}
       {dialog === 'translate' && post && <Dialog title="Translate" onClose={() => setDialog('')}><p className="text-sm text-gray-700 mb-4">You get a new draft in the other language. Automatic translation into Zambian languages can be wrong, so a good speaker must read it before it can be approved.</p><Field label="Language"><select className={field} value={form.lang} onChange={e => setForm({ ...form, lang: e.target.value })}>{Object.entries(overview.languages).filter(([k]) => k !== 'en').map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></Field>{shown && <div className="mt-3">{shown}</div>}<div className="flex justify-end mt-5"><Btn busy={busy === 'tr'} disabled={!overview.setup.ai} onClick={() => act('tr', async () => { const r = await social<{ post: Post }>('POST', `/posts/${post.id}/translate`, { language: form.lang }); setDialog(''); onOpen(r.post.id); return 'Translated to a new draft.'; })}>Translate</Btn></div>{!overview.setup.ai && <p className="text-xs text-gray-600 mt-2">The writing assistant is not connected yet. See Accounts and setup.</p>}</Dialog>}
     </div>
   );

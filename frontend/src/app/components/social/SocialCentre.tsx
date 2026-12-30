@@ -1,5 +1,6 @@
 import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
 import { ChevronLeft, ChevronRight, Plus, Search, Sparkles } from 'lucide-react';
+import { AutoPosting } from './AutoPosting';
 import { MediaLibrary } from './MediaLibrary';
 import { Badge, FactPicker, PostEditor } from './PostEditor';
 import { api, Btn, Card, Dialog, Empty, Field, field, GREEN, Loading, Notice, OSWALD, RED, social, useAct, when, type Account, type Fact, type Media, type Overview, type Platform, type Post } from './kit';
@@ -7,7 +8,7 @@ import { api, Btn, Card, Dialog, Empty, Field, field, GREEN, Loading, Notice, OS
 const DesignStudio = lazy(() => import('./DesignStudio').then(m => ({ default: m.DesignStudio })));
 const VideoMaker = lazy(() => import('./VideoMaker').then(m => ({ default: m.VideoMaker })));
 
-const TABS = [['home', 'Overview'], ['posts', 'Posts'], ['calendar', 'Calendar'], ['design', 'Design studio'], ['video', 'Short videos'], ['media', 'Library'], ['facts', 'Approved information'], ['accounts', 'Accounts and setup']] as const;
+const TABS = [['home', 'Overview'], ['posts', 'Posts'], ['calendar', 'Calendar'], ['auto', 'Automatic posting'], ['design', 'Design studio'], ['video', 'Short videos'], ['media', 'Library'], ['facts', 'Approved information'], ['accounts', 'Accounts and setup']] as const;
 type Tab = (typeof TABS)[number][0];
 
 export function SocialCentre() {
@@ -24,7 +25,7 @@ export function SocialCentre() {
   return (
     <div style={{ fontFamily: 'Open Sans, sans-serif' }}>
       <h2 className="text-2xl font-bold text-gray-900" style={OSWALD}>Social Media</h2>
-      <p className="text-sm text-gray-600 mt-1 mb-5">Write, design, approve and publish the party's posts from one place. Nothing goes out without approval.</p>
+      <p className="text-sm text-gray-600 mt-1 mb-5">Write, design and publish the party's posts from one place.</p>
       <div className="flex gap-2 mb-5 overflow-x-auto pb-1" role="tablist">
         {TABS.map(([k, l]) => <button key={k} type="button" role="tab" aria-selected={tab === k} onClick={() => go(k)} className="px-4 py-2 rounded-lg text-sm font-semibold whitespace-nowrap" style={tab === k ? { backgroundColor: GREEN, color: '#fff' } : { backgroundColor: '#fff', color: GREEN, border: '1px solid #cfe5d8' }}>{l}</button>)}
       </div>
@@ -33,6 +34,7 @@ export function SocialCentre() {
           : tab === 'home' ? <Home overview={overview} go={go} />
           : tab === 'posts' ? <Posts key={filter} overview={overview} first={filter} open={(id, start) => setOpen({ id, start })} />
           : tab === 'calendar' ? <Calendar overview={overview} open={id => setOpen({ id })} />
+          : tab === 'auto' ? <AutoPosting overview={overview} />
           : tab === 'design' ? <DesignStudio onUse={useFile} />
           : tab === 'video' ? <VideoMaker onUse={useFile} />
           : tab === 'media' ? <Card title="Library"><MediaLibrary /></Card>
@@ -45,7 +47,7 @@ export function SocialCentre() {
 
 function Home({ overview: o, go }: { overview: Overview; go: (t: Tab, status?: string) => void }) {
   const c = o.counts, broken = o.accounts.filter(a => a.problem);
-  const tiles: [string, number, Tab, string][] = [['Drafts', (c.draft || 0) + (c.rejected || 0), 'posts', 'draft,rejected'], ['Waiting for approval', c.review || 0, 'posts', 'review'], ['Approved, not planned', c.approved || 0, 'posts', 'approved'], ['Planned', c.scheduled || 0, 'posts', 'scheduled'], ['Published', c.published || 0, 'posts', 'published'], ['Needs attention', (c.problem || 0) + (c.publishing || 0), 'posts', 'problem,publishing']];
+  const tiles: [string, number, Tab, string][] = [['Drafts', (c.draft || 0) + (c.rejected || 0), 'posts', 'draft,rejected'], ...(o.settings.approval === 'none' ? [] : [['Waiting for approval', c.review || 0, 'posts', 'review'], ['Approved, not planned', c.approved || 0, 'posts', 'approved']] as [string, number, Tab, string][]), ['Planned', c.scheduled || 0, 'posts', 'scheduled'], ['Published', c.published || 0, 'posts', 'published'], ['Needs attention', (c.problem || 0) + (c.publishing || 0), 'posts', 'problem,publishing']];
   const steps: [boolean, string, Tab][] = [[o.facts.approved > 0, 'Approve the information posts may use', 'facts'], [o.setup.ai, 'Connect the writing assistant', 'accounts'], [o.accounts.some(a => a.platform === 'facebook'), 'Connect the Facebook Page and Instagram', 'accounts'], [o.accounts.some(a => a.platform === 'threads'), 'Connect Threads', 'accounts']];
   return (
     <div className="space-y-5">
@@ -98,7 +100,7 @@ function Write({ overview: o, onClose, onDone }: { overview: Overview; onClose: 
   return (
     <Dialog wide title="Write drafts for me" onClose={onClose}>
       <div className="space-y-4">
-        <p className="text-sm text-gray-700">The assistant uses only information you approved. Every text becomes a draft that you must read. Used today: {o.ai.used} of {o.ai.limit}.</p>
+        <p className="text-sm text-gray-700">The assistant uses only information you approved. Every text becomes a draft. Used today: {o.ai.used} of {o.ai.limit}.</p>
         {!o.setup.ai && <Notice>The writing assistant is not connected yet. See Accounts and setup.</Notice>}
         <Field label="Topic"><input className={field} value={m.topic} onChange={e => setM({ ...m, topic: e.target.value })} placeholder="How cooperatives will get tractors" /></Field>
         <div className="grid sm:grid-cols-2 gap-4">
@@ -197,7 +199,9 @@ function Accounts({ overview: o, reload }: { overview: Overview; reload: () => v
         </ul>
         <div className="mt-4 p-4 rounded-lg text-sm" style={{ backgroundColor: '#fff7ed', color: '#7c2d12' }}><p><strong>WhatsApp:</strong> its rules do not let political parties use the WhatsApp Business Platform, so it cannot be connected. The assistant on your website does the same work: see Website Messages.</p><p className="mt-2"><strong>TikTok:</strong> it does not accept posting tools made for a team's own accounts. Posts are prepared here and you post them in the TikTok app.</p></div>
       </Card>
-      <Card title="Approval rule"><label className="flex items-start gap-2 text-sm text-gray-900"><input type="checkbox" className="mt-0.5 w-4 h-4 shrink-0" style={{ accentColor: GREEN }} checked={o.settings.secondPerson} onChange={e => act('set', async () => { await social('PUT', '/settings', { secondPerson: e.target.checked }); reload(); return 'Saved.'; })} />A second person must approve. The one who wrote a post, or sent it for approval, cannot approve it. Turn this on when you have two administrators.</label></Card>
+      <Card title="Who must approve a post?">
+        <div className="space-y-2">{([['none', 'No approval', 'You can publish your own posts at once. Needed for automatic posting.'], ['one', 'One approval', 'Every post is read and approved before it goes out.'], ['two', 'A second person', 'The one who wrote a post cannot approve it. For two or more administrators.']] as const).map(([k, l, t]) => <label key={k} className="flex items-start gap-2 text-sm text-gray-900"><input type="radio" name="approval" className="mt-0.5 w-4 h-4 shrink-0" style={{ accentColor: GREEN }} checked={o.settings.approval === k} onChange={() => act('set', async () => { await social('PUT', '/settings', { approval: k }); reload(); return 'Saved.'; })} /><span><strong>{l}</strong><span className="block text-xs text-gray-700">{t}</span></span></label>)}</div>
+      </Card>
     </div>
   );
 }
