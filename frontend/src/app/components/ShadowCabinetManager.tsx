@@ -74,7 +74,7 @@ function MemberForm({
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div className="sm:col-span-2">
           <label className="block text-xs font-semibold text-muted-foreground mb-1">FULL NAME *</label>
-          <input required value={form.name} onChange={e => set('name', e.target.value)} placeholder="e.g. Dr. Lubinda Haabazoka" className={INP} />
+          <input required value={form.name} onChange={e => set('name', e.target.value)} placeholder="e.g. Dr. Jane Banda" className={INP} />
         </div>
         <div className="sm:col-span-2">
           <label className="block text-xs font-semibold text-muted-foreground mb-1">ROLE / PORTFOLIO *</label>
@@ -119,7 +119,7 @@ function MemberForm({
         </div>
         <div>
           <label className="block text-xs font-semibold text-muted-foreground mb-1">SIGNATURE NAME</label>
-          <input value={form.signature} onChange={e => set('signature', e.target.value)} placeholder="e.g. Lubinda Haabazoka" className={INP} />
+          <input value={form.signature} onChange={e => set('signature', e.target.value)} placeholder="e.g. Jane Banda" className={INP} />
         </div>
       </div>
 
@@ -250,7 +250,7 @@ export default function ShadowCabinetManager() {
           <ImageIcon className="w-10 h-10 text-muted-foreground/30" />
           <p className="text-sm text-muted-foreground">No {gender} shadow cabinet members added yet.</p>
           <p className="text-xs text-muted-foreground/60 max-w-md">
-            The existing team bios on the website are currently hardcoded. Add members here to manage them from the Admin Panel. They appear in a new section on the public Candidates page.
+            Add members here to show them on the public Candidates page. Only Vincent Kafula is built into the website.
           </p>
           <button onClick={() => setShowForm(true)}
             className="flex items-center gap-2 px-4 py-2 rounded-xl bg-primary text-primary-foreground text-sm mt-2">

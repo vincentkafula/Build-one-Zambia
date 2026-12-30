@@ -673,7 +673,7 @@ export default function MemberDashboard() {
         );
 
       case 'election-presidential':
-        return <ElectionSection title="Presidential" icon={Vote} candidate="Vincent Kafula" runningMate="Hon. Tasila Lungu Mwansa" party="Build One Zambia" slogan="Unity · Prosperity · Progress" />;
+        return <ElectionSection title="Presidential" icon={Vote} candidate="Vincent Kafula" party="Build One Zambia" slogan="Unity · Prosperity · Progress" />;
 
       case 'election-mayoral':
         return <ElectionSection title="Mayoral" icon={Building2} candidate="BOZ Mayoral Candidate" party="Build One Zambia" slogan="Building Communities, One Ward at a Time" />;
