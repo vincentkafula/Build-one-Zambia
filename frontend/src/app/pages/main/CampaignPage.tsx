@@ -3,14 +3,16 @@ import { Link } from 'react-router';
 import { ArrowRight, Truck, Tractor, Home, Gem, Building, ChevronDown, ChevronUp } from 'lucide-react';
 import nationalAssemblyImg from '../../../assets/hero/national-assembly.webp';
 import transportImg from '../../../assets/hero/transport-infrastructure.webp';
+import housingImg from '../../../assets/hero/housing.webp';
+import miningImg from '../../../assets/hero/mining.webp';
 import agricultureImg from '../../../assets/hero/agriculture-mechanisation.webp';
 import { ImageWithFallback } from '../../components/figma/ImageWithFallback';
 import { EquipmentParade } from '../../components/EquipmentParade';
 
 const ROADS_IMG    = transportImg;
 const FARM_IMG     = agricultureImg;
-const HOUSING_IMG  = 'https://images.unsplash.com/photo-1486325212027-8081e485255e?w=1400&h=900&fit=crop&auto=format';
-const MINING_IMG   = 'https://images.unsplash.com/photo-1659174280011-0b9ec848c2d7?w=1400&h=900&fit=crop&auto=format';
+const HOUSING_IMG  = housingImg;
+const MINING_IMG   = miningImg;
 const GOV_IMG      = nationalAssemblyImg;
 
 const TABS = [
@@ -294,14 +296,14 @@ function HousingPanel() {
           <SectionLabel text="HOMES FOR ZAMBIANS" />
           <H2>Housing Revolution</H2>
           <BodyText className="mb-4">
-            A Home for Every Zambian Family — Our Promise for 2026 and Beyond. For too long, Zambian families have faced preventable disease, lived in unsafe and unplanned settlements, paid unaffordable rents, and watched a privileged few grow wealthy from corrupt contracts while many remain homeless or without security.
+            A Home for Every Zambian Family — Our Promise for 2031 and Beyond. For too long, Zambian families have faced preventable disease, lived in unsafe and unplanned settlements, paid unaffordable rents, and watched a privileged few grow wealthy from corrupt contracts while many remain homeless or without security.
           </BodyText>
           <p style={{ color: '#dc2626', fontFamily: 'Oswald, sans-serif', fontSize: '1.1rem', letterSpacing: '0.04em' }}>That ends now.</p>
           <BodyText className="mt-4">
             Under the Build One Zambia government, we will take direct responsibility for rebuilding our country. No more costly, corrupt contracting systems. Instead, we will own and deploy modern construction machinery in every municipality across Zambia. Zambian workers, youth, and communities will operate these machines to build safe, modern homes for themselves and their neighbours.
           </BodyText>
         </div>
-        <IntroPicture src={HOUSING_IMG} alt="Housing construction" />
+        <IntroPicture position="42% 50%" src={HOUSING_IMG} alt="Modern apartment buildings with balconies, trees and paved streets" />
       </div>
 
       <div className="mb-8 p-7" style={{ backgroundColor: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '8px' }}>
@@ -364,7 +366,7 @@ function MiningPanel() {
             Our vision is clear and powerful: Zambians will develop Zambia's minerals for Zambians.
           </p>
         </div>
-        <IntroPicture src={MINING_IMG} alt="Zambian mining" />
+        <IntroPicture position="70% 50%" src={MINING_IMG} alt="Copper mine and processing plant with stacked copper sheets, workers and a loaded haul truck" />
       </div>
 
       <div className="mb-8 p-7" style={{ backgroundColor: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '8px' }}>
