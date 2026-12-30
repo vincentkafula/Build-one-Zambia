@@ -39,6 +39,7 @@ const PartyMusicPage       = lazy(() => import('./pages/main/PartyMusicPage'));
 const EventsGalleryPage    = lazy(() => import('./pages/main/EventsGalleryPage'));
 const AboutEventsPage      = lazy(() => import('./pages/main/AboutEventsPage'));
 const PrivacyPolicyPage    = lazy(() => import('./pages/main/PrivacyPolicyPage'));
+const EmailNewsPage    = lazy(() => import('./pages/main/EmailNewsPage'));
 const ReturnPolicyPage     = lazy(() => import('./pages/main/ReturnPolicyPage'));
 const TermsOfServicePage   = lazy(() => import('./pages/main/TermsOfServicePage'));
 const PressStatementsPage  = lazy(() => import('./pages/main/PressStatementsPage'));
@@ -131,6 +132,7 @@ const MainLayout = memo(function MainLayout() {
               <Route path="/about/events"       element={<AboutEventsPage />} />
               <Route path="/terms"              element={<TermsOfServicePage />} />
               <Route path="/privacy"            element={<PrivacyPolicyPage />} />
+              <Route path="/email"              element={<EmailNewsPage />} />
               <Route path="/returns"            element={<ReturnPolicyPage />} />
               <Route path="/campaign"            element={<CampaignPage />} />
               <Route path="/pages"               element={<PagesPage />} />

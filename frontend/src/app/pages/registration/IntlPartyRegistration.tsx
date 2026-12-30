@@ -1,3 +1,4 @@
+import { NewsConsent } from '../../components/NewsConsent';
 import { useState } from 'react';
 import { useNavigate } from 'react-router';
 import { useForm } from 'react-hook-form';
@@ -35,6 +36,7 @@ export default function IntlPartyRegistration() {
   const [currentStep, setCurrentStep] = useState(1);
   const [formComplete, setFormComplete] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+  const [newsConsent, setNewsConsent] = useState(false);
   const [submitError, setSubmitError] = useState('');
   const [securityError, setSecurityError] = useState('');
   const [showPass, setShowPass] = useState(false);
@@ -77,6 +79,7 @@ export default function IntlPartyRegistration() {
     setSubmitError('');
     try {
       const res = await registrationApi.submitIntlParty({
+        newsConsent,
         partyName: data.partyName,
         country: data.country,
         headquartersAddress: data.headquartersAddress,
@@ -354,6 +357,7 @@ export default function IntlPartyRegistration() {
                 {securityError && (
                   <div className="mb-4 p-3 rounded-lg bg-red-50 border border-red-200 text-sm text-red-700">{securityError}</div>
                 )}
+                <NewsConsent checked={newsConsent} onChange={setNewsConsent} />
                 {submitError && (
                   <div className="mb-4 p-3 rounded-lg bg-red-50 border border-red-200 text-sm text-red-700">{submitError}</div>
                 )}

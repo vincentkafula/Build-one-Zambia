@@ -15,6 +15,7 @@ const QUICK_LINKS = [
   { label: 'Campaign', path: '/campaign' },
   { label: 'Build One Zambia Election Portal', path: '/pages#portal' },
   { label: 'Our Polling Agents', path: '/pages#agents' },
+  { label: 'Get Our News by Email', path: '/email' },
 ];
 
 const ELECTION_LINKS = [

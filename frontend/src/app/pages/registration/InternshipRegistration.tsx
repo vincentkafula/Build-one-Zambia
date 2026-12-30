@@ -1,3 +1,4 @@
+import { NewsConsent } from '../../components/NewsConsent';
 import { useState } from 'react';
 import { useNavigate } from 'react-router';
 import { useForm } from 'react-hook-form';
@@ -30,6 +31,7 @@ export default function InternshipRegistration() {
   const [copied, setCopied] = useState('');
   const [selfieDataUrl, setSelfieDataUrl] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
+  const [newsConsent, setNewsConsent] = useState(false);
   const [submitError, setSubmitError] = useState('');
 
   // Membership validation state
@@ -102,6 +104,7 @@ export default function InternshipRegistration() {
     const data = watch();
     try {
       const res = await registrationApi.submitInternship({
+        newsConsent,
         fullName: data.fullName || "",
         nrcId: data.membershipNumber,
         membershipNumber: data.membershipNumber,
@@ -303,6 +306,7 @@ export default function InternshipRegistration() {
                 </h2>
                 <p className="text-sm text-gray-500 mb-6">Take a clear selfie for identity verification.</p>
                 <SelfieCapture onCapture={(dataUrl) => setSelfieDataUrl(dataUrl)} accentColor={ACCENT_COLOR} />
+                <NewsConsent checked={newsConsent} onChange={setNewsConsent} />
                 {submitError && (
                   <div className="mt-4 p-3 rounded-lg bg-red-50 border border-red-200 text-sm text-red-700">{submitError}</div>
                 )}

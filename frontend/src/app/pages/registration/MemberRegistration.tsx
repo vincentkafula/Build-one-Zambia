@@ -1,3 +1,4 @@
+import { NewsConsent } from '../../components/NewsConsent';
 import { useState } from 'react';
 import { useNavigate } from 'react-router';
 import { useForm } from 'react-hook-form';
@@ -76,6 +77,7 @@ export default function MemberRegistration() {
   const [showPass, setShowPass] = useState(false);
   const [copied, setCopied] = useState('');
   const [submitting, setSubmitting] = useState(false);
+  const [newsConsent, setNewsConsent] = useState(false);
   const [submitError, setSubmitError] = useState('');
   const [securityError, setSecurityError] = useState('');
   const [showPin, setShowPin] = useState(false);
@@ -182,6 +184,7 @@ export default function MemberRegistration() {
       }
 
       const payload: Record<string, unknown> = {
+        newsConsent,
         fullName: `${data.firstName} ${data.lastName}`,
         firstName: data.firstName,
         lastName: data.lastName,
@@ -707,6 +710,7 @@ export default function MemberRegistration() {
                     {securityError}
                   </div>
                 )}
+                <NewsConsent checked={newsConsent} onChange={setNewsConsent} />
                 {submitError && (
                   <div className="mb-4 p-3 rounded-lg text-sm" style={{ backgroundColor: '#fef2f2', border: '1px solid #fecaca', color: '#dc2626' }}>
                     {submitError}

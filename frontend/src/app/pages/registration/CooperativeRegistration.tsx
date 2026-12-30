@@ -1,3 +1,4 @@
+import { NewsConsent } from '../../components/NewsConsent';
 import { useState } from 'react';
 import { useNavigate } from 'react-router';
 import { useForm } from 'react-hook-form';
@@ -29,6 +30,7 @@ export default function CooperativeRegistration() {
   const [formComplete, setFormComplete] = useState(false);
   const [selfieDataUrl, setSelfieDataUrl] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
+  const [newsConsent, setNewsConsent] = useState(false);
   const [submitError, setSubmitError] = useState('');
   const [securityError, setSecurityError] = useState('');
   const [showPass, setShowPass] = useState(false);
@@ -116,6 +118,7 @@ export default function CooperativeRegistration() {
     try {
       const membershipNumbers = data.members.map(m => m.membershipNumber.trim());
       const res = await registrationApi.submitCooperative({
+        newsConsent,
         cooperativeName: data.cooperativeName,
         contactPerson: data.groupChairperson,
         contactPhone: data.cellNumber || data.phone || "",
@@ -574,6 +577,7 @@ export default function CooperativeRegistration() {
                 {securityError && (
                   <div className="mb-4 p-3 rounded-lg bg-red-50 border border-red-200 text-sm text-red-700">{securityError}</div>
                 )}
+                <NewsConsent checked={newsConsent} onChange={setNewsConsent} />
                 {submitError && (
                   <div className="mb-4 p-3 rounded-lg bg-red-50 border border-red-200 text-sm text-red-700">{submitError}</div>
                 )}
