@@ -31,7 +31,6 @@ export function RallyHero({ label, title, text, tall = false, children }: {
             className="absolute inset-0 w-full h-full object-cover"
             style={{ objectPosition: '45% 38%' }}
           />
-          <span className="absolute right-3 top-3 px-2.5 py-1 rounded" style={{ backgroundColor: 'rgba(255,255,255,0.92)', color: '#1f2937', fontSize: '12px' }}>Illustration</span>
         </div>
         <div className="relative z-10 mx-4 sm:mx-6 -mt-12 mb-4 px-5 py-5 rounded-2xl shadow-xl bg-[#007F3D] text-white lg:absolute lg:left-[35%] lg:bottom-5 lg:m-0 lg:w-[540px] lg:px-7 lg:py-4">
           {label && <p className="mb-1.5" style={{ fontFamily: 'Oswald, sans-serif', fontSize: '12px', letterSpacing: '0.14em', color: 'var(--boz-cream)' }}>{label}</p>}
