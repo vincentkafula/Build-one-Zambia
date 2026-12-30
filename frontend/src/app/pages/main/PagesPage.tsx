@@ -1,3 +1,4 @@
+import { RallyHero } from '../../components/RallyHero';
 import { useEffect } from 'react';
 import { useLocation, Link } from 'react-router';
 import {
@@ -211,18 +212,10 @@ export function PagesPage() {
     <div style={{ backgroundColor: '#007F3D', fontFamily: 'Open Sans, sans-serif', color: '#ffffff' }}>
 
       {/* Hero */}
-      <section style={{ position: 'relative', padding: '112px 16px 80px', textAlign: 'center', overflow: 'hidden', background: `linear-gradient(135deg, ${O} 0%, #007F3D 40%, #007F3D 100%)` }}>
-        <div style={{ position: 'absolute', inset: 0, backgroundImage: 'radial-gradient(circle at 50% 40%, rgba(220,38,38,0.10) 0%, transparent 60%)', pointerEvents: 'none' }} />
-        <div style={{ position: 'relative', maxWidth: '860px', margin: '0 auto' }}>
-          <p style={{ fontSize: '11px', letterSpacing: '0.22em', color: 'var(--boz-cream)', fontFamily: 'Oswald, sans-serif', fontWeight: 600, marginBottom: '14px' }}>SITEMAP</p>
-          <h1 style={{ fontFamily: 'Oswald, sans-serif', fontSize: 'clamp(2.5rem, 6vw, 4.5rem)', lineHeight: 1.1, letterSpacing: '0.03em', marginBottom: '20px', color: '#ffffff' }}>
-            ALL <span style={{ color: 'var(--boz-gold)' }}>PAGES</span> & INFORMATION
-          </h1>
-          <p style={{ color: 'rgba(255,255,255,0.92)', fontSize: '1.05rem', lineHeight: 1.8, maxWidth: '640px', margin: '0 auto' }}>
-            Every page on the Build One Zambia website in one place: candidates, campaign policies, election results, media, registration and dashboards.
-          </p>
-        </div>
-      </section>
+      <RallyHero label="SITEMAP"
+        title={<>ALL <span style={{ color: 'var(--boz-gold)' }}>PAGES</span> & INFORMATION</>}
+        text="Every page on the Build One Zambia website in one place: candidates, campaign policies, election results, media, registration and dashboards."
+      />
 
       {/* Quick jump links */}
       <section style={{ backgroundColor: '#007F3D', borderBottom: '1px solid rgba(255,255,255,0.06)', padding: '16px' }}>

@@ -1,3 +1,4 @@
+import { RallyHero } from '../../components/RallyHero';
 import { plainDashes } from '../../lib/plainDashes';
 import { useState, useEffect } from 'react';
 import { X, ChevronLeft, ChevronRight, Camera, Video } from 'lucide-react';
@@ -58,18 +59,10 @@ export function EventsGalleryPage() {
     <div style={{ backgroundColor: '#007F3D', fontFamily: 'Open Sans, sans-serif', color: '#ffffff', minHeight: '100vh' }}>
 
       {/* Hero */}
-      <section style={{ position: 'relative', padding: '96px 16px 56px', overflow: 'hidden', background: 'linear-gradient(135deg, #007F3D 0%, #007F3D 40%, #007F3D 100%)' }}>
-        <div style={{ position: 'absolute', inset: 0, backgroundImage: 'radial-gradient(circle at 50% 40%, rgba(220,38,38,0.10) 0%, transparent 60%)', pointerEvents: 'none' }} />
-        <div style={{ position: 'relative', maxWidth: '760px', margin: '0 auto', textAlign: 'center' }}>
-          <p style={{ fontSize: '11px', letterSpacing: '0.22em', color: 'var(--boz-cream)', fontFamily: 'Oswald, sans-serif', fontWeight: 600, marginBottom: '14px' }}>BUILD ONE ZAMBIA</p>
-          <h1 style={{ fontFamily: 'Oswald, sans-serif', fontSize: 'clamp(2.2rem, 5vw, 3.6rem)', lineHeight: 1.1, letterSpacing: '0.03em', marginBottom: '18px', color: '#ffffff' }}>
-            EVENTS <span style={{ color: 'var(--boz-gold)' }}>GALLERY</span>
-          </h1>
-          <p style={{ color: 'rgba(255,255,255,0.92)', fontSize: '1.02rem', lineHeight: 1.85, maxWidth: '520px', margin: '0 auto' }}>
-            Photos from Build One Zambia rallies, forums and events.
-          </p>
-        </div>
-      </section>
+      <RallyHero label="BUILD ONE ZAMBIA"
+        title={<>EVENTS <span style={{ color: 'var(--boz-gold)' }}>GALLERY</span></>}
+        text="Photos from Build One Zambia rallies, forums and events."
+      />
 
       {/* Type filter */}
       {types.length > 1 && (

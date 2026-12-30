@@ -1,3 +1,4 @@
+import { RallyHero } from '../../components/RallyHero';
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router';
 import { Users, Briefcase, GraduationCap, Globe, ArrowRight, CheckCircle, TrendingUp, Building2, ChevronDown } from 'lucide-react';
@@ -251,18 +252,10 @@ export function OpportunitiesPage() {
     <div style={{ backgroundColor: '#fafafa', fontFamily: 'Open Sans, sans-serif', color: NAVY }}>
 
       {/* Hero header */}
-      <section className="relative py-16 px-4 text-center overflow-hidden" style={{ background: 'linear-gradient(135deg, #007F3D 0%, #007F3D 40%, #007F3D 100%)' }}>
-        <div className="absolute inset-0 opacity-10" style={{ backgroundImage: `radial-gradient(circle at 50% 40%, ${O} 0%, transparent 60%)` }} />
-        <div className="relative max-w-4xl mx-auto">
-          <p className="text-xs tracking-widest mb-4" style={{ color: 'var(--boz-cream)', fontFamily: 'Oswald, sans-serif' }}>BUILD ONE ZAMBIA · REGISTRATION & PARTNERSHIPS</p>
-          <h1 className="mb-4" style={{ fontFamily: 'Oswald, sans-serif', fontSize: 'clamp(2.2rem, 5vw, 4rem)', lineHeight: 1.1, letterSpacing: '0.03em', color: '#fff' }}>
-            GLOBAL <span style={{ color: 'var(--boz-gold)' }}>OPPORTUNITIES</span>
-          </h1>
-          <p style={{ color: 'rgba(255,255,255,0.92)', fontSize: '1rem', lineHeight: 1.8, maxWidth: '640px', margin: '0 auto' }}>
-            We want to bring together Zambians, Americans, Chinese and people from all over the world, and build lasting friendships and business ties, one ward at a time.
-          </p>
-        </div>
-      </section>
+      <RallyHero label="BUILD ONE ZAMBIA · REGISTRATION & PARTNERSHIPS"
+        title={<>GLOBAL <span style={{ color: 'var(--boz-gold)' }}>OPPORTUNITIES</span></>}
+        text="We want to bring together Zambians, Americans, Chinese and people from all over the world, and build lasting friendships and business ties, one ward at a time."
+      />
 
       {/* Vision statement */}
       <section className="py-20 px-4" style={{ backgroundColor: '#fff' }}>

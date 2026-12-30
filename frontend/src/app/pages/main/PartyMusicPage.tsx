@@ -1,3 +1,4 @@
+import { RallyHero } from '../../components/RallyHero';
 import { plainDashes } from '../../lib/plainDashes';
 import { useState, useEffect } from 'react';
 import { Play, Music, ExternalLink, Youtube, Mic2, Radio } from 'lucide-react';
@@ -43,19 +44,10 @@ export function PartyMusicPage() {
     <div style={{ backgroundColor: '#007F3D', fontFamily: 'Open Sans, sans-serif', color: '#ffffff', minHeight: '100vh' }}>
 
       {/* Hero */}
-      <section style={{ position: 'relative', padding: '100px 16px 72px', overflow: 'hidden', background: 'linear-gradient(135deg, #007F3D 0%, #007F3D 60%, #007F3D 100%)' }}>
-        <div style={{ position: 'absolute', inset: 0, backgroundImage: 'radial-gradient(circle at 30% 50%, rgba(220,38,38,0.15) 0%, transparent 55%), radial-gradient(circle at 75% 30%, rgba(220,38,38,0.07) 0%, transparent 40%)', pointerEvents: 'none' }} />
-        <div style={{ position: 'relative', maxWidth: '760px', margin: '0 auto', textAlign: 'center' }}>
-          <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', backgroundColor: 'rgba(220,38,38,0.12)', border: '1px solid rgba(220,38,38,0.3)', padding: '6px 16px', marginBottom: '28px' }}>
-            <Music style={{ width: '13px', height: '13px', color: 'var(--boz-cream)' }} />
-            <span style={{ fontFamily: 'Oswald, sans-serif', fontSize: '11px', letterSpacing: '0.2em', color: 'var(--boz-cream)' }}>OFFICIAL CAMPAIGN MUSIC</span>
-          </div>
-          <h1 style={{ fontFamily: 'Oswald, sans-serif', fontSize: 'clamp(2.4rem, 6vw, 4rem)', lineHeight: 1.08, letterSpacing: '0.03em', marginBottom: '20px', color: '#ffffff' }}>
-            PARTY <span style={{ color: 'var(--boz-gold)' }}>MUSIC</span>
-          </h1>
-          <p style={{ color: 'rgba(255,255,255,0.92)', fontSize: '1.05rem', lineHeight: 1.85, maxWidth: '520px', margin: '0 auto 36px' }}>
-            Listen to Build One Zambia's official campaign songs. This is music for every Zambian who believes in a better future.
-          </p>
+      <RallyHero label="OFFICIAL CAMPAIGN MUSIC"
+        title={<>PARTY <span style={{ color: 'var(--boz-gold)' }}>MUSIC</span></>}
+        text="Listen to Build One Zambia's official campaign songs. This is music for every Zambian who believes in a better future."
+      >
           <div style={{ display: 'flex', gap: '12px', justifyContent: 'center', flexWrap: 'wrap' }}>
             <a
               href={YOUTUBE_MUSIC_PLAYLIST}
@@ -74,8 +66,7 @@ export function PartyMusicPage() {
               <Radio style={{ width: '14px', height: '14px' }} /> SUBSCRIBE
             </a>
           </div>
-        </div>
-      </section>
+      </RallyHero>
 
       {loading && (
         <p style={{ textAlign: 'center', color: 'rgba(255,255,255,0.95)', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.06em', padding: '40px 16px' }}>Loading tracks…</p>

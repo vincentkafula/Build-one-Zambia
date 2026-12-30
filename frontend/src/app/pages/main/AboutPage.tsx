@@ -1,3 +1,4 @@
+import { RallyHero } from '../../components/RallyHero';
 import React, { useState, useEffect, useMemo } from 'react';
 import { Link, useLocation } from 'react-router';
 import { ArrowRight, ChevronDown } from 'lucide-react';
@@ -281,18 +282,10 @@ export function AboutPage() {
     <div style={{ backgroundColor: '#007F3D', fontFamily: 'Open Sans, sans-serif', color: '#fff' }}>
 
       {/* Hero */}
-      <section className="relative py-28 px-4 text-center overflow-hidden" style={{ background: 'linear-gradient(135deg, #007F3D 0%, #007F3D 40%, #007F3D 100%)' }}>
-        <div className="absolute inset-0 opacity-10" style={{ backgroundImage: 'radial-gradient(circle at 50% 40%, #dc2626 0%, transparent 60%)' }} />
-        <div className="relative max-w-4xl mx-auto">
-          <SectionLabel text="WHO WE ARE" />
-          <h1 className="mb-6" style={{ fontFamily: 'Oswald, sans-serif', fontSize: 'clamp(2.5rem, 6vw, 4.5rem)', lineHeight: 1.1, letterSpacing: '0.03em', color: '#ffffff' }}>
-            ABOUT <span style={{ color: 'var(--boz-gold)' }}>BUILD ONE ZAMBIA</span>
-          </h1>
-          <p className="max-w-2xl mx-auto" style={{ color: 'rgba(255,255,255,0.92)', fontSize: '1.1rem', lineHeight: 1.8 }}>
-            We are a national movement. We believe Zambians already have what it takes to change this country.
-          </p>
-        </div>
-      </section>
+      <RallyHero label="WHO WE ARE"
+        title={<>ABOUT <span style={{ color: 'var(--boz-gold)' }}>BUILD ONE ZAMBIA</span></>}
+        text="We are a national movement. We believe Zambians already have what it takes to change this country."
+      />
 
       {/* Building a Better Future Together */}
       <section className="py-24 px-4">

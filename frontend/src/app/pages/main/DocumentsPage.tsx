@@ -1,3 +1,4 @@
+import { RallyHero } from '../../components/RallyHero';
 import { plainDashes } from '../../lib/plainDashes';
 import { useState, useEffect } from 'react';
 import { FileText, Download, Search, BookOpen, Scale, FileCheck, Shield, ChevronRight,
@@ -122,16 +123,10 @@ export function DocumentsPage() {
       {viewing && <PDFViewerModal doc={viewing} onClose={() => setViewing(null)} />}
 
       {/* Hero */}
-      <section style={{ position: 'relative', padding: '100px 16px 72px', overflow: 'hidden', background: 'linear-gradient(135deg, #007F3D 0%, #007F3D 40%, #007F3D 100%)' }}>
-        <div style={{ position: 'absolute', inset: 0, backgroundImage: 'radial-gradient(circle at 50% 40%, rgba(220,38,38,0.12) 0%, transparent 60%)', pointerEvents: 'none' }} />
-        <div style={{ position: 'relative', maxWidth: '760px', margin: '0 auto', textAlign: 'center' }}>
-          <p style={{ fontSize: '11px', letterSpacing: '0.22em', color: 'var(--boz-cream)', fontFamily: 'Oswald, sans-serif', fontWeight: 600, marginBottom: '14px' }}>OFFICIAL DOCUMENTS</p>
-          <h1 style={{ fontFamily: 'Oswald, sans-serif', fontSize: 'clamp(2.4rem, 6vw, 4rem)', lineHeight: 1.08, letterSpacing: '0.03em', marginBottom: '20px', color: '#ffffff' }}>
-            PARTY <span style={{ color: 'var(--boz-gold)' }}>DOCUMENTS</span>
-          </h1>
-          <p style={{ color: 'rgba(255,255,255,0.92)', fontSize: '1.05rem', lineHeight: 1.85, maxWidth: '560px', margin: '0 auto 40px' }}>
-            Read and download official Build One Zambia documents. They are free for all Zambians, because we believe in being open.
-          </p>
+      <RallyHero label="OFFICIAL DOCUMENTS"
+        title={<>PARTY <span style={{ color: 'var(--boz-gold)' }}>DOCUMENTS</span></>}
+        text="Read and download official Build One Zambia documents. They are free for all Zambians, because we believe in being open."
+      >
           <div style={{ position: 'relative', maxWidth: '480px', margin: '0 auto' }}>
             <Search style={{ position: 'absolute', left: '16px', top: '50%', transform: 'translateY(-50%)', width: '16px', height: '16px', color: 'rgba(255,255,255,0.95)' }} />
             <input
@@ -142,8 +137,7 @@ export function DocumentsPage() {
               style={{ width: '100%', boxSizing: 'border-box', padding: '14px 16px 14px 44px', backgroundColor: '#007F3D', border: '1px solid rgba(255,255,255,0.28)', color: '#ffffff', fontSize: '14px', outline: 'none', fontFamily: 'Open Sans, sans-serif' }}
             />
           </div>
-        </div>
-      </section>
+      </RallyHero>
 
       {/* Stats bar */}
       <div style={{ backgroundColor: '#007F3D', borderTop: '1px solid #33996A', borderBottom: '1px solid #33996A' }}>

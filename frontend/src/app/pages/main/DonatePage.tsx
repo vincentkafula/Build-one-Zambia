@@ -1,3 +1,4 @@
+import { RallyHero } from '../../components/RallyHero';
 import { useEffect, useRef, useState } from 'react';
 import { Lock, CheckCircle2, Loader2, AlertCircle, ShieldCheck } from 'lucide-react';
 import { donationApi, gatewayApi } from '../../lib/api';
@@ -215,31 +216,17 @@ export function DonatePage() {
     <div style={{ backgroundColor: CREAM, minHeight: '100vh', fontFamily: 'Open Sans, sans-serif' }}>
 
       {/* ── Hero ── */}
-      <section style={{ position: 'relative', overflow: 'hidden', backgroundColor: GREEN_DARK, padding: '72px 20px 56px' }}>
-        <div style={{
-          position: 'absolute', inset: 0, opacity: 0.5, pointerEvents: 'none',
-          backgroundImage: 'repeating-radial-gradient(circle at 82% 30%, transparent 0, transparent 40px, rgba(255,255,255,0.025) 41px)',
-        }} />
-        <div style={{ position: 'relative', maxWidth: '900px', margin: '0 auto', textAlign: 'center' }}>
-          <h1 style={{ fontFamily: SERIF, fontSize: 'clamp(2.2rem, 6vw, 3.4rem)', lineHeight: 1.15, color: '#fff', marginBottom: '4px' }}>
-            Fund the watch.
-          </h1>
-          <h1 style={{ fontFamily: SERIF, fontSize: 'clamp(2.2rem, 6vw, 3.4rem)', lineHeight: 1.15, fontStyle: 'italic', fontWeight: 500, color: 'var(--boz-gold)', marginBottom: '24px' }}>
-            Protect the vote.
-          </h1>
-
-          <p style={{ color: 'rgba(255,255,255,0.95)', fontSize: '15px', lineHeight: 1.8, maxWidth: '620px', margin: '0 auto' }}>
-            Every donation puts a trained, independent monitor at a polling station. Help us keep Zambia's elections open, counted and accountable, now, through 2026 and in every election after it.
-          </p>
-        </div>
-      </section>
+      <RallyHero
+        title={<>Fund the watch. <span style={{ color: 'var(--boz-gold)' }}>Protect the vote.</span></>}
+        text="Every donation puts a trained, independent monitor at a polling station. Help us keep Zambia's elections open, counted and accountable, now, through 2031 and in every election after it."
+      />
 
       {/* ── Form + Sidebar ── */}
-      <section style={{ padding: '0 20px 96px' }}>
+      <section style={{ padding: '32px 20px 96px' }}>
         <div style={{ maxWidth: '1080px', margin: '0 auto', display: 'grid', gridTemplateColumns: 'minmax(0,1fr)', gap: '28px', transform: 'translateY(-1px)' }} className="donate-grid">
 
           {/* Form card */}
-          <div style={{ backgroundColor: '#fff', borderRadius: '0 0 16px 16px', padding: '40px 32px', boxShadow: '0 20px 50px rgba(14,42,27,0.12)' }}>
+          <div style={{ backgroundColor: '#fff', borderRadius: '16px', padding: '40px 32px', boxShadow: '0 20px 50px rgba(14,42,27,0.12)' }}>
             <p style={{ fontFamily: MONO, fontSize: '11px', letterSpacing: '0.2em', color: '#84610f', marginBottom: '8px' }}>MAKE A DONATION</p>
             <h2 style={{ fontFamily: SERIF, fontSize: '1.6rem', fontWeight: 700, color: '#1a1a1a', marginBottom: '8px' }}>Donate now</h2>
             <p style={{ color: '#7a7566', fontSize: '13px', marginBottom: '24px' }}>Your contribution funds election monitoring agents on the ground.</p>
