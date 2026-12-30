@@ -28,7 +28,7 @@ const EQUIPMENT: Slide[] = [
   { label: 'TOWER CRANE', caption: 'Tower cranes building a stronger Zambia', src: towerCraneImg, position: '40% 0%' },
   { label: 'HARVESTER', caption: 'Combine harvesters bringing in the national harvest', src: harvesterImg, position: '50% 45%' },
   { label: 'LARGE STONE CRUSHER', caption: 'Heavy quarry machinery processing Zambia\'s rich minerals', src: stoneCrusherImg, position: '50% 40%' },
-  { label: 'PLANTER', caption: 'Precision planters seeding Zambia\'s food security', src: planterImg, position: '50% 15%' },
+  { label: 'PLANTER', caption: 'Precision planters seeding Zambia\'s food security', src: planterImg, position: '100% 10%' },
   { label: 'PLOW', caption: 'Plows preparing fertile Zambian soil for abundance', src: plowImg, position: '50% 30%' },
 ];
 
