@@ -27,6 +27,19 @@ import humphreyMulemba from '../../assets/photos/past/humphrey-mulemba.png';
 import charlesMilupi from '../../assets/photos/past/charles-milupi.png';
 import maxwellMwamba from '../../assets/photos/past/maxwell-mwamba.png';
 import tilyenjiKaunda from '../../assets/photos/past/tilyenji-kaunda.png';
+import inongeMbikusitaLewanika from '../../assets/photos/past/inonge-mbikusita-lewanika.png';
+import gwendolineKonie from '../../assets/photos/past/gwendoline-konie.png';
+import benjaminMwila from '../../assets/photos/past/benjamin-mwila.png';
+import christonTembo from '../../assets/photos/past/christon-tembo.png';
+import ludwigSondashi from '../../assets/photos/past/ludwig-sondashi.png';
+import ericChanda from '../../assets/photos/past/eric-chanda.png';
+import saviourChishimba from '../../assets/photos/past/saviour-chishimba.png';
+import wynterKabimba from '../../assets/photos/past/wynter-kabimba.png';
+import peterSinkamba from '../../assets/photos/past/peter-sinkamba.png';
+import fredrickMutesa from '../../assets/photos/past/fredrick-mutesa.png';
+import godfreyMiyanda from '../../assets/photos/past/godfrey-miyanda.png';
+import nganduMagande from '../../assets/photos/past/ngandu-magande.png';
+import eliasChipimo from '../../assets/photos/past/elias-chipimo.png';
 
 const PEOPLE: { id: string; name: RegExp; photo: string }[] = [
   { id: 'past-dean-mungomba', name: /^dean.*mungomba$/, photo: deanMungomba },
@@ -54,6 +67,19 @@ const PEOPLE: { id: string; name: RegExp; photo: string }[] = [
   { id: 'past-charles-milupi', name: /^charles.*milupi$/, photo: charlesMilupi },
   { id: 'past-maxwell-mwamba', name: /^maxwell.*mwamba$/, photo: maxwellMwamba },
   { id: 'past-tilyenji-kaunda', name: /^til[yi]enji.*kaunda$/, photo: tilyenjiKaunda },
+  { id: 'past-inonge-mbikusita-lewanika', name: /inonge.*lewanika$/, photo: inongeMbikusitaLewanika },
+  { id: 'past-gwendoline-konie', name: /gwendoline.*konie$/, photo: gwendolineKonie },
+  { id: 'past-benjamin-mwila', name: /^benjamin.*mwila$/, photo: benjaminMwila },
+  { id: 'past-christon-tembo', name: /christon.*tembo$/, photo: christonTembo },
+  { id: 'past-ludwig-sondashi', name: /ludwig.*sondashi$/, photo: ludwigSondashi },
+  { id: 'past-eric-chanda', name: /^eric.*chanda$/, photo: ericChanda },
+  { id: 'past-saviour-chishimba', name: /^saviour.*chishimba$/, photo: saviourChishimba },
+  { id: 'past-wynter-kabimba', name: /^w[yi]nter.*kabimba$/, photo: wynterKabimba },
+  { id: 'past-peter-sinkamba', name: /^peter.*sinkamba$/, photo: peterSinkamba },
+  { id: 'past-fredrick-mutesa', name: /^fred.*mutesa$/, photo: fredrickMutesa },
+  { id: 'past-godfrey-miyanda', name: /godfrey.*miyanda$/, photo: godfreyMiyanda },
+  { id: 'past-ngandu-magande', name: /^ng.*magande$/, photo: nganduMagande },
+  { id: 'past-elias-chipimo', name: /^elias.*chipimo$/, photo: eliasChipimo },
 ];
 
 export const pastCandidatePhotos: Record<string, string> = Object.fromEntries(PEOPLE.map(p => [p.id, p.photo]));
