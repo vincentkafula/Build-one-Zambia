@@ -24,6 +24,7 @@ import andyfordBanda from '../../assets/photos/past/andyford-banda.png';
 import chamaChakomboka from '../../assets/photos/past/chama-chakomboka.png';
 import neversMumba from '../../assets/photos/past/nevers-mumba.png';
 import humphreyMulemba from '../../assets/photos/past/humphrey-mulemba.png';
+import charlesMilupi from '../../assets/photos/past/charles-milupi.png';
 
 const PEOPLE: { id: string; name: RegExp; photo: string }[] = [
   { id: 'past-dean-mungomba', name: /^dean.*mungomba$/, photo: deanMungomba },
@@ -48,6 +49,7 @@ const PEOPLE: { id: string; name: RegExp; photo: string }[] = [
   { id: 'past-chama-chakomboka', name: /^chama.*chakomboka$/, photo: chamaChakomboka },
   { id: 'past-nevers-mumba', name: /^nevers.*mumba$/, photo: neversMumba },
   { id: 'past-humphrey-mulemba', name: /^humphrey.*mulemba$/, photo: humphreyMulemba },
+  { id: 'past-charles-milupi', name: /^charles.*milupi$/, photo: charlesMilupi },
 ];
 
 export const pastCandidatePhotos: Record<string, string> = Object.fromEntries(PEOPLE.map(p => [p.id, p.photo]));
