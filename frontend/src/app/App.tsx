@@ -1,5 +1,6 @@
-import { lazy, Suspense, memo } from 'react';
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router';
+import { lazy, Suspense, memo, useEffect } from 'react';
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router';
+import { API_BASE } from './lib/apiBase';
 import { Toaster } from 'sonner';
 import { Navigation } from './components/Navigation';
 import { Footer } from './components/Footer';
@@ -38,6 +39,7 @@ const NewsPage             = lazy(() => import('./pages/main/NewsPage'));
 const PartyMusicPage       = lazy(() => import('./pages/main/PartyMusicPage'));
 const EventsGalleryPage    = lazy(() => import('./pages/main/EventsGalleryPage'));
 const AboutEventsPage      = lazy(() => import('./pages/main/AboutEventsPage'));
+const ChatAssistant        = lazy(() => import('./components/ChatAssistant').then(m => ({ default: m.ChatAssistant })));
 const PrivacyPolicyPage    = lazy(() => import('./pages/main/PrivacyPolicyPage'));
 const EmailNewsPage    = lazy(() => import('./pages/main/EmailNewsPage'));
 const ReturnPolicyPage     = lazy(() => import('./pages/main/ReturnPolicyPage'));
@@ -198,6 +200,13 @@ const PortalLayout = memo(function PortalLayout() {
 
 // ── Root routes ─────────────────────────────────────────────────────────────
 
+/** Counts a page visit: the page only, nothing about the visitor. */
+function VisitCounter() {
+  const { pathname } = useLocation();
+  useEffect(() => { fetch(`${API_BASE}/visit`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ path: pathname }), keepalive: true }).catch(() => {}); }, [pathname]);
+  return null;
+}
+
 function AppRoutes() {
   return (
     <Suspense fallback={<PageLoader variant="dark" />}>
@@ -254,6 +263,8 @@ export default function App() {
         <AuthProvider>
           <NotificationProvider>
             <AppRoutes />
+            <VisitCounter />
+            <Suspense fallback={null}><ChatAssistant /></Suspense>
             <MotionLayer />
             <DevDisclaimer />
             <Toaster

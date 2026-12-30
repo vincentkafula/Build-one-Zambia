@@ -18,6 +18,7 @@ const SECTIONS: LegalSection[] = [
       'Donors: your name, email address, phone number, NRC number if you give it, whether you are a Zambian citizen or resident, and the amount you give.',
       'Shop customers: your name, phone number, email address, delivery address, what you ordered and any return request.',
       'People who write to us: your message and contact details.',
+      'People who use the assistant on this website: what you write in the conversation and, if you apply for membership there, your name, phone number, province, district, constituency and ward. The assistant is automatic. Please do not write your NRC number or other private details in it.',
       'Every visitor: technical information such as your internet address and security records, which we use to protect the website and stop misuse.',
     ],
     'We never see or keep your full card number or mobile money PIN. Payments are handled by Flutterwave.',
@@ -48,6 +49,7 @@ const SECTIONS: LegalSection[] = [
       'Flutterwave, to process payments;',
       'Twilio, to send verification codes and SMS messages;',
       'Resend, to send emails;',
+      'Anthropic, whose software helps our assistant to answer general questions. It receives your question, never your membership application;',
       'Railway, which hosts this website and its database;',
       'suppliers and couriers, who receive the name, phone number and address needed to deliver an order; and',
       'courts, the police, the Electoral Commission of Zambia or other public bodies, when the law requires it.',
@@ -61,6 +63,7 @@ const SECTIONS: LegalSection[] = [
   ] },
   { title: 'How long we keep it', body: [
     'We keep your information only for as long as we need it for the reason we collected it, or for as long as the law requires, for example for financial records. When you leave the party or your application ends, you may ask us to delete your information. We will do so unless the law requires us to keep it.',
+    'Conversations with the website assistant are deleted 90 days after the last message. An application that you send through it is kept with the other membership applications.',
   ] },
   { title: 'How we protect it', body: [
     'We use encrypted connections, password protection, limits on repeated login attempts, access based on role and security records. No website can be completely safe, so please use a strong password and keep your PIN and codes to yourself. BOZ will never ask you for your password, PIN or verification code by phone, SMS or email.',
@@ -84,6 +87,7 @@ const SECTIONS: LegalSection[] = [
   ] },
   { title: 'Cookies and storage on your device', body: [
     'We do not use advertising or tracking cookies. The website keeps a few small items on your device so that it works properly, for example to keep you signed in, to remember that you closed a notice, or to save a form you have not finished. You can delete them in your browser settings at any time, but you may then have to sign in again.',
+    'We count how often each page is opened. We store only the page and the day, nothing about who opened it.',
     'Payment windows and videos from other companies, such as Flutterwave and YouTube, may use their own cookies under their own policies.',
   ] },
   { title: 'Complaints, regulator and courts', body: [

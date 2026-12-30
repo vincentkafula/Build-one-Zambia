@@ -68,6 +68,8 @@ export function SuperAdminGate({ children }: Props) {
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
+  const [code, setCode] = useState('');
+  const [codeNeeded, setCodeNeeded] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [attempts, setAttempts] = useState(0);
@@ -92,12 +94,14 @@ export function SuperAdminGate({ children }: Props) {
       const res = await fetch(`${getApiBase()}/auth/login`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ username: username.trim(), password }),
+        body: JSON.stringify({ username: username.trim(), password, code: code.trim() || undefined }),
       });
 
       const data = await res.json();
 
       if (!res.ok) {
+        if (data.codeNeeded) setCodeNeeded(true);
+        if (data.codeNeeded && !code.trim()) { setError(data.error); setLoading(false); return; }
         const newAttempts = attempts + 1;
         setAttempts(newAttempts);
         if (newAttempts >= 5) {
@@ -135,7 +139,7 @@ export function SuperAdminGate({ children }: Props) {
     }
 
     setLoading(false);
-  }, [username, password, attempts, lockedUntil]);
+  }, [username, password, code, attempts, lockedUntil]);
 
   const handleLogout = useCallback(() => {
     clearSession();
@@ -288,6 +292,13 @@ export function SuperAdminGate({ children }: Props) {
               </button>
             </div>
           </div>
+
+          {codeNeeded && (
+            <label className="block text-xs" style={{ color: '#45604F', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.1em' }}>
+              CODE FROM YOUR AUTHENTICATOR APP
+              <input autoFocus inputMode="numeric" autoComplete="one-time-code" maxLength={10} value={code} onChange={e => setCode(e.target.value)} className="mt-2 w-full px-4 py-3 rounded-xl text-sm text-[#14402A]" style={{ backgroundColor: '#ffffff', border: '1px solid #CBE6D4' }} />
+            </label>
+          )}
 
           <button
             type="submit"
