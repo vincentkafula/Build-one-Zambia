@@ -48,6 +48,11 @@ const SITE_SECTIONS = [
         desc: "Buy official Build One Zambia T-shirts, caps, flags, wristbands and campaign materials. All proceeds support the people's movement.",
         sub: [],
       },
+      {
+        icon: FileText, title: 'Terms and Policies', path: '/terms',
+        desc: 'The rules for using this website, how we protect your information, and how shop returns work.',
+        sub: [{ label: 'Privacy Policy', path: '/privacy' }, { label: 'Return and Refund Policy', path: '/returns' }],
+      },
     ],
   },
   {

@@ -247,17 +247,16 @@ export function MainFooter() {
           <p className="text-xs" style={{ color: 'rgba(255,255,255,0.95)' }}>
             © 2026 Build One Zambia. All rights reserved.
           </p>
-          <div className="flex items-center gap-4 text-xs" style={{ color: 'rgba(255,255,255,0.95)' }}>
+          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs" style={{ color: 'rgba(255,255,255,0.95)' }}>
             <span>Transparency · Accountability · Democracy</span>
             <span style={{ color: '#1a5c30' }}>·</span>
-            <Link
-              to="/terms"
-              style={{ color: 'rgba(255,255,255,0.95)', textDecoration: 'none' }}
-              onMouseEnter={e => (e.currentTarget as HTMLElement).style.color = 'var(--boz-gold)'}
-              onMouseLeave={e => (e.currentTarget as HTMLElement).style.color = 'rgba(255,255,255,0.88)'}
-            >
-              Terms of Service
-            </Link>
+            {[
+              { to: '/terms', label: 'Terms of Use' },
+              { to: '/privacy', label: 'Privacy Policy' },
+              { to: '/returns', label: 'Returns' },
+            ].map(l => (
+              <Link key={l.to} to={l.to} className="hover:underline" style={{ color: 'rgba(255,255,255,0.95)' }}>{l.label}</Link>
+            ))}
           </div>
         </div>
       </div>

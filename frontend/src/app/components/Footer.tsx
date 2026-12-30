@@ -60,8 +60,8 @@ export function Footer() {
             © 2026 Build One Zambia. All rights reserved.
           </p>
           <div className="flex gap-4 text-sm text-muted-foreground">
-            <a href="/pages#transparency" className="hover:text-foreground transition-colors">Privacy Policy</a>
-            <a href="/pages#transparency" className="hover:text-foreground transition-colors">Terms of Service</a>
+            <a href="/privacy" className="hover:text-foreground transition-colors">Privacy Policy</a>
+            <a href="/terms" className="hover:text-foreground transition-colors">Terms of Use</a>
             <a href="/contact" className="hover:text-foreground transition-colors">Help Center</a>
           </div>
         </div>
