@@ -4,6 +4,7 @@ import { ArrowRight, Truck, Tractor, Home, Gem, Building, ChevronDown, ChevronUp
 import nationalAssemblyImg from '../../../assets/hero/national-assembly.webp';
 import transportImg from '../../../assets/hero/transport-infrastructure.webp';
 import housingImg from '../../../assets/hero/housing.webp';
+import miningImg from '../../../assets/hero/mining.webp';
 import agricultureImg from '../../../assets/hero/agriculture-mechanisation.webp';
 import { ImageWithFallback } from '../../components/figma/ImageWithFallback';
 import { EquipmentParade } from '../../components/EquipmentParade';
@@ -11,7 +12,7 @@ import { EquipmentParade } from '../../components/EquipmentParade';
 const ROADS_IMG    = transportImg;
 const FARM_IMG     = agricultureImg;
 const HOUSING_IMG  = housingImg;
-const MINING_IMG   = 'https://images.unsplash.com/photo-1659174280011-0b9ec848c2d7?w=1400&h=900&fit=crop&auto=format';
+const MINING_IMG   = miningImg;
 const GOV_IMG      = nationalAssemblyImg;
 
 const TABS = [
@@ -365,7 +366,7 @@ function MiningPanel() {
             Our vision is clear and powerful: Zambians will develop Zambia's minerals for Zambians.
           </p>
         </div>
-        <IntroPicture src={MINING_IMG} alt="Zambian mining" />
+        <IntroPicture position="70% 50%" src={MINING_IMG} alt="Copper mine and processing plant with stacked copper sheets, workers and a loaded haul truck" />
       </div>
 
       <div className="mb-8 p-7" style={{ backgroundColor: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '8px' }}>
