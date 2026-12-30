@@ -710,7 +710,10 @@ export function ShopCheckout({ cart, onClose, onUpdateQty, onRemove, buyer }: Pr
               )}
 
               <p style={{ fontSize: '11px', color: '#4b5563', lineHeight: 1.7 }}>
-                By completing this purchase you confirm all proceeds support the Build One Zambia campaign fund. Items are dispatched within 7 to 14 business days.
+                By completing this purchase you confirm all proceeds support the Build One Zambia campaign fund. We aim to deliver within 7 to 14 business days. You can cancel within 7 days after your goods arrive. See our{' '}
+                <a href="/returns" target="_blank" rel="noopener" style={{ color: '#007F3D', textDecoration: 'underline' }}>Return and Refund Policy</a>,{' '}
+                <a href="/terms" target="_blank" rel="noopener" style={{ color: '#007F3D', textDecoration: 'underline' }}>Terms of Use</a> and{' '}
+                <a href="/privacy" target="_blank" rel="noopener" style={{ color: '#007F3D', textDecoration: 'underline' }}>Privacy Policy</a>.
               </p>
             </>
           )}
