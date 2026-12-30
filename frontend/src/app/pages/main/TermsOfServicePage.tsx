@@ -1,3 +1,4 @@
+import { RallyHero } from '../../components/RallyHero';
 import { Link } from 'react-router';
 
 const SECTIONS = [
@@ -92,17 +93,10 @@ export function TermsOfServicePage() {
     <div style={{ backgroundColor: '#fafafa', fontFamily: 'Open Sans, sans-serif', color: '#1a1a1a' }}>
 
       {/* Hero */}
-      <section style={{ background: 'linear-gradient(135deg, #007F3D 0%, #007F3D 60%, #007F3D 100%)', padding: 'clamp(64px, 8vw, 96px) 16px 72px' }}>
-        <div className="max-w-4xl mx-auto text-center">
-          <p style={{ fontFamily: 'Oswald, sans-serif', fontSize: '11px', letterSpacing: '0.25em', color: 'var(--boz-cream)', marginBottom: '12px' }}>
-            BUILD ONE ZAMBIA
-          </p>
-          <h1 style={{ fontFamily: 'Oswald, sans-serif', fontSize: 'clamp(2rem, 5vw, 3.5rem)', color: '#fff', letterSpacing: '0.03em', lineHeight: 1.1, marginBottom: '16px' }}>
-            TERMS OF SERVICE
-          </h1>
-          <p style={{ color: 'rgba(255,255,255,0.95)', fontSize: '13px' }}>Last updated: 30 December 2026</p>
-        </div>
-      </section>
+      <RallyHero label="BUILD ONE ZAMBIA"
+        title={<>TERMS OF SERVICE</>}
+        text="Last updated: 30 December 2026"
+      />
 
       {/* Preamble */}
       <section className="max-w-4xl mx-auto px-4 py-12">

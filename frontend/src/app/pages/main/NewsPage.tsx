@@ -1,3 +1,4 @@
+import { RallyHero } from '../../components/RallyHero';
 import { plainDashes } from '../../lib/plainDashes';
 import { useState, useEffect } from 'react';
 import { ArrowLeft, Calendar, User, Tag, Search, ArrowRight, Clock } from 'lucide-react';
@@ -189,17 +190,10 @@ export function NewsPage() {
     <div style={{ backgroundColor: '#007F3D', fontFamily: 'Open Sans, sans-serif', color: '#ffffff', minHeight: '100vh' }}>
 
       {/* Hero */}
-      <section style={{ position: 'relative', padding: '96px 16px 64px', overflow: 'hidden', background: 'linear-gradient(135deg, #007F3D 0%, #007F3D 40%, #007F3D 100%)' }}>
-        <div style={{ position: 'absolute', inset: 0, backgroundImage: 'radial-gradient(circle at 50% 40%, rgba(220,38,38,0.10) 0%, transparent 60%)', pointerEvents: 'none' }} />
-        <div style={{ position: 'relative', maxWidth: '760px', margin: '0 auto', textAlign: 'center' }}>
-          <p style={{ fontSize: '11px', letterSpacing: '0.22em', color: 'var(--boz-cream)', fontFamily: 'Oswald, sans-serif', fontWeight: 600, marginBottom: '14px' }}>BUILD ONE ZAMBIA</p>
-          <h1 style={{ fontFamily: 'Oswald, sans-serif', fontSize: 'clamp(2.4rem, 6vw, 4rem)', lineHeight: 1.08, letterSpacing: '0.03em', marginBottom: '20px', color: '#ffffff' }}>
-            LATEST <span style={{ color: 'var(--boz-gold)' }}>NEWS</span>
-          </h1>
-          <p style={{ color: 'rgba(255,255,255,0.92)', fontSize: '1.05rem', lineHeight: 1.85, maxWidth: '520px', margin: '0 auto 40px' }}>
-            Press releases, campaign updates, policy announcements and news from Build One Zambia.
-          </p>
-
+      <RallyHero label="BUILD ONE ZAMBIA"
+        title={<>LATEST <span style={{ color: 'var(--boz-gold)' }}>NEWS</span></>}
+        text="Press releases, campaign updates, policy announcements and news from Build One Zambia."
+      >
           <div style={{ position: 'relative', maxWidth: '480px', margin: '0 auto' }}>
             <Search style={{ position: 'absolute', left: '16px', top: '50%', transform: 'translateY(-50%)', width: '15px', height: '15px', color: 'rgba(255,255,255,0.95)' }} />
             <input
@@ -210,8 +204,7 @@ export function NewsPage() {
               style={{ width: '100%', boxSizing: 'border-box', padding: '13px 16px 13px 44px', backgroundColor: '#007F3D', border: '1px solid rgba(255,255,255,0.28)', color: '#ffffff', fontSize: '14px', outline: 'none', fontFamily: 'Open Sans, sans-serif' }}
             />
           </div>
-        </div>
-      </section>
+      </RallyHero>
 
       {/* Category filter */}
       <div style={{ backgroundColor: '#007F3D', borderBottom: '1px solid #33996A', overflowX: 'auto' }}>

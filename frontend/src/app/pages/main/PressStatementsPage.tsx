@@ -1,6 +1,7 @@
+import { RallyHero } from '../../components/RallyHero';
 import { plainDashes } from '../../lib/plainDashes';
 import { useState, useEffect } from 'react';
-import { FileText, Download, Search, Filter, Calendar, ChevronDown, ExternalLink, Newspaper } from 'lucide-react';
+import { FileText, Download, Search, Filter, Calendar, ChevronDown, ExternalLink } from 'lucide-react';
 import { pressApi, PressStatement, PressType } from '../../lib/api';
 
 const O    = '#d97706';
@@ -190,19 +191,10 @@ export function PressStatementsPage() {
     <div style={{ backgroundColor: '#f8f7f4', minHeight: '100vh' }}>
 
       {/* Hero */}
-      <div style={{ background: `linear-gradient(135deg, #007F3D 0%, #007F3D 60%, #007F3D 100%)` }} className="pt-24 pb-16 px-4">
-        <div className="max-w-5xl mx-auto text-center">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full mb-5 text-sm font-semibold" style={{ background: 'rgba(217,119,6,0.15)', border: '1px solid rgba(217,119,6,0.5)', color: 'var(--boz-gold)' }}>
-            <Newspaper size={14} /> Official Communications
-          </div>
-          <h1 style={{ fontFamily: 'Oswald, sans-serif', fontSize: 'clamp(2rem,5vw,3.5rem)', letterSpacing: '0.04em', color: '#fff' }}>
-            PRESS STATEMENTS
-          </h1>
-          <p className="mt-3 text-lg max-w-2xl mx-auto" style={{ color: 'rgba(255,255,255,0.95)' }}>
-            Official press releases, open letters, and media statements from Build One Zambia
-          </p>
-        </div>
-      </div>
+      <RallyHero label="OFFICIAL COMMUNICATIONS"
+        title={<>PRESS STATEMENTS</>}
+        text="Official press releases, open letters and media statements from Build One Zambia."
+      />
 
       {/* Filter bar */}
       <div className="sticky top-0 z-10 bg-white border-b border-gray-200 shadow-sm">

@@ -1,3 +1,4 @@
+import { RallyHero } from '../../components/RallyHero';
 import React, { useState, CSSProperties } from 'react';
 import { MapPin, Phone, Mail, Send, CheckCircle } from 'lucide-react';
 import { contactApi } from '../../lib/api';
@@ -26,20 +27,10 @@ export function ContactDonatePage() {
     <div style={{ backgroundColor: '#007F3D', fontFamily: 'Open Sans, sans-serif', color: '#fff' }}>
 
       {/* Hero */}
-      <section style={{ position: 'relative', padding: 'clamp(80px, 10vw, 112px) 16px', textAlign: 'center', overflow: 'hidden', background: 'linear-gradient(135deg, #007F3D 0%, #007F3D 40%, #007F3D 100%)' }}>
-        <div style={{ position: 'absolute', inset: 0, backgroundImage: 'radial-gradient(circle at 50% 40%, rgba(220,38,38,0.1) 0%, transparent 60%)', pointerEvents: 'none' }} />
-        <div style={{ position: 'relative', maxWidth: '700px', margin: '0 auto' }}>
-          <p style={{ fontSize: '11px', letterSpacing: '0.25em', color: 'var(--boz-cream)', fontFamily: 'Oswald, sans-serif', fontWeight: 600, marginBottom: '16px' }}>
-            YOUR VOICE. YOUR VOTE. YOUR ZAMBIA.
-          </p>
-          <h1 style={{ fontFamily: 'Oswald, sans-serif', fontSize: 'clamp(2.4rem, 6vw, 4rem)', lineHeight: 1.1, letterSpacing: '0.03em', marginBottom: '20px', color: '#fff' }}>
-            JOIN THE <span style={{ color: 'var(--boz-gold)' }}>MOVEMENT</span>
-          </h1>
-          <p style={{ color: 'rgba(255,255,255,0.92)', fontSize: '1.05rem', lineHeight: 1.85, maxWidth: '540px', margin: '0 auto' }}>
-            The time for talk is over. This campaign runs on people like you: farmers, builders, teachers, families and dreamers who want things to change.
-          </p>
-        </div>
-      </section>
+      <RallyHero label="YOUR VOICE. YOUR VOTE. YOUR ZAMBIA."
+        title={<>JOIN THE <span style={{ color: 'var(--boz-gold)' }}>MOVEMENT</span></>}
+        text="The time for talk is over. This campaign runs on people like you: farmers, builders, teachers, families and dreamers who want things to change."
+      />
 
       {/* How to get involved */}
       <section style={{ padding: '72px 16px', backgroundColor: '#ffffff' }}>

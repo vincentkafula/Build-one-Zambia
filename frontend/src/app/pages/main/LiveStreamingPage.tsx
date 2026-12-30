@@ -1,6 +1,7 @@
+import { RallyHero } from '../../components/RallyHero';
 import { plainDashes } from '../../lib/plainDashes';
 import { useState, useEffect } from 'react';
-import { Play, Radio, Calendar, Clock, Eye, ExternalLink, Bell, Wifi } from 'lucide-react';
+import { Play, Radio, Calendar, Clock, Eye, ExternalLink, Bell } from 'lucide-react';
 import nationalAssemblyImg from '../../../assets/hero/national-assembly.webp';
 import { LiveStreamViewer } from '../../components/LiveStreamViewer';
 import { streamApi } from '../../lib/api';
@@ -57,26 +58,10 @@ export function LiveStreamingPage() {
     <div style={{ backgroundColor: '#007F3D', fontFamily: 'Open Sans, sans-serif', color: '#ffffff', minHeight: '100vh' }}>
 
       {/* ── HERO ────────────────────────────────────────────────────────────── */}
-      <section style={{ position: 'relative', overflow: 'hidden', backgroundColor: '#007F3D', padding: '80px 16px 56px' }}>
-        <div style={{
-          position: 'absolute', inset: 0,
-          backgroundImage: 'radial-gradient(circle at 30% 50%, rgba(220,38,38,0.18) 0%, transparent 55%), radial-gradient(circle at 80% 20%, rgba(220,38,38,0.08) 0%, transparent 40%)',
-          pointerEvents: 'none',
-        }} />
-
-        <div style={{ position: 'relative', maxWidth: '820px', margin: '0 auto', textAlign: 'center' }}>
-          <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', backgroundColor: 'rgba(220,38,38,0.15)', border: '1px solid rgba(220,38,38,0.35)', padding: '6px 14px', marginBottom: '28px' }}>
-            <Wifi style={{ width: '13px', height: '13px', color: 'var(--boz-cream)' }} />
-            <span style={{ fontFamily: 'Oswald, sans-serif', fontSize: '11px', letterSpacing: '0.2em', color: 'var(--boz-cream)' }}>LIVE BROADCASTING</span>
-          </div>
-
-          <h1 style={{ fontFamily: 'Oswald, sans-serif', fontSize: 'clamp(2.2rem, 5vw, 3.8rem)', lineHeight: 1.08, letterSpacing: '0.03em', marginBottom: '20px', color: '#ffffff' }}>
-            WATCH BUILD ONE ZAMBIA <span style={{ color: 'var(--boz-gold)' }}>LIVE</span>
-          </h1>
-          <p style={{ color: 'rgba(255,255,255,0.92)', fontSize: '15px', lineHeight: 1.8, marginBottom: '40px', maxWidth: '520px', margin: '0 auto 40px' }}>
-            Watch rallies, policy debates, press conferences and election night coverage, live or later, from every corner of Zambia.
-          </p>
-
+      <RallyHero label="LIVE BROADCASTING"
+        title={<>WATCH BUILD ONE ZAMBIA <span style={{ color: 'var(--boz-gold)' }}>LIVE</span></>}
+        text="Watch rallies, policy debates, press conferences and election night coverage, live or later, from every corner of Zambia."
+      >
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '1px', backgroundColor: '#007F3D', border: '1px solid #33996A', marginBottom: '40px', maxWidth: '640px', marginLeft: 'auto', marginRight: 'auto' }}>
             {STATS.map(s => (
               <div key={s.label} style={{ backgroundColor: '#007F3D', padding: '20px 12px' }}>
@@ -105,8 +90,7 @@ export function LiveStreamingPage() {
               <Bell style={{ width: '14px', height: '14px' }} /> SUBSCRIBE
             </a>
           </div>
-        </div>
-      </section>
+      </RallyHero>
 
       {/* ── LIVE STREAM VIEWER — the actual watch experience, backed by real
            data (current live stream, viewer count, live chat). The hero

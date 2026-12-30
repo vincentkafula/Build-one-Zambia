@@ -1,3 +1,4 @@
+import { RallyHero } from '../../components/RallyHero';
 import { plainDashes } from '../../lib/plainDashes';
 import { useState, useEffect } from 'react';
 import { Heart, Users, Leaf, ArrowRight } from 'lucide-react';
@@ -85,18 +86,10 @@ export function FemaleCandidatesPage() {
     <div style={{ backgroundColor: '#fafafa', fontFamily: 'Open Sans, sans-serif', color: NAVY }}>
 
       {/* Hero header */}
-      <section className="relative py-16 px-4 text-center overflow-hidden" style={{ background: 'linear-gradient(135deg, #007F3D 0%, #007F3D 40%, #007F3D 100%)' }}>
-        <div className="absolute inset-0 opacity-10" style={{ backgroundImage: `radial-gradient(circle at 50% 40%, ${O} 0%, transparent 60%)` }} />
-        <div className="relative max-w-4xl mx-auto">
-          <p className="text-xs tracking-widest mb-4" style={{ color: 'var(--boz-cream)', fontFamily: 'Oswald, sans-serif' }}>BUILD ONE ZAMBIA · 14 AUGUST 2031</p>
-          <h1 className="mb-4" style={{ fontFamily: 'Oswald, sans-serif', fontSize: 'clamp(2.2rem, 5vw, 4rem)', lineHeight: 1.1, letterSpacing: '0.03em', color: '#ffffff' }}>
-            FEMALE <span style={{ color: 'var(--boz-gold)' }}>CANDIDATES</span>
-          </h1>
-          <p style={{ color: 'rgba(255,255,255,0.92)', fontSize: '1rem', lineHeight: 1.8, maxWidth: '560px', margin: '0 auto' }}>
-            We will introduce our female candidates here once they are confirmed.
-          </p>
-        </div>
-      </section>
+      <RallyHero label="BUILD ONE ZAMBIA · 14 AUGUST 2031"
+        title={<>FEMALE <span style={{ color: 'var(--boz-gold)' }}>CANDIDATES</span></>}
+        text="We will introduce our female candidates here once they are confirmed."
+      />
 
       {/* Shown until the first woman candidate is added in the admin panel */}
       {shadowMembers.length === 0 && liveCandidates.length === 0 && (
