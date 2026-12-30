@@ -2,6 +2,7 @@
  * Shop Module — Products, Payments, Orders, Stats
  */
 
+import { followOrder } from './stock.js';
 import { kv } from './db.js';
 import { randomUUID } from 'crypto';
 
@@ -225,7 +226,7 @@ export function deleteOrder(id) {
 export function updateOrder(id, input) {
   const o = getOrder(id);
   if (!o) return null;
-  const updated = { ...o, ...input, updatedAt: new Date().toISOString() };
+  const updated = followOrder({ ...o, ...input, updatedAt: new Date().toISOString() });
   kv.set(`boz:shop:order:${id}`, updated);
   return updated;
 }

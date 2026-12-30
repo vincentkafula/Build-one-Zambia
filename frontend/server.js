@@ -65,8 +65,8 @@ async function proxyToBackend(req, res, targetPath) {
       method: req.method,
       headers: forwardHeaders,
       body: body?.length ? body : undefined,
-      // 30-second timeout for long-running requests
-      signal: AbortSignal.timeout(30_000),
+      // The writing assistant and video uploads need longer than other requests.
+      signal: AbortSignal.timeout(/\/(social|assistant)\//.test(targetPath) ? 120_000 : 30_000),
     });
 
     // Forward response status + headers

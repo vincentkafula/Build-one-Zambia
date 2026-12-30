@@ -50,7 +50,7 @@ export default function MainHomePage() {
   // The notice waits for the hero to finish its entrance, so the first thing
   // a visitor sees is the message rather than a dialog covering it.
   useEffect(() => {
-    const timer = setTimeout(() => setShowElectionPopup(true), 3200);
+    const timer = setTimeout(() => { if (!document.querySelector('[aria-label="Website assistant"]')) setShowElectionPopup(true); }, 3200);
     return () => clearTimeout(timer);
   }, []);
 

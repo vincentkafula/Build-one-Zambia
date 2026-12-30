@@ -76,7 +76,7 @@ async function request<T>(method: string, path: string, body?: unknown, auth = f
     // catch-all) just showed "Internal server error" with no way to
     // tell what actually broke. Append the detail when it's genuinely
     // more specific than the generic message.
-    throw new Error(detail && detail !== generic ? `${generic}: ${detail}` : generic);
+    throw Object.assign(new Error(detail && detail !== generic ? `${generic}: ${detail}` : generic), { codeNeeded: data.codeNeeded === true });
   }
   return data as T;
 }
@@ -314,9 +314,9 @@ export interface DiscrepancyAnalysis {
 // ─── Auth ─────────────────────────────────────────────────────────────────────
 
 export const authApi = {
-  login: (username: string, password: string) =>
+  login: (username: string, password: string, code?: string) =>
     request<{ success: boolean; token: string; user: { username: string; name: string; role: string; email?: string } }>(
-      'POST', '/auth/login', { username, password }
+      'POST', '/auth/login', { username, password, code: code || undefined }
     ),
   logout: () => request('POST', '/auth/logout', undefined, true),
   me: () => request<{ user: unknown }>('GET', '/auth/me', undefined, true),

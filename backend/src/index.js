@@ -30,6 +30,16 @@ import * as security from './security.js';
 import { isGenuineNotification, paymentTarget } from './flutterwaveWebhook.js';
 import * as pastElections from './pastElections.js';
 import * as campaigns from './campaigns.js';
+import * as posts from './social/posts.js';
+import * as platforms from './social/platforms.js';
+import * as media from './social/media.js';
+import * as facts from './social/facts.js';
+import * as ai from './social/ai.js';
+import * as vault from './social/vault.js';
+import * as assistant from './assistant.js';
+import * as reports from './reports.js';
+import * as mfa from './mfa.js';
+import * as stock from './stock.js';
 import { listGeographies } from './geography.js';
 import * as streams from './streams.js';
 import * as voterRoll from './voterRoll.js';
@@ -330,6 +340,13 @@ app.post(`${BASE}/auth/login`, loginLimiter, async (req, res) => {
     if (!user) {
       security.recordEvent(req, 'login_failed', { actor: username, severity: 'warn' });
       return res.status(401).json({ error: 'Invalid credentials' });
+    }
+    if (user.active !== false && mfa.enabled(user.username)) {
+      if (!req.body.code) return res.status(401).json({ error: 'Please enter the 6-digit code from your authenticator app.', codeNeeded: true });
+      if (!mfa.verify(user.username, req.body.code)) {
+        security.recordEvent(req, 'login_failed', { actor: username, detail: 'wrong two-step code', severity: 'warn' });
+        return res.status(401).json({ error: 'This code is not right. Please use the newest code.', codeNeeded: true });
+      }
     }
     const token = auth.createToken(user.username, user.role);
     security.recordEvent(req, 'login_success', { actor: user.username, detail: user.role });
@@ -783,7 +800,7 @@ function ownsOrder(user, order) {
   return !!user.email && String(order.customerEmail || '').toLowerCase() === user.email.toLowerCase()
     && Date.parse(order.submittedAt) >= Date.parse(user.createdAt || 0);
 }
-app.post(`${BASE}/orders`, formLimiter, (req, res) => { try { const order = shop.createOrder(priceOrder(req.body)); const placedBy = signedInUsername(req); res.json({ success: true, message: 'Order received', order: placedBy ? shop.updateOrder(order.id, { placedBy }) : order }); } catch (err) { res.status(400).json({ error: err.message }); } });
+app.post(`${BASE}/orders`, formLimiter, (req, res) => { try { const order = shop.createOrder(stock.checkStock(priceOrder(req.body))); const placedBy = signedInUsername(req); res.json({ success: true, message: 'Order received', order: placedBy ? shop.updateOrder(order.id, { placedBy }) : order }); } catch (err) { res.status(400).json({ error: err.message }); } });
 app.get(`${BASE}/orders`, auth.requireAuth, auth.requireRole('admin', 'super_admin'), (req, res) => { const orders = shop.listOrders({ status: req.query.status }); res.json({ orders, count: orders.length }); });
 app.patch(`${BASE}/orders/:id/status`, auth.requireAuth, auth.requireRole('admin', 'super_admin'), (req, res) => { const o = shop.updateOrderStatus(req.params.id, req.body.status, req.body.paymentRef); if (!o) return res.status(404).json({ error: 'Not found' }); res.json({ success: true, order: o }); });
 // Admin-only, and deliberately did not exist before — the only way to
@@ -3387,6 +3404,111 @@ app.post(`${BASE}/mail/subscribe`, contactLimiter, mailRoute(async req => {
 app.post(`${BASE}/mail/confirm/:token`, lookupLimiter, (req, res) => res.status(campaigns.confirmSubscription(req.params.token) ? 200 : 404).json({}));
 app.post(`${BASE}/mail/unsubscribe/:token`, lookupLimiter, (req, res) => res.status(campaigns.unsubscribe(req.params.token) ? 200 : 404).json({}));
 
+// ─── Two-step login ──────────────────────────────────────────────────────────
+app.get(`${BASE}/auth/two-step`, auth.requireAuth, (req, res) => res.json({ on: mfa.enabled(req.user.username), spareLeft: mfa.left(req.user.username) }));
+app.post(`${BASE}/auth/two-step/begin`, auth.requireAuth, mailRoute(req => mfa.begin(req.user.username)));
+app.post(`${BASE}/auth/two-step/finish`, auth.requireAuth, loginLimiter, mailRoute(req => { const spare = mfa.finish(req.user.username, req.body?.code); security.recordEvent(req, 'two_step_on'); return { spare }; }));
+app.post(`${BASE}/auth/two-step/off`, auth.requireAuth, loginLimiter, mailRoute(req => {
+  if (!mfa.enabled(req.user.username) || !mfa.verify(req.user.username, req.body?.code)) throw new Error('This code is not right. Please use the newest code.');
+  mfa.turnOff(req.user.username);
+  security.recordEvent(req, 'two_step_off', { severity: 'warn' });
+  return { success: true };
+}));
+
+// ─── Social media: accounts, media, information, posts ───────────────────────
+const social = (method, path, fn) => app[method](`${BASE}/social${path}`, ...mailAdmin, mailRoute(fn));
+const who = (req) => req.user.username;
+const note = (req, type, target, detail) => security.recordEvent(req, type, { target, detail });
+app.get(`${BASE}/media/:file`, (req, res) => media.serve(req, res).catch(() => res.status(500).end()));
+social('get', '/overview', () => ({
+  counts: posts.counts(), settings: posts.settings(), accounts: platforms.listAccounts(), platforms: platforms.PLATFORMS, categories: facts.CATEGORIES, languages: ai.LANGUAGES,
+  setup: { meta: platforms.configured('meta'), threads: platforms.configured('threads'), ai: ai.ready(), vault: vault.ready(), metaCallback: platforms.callbackUrl('meta'), threadsCallback: platforms.callbackUrl('threads') },
+  ai: { used: ai.usedToday(), limit: ai.dailyLimit() }, facts: { approved: facts.list({ status: 'approved' }).length, waiting: facts.list({ status: 'waiting' }).length },
+}));
+social('put', '/settings', req => { posts.saveSettings(req.body || {}); note(req, 'social_settings_changed'); return { settings: posts.settings() }; });
+social('post', '/connect/:provider', req => ({ url: platforms.connectUrl(['meta', 'threads'].includes(req.params.provider) ? req.params.provider : '', who(req)) }));
+social('post', '/accounts/select', req => { platforms.selectAccount(req.body?.id); return { accounts: platforms.listAccounts() }; });
+social('post', '/accounts/disconnect', req => { const a = platforms.getAccount(req.body?.id); platforms.disconnect(req.body?.id); note(req, 'social_account_disconnected', a?.name); return { accounts: platforms.listAccounts() }; });
+// The platform sends the administrator's browser back here. A page, not a redirect, because the website's proxy would follow a redirect itself.
+app.get(`${BASE}/social/callback/:provider`, lookupLimiter, async (req, res) => {
+  let text, ok = false;
+  try {
+    const names = await platforms.finishConnect(req.params.provider, { code: req.query.code, state: req.query.state });
+    ok = true; text = `Connected: ${names.join(', ')}`;
+    security.recordEvent(req, 'social_account_connected', { detail: names.join(', ') });
+  } catch (e) { text = e.message; }
+  const safe = String(text).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  res.status(ok ? 200 : 400).set('Cache-Control', 'no-store').type('html').send(`<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Build One Zambia</title><body style="font-family:Arial,sans-serif;background:#eef7f1;display:grid;place-items:center;min-height:90vh;margin:0"><div style="background:#fff;padding:32px;border-radius:16px;max-width:420px"><h1 style="color:${ok ? '#007F3D' : '#b91c1c'};font-size:22px">${ok ? 'Account connected' : 'Not connected'}</h1><p>${safe}</p><p><a style="color:#007F3D" href="/dashboard/manager">Back to the dashboard</a></p></div></body>`);
+});
+
+social('get', '/media', req => ({ media: media.list({ search: String(req.query.search || ''), type: String(req.query.type || '') }) }));
+app.post(`${BASE}/social/media`, ...mailAdmin, express.raw({ type: ['image/*', 'video/*'], limit: '52mb' }), mailRoute(async req => {
+  const m = await media.add(req.body, String(req.headers['content-type']).split(';')[0], req.query, who(req));
+  return { media: m };
+}));
+social('delete', '/media/:id', async req => {
+  if (posts.list({ status: 'review,approved,scheduled,publishing', all: true }).posts.some(p => p.mediaIds.includes(req.params.id))) throw new Error('This file is used in a post that is waiting or planned.');
+  return { success: await media.remove(req.params.id) };
+});
+social('get', '/designs', () => ({ designs: media.listDesigns() }));
+social('get', '/designs/:id', req => { const d = media.getDesign(req.params.id); if (!d) throw new Error('This design no longer exists.'); return { design: d }; });
+social('post', '/designs', req => ({ design: media.saveDesign(null, req.body || {}, who(req)) }));
+social('put', '/designs/:id', req => ({ design: media.saveDesign(req.params.id, req.body || {}, who(req)) }));
+social('delete', '/designs/:id', req => { media.deleteDesign(req.params.id); return { success: true }; });
+
+social('get', '/facts', req => ({ facts: facts.list({ status: String(req.query.status || ''), search: String(req.query.search || '') }), live: facts.live() }));
+social('post', '/facts/import', req => { const added = facts.importFromWebsite(); note(req, 'information_imported', '', `${added} entries`); return { added }; });
+social('post', '/facts/approve', req => { const n = facts.approve([].concat(req.body?.ids || []), who(req)); note(req, 'information_approved', '', `${n} entries`); return { approved: n }; });
+social('post', '/facts', req => ({ fact: facts.save(null, req.body || {}, who(req)) }));
+social('put', '/facts/:id', req => ({ fact: facts.save(req.params.id, req.body || {}, who(req)) }));
+social('delete', '/facts/:id', req => { facts.remove(req.params.id); return { success: true }; });
+
+social('get', '/posts', req => posts.list({ ...req.query, all: false, page: Number(req.query.page) || 1 }));
+social('post', '/posts', req => ({ post: posts.create(req.body || {}, who(req)) }));
+social('post', '/posts/generate', async req => ({ posts: await posts.generate(req.body || {}, who(req)) }));
+social('post', '/posts/product', req => ({ post: posts.productPost(req.body?.slug, who(req)) }));
+social('get', '/posts/:id', req => ({ post: posts.open(req.params.id) }));
+social('put', '/posts/:id', req => ({ post: posts.update(req.params.id, req.body || {}, who(req)) }));
+social('delete', '/posts/:id', req => { posts.remove(req.params.id); return { success: true }; });
+social('post', '/posts/:id/translate', async req => ({ post: await posts.translated(req.params.id, req.body?.language, who(req)) }));
+social('post', '/posts/:id/submit', req => ({ post: posts.submit(req.params.id, who(req)) }));
+social('post', '/posts/:id/decide', req => { const post = posts.decide(req.params.id, req.body || {}, who(req)); note(req, req.body.approve ? 'post_approved' : 'post_sent_back', post.title); return { post }; });
+social('post', '/posts/:id/schedule', req => { const post = posts.schedule(req.params.id, req.body?.at, who(req)); note(req, 'post_scheduled', post.title, req.body?.at || 'now'); return { post }; });
+social('post', '/posts/:id/unschedule', req => ({ post: posts.unschedule(req.params.id, who(req)) }));
+social('post', '/posts/:id/mark', req => ({ post: posts.markTarget(req.params.id, req.body?.platform, req.body || {}, who(req)) }));
+social('post', '/posts/:id/archive', req => ({ post: posts.archive(req.params.id, who(req)) }));
+
+// ─── Stock and reports ───────────────────────────────────────────────────────
+app.get(`${BASE}/shop/stock`, (req, res) => res.json({ products: stock.catalogue().map(({ name, stock: n }) => ({ name, soldOut: n === 0 })) }));
+app.get(`${BASE}/shop/stock/admin`, ...mailAdmin, mailRoute(() => ({ products: stock.catalogue() })));
+app.put(`${BASE}/shop/stock/admin`, ...mailAdmin, mailRoute(req => { stock.setStock(req.body?.name, req.body?.stock); note(req, 'stock_changed', req.body.name, String(req.body.stock)); return { products: stock.catalogue() }; }));
+app.post(`${BASE}/visit`, (req, res) => { reports.countVisit(req.body?.path); res.json({}); });
+app.get(`${BASE}/reports`, ...mailAdmin, mailRoute(req => reports.build(String(req.query.from), String(req.query.to))));
+
+// ─── Website assistant ───────────────────────────────────────────────────────
+const chatLimiter = limiter(15, 400, 'Too many messages. Please wait a few minutes.');
+app.post(`${BASE}/assistant/start`, chatLimiter, (req, res) => res.json(assistant.start()));
+app.post(`${BASE}/assistant/read`, lookupLimiter, (req, res) => { const c = assistant.read(req.body?.token); return c ? res.json(c) : res.status(404).json({ error: 'This conversation has ended.' }); });
+app.post(`${BASE}/assistant/say`, chatLimiter, async (req, res) => {
+  try {
+    if (overLimit(`chat:${String(req.body?.token).slice(0, 50)}`, 60, 15)) return res.status(429).json({ error: 'Please wait a few minutes before you write again.' });
+    const c = await assistant.visitorSays(req.body?.token, req.body?.text, reg => setImmediate(() => notifyNewApplication('member', reg)));
+    return c ? res.json(c) : res.status(404).json({ error: 'This conversation has ended.' });
+  } catch (e) { res.status(400).json({ error: e.message }); }
+});
+app.get(`${BASE}/assistant/card/:token`, lookupLimiter, async (req, res) => {
+  const member = assistant.memberForCard(req.params.token);
+  if (!member?.membershipNumber || member.status !== 'approved') return res.status(404).type('text').send('This link has expired. Please ask the assistant again.');
+  try { const [, b64] = (await memberCard.getOrCreateCardPdf(member)).split(','); res.set({ 'Content-Type': 'application/pdf', 'Cache-Control': 'no-store', 'Content-Disposition': `attachment; filename="${member.membershipNumber}-card.pdf"` }).send(Buffer.from(b64, 'base64')); }
+  catch (e) { console.error('[assistant] card:', e.message); res.status(500).type('text').send('The card could not be made right now. Please try again.'); }
+});
+const inbox = (method, path, fn) => app[method](`${BASE}/assistant/inbox${path}`, ...mailAdmin, mailRoute(fn));
+inbox('get', '', req => ({ conversations: assistant.list({ status: String(req.query.status || ''), search: String(req.query.search || '') }) }));
+inbox('get', '/:id', req => { const c = assistant.open(req.params.id); if (!c) throw new Error('This conversation no longer exists.'); return { conversation: c }; });
+inbox('post', '/:id/reply', req => { assistant.reply(req.params.id, req.body?.text, who(req)); return { conversation: assistant.open(req.params.id) }; });
+inbox('post', '/:id/close', req => { assistant.close(req.params.id); return { conversation: assistant.open(req.params.id) }; });
+inbox('delete', '/:id', req => { assistant.remove(req.params.id); note(req, 'conversation_deleted', req.params.id); return { success: true }; });
+
 app.post(`${BASE}/email/resend/order/:orderId`, auth.requireAuth, auth.requireRole('super_admin', 'admin'), async (req, res) => {
   const order = shop.getOrder(req.params.orderId);
   if (!order) return res.status(404).json({ success: false, error: 'Order not found' });
@@ -3605,6 +3727,10 @@ app.listen(PORT, '0.0.0.0', () => {
   console.log(`   🔑  Admin: ${process.env.ADMIN_USERNAME || 'superadmin'}\n`);
   cj.startCjSync();
   campaigns.startMailer();
+  posts.start();
+  setInterval(reports.saveVisits, 60_000).unref();
+  assistant.cleanUp();
+  setInterval(assistant.cleanUp, 12 * 3_600_000).unref();
 });
 
 export default app;

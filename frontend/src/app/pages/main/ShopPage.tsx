@@ -1,6 +1,7 @@
-import { useState, useEffect, useLayoutEffect, useMemo, useRef } from 'react';
+import { createContext, useContext, useState, useEffect, useLayoutEffect, useMemo, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { useNavigate } from 'react-router';
+import { API_BASE } from '../../lib/apiBase';
 import { ShoppingBag, Search, ShoppingCart, ChevronLeft, ChevronRight, User } from 'lucide-react';
 import { ShopCheckout, CartItem } from '../../components/ShopCheckout';
 import { BuyerAuth } from '../../components/BuyerAuth';
@@ -307,6 +308,10 @@ function Stars({ rating }: { rating: number }) {
   );
 }
 
+/** Names of products that are sold out right now. */
+const SoldOut = createContext<Set<string>>(new Set());
+const slugOf = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
 function ProductCard({ product, cart, addedId, onAdd, onBuyNow }: { product: Product; tilt?: 'left' | 'right'; cart: CartItem[]; addedId: number | null; onAdd: (p: Product) => void; onBuyNow: () => void }) {
   const hasColors = !!product.colors && product.colors.length > 0;
   const hasSizes = !!product.sizes && product.sizes.length > 0;
@@ -339,7 +344,10 @@ function ProductCard({ product, cart, addedId, onAdd, onBuyNow }: { product: Pro
   // the same base photo is tinted to preview the chosen colour instead.
   const showTint = !!activeColor && !activeColor.img;
 
+  const soldOut = useContext(SoldOut).has(product.name);
+
   function handleAdd(): boolean {
+    if (soldOut) return false;
     if (hasColors && selectedColor === null) {
       setColorWarning(true);
       setTimeout(() => setColorWarning(false), 2000);
@@ -474,15 +482,16 @@ function ProductCard({ product, cart, addedId, onAdd, onBuyNow }: { product: Pro
       <div style={{ marginBottom: '4px' }}>
         <span style={{ fontSize: '17px', fontWeight: 700, color: '#0F1111' }}>{product.price}</span>
       </div>
-      <p style={{ fontSize: '10px', color: '#007600', margin: '0 0 10px' }}>In stock</p>
+      <p style={{ fontSize: '10px', color: soldOut ? '#b91c1c' : '#007600', margin: '0 0 10px' }}>{soldOut ? 'Sold out' : 'In stock'}</p>
 
       <button
         onClick={handleAdd}
-        style={{ width: '100%', marginTop: 'auto', background: justAdded ? '#007F3D' : BUY_YELLOW, color: justAdded ? '#fff' : '#0F1111', border: `1px solid ${justAdded ? '#007F3D' : '#FCD200'}`, borderRadius: '20px', padding: '9px 0', fontSize: '12px', fontWeight: 600, letterSpacing: '0.01em', cursor: 'pointer', fontFamily: 'Open Sans, sans-serif', transition: 'background 0.15s ease' }}
+        disabled={soldOut}
+        style={{ opacity: soldOut ? 0.5 : 1, width: '100%', marginTop: 'auto', background: justAdded ? '#007F3D' : BUY_YELLOW, color: justAdded ? '#fff' : '#0F1111', border: `1px solid ${justAdded ? '#007F3D' : '#FCD200'}`, borderRadius: '20px', padding: '9px 0', fontSize: '12px', fontWeight: 600, letterSpacing: '0.01em', cursor: 'pointer', fontFamily: 'Open Sans, sans-serif', transition: 'background 0.15s ease' }}
         onMouseEnter={e => { if (!justAdded) (e.currentTarget as HTMLElement).style.background = BUY_YELLOW_HOVER; }}
         onMouseLeave={e => { if (!justAdded) (e.currentTarget as HTMLElement).style.background = BUY_YELLOW; }}
       >
-        {justAdded ? '✓ Added to cart' : 'Add to Cart'}
+        {soldOut ? 'Sold out' : justAdded ? '✓ Added to cart' : 'Add to Cart'}
       </button>
 
       {showDetail && createPortal(
@@ -894,6 +903,15 @@ export function ShopPage() {
     buyerApi.me().then(({ buyer: me }) => setBuyer(me)).catch(() => {});
   }, []);
 
+  // A link from a post (/shop?product=boz-hoodie) shows that product first.
+  const [soldOut, setSoldOut] = useState<Set<string>>(new Set());
+  useEffect(() => {
+    const wanted = new URLSearchParams(window.location.search).get('product');
+    const found = wanted && PRODUCTS.find(p => slugOf(p.name) === wanted);
+    if (found) { setSearch(found.name); setTimeout(() => document.getElementById('boz-shop-rows')?.scrollIntoView({ block: 'start' }), 600); }
+    fetch(`${API_BASE}/shop/stock`).then(r => r.json()).then((d: { products?: { name: string; soldOut: boolean }[] }) => setSoldOut(new Set((d.products || []).filter(p => p.soldOut).map(p => p.name)))).catch(() => {});
+  }, []);
+
   const HERO_SLIDES = [
     { line1: 'Campaign gear', line2: 'just dropped!' },
     { line1: 'New chitenge', line2: 'collection' },
@@ -965,6 +983,7 @@ export function ShopPage() {
   const isSearching = search.trim().length > 0;
 
   return (
+    <SoldOut.Provider value={soldOut}>
     <div style={{ backgroundColor: '#007F3D', fontFamily: 'Open Sans, sans-serif', color: INK, position: 'relative' }}>
       <style>{`
         /* Clips the sides only, so card shadows and hover lift aren't cut off */
@@ -1095,7 +1114,7 @@ export function ShopPage() {
       </div>
 
       {/* Product showcase */}
-      <section id="boz-shop-rows" style={{ padding: isSearching ? '28px 0 90px' : '20px 0 90px' }}>
+      <section id="boz-shop-rows" style={{ scrollMarginTop: '90px', padding: isSearching ? '28px 0 90px' : '20px 0 90px' }}>
         {isSearching ? (
           <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '0 16px' }}>
             {searchFiltered.length === 0 ? (
@@ -1139,6 +1158,7 @@ export function ShopPage() {
       </section>
       </div>
     </div>
+    </SoldOut.Provider>
   );
 }
 

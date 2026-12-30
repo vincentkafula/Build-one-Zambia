@@ -70,6 +70,9 @@ export default function DashboardLogin() {
     }
   }, []);
 
+  const [code, setCode] = useState('');
+  const [codeNeeded, setCodeNeeded] = useState(false);
+
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setError('');
@@ -79,7 +82,7 @@ export default function DashboardLogin() {
     }
     setLoading(true);
     try {
-      const res = await authApi.login(email.trim(), password);
+      const res = await authApi.login(email.trim(), password, code.trim());
       const user = res.user as unknown as { role: string; active?: boolean };
 
       if (user.active === false) {
@@ -104,6 +107,7 @@ export default function DashboardLogin() {
 
       navigate(destination);
     } catch (err) {
+      if ((err as { codeNeeded?: boolean }).codeNeeded) setCodeNeeded(true);
       setError(err instanceof Error ? err.message : 'Invalid email or password.');
       setLoading(false);
     }
@@ -217,6 +221,13 @@ export default function DashboardLogin() {
                 </div>
               </div>
 
+              {codeNeeded && (
+                <div>
+                  <label htmlFor="login-code" className="block text-xs font-medium mb-1.5" style={{ color: '#ffffff' }}>Code from your authenticator app</label>
+                  <input id="login-code" autoFocus inputMode="numeric" autoComplete="one-time-code" maxLength={10} value={code} onChange={e => setCode(e.target.value)} className="w-full px-4 py-3 rounded-lg text-sm" style={{ backgroundColor: 'rgba(255,255,255,0.12)', border: '1px solid rgba(255,255,255,0.35)', color: '#fff' }} />
+                </div>
+              )}
+
               <div className="flex items-center justify-between text-xs">
                 <label className="flex items-center gap-2" style={{ color: 'rgba(255,255,255,0.95)' }}>
                   <input type="checkbox" checked={remember} onChange={e => setRemember(e.target.checked)} style={{ accentColor: GREEN }} />
@@ -226,7 +237,7 @@ export default function DashboardLogin() {
               </div>
 
               {error && (
-                <div className="flex items-start gap-2 px-3 py-2.5 rounded-lg text-xs" style={{ backgroundColor: 'rgba(220,38,38,0.1)', border: '1px solid rgba(220,38,38,0.3)', color: '#f87171' }}>
+                <div className="flex items-start gap-2 px-3 py-2.5 rounded-lg text-xs" role="alert" style={{ backgroundColor: '#ffffff', border: '1px solid #fecaca', color: '#991b1b' }}>
                   <AlertCircle className="w-3.5 h-3.5 flex-shrink-0 mt-0.5" />
                   <span>{error}</span>
                 </div>
