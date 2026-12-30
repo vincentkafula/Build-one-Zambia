@@ -100,7 +100,7 @@ export function TermsOfServicePage() {
           <h1 style={{ fontFamily: 'Oswald, sans-serif', fontSize: 'clamp(2rem, 5vw, 3.5rem)', color: '#fff', letterSpacing: '0.03em', lineHeight: 1.1, marginBottom: '16px' }}>
             TERMS OF SERVICE
           </h1>
-          <p style={{ color: 'rgba(255,255,255,0.95)', fontSize: '13px' }}>Last updated: 17 June 2026</p>
+          <p style={{ color: 'rgba(255,255,255,0.95)', fontSize: '13px' }}>Last updated: 30 December 2026</p>
         </div>
       </section>
 
@@ -113,7 +113,7 @@ export function TermsOfServicePage() {
         </div>
 
         <p style={{ fontSize: '14px', color: '#4b5563', lineHeight: 1.9, marginBottom: '24px' }}>
-          This website and any associated mobile application or digital platform (collectively, the "Platform") is operated by <strong>Build One Zambia</strong> ("BOZ", "we", "us" or "our"), a registered political party in the Republic of Zambia under the leadership of Vincent Kafula. These Terms of Service govern your access to and use of <strong>www.bozplans.org</strong> and any other BOZ digital platforms that reference these Terms.
+          This website and any associated mobile application or digital platform (collectively, the "Platform") is operated by <strong>Build One Zambia</strong> ("BOZ", "we", "us" or "our"), a political party currently undergoing formal registration in the Republic of Zambia, under the leadership of Vincent Kafula. These Terms of Service govern your access to and use of <strong>www.bozplans.org</strong> and any other BOZ digital platforms that reference these Terms.
         </p>
 
         <p style={{ fontSize: '14px', color: '#4b5563', lineHeight: 1.9, marginBottom: '24px' }}>

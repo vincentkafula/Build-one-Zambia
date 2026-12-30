@@ -1,3 +1,5 @@
+import rallyImg from '../../../assets/hero/events-rally.webp';
+import rallyImgSm from '../../../assets/hero/events-rally-1280.webp';
 import { plainDashes } from '../../lib/plainDashes';
 import { API_BASE } from '@/app/lib/apiBase';
 import { useState, useEffect } from 'react';
@@ -175,19 +177,27 @@ export function AboutEventsPage() {
   return (
     <div style={{ backgroundColor: '#fafafa', fontFamily: 'Open Sans, sans-serif', color: NAVY }}>
 
-      {/* Hero */}
-      <section style={{ background: `linear-gradient(135deg, ${GREEN} 0%, #007F3D 60%, #007F3D 100%)`, padding: 'clamp(64px, 8vw, 96px) 16px 72px' }}>
-        <div className="max-w-5xl mx-auto text-center">
-          <div className="flex items-center justify-center gap-3 mb-4">
-            <span className="block w-8 h-0.5" style={{ backgroundColor: O }} />
-            <span style={{ fontFamily: 'Oswald, sans-serif', fontSize: '11px', letterSpacing: '0.25em', color: 'var(--boz-cream)' }}>ABOUT BUILD ONE ZAMBIA</span>
-            <span className="block w-8 h-0.5" style={{ backgroundColor: O }} />
-          </div>
-          <h1 style={{ fontFamily: 'Oswald, sans-serif', fontSize: 'clamp(2.2rem, 5vw, 3.8rem)', color: '#fff', letterSpacing: '0.03em', lineHeight: 1.1 }}>
-            EVENTS & ACTIVITIES
+      {/* Hero: full-width picture with nothing over it but a small text panel */}
+      <section className="relative w-full bg-white">
+        <div className="relative w-full overflow-hidden h-[300px] sm:h-[460px] lg:h-[max(520px,calc(100vh-150px))] lg:max-h-[1000px]" style={{ backgroundColor: '#e8f5ee' }}>
+          <img
+            src={rallyImg}
+            srcSet={`${rallyImgSm} 1280w, ${rallyImg} 2560w`}
+            sizes="(max-width: 640px) 540px, (max-width: 1023px) 820px, 100vw"
+            alt="Illustration of a Build One Zambia rally in a stadium"
+            fetchPriority="high"
+            className="absolute inset-0 w-full h-full object-cover"
+            style={{ objectPosition: '45% 45%' }}
+          />
+          <span className="absolute right-3 top-3 px-2.5 py-1 rounded" style={{ backgroundColor: 'rgba(255,255,255,0.92)', color: '#1f2937', fontSize: '12px' }}>Illustration</span>
+        </div>
+        <div className="relative z-10 mx-4 sm:mx-6 -mt-12 mb-4 px-5 py-5 rounded-2xl shadow-xl bg-[#007F3D] text-white lg:absolute lg:left-[35%] lg:bottom-6 lg:m-0 lg:w-[440px] lg:px-7">
+          <p className="mb-1.5" style={{ fontFamily: 'Oswald, sans-serif', fontSize: '12px', letterSpacing: '0.14em', color: 'var(--boz-cream)' }}>ABOUT BUILD ONE ZAMBIA</p>
+          <h1 style={{ fontFamily: 'Oswald, sans-serif', fontSize: 'clamp(1.75rem, 3vw, 2.4rem)', letterSpacing: '0.02em', lineHeight: 1.15, color: '#ffffff' }}>
+            EVENTS & <span style={{ color: 'var(--boz-gold)' }}>ACTIVITIES</span>
           </h1>
-          <p style={{ color: 'rgba(255,255,255,0.95)', marginTop: '16px', fontSize: '15px', maxWidth: '560px', margin: '16px auto 0' }}>
-            Rallies, forums, summits and key dates on the road to the 2026 General Election.
+          <p className="mt-2" style={{ fontSize: '15px', lineHeight: 1.6 }}>
+            Rallies, forums, summits and key dates on the road to the 14 August 2031 General Election.
           </p>
         </div>
       </section>

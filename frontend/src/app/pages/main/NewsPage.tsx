@@ -84,22 +84,23 @@ function ArticleCard({ article, onRead, featured }: { article: PostListItem; onR
         onClick={onRead}
         onMouseEnter={() => setHovered(true)}
         onMouseLeave={() => setHovered(false)}
-        style={{ cursor: 'pointer', backgroundColor: '#ffffff', border: `1px solid ${hovered ? '#dc2626' : '#1f1f1f'}`, display: 'grid', gridTemplateColumns: '1fr 1fr', overflow: 'hidden', transition: 'border-color 0.2s' }}
+        className="grid grid-cols-1 md:grid-cols-2 rounded-xl"
+        style={{ cursor: 'pointer', backgroundColor: '#ffffff', border: `1px solid ${hovered ? '#dc2626' : '#e5e7eb'}`, overflow: 'hidden', transition: 'border-color 0.2s' }}
       >
-        <div style={{ overflow: 'hidden', maxHeight: '400px' }}>
+        <div className="max-h-[260px] md:max-h-none" style={{ overflow: 'hidden' }}>
           <img src={imgSrc(article)} alt={article.title} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block', transform: hovered ? 'scale(1.04)' : 'scale(1)', transition: 'transform 0.5s' }} />
         </div>
-        <div style={{ padding: '40px 36px', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
+        <div className="p-6 md:px-9 md:py-10" style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '16px', flexWrap: 'wrap' }}>
             <span style={{ backgroundColor: '#dc2626', color: '#fff', fontSize: '10px', padding: '3px 10px', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.12em' }}>FEATURED</span>
-            <span style={{ backgroundColor: 'rgba(220,38,38,0.12)', color: 'var(--boz-gold)', fontSize: '10px', padding: '3px 10px', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.12em' }}>{CATEGORY_LABEL[article.category] || article.category}</span>
-            <span style={{ fontSize: '11px', color: 'rgba(255,255,255,0.95)', display: 'flex', alignItems: 'center', gap: '4px' }}><Clock style={{ width: '10px', height: '10px' }} />{formatDate(article.publishedAt || article.createdAt)}</span>
+            <span style={{ backgroundColor: 'rgba(220,38,38,0.12)', color: '#b91c1c', fontSize: '10px', padding: '3px 10px', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.12em' }}>{CATEGORY_LABEL[article.category] || article.category}</span>
+            <span style={{ fontSize: '11px', color: '#4b5563', display: 'flex', alignItems: 'center', gap: '4px' }}><Clock style={{ width: '10px', height: '10px' }} />{formatDate(article.publishedAt || article.createdAt)}</span>
           </div>
-          <h2 style={{ fontFamily: 'Oswald, sans-serif', fontSize: 'clamp(1.3rem, 2.5vw, 1.8rem)', letterSpacing: '0.03em', color: '#ffffff', lineHeight: 1.2, marginBottom: '16px' }}>
+          <h2 style={{ fontFamily: 'Oswald, sans-serif', fontSize: 'clamp(1.3rem, 2.5vw, 1.8rem)', letterSpacing: '0.03em', color: '#14210f', lineHeight: 1.2, marginBottom: '16px' }}>
             {article.title}
           </h2>
-          <p style={{ fontSize: '14px', lineHeight: 1.8, color: 'rgba(255,255,255,0.95)', marginBottom: '24px' }}>{article.summary}</p>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: 'var(--boz-gold)', fontSize: '12px', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.08em' }}>
+          <p style={{ fontSize: '14px', lineHeight: 1.8, color: '#374151', marginBottom: '24px' }}>{article.summary}</p>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: '#007F3D', fontWeight: 600, fontSize: '12px', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.08em' }}>
             READ FULL ARTICLE <ArrowRight style={{ width: '13px', height: '13px' }} />
           </div>
         </div>
@@ -112,21 +113,21 @@ function ArticleCard({ article, onRead, featured }: { article: PostListItem; onR
       onClick={onRead}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
-      style={{ cursor: 'pointer', backgroundColor: '#ffffff', border: `1px solid ${hovered ? '#dc2626' : '#1f1f1f'}`, overflow: 'hidden', transition: 'border-color 0.2s', display: 'flex', flexDirection: 'column' }}
+      style={{ cursor: 'pointer', backgroundColor: '#ffffff', border: `1px solid ${hovered ? '#dc2626' : '#e5e7eb'}`, overflow: 'hidden', transition: 'border-color 0.2s', display: 'flex', flexDirection: 'column' }}
     >
       <div style={{ overflow: 'hidden', height: '210px' }}>
         <img src={imgSrc(article)} alt={article.title} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block', transform: hovered ? 'scale(1.05)' : 'scale(1)', transition: 'transform 0.5s' }} />
       </div>
       <div style={{ padding: '24px', flex: 1, display: 'flex', flexDirection: 'column' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '12px', flexWrap: 'wrap' }}>
-          <span style={{ backgroundColor: 'rgba(220,38,38,0.12)', color: 'var(--boz-gold)', fontSize: '10px', padding: '3px 9px', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.1em' }}>{CATEGORY_LABEL[article.category] || article.category}</span>
-          <span style={{ fontSize: '11px', color: 'rgba(255,255,255,0.95)', display: 'flex', alignItems: 'center', gap: '4px' }}><Clock style={{ width: '10px', height: '10px' }} />{formatDate(article.publishedAt || article.createdAt)}</span>
+          <span style={{ backgroundColor: 'rgba(220,38,38,0.12)', color: '#b91c1c', fontSize: '10px', padding: '3px 9px', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.1em' }}>{CATEGORY_LABEL[article.category] || article.category}</span>
+          <span style={{ fontSize: '11px', color: '#4b5563', display: 'flex', alignItems: 'center', gap: '4px' }}><Clock style={{ width: '10px', height: '10px' }} />{formatDate(article.publishedAt || article.createdAt)}</span>
         </div>
-        <h3 style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.05rem', letterSpacing: '0.04em', color: '#ffffff', lineHeight: 1.3, marginBottom: '12px', flex: 1 }}>
+        <h3 style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.05rem', letterSpacing: '0.04em', color: '#14210f', lineHeight: 1.3, marginBottom: '12px', flex: 1 }}>
           {article.title}
         </h3>
-        <p style={{ fontSize: '13px', lineHeight: 1.75, color: 'rgba(255,255,255,0.95)', marginBottom: '20px' }}>{article.summary}</p>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '5px', color: 'var(--boz-gold)', fontSize: '12px', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.08em' }}>
+        <p style={{ fontSize: '13px', lineHeight: 1.75, color: '#374151', marginBottom: '20px' }}>{article.summary}</p>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '5px', color: '#007F3D', fontWeight: 600, fontSize: '12px', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.08em' }}>
           READ MORE <ArrowRight style={{ width: '12px', height: '12px' }} />
         </div>
       </div>

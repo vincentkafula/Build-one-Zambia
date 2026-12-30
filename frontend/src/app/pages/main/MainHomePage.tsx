@@ -443,34 +443,9 @@ export default function MainHomePage() {
         </div>
       </section>
 
-      {/* ── TESTIMONIALS / JOIN ───────────────────────────────────────── */}
+      {/* ── JOIN ───────────────────────────────────────── */}
       <section className="py-24" style={{ backgroundColor: '#f0fdf4' }}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-14">
-            <div className="flex items-center justify-center gap-3 mb-4">
-              <span className="block w-8 h-0.5" style={{ backgroundColor: '#dc2626' }} />
-              <span className="text-xs tracking-widest uppercase" style={{ color: '#dc2626', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.2em', fontWeight: 600 }}>WHAT ZAMBIANS SAY</span>
-              <span className="block w-8 h-0.5" style={{ backgroundColor: '#dc2626' }} />
-            </div>
-            <h2 style={{ fontFamily: 'Oswald, sans-serif', fontSize: 'clamp(1.8rem, 3.5vw, 2.8rem)', fontWeight: 700, color: '#1a1a1a' }}>
-              Voices Across Zambia
-            </h2>
-          </div>
-          <div className="grid md:grid-cols-2 gap-6 mb-16">
-            {[
-              { quote: 'As a farmer in Northern Province, the prospect of local fertiliser plants changes everything. No more prohibitive costs, just growth for my family and my community.', name: 'Mwansa K.', role: 'Farmer, Northern Province' },
-              { quote: 'This is the leadership Zambia has needed for generations. Equipping locals to build their own homes and run their own businesses is real, lasting progress.', name: 'Chanda M.', role: 'Community Leader, Lusaka' },
-            ].map(t => (
-              <div key={t.name} className="p-8" style={{ backgroundColor: '#ffffff', borderTop: '1px solid #e5e7eb', borderRight: '1px solid #e5e7eb', borderBottom: '1px solid #e5e7eb', borderLeft: '3px solid #dc2626', borderRadius: '8px' }}>
-                <p className="leading-relaxed mb-5 italic" style={{ color: '#374151', fontSize: '15px' }}>"{t.quote}"</p>
-                <div>
-                  <p className="font-bold" style={{ fontFamily: 'Oswald, sans-serif', letterSpacing: '0.04em', color: '#1a1a1a' }}>{t.name}</p>
-                  <p className="text-xs mt-1" style={{ color: '#6b7280' }}>{t.role}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-
           {/* Join CTA */}
           <div className="text-center p-12" style={{ backgroundColor: '#ffffff', border: '2px solid #dc2626', borderRadius: '8px' }}>
             <h3 className="mb-3" style={{ fontFamily: 'Oswald, sans-serif', fontSize: 'clamp(1.8rem, 3vw, 2.5rem)', fontWeight: 700, color: '#1a1a1a' }}>
