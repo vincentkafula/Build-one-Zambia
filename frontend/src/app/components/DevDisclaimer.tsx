@@ -68,37 +68,23 @@ export function DevDisclaimer() {
               </section>
 
               <section>
-                <p className="mb-1" style={{ fontFamily: 'Oswald, sans-serif', fontSize: '12px', letterSpacing: '0.08em', color: '#92400e' }}>2. NATURE OF FEATURED INDIVIDUALS</p>
+                <p className="mb-1" style={{ fontFamily: 'Oswald, sans-serif', fontSize: '12px', letterSpacing: '0.08em', color: '#92400e' }}>2. OUR MEMBERS</p>
                 <p>
-                  This website features the names, images, and profiles of certain Zambian citizens, including but not limited to former government ministers, former members of parliament, and youth leaders. These individuals have been identified by the founders of Build One Zambia on the basis of their public conduct, professional experience, and perceived alignment with the values and aspirations of this party.
+                  All people presented on this website as leaders, candidates or representatives of Build One Zambia are members of the party.
                 </p>
               </section>
 
               <section>
-                <p className="mb-1" style={{ fontFamily: 'Oswald, sans-serif', fontSize: '12px', letterSpacing: '0.08em', color: '#92400e' }}>3. NO MEMBERSHIP OR ENDORSEMENT IMPLIED</p>
-                <p className="mb-2">The appearance of any individual on this website shall not be construed as evidence that such individual has:</p>
-                <ul className="space-y-1 pl-4" style={{ color: '#475569' }}>
-                  {[
-                    'agreed to join Build One Zambia as a member;',
-                    'endorsed the party, its policies, or its candidates in any capacity;',
-                    'participated in or contributed to the formulation of the party\'s constitution, manifesto, or policy documents; or',
-                    'authorised the use of their name or likeness in connection with this party.',
-                  ].map((item, i) => (
-                    <li key={i} className="flex items-start gap-2">
-                      <span style={{ color: '#f59e0b', marginTop: '2px' }}>•</span>
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-                <p className="mt-2">
-                  All featured individuals are included solely to express the party's aspiration to engage them in future consultation and collaboration. Build One Zambia intends to approach these individuals formally and share relevant constitutional, policy, and manifesto documents with them in due course.
+                <p className="mb-1" style={{ fontFamily: 'Oswald, sans-serif', fontSize: '12px', letterSpacing: '0.08em', color: '#92400e' }}>3. PEOPLE WHO ARE NOT OUR MEMBERS</p>
+                <p>
+                  Candidates and leaders of other parties appear on this website only in election results and news. They are not members of Build One Zambia, and showing them does not mean that they support the party. The statement about membership does not cover people in crowd or background pictures.
                 </p>
               </section>
 
               <section>
                 <p className="mb-1" style={{ fontFamily: 'Oswald, sans-serif', fontSize: '12px', letterSpacing: '0.08em', color: '#92400e' }}>4. DONATIONS AND FINANCIAL SUPPORT</p>
                 <p>
-                  Any person choosing to donate to or financially support Build One Zambia does so on the basis of the party's cause, values, and vision for Zambia, and not on the basis of any individual featured on this website. Build One Zambia expressly discourages any donor from making a financial decision premised upon the assumed membership, endorsement, or participation of any featured individual.
+                  Any person choosing to donate to or financially support Build One Zambia does so on the basis of the party's cause, values, and vision for Zambia, and not on the basis of any individual featured on this website.
                 </p>
               </section>
 
