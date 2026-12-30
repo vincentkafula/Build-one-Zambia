@@ -19,6 +19,8 @@ const DIR = join(dirname(fileURLToPath(import.meta.url)), 'data', 'geography');
 
 export const GEOGRAPHIES = {
   'zambia-2021': { file: 'zambia-2021.json', label: 'ECZ 2021 boundaries: 156 constituencies, 1,858 wards, 12,152 polling stations' },
+  // Built from the 2026 voter register file the site already uses, so there is no second copy of it.
+  'zambia-2026': { register: '../voterRegisterStations.json', label: 'ECZ 2026 boundaries: 226 constituencies, 1,858 wards, 13,529 polling stations' },
 };
 export const DEFAULT_GEOGRAPHY_UP_TO_YEAR = 2021; // elections in or before this year default to the 2021 boundaries
 
@@ -29,6 +31,24 @@ export const norm = s => String(s || '').toLowerCase().normalize('NFKD').replace
 
 const cache = new Map();
 
+/** Turn the flat 2026 station list into the same nested shape as the boundary files. */
+function treeFromRegister(stations) {
+  const provinces = [];
+  const seen = new Map();
+  const child = (list, childKey, id, name, extra) => {
+    if (!seen.has(id)) { const o = { n: name, ...extra, [childKey]: [] }; seen.set(id, o); list.push(o); }
+    return seen.get(id);
+  };
+  for (const s of stations) {
+    const p = child(provinces, 'd', `p${s.provinceId}`, s.provinceName);
+    const d = child(p.d, 'c', `d${s.districtId}`, s.districtName);
+    const c = child(d.c, 'w', `c${s.constituencyId}`, s.constituencyName);
+    const w = child(c.w, 's', `w${s.constituencyId}|${s.wardId}`, s.wardName, { code: s.wardId });
+    w.s.push({ n: s.name, code: s.code, v: s.registeredVoters });
+  }
+  return { provinces };
+}
+
 /**
  * Loaded tree: every node = { level, name, voters, children[], byName Map, parent, key, extra }.
  * Station nodes are also indexed by ECZ station code.
@@ -36,7 +56,9 @@ const cache = new Map();
 export function loadGeography(id) {
   if (!GEOGRAPHIES[id]) return null;
   if (cache.has(id)) return cache.get(id);
-  const raw = JSON.parse(readFileSync(join(DIR, GEOGRAPHIES[id].file), 'utf8'));
+  const g = GEOGRAPHIES[id];
+  const file = JSON.parse(readFileSync(join(DIR, g.file || g.register), 'utf8'));
+  const raw = g.register ? treeFromRegister(file) : file;
   const byCode = new Map();
   const build = (obj, level, parent) => {
     const node = { level, name: obj.n, voters: 0, children: [], byName: new Map(), parent, key: parent ? `${parent.key}|${norm(obj.n)}` : norm(obj.n) };

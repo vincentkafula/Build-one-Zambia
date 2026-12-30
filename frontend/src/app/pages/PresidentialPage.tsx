@@ -241,7 +241,7 @@ function LivePresidentialBoard() {
   return (
     <div className="min-h-screen bg-background">
       <div className="max-w-7xl mx-auto px-4 py-8">
-        <ResultsStatusBar title="Presidential" stage={resultStage} onStageChange={setResultStage} />
+        <ResultsStatusBar title="Presidential" stage={resultStage} onStageChange={setResultStage} declaredByEcz />
 
         {/* Article 101 — 50%+1 majority check, sensed automatically from official round-1 results */}
         {needsRunoff && (
@@ -322,7 +322,7 @@ function LivePresidentialBoard() {
                     key={result.candidate.id}
                     candidate={result.candidate}
                     votes={result.votes}
-                    totalVotes={totalValidVotes}
+                    totalVotes={resultStage === 'official' ? totalVotes : totalValidVotes}
                     rank={index + 1}
                     isLeading={index === 0}
                   />
@@ -335,7 +335,7 @@ function LivePresidentialBoard() {
                     key={result.candidate.id}
                     candidate={result.candidate}
                     votes={result.votes}
-                    totalVotes={totalValidVotes}
+                    totalVotes={resultStage === 'official' ? totalVotes : totalValidVotes}
                     isLeading={result === candidateResults[0]}
                   />
                 ))}
@@ -704,6 +704,7 @@ export default function PresidentialPage() {
     <WithPastElections
       race="presidential"
       label="Presidential results"
+      officialId="2026-general"
       live={<LivePresidentialBoard />}
       renderPast={id => <PastPresidentialBoard key={id} electionId={id} />}
     />
