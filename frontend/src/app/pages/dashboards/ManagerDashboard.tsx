@@ -2,7 +2,7 @@ import { useState, useMemo, lazy, Suspense } from 'react';
 import { useNavigate } from 'react-router';
 import {
   LayoutDashboard, BarChart2, MapPin, UserCircle, Lock, ShieldCheck,
-  Edit2, Save, TrendingUp, Users, CheckCircle, Clock, ExternalLink, Radio, FileText, Activity, Scale, ShoppingBag, Newspaper, Crown, Building2, Mail, Award, Vote, ScanLine, Server, Shield, Calendar, User, Upload, Music, Archive
+  Edit2, Save, TrendingUp, Users, CheckCircle, Clock, ExternalLink, Radio, FileText, Activity, Scale, ShoppingBag, Newspaper, Crown, Building2, Mail, Award, Vote, ScanLine, Server, Shield, Calendar, User, Upload, Music, Archive, Send,
 } from 'lucide-react';
 import { DashboardShell, DashCard, StatCard } from '../../components/DashboardShell';
 import { SuperAdminGate, getSuperAdminToken } from '../../components/SuperAdminGate';
@@ -27,6 +27,7 @@ const RegistrationApprovalAdmin = lazy(() => import('../../components/Registrati
 const SecurityDashboard       = lazy(() => import('../../components/SecurityDashboard').then(m => ({ default: m.SecurityDashboard })));
 const PressStatementsAdmin    = lazy(() => import('../../components/PressStatementsAdmin').then(m => ({ default: m.PressStatementsAdmin })));
 const EmailAdmin              = lazy(() => import('../../components/EmailAdmin').then(m => ({ default: m.EmailAdmin })));
+const EmailCampaigns          = lazy(() => import('../../components/EmailCampaigns').then(m => ({ default: m.EmailCampaigns })));
 const AdoptionCertAdmin       = lazy(() => import('../../components/AdoptionCertAdmin').then(m => ({ default: m.AdoptionCertAdmin })));
 const AppointmentCertAdmin    = lazy(() => import('../../components/AppointmentCertAdmin').then(m => ({ default: m.AppointmentCertAdmin })));
 const BallotScanSystem        = lazy(() => import('../../components/BallotScanSystem').then(m => ({ default: m.BallotScanSystem })));
@@ -57,7 +58,7 @@ type SectionKey = 'overview' | 'notice-board' | 'system-setup' | 'election-users
   'results-approval' | 'live-results' | 'voter-verify' | 'voter-roll-upload' |
   'voter-turnout' | 'ballot-scan' | 'registrations' | 'security-centre' |
   'events' | 'music' | 'shop' | 'news' | 'leadership' | 'membership-admin' | 'adoption-certs' | 'appointment-certs' |
-  'press-statements' | 'email' | 'chamber-amendments' | 'live-streams' | 'documents' |
+  'press-statements' | 'email' | 'send-emails' | 'chamber-amendments' | 'live-streams' | 'documents' |
   'personal-details' | 'security' | 'presidential-runoff' | 'past-elections';
 
 const NAV: { group: string; items: { key: SectionKey; label: string; icon: React.ReactNode }[] }[] = [
@@ -298,13 +299,13 @@ export default function ManagerDashboard() {
   // These screens use dark text, so they need a light panel on this dark page.
   const LIGHT_SECTIONS = new Set<SectionKey>([
     'election-users', 'candidates', 'leadership', 'news', 'press-statements', 'events', 'music', 'membership-admin',
-    'registrations', 'email', 'adoption-certs', 'appointment-certs', 'chamber-amendments', 'security-centre',
+    'registrations', 'email', 'send-emails', 'adoption-certs', 'appointment-certs', 'chamber-amendments', 'security-centre',
     'results-approval', 'presidential-runoff', 'shadow-cabinet', 'shop', 'system-setup', 'voter-roll-upload',
   ]);
 
   const ADMIN_ONLY_SECTIONS = new Set<SectionKey>([
     'system-setup', 'election-users', 'candidates', 'shadow-cabinet', 'shop', 'news', 'leadership',
-    'membership-admin', 'registrations', 'press-statements', 'email', 'adoption-certs', 'appointment-certs',
+    'membership-admin', 'registrations', 'press-statements', 'email', 'send-emails', 'adoption-certs', 'appointment-certs',
     'chamber-amendments', 'security-centre', 'live-streams', 'documents', 'events', 'music',
     'voter-roll-upload', 'past-elections',
   ]);
@@ -395,6 +396,7 @@ export default function ManagerDashboard() {
       case 'registrations':      return <Suspense fallback={<SectionLoader />}><RegistrationApprovalAdmin /></Suspense>;
       case 'press-statements':   return <Suspense fallback={<SectionLoader />}><PressStatementsAdmin /></Suspense>;
       case 'email':              return <Suspense fallback={<SectionLoader />}><EmailAdmin /></Suspense>;
+      case 'send-emails':        return <Suspense fallback={<SectionLoader />}><EmailCampaigns /></Suspense>;
       case 'adoption-certs':     return <Suspense fallback={<SectionLoader />}><AdoptionCertAdmin /></Suspense>;
       case 'appointment-certs':  return <Suspense fallback={<SectionLoader />}><AppointmentCertAdmin /></Suspense>;
       case 'ballot-scan':        return <Suspense fallback={<SectionLoader />}><BallotScanSystem /></Suspense>;
@@ -511,6 +513,7 @@ export default function ManagerDashboard() {
                   { key: 'presidential-runoff', label: 'Presidential Runoff', desc: 'Declare an Article 101 runoff & archive concluded election years.', icon: <Shield size={18} />,      color: '#007F3D' },
                   { key: 'past-elections',    label: 'Previous Elections',    desc: 'Upload official results for past Zambian elections (1964 to 2021).',  icon: <Archive size={18} />,     color: '#007F3D' },
                   { key: 'voter-roll-upload', label: 'Voter Roll Upload',     desc: 'Upload the official ECZ voter roll CSV.',                           icon: <FileText size={18} />,    color: '#007F3D' },
+                  { key: 'send-emails',       label: 'Send Emails',           desc: 'Write an email and send it to members or supporters.',              icon: <Send size={18} />,        color: '#dc2626' },
                   { key: 'email',             label: 'Email Settings',        desc: 'Configure Resend email service.',                                   icon: <Mail size={18} />,        color: '#007F3D' },
                   { key: 'security-centre',   label: 'Security Centre',       desc: 'Monitor system security and access logs.',                          icon: <ShieldCheck size={18} />, color: '#007F3D' },
                   { key: 'adoption-certs',    label: 'Adoption Certificates', desc: 'Issue and manage adoption certificates.',                           icon: <Award size={18} />,       color: '#007F3D' },

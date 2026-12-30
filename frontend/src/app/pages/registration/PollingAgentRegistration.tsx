@@ -1,3 +1,4 @@
+import { NewsConsent } from '../../components/NewsConsent';
 import { API_BASE } from '@/app/lib/apiBase';
 import { useState, useCallback, useRef, useEffect } from 'react';
 import { useNavigate } from 'react-router';
@@ -256,6 +257,7 @@ export default function PollingAgentRegistration() {
   const navigate = useNavigate();
   const [step, setStep] = useState(1);
   const [submitting, setSubmitting] = useState(false);
+  const [newsConsent, setNewsConsent] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState('');
   // Security: honeypot + timing (bot detection)
@@ -439,6 +441,7 @@ export default function PollingAgentRegistration() {
       else if (scope === 'polling_station') { scopeId = loc.pollingStationId; scopeName = loc.pollingStationName; }
 
       const payload = {
+        newsConsent,
         // Role & assignment
         role:               selectedRole,
         roleLabel:          roleConfig?.label ?? '',
@@ -974,6 +977,7 @@ export default function PollingAgentRegistration() {
                 </ReviewSection>
               </div>
 
+              <NewsConsent checked={newsConsent} onChange={setNewsConsent} />
               {/* Account Security */}
               <div className="mt-6 p-4 rounded-xl border border-gray-200">
                 <div className="flex items-center gap-2 mb-1">

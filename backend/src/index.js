@@ -29,6 +29,7 @@ import * as access from './access.js';
 import * as security from './security.js';
 import { isGenuineNotification, paymentTarget } from './flutterwaveWebhook.js';
 import * as pastElections from './pastElections.js';
+import * as campaigns from './campaigns.js';
 import { listGeographies } from './geography.js';
 import * as streams from './streams.js';
 import * as voterRoll from './voterRoll.js';
@@ -118,6 +119,17 @@ const contactLimiter = limiter(60, 60, 'Too many messages from this connection. 
 const codeLimiter = limiter(15, 150, 'Too many verification attempts. Please wait 15 minutes and try again.');
 const resendLoginLimiter = limiter(60, 50, 'Too many requests. Please try again in an hour.');
 const lookupLimiter = limiter(15, 600, 'Too many lookups. Please wait and try again.');
+
+// An applicant who ticks "send me campaign news" on any registration form is
+// added to the news list, once the application itself has been accepted.
+app.use([`${BASE}/register`, `${BASE}/registrations`], (req, res, next) => {
+  if (req.method === 'POST' && req.body?.newsConsent === true && !req.headers.authorization) {
+    const { email, fullName, firstName, lastName, contactPerson, province } = req.body;
+    const name = fullName || `${firstName || ''} ${lastName || ''}`.trim() || contactPerson;
+    res.on('finish', () => { if (res.statusCode === 200) campaigns.subscribeFromForm({ email, name, province }).catch(e => console.error('[mail] sign-up:', e.message)); });
+  }
+  next();
+});
 
 /** At most `max` uses per key (an email, a phone, an account) in a window. */
 const useCounts = new Map();
@@ -3338,6 +3350,43 @@ app.post(`${BASE}/gateway/verify-card`, async (req, res) => {
 // ─── Email ────────────────────────────────────────────────────────────────────
 app.get(`${BASE}/email/config`, auth.requireAuth, auth.requireRole('super_admin', 'admin'), (req, res) => { const key = process.env.RESEND_API_KEY || ''; res.json({ connected: !!key, keyPreview: key ? `re_...${key.slice(-6)}` : null, fromName: process.env.EMAIL_FROM_NAME || 'Build One Zambia', fromEmail: process.env.EMAIL_FROM_ADDRESS || 'noreply@bozplans.org', adminEmail: process.env.ADMIN_EMAIL || '', siteUrl: process.env.SITE_URL || 'https://www.bozplans.org', provider: 'Resend' }); });
 app.post(`${BASE}/email/test`, auth.requireAuth, auth.requireRole('super_admin', 'admin'), async (req, res) => { try { if (!process.env.RESEND_API_KEY) return res.status(400).json({ error: 'RESEND_API_KEY not configured', configured: false }); const r = await fetch('https://api.resend.com/emails', { method: 'POST', headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, 'Content-Type': 'application/json' }, body: JSON.stringify({ from: process.env.EMAIL_FROM_ADDRESS || 'no-reply@bozplans.org', to: req.body.to || process.env.ADMIN_EMAIL, subject: 'BOZ Email Test', html: '<p>Email service is working correctly.</p>' }) }); const data = await r.json(); if (r.ok) res.json({ success: true, id: data.id }); else res.status(400).json({ error: data.message || 'Email send failed', configured: true }); } catch (e) { res.status(500).json({ error: e.message }); } });
+
+// ─── Email campaigns (written and sent from the dashboard) ───────────────────
+const mailAdmin = [auth.requireAuth, adminOnly];
+/** Runs a route and turns a thrown message into a readable error. */
+const mailRoute = (fn) => async (req, res) => { try { res.json(await fn(req)); } catch (err) { res.status(400).json({ error: err.message }); } };
+app.get(`${BASE}/mail/overview`, ...mailAdmin, mailRoute(() => campaigns.overview()));
+app.put(`${BASE}/mail/settings`, ...mailAdmin, mailRoute(req => ({ dailyLimit: campaigns.setDailyLimit(req.body?.dailyLimit) })));
+app.get(`${BASE}/mail/campaigns`, ...mailAdmin, mailRoute(() => ({ campaigns: campaigns.listCampaigns() })));
+app.post(`${BASE}/mail/campaigns`, ...mailAdmin, mailRoute(req => ({ campaign: campaigns.saveCampaign(null, req.body || {}, req.user.username) })));
+app.put(`${BASE}/mail/campaigns/:id`, ...mailAdmin, mailRoute(req => ({ campaign: campaigns.saveCampaign(req.params.id, req.body || {}, req.user.username) })));
+app.delete(`${BASE}/mail/campaigns/:id`, ...mailAdmin, mailRoute(req => ({ success: campaigns.deleteCampaign(req.params.id) })));
+app.post(`${BASE}/mail/preview`, ...mailAdmin, mailRoute(req => ({ ...campaigns.render(req.body || {}, { name: 'Mary Banda' }, 'preview'), recipients: campaigns.recipientsFor(req.body || {}).length })));
+app.post(`${BASE}/mail/campaigns/:id/test`, ...mailAdmin, mailRoute(async req => { await campaigns.sendTest(req.params.id, req.body?.to); return { success: true }; }));
+app.post(`${BASE}/mail/campaigns/:id/send`, ...mailAdmin, mailRoute(req => {
+  const campaign = campaigns.startCampaign(req.params.id, req.body || {}, req.user.username);
+  security.recordEvent(req, 'email_campaign_started', { target: campaign.subject, detail: `${campaign.total} people, ${campaign.kind}` });
+  return { campaign };
+}));
+app.post(`${BASE}/mail/campaigns/:id/stop`, ...mailAdmin, mailRoute(req => ({ campaign: campaigns.stopCampaign(req.params.id) })));
+app.post(`${BASE}/mail/campaigns/:id/resume`, ...mailAdmin, mailRoute(req => ({ campaign: campaigns.resumeCampaign(req.params.id) })));
+app.get(`${BASE}/mail/subscribers`, ...mailAdmin, mailRoute(req => campaigns.listSubscribers({ search: String(req.query.search || ''), status: String(req.query.status || '') })));
+app.post(`${BASE}/mail/subscribers`, ...mailAdmin, mailRoute(req => {
+  if (req.body?.agreed !== true || !String(req.body?.how || '').trim()) throw new Error('Please confirm that these people agreed, and say how.');
+  const result = campaigns.addSubscribers(req.body.text, { how: req.body.how, by: req.user.username });
+  security.recordEvent(req, 'email_subscribers_added', { detail: `${result.added} added: ${String(req.body.how).slice(0, 80)}` });
+  return result;
+}));
+app.post(`${BASE}/mail/subscribers/remove`, ...mailAdmin, mailRoute(req => ({ success: campaigns.removeSubscriber(req.body?.email) })));
+// Public: sign up, confirm, unsubscribe.
+app.post(`${BASE}/mail/subscribe`, contactLimiter, mailRoute(async req => {
+  const email = String(req.body?.email || '').toLowerCase();
+  if (!overLimit(`news:${email}`, 2, 60)) await campaigns.requestSubscription(req.body || {});
+  return { success: true };
+}));
+app.post(`${BASE}/mail/confirm/:token`, lookupLimiter, (req, res) => res.status(campaigns.confirmSubscription(req.params.token) ? 200 : 404).json({}));
+app.post(`${BASE}/mail/unsubscribe/:token`, lookupLimiter, (req, res) => res.status(campaigns.unsubscribe(req.params.token) ? 200 : 404).json({}));
+
 app.post(`${BASE}/email/resend/order/:orderId`, auth.requireAuth, auth.requireRole('super_admin', 'admin'), async (req, res) => {
   const order = shop.getOrder(req.params.orderId);
   if (!order) return res.status(404).json({ success: false, error: 'Order not found' });
@@ -3555,6 +3604,7 @@ app.listen(PORT, '0.0.0.0', () => {
   console.log(`   📁  DB: ${IS_RAILWAY ? '/tmp/boz-data' : './data'}/kv.json`);
   console.log(`   🔑  Admin: ${process.env.ADMIN_USERNAME || 'superadmin'}\n`);
   cj.startCjSync();
+  campaigns.startMailer();
 });
 
 export default app;
