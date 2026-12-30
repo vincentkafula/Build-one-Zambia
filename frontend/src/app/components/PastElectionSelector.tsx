@@ -12,21 +12,26 @@ const HAS: Record<ResultsRace, (e: PastElectionSummary) => boolean> = {
   councillor: e => !!e.hasCouncillor,
 };
 
+const PROVISIONAL = '2026-provisional';
+
 /**
  * Wraps a 2026 results page with election buttons — "2026 · LIVE" plus every
  * previous election with published results for this race. A past year shows
  * `renderPast(id)` instead of the live page; `?election=2021-general` keeps it
  * linkable. With no published past results, the live page shows on its own.
  */
-export function WithPastElections({ race, label, accent = '#007F3D', live, renderPast }: {
+export function WithPastElections({ race, label, accent = '#007F3D', live, renderPast, officialId }: {
   race: ResultsRace;
   label: string;
   accent?: string;
   live: ReactNode;
   renderPast: (electionId: string) => ReactNode;
+  /** Set once the 2026 result is final: this election opens first, and the agents' count moves to its own button. */
+  officialId?: string;
 }) {
   const [params, setParams] = useSearchParams();
-  const current = params.get('election') || '';
+  const param = params.get('election') || '';
+  const current = param === PROVISIONAL ? '' : param || officialId || '';
   const [elections, setElections] = useState<PastElectionSummary[]>([]);
 
   useEffect(() => {
@@ -37,7 +42,8 @@ export function WithPastElections({ race, label, accent = '#007F3D', live, rende
 
   const choose = (id: string) => {
     const next = new URLSearchParams(params);
-    if (id) next.set('election', id); else next.delete('election');
+    const value = officialId ? (id === officialId ? '' : id || PROVISIONAL) : id;
+    if (value) next.set('election', value); else next.delete('election');
     setParams(next);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -58,12 +64,13 @@ export function WithPastElections({ race, label, accent = '#007F3D', live, rende
               <span className="text-muted-foreground hidden sm:inline">· choose an election</span>
             </div>
             <div className="flex flex-wrap gap-1.5">
-              <button onClick={() => choose('')} {...pill(!current)}>2026 · LIVE</button>
+              {!officialId && <button onClick={() => choose('')} {...pill(!current)}>2026 · LIVE</button>}
               {elections.map(e => (
                 <button key={e.id} onClick={() => choose(e.id)} title={e.title} {...pill(current === e.id)}>
                   {e.year}{e.type !== 'general' ? ' BY-ELECTION' : ''}
                 </button>
               ))}
+              {officialId && <button onClick={() => choose('')} title="Figures sent in by our own polling agents. Not complete." {...pill(!current)}>2026 PROVISIONAL</button>}
             </div>
           </div>
         </div>

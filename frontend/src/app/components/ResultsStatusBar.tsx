@@ -7,6 +7,8 @@ interface ResultsStatusBarProps {
   title: string;
   stage: ResultStage;
   onStageChange: (stage: ResultStage) => void;
+  /** The official figures are ECZ's published result, not our own managers' verified count. */
+  declaredByEcz?: boolean;
 }
 
 // Sits at the very top of every results page (Dashboard, Presidential,
@@ -20,7 +22,7 @@ interface ResultsStatusBarProps {
 // managers — so it will typically show fewer stations reporting (and can
 // legitimately show nothing at all early in the count) until that
 // verification chain catches up.
-export function ResultsStatusBar({ title, stage, onStageChange }: ResultsStatusBarProps) {
+export function ResultsStatusBar({ title, stage, onStageChange, declaredByEcz }: ResultsStatusBarProps) {
   const now = new Date();
   const updatedLabel = now.toLocaleString('en-ZM', {
     day: '2-digit', month: 'short', year: 'numeric',
@@ -46,7 +48,9 @@ export function ResultsStatusBar({ title, stage, onStageChange }: ResultsStatusB
             <p className="text-sm text-muted-foreground flex items-center gap-1.5">
               <ShieldCheck className="w-3.5 h-3.5" style={{ color: '#F59E0B' }} />
               <span className="font-semibold text-foreground">Official Results</span>
-              , verified and approved by ward, constituency, district, provincial and national managers
+              {declaredByEcz
+                ? ', as published by the Electoral Commission of Zambia for all 226 constituencies'
+                : ', verified and approved by ward, constituency, district, provincial and national managers'}
             </p>
           )}
         </div>

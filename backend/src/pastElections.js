@@ -13,6 +13,7 @@
 
 import { kv } from './db.js';
 import { cleanSeatRows, seatDrill, seatPlacementReport, RACES } from './seatRaces.js';
+import { OFFICIAL_2026_ID, officialElection } from './official2026.js';
 import { loadGeography, resolveSelection, placeRow, nodePath, GEOGRAPHIES, DEFAULT_GEOGRAPHY_UP_TO_YEAR } from './geography.js';
 
 const INDEX = 'boz:history:index';
@@ -36,6 +37,28 @@ export function makeId(year, type) {
 }
 
 function getIndex() { return kv.get(INDEX) || []; }
+
+/**
+ * An election's record. The official 2026 presidential result is built in, so it
+ * is there without an upload. An admin can still save a 2026 record (for example
+ * to add National Assembly results): presidential rows uploaded there win,
+ * otherwise the built-in ones are used.
+ */
+function getRecord(id, { includeDrafts = true } = {}) {
+  const saved = kv.get(key(id));
+  if (id !== OFFICIAL_2026_ID) return saved;
+  if (!saved || (!saved.published && !includeDrafts)) return officialElection;
+  if ((saved.presidential || []).length) return saved;
+  return {
+    ...saved,
+    presidential: officialElection.presidential,
+    summary: officialElection.summary,
+    notes: saved.notes || officialElection.notes,
+    date: saved.date || officialElection.date,
+    geography: saved.geography || officialElection.geography,
+  };
+}
+
 function setIndex(ids) { kv.set(INDEX, [...new Set(ids)]); }
 
 // ─── Cleaning / derived figures ─────────────────────────────────────────────
@@ -144,8 +167,8 @@ function summaryFor(rec) {
 // ─── Public read ─────────────────────────────────────────────────────────────
 
 export function listElections({ includeDrafts = false } = {}) {
-  return getIndex()
-    .map(id => kv.get(key(id)))
+  return [...new Set([...getIndex(), OFFICIAL_2026_ID])]
+    .map(id => getRecord(id, { includeDrafts }))
     .filter(Boolean)
     .filter(r => includeDrafts || r.published)
     .map(summaryFor)
@@ -153,7 +176,7 @@ export function listElections({ includeDrafts = false } = {}) {
 }
 
 export function getElection(id, { includeDrafts = false } = {}) {
-  const rec = kv.get(key(id));
+  const rec = getRecord(id, { includeDrafts });
   if (!rec || (!rec.published && !includeDrafts)) return null;
 
   const constituencies = constituencyWinners(rec.parliamentary);
@@ -222,7 +245,7 @@ function scopeFigures(rows, nationalSummary) {
  * skipped, so e.g. Province → Constituency works when districts are absent.
  */
 export function drillDown(id, sel = {}, { includeDrafts = false } = {}) {
-  const rec = kv.get(key(id));
+  const rec = getRecord(id, { includeDrafts });
   if (!rec || (!rec.published && !includeDrafts)) return null;
   const gid = geographyFor(rec);
   const geo = gid ? loadGeography(gid) : null;
@@ -415,7 +438,7 @@ function geoDrill(rec, geo, sel) {
 
 /** For the admin: how many uploaded rows could not be placed on the boundaries (with examples). */
 export function placementReport(id) {
-  const rec = kv.get(key(id));
+  const rec = getRecord(id);
   if (!rec) return null;
   const gid = geographyFor(rec);
   const geo = gid ? loadGeography(gid) : null;
@@ -434,7 +457,7 @@ export function placementReport(id) {
 /** Drill-down for a seat race (parliamentary / mayoral / councillor). */
 export function raceDrill(id, race, sel = {}, { includeDrafts = false } = {}) {
   if (!RACES[race]) return null;
-  const rec = kv.get(key(id));
+  const rec = getRecord(id, { includeDrafts });
   if (!rec || (!rec.published && !includeDrafts)) return null;
   return { id: rec.id, year: rec.year, title: rec.title, date: rec.date, ...seatDrill(rec, race, sel, geographyFor(rec)) };
 }
@@ -513,4 +536,4 @@ export function deleteElection(id) {
 }
 
 /** Raw record for the admin editor (row tables as uploaded). */
-export function getRaw(id) { return kv.get(key(id)); }
+export function getRaw(id) { return getRecord(id); }

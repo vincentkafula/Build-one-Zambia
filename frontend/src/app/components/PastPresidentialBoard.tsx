@@ -4,6 +4,7 @@ import { ShieldCheck, MapPin, ChevronRight, Search, Award, Download, History } f
 import { CandidateCard } from './CandidateCard';
 import { CandidateCardCompact } from './CandidateCardCompact';
 import { StatCard } from './StatCard';
+import { DeclaredConstituenciesList } from './DeclaredConstituenciesList';
 import { pastCandidateId } from '../data/pastCandidatePhotos';
 import { presidentialCandidates, type Candidate } from '../data/mockData';
 import {
@@ -227,11 +228,13 @@ export function PastPresidentialBoard({ electionId }: { electionId: string }) {
             <Award className="w-3.5 h-3.5" /> Declared Winner
           </div>
           <p className="text-sm text-foreground">
-            <strong>{winner.candidate}</strong> ({winner.party}) was declared President-elect with <strong>{(winner.pct ?? 0).toFixed(2)}%</strong> of the votes cast
+            <strong>{winner.candidate}</strong> ({winner.party}) was declared President-elect. Final share of the votes cast: <strong>{(winner.pct ?? 0).toFixed(2)}%</strong>
             {national?.results[1] ? <>. The runner-up was <strong>{national.results[1].candidate}</strong> ({national.results[1].party}) with {(national.results[1].pct ?? 0).toFixed(2)}%</> : null}.
           </p>
         </div>
       )}
+
+      {detail.year === 2026 && detail.notes && <p className="text-sm text-muted-foreground mb-6">{detail.notes}</p>}
 
       {/* Breadcrumb */}
       {crumbs.length > 0 && (
@@ -479,6 +482,13 @@ export function PastPresidentialBoard({ electionId }: { electionId: string }) {
               </div>
             ))}
           </div>
+        </div>
+      )}
+
+      {/* Every constituency on one list: only the 2026 result has this */}
+      {detail.id === '2026-general' && (
+        <div className="mt-8 bg-card border border-border rounded-2xl p-6">
+          <DeclaredConstituenciesList electionType="presidential" stage="official" />
         </div>
       )}
 

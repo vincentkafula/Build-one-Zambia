@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { MapPin, CheckCircle2, Loader2 } from 'lucide-react';
+import { MapPin, CheckCircle2, Loader2, Search } from 'lucide-react';
 import { resultsApi, ElectionCategory } from '../lib/api';
 import { presidentialCandidates } from '../data/mockData';
 
@@ -15,19 +15,21 @@ function resolveCandidate(id: string): { name: string; party: string; color: str
 // Deliberately reads from the same declared-constituencies endpoint
 // regardless of source, so a constituency appears here the moment any
 // result exists for it, without needing station/ward coverage.
-export function DeclaredConstituenciesList({ electionType }: { electionType: ElectionCategory }) {
+export function DeclaredConstituenciesList({ electionType, stage }: { electionType: ElectionCategory; stage?: 'official' }) {
   const [constituencies, setConstituencies] = useState<Awaited<ReturnType<typeof resultsApi.declaredConstituencies>>['constituencies']>([]);
   const [loading, setLoading] = useState(true);
+  const [search, setSearch] = useState('');
+  const [showAll, setShowAll] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
     setLoading(true);
-    resultsApi.declaredConstituencies(electionType)
+    resultsApi.declaredConstituencies(electionType, stage)
       .then(res => { if (!cancelled) setConstituencies(res.constituencies); })
       .catch(() => { if (!cancelled) setConstituencies([]); })
       .finally(() => { if (!cancelled) setLoading(false); });
     return () => { cancelled = true; };
-  }, [electionType]);
+  }, [electionType, stage]);
 
   if (loading) {
     return (
@@ -46,6 +48,13 @@ export function DeclaredConstituenciesList({ electionType }: { electionType: Ele
     );
   }
 
+  // The full official list is long (226), so it gets a search box and opens short.
+  const q = search.trim().toLowerCase();
+  const matches = q
+    ? constituencies.filter(c => `${c.levelName} ${c.districtName} ${c.provinceName} ${c.candidates[0] ? resolveCandidate(c.candidates[0].candidateId).name : ''}`.toLowerCase().includes(q))
+    : constituencies;
+  const visible = stage !== 'official' || showAll || q ? matches : matches.slice(0, 12);
+
   return (
     <div>
       <div className="flex items-center justify-between mb-4">
@@ -54,9 +63,18 @@ export function DeclaredConstituenciesList({ electionType }: { electionType: Ele
         </h3>
         <span className="text-xs text-muted-foreground bg-muted px-2.5 py-1 rounded-full">{constituencies.length} declared</span>
       </div>
+      {stage === 'official' && (
+        <div className="relative mb-4 sm:max-w-sm">
+          <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
+          <input value={search} onChange={e => setSearch(e.target.value)} aria-label="Search constituencies" placeholder="Search constituency, district or winner…"
+            className="w-full pl-9 pr-3 py-2 rounded-lg border border-border bg-background text-foreground text-sm" />
+        </div>
+      )}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-        {constituencies.map(c => {
+        {visible.map(c => {
           const leader = c.candidates[0];
+          // ECZ publishes shares of all votes cast, rejected ballots included.
+          const share = leader && stage === 'official' && c.totalVotesCast ? ((leader.votes / c.totalVotesCast) * 100).toFixed(2) : leader?.percentage;
           const info = leader ? resolveCandidate(leader.candidateId) : null;
           return (
             <div key={c.levelId} className="rounded-xl border border-border p-4 bg-card">
@@ -76,7 +94,7 @@ export function DeclaredConstituenciesList({ electionType }: { electionType: Ele
                   <span className="w-2 h-2 rounded-full shrink-0" style={{ backgroundColor: info.color }} />
                   <p className="text-xs text-foreground truncate">
                     <span className="font-medium">{info.name}</span>
-                    <span className="text-muted-foreground">: {leader.votes.toLocaleString()} votes ({leader.percentage}%)</span>
+                    <span className="text-muted-foreground">: {leader.votes.toLocaleString()} votes ({share}%)</span>
                   </p>
                 </div>
               ) : (
@@ -86,6 +104,12 @@ export function DeclaredConstituenciesList({ electionType }: { electionType: Ele
           );
         })}
       </div>
+      {q && matches.length === 0 && <p className="text-center text-sm text-muted-foreground py-6">Nothing matches your search.</p>}
+      {visible.length < matches.length && (
+        <button onClick={() => setShowAll(true)} className="w-full mt-4 py-3 rounded-xl border-2 border-dashed text-sm font-semibold" style={{ borderColor: '#007F3D', color: '#007F3D' }}>
+          Show all {matches.length} constituencies
+        </button>
+      )}
     </div>
   );
 }

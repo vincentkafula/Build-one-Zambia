@@ -116,7 +116,7 @@ function getMockStats() {
 
 export function HomePage() {
   const [showAllCandidates, setShowAllCandidates] = useState(false);
-  const [resultStage, setResultStage] = useState<ResultStage>('provisional');
+  const [resultStage, setResultStage] = useState<ResultStage>('official');
 
   const live = useElectionResults('presidential', 'national', '', resultStage);
 
@@ -132,7 +132,9 @@ export function HomePage() {
   const totalVotes       = usingLive ? live.totalVotes       : mock.totalVotes;
   const totalRejected    = usingLive ? live.rejectedBallots  : mock.totalRejected;
   const turnout          = usingLive ? live.turnoutPercent   : mock.turnout;
-  const stationsLabel    = live.loading ? 'Loading…' : unavailable ? 'Unavailable' : usingLive && hasResults
+  const stationsLabel    = live.loading ? 'Loading…' : unavailable ? 'Unavailable' : resultStage === 'official' && usingLive && hasResults
+    ? 'All 226 constituencies'
+    : usingLive && hasResults
     ? `${live.stationsReporting.toLocaleString()} stations reporting`
     : usingLive
     ? 'Connected, waiting for first results'
@@ -140,6 +142,9 @@ export function HomePage() {
   const showCandidates   = !live.loading && !unavailable && (hasResults || resultStage === 'provisional');
   const figure = (n: number) => (live.loading ? '…' : unavailable ? 'N/A' : n.toLocaleString());
   const totalValidVotes  = displayResults.reduce((s, r) => s + r.votes, 0);
+  // ECZ publishes shares of all votes cast, rejected ballots included.
+  const isFinal = resultStage === 'official' && usingLive && hasResults;
+  const shareBase = isFinal ? totalVotes : totalValidVotes;
 
   const PIE_COLORS = [
     '#198754','#DC2626','#F59E0B','#3B82F6','#8B5CF6',
@@ -158,7 +163,7 @@ export function HomePage() {
       <MovingStars />
       <div className="max-w-7xl mx-auto px-4 py-8">
 
-        <ResultsStatusBar title="Dashboard" stage={resultStage} onStageChange={setResultStage} />
+        <ResultsStatusBar title="Dashboard" stage={resultStage} onStageChange={setResultStage} declaredByEcz />
 
         {showAllCandidates && (
         <>
@@ -167,13 +172,13 @@ export function HomePage() {
           <div className="mb-4 flex flex-col items-center gap-2">
             <div className="inline-flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-[#007F3D] to-[#007F3D] text-white rounded-full text-sm font-semibold shadow-lg">
               <div className="w-2 h-2 bg-white rounded-full animate-pulse" />
-              {live.loading ? 'Connecting to live feed…' : usingLive ? (hasResults ? 'Live Results Updating' : 'Connected, No Results Yet') : 'Results Unavailable'}
+              {live.loading ? 'Connecting to live feed…' : usingLive ? (isFinal ? 'Final Results' : hasResults ? 'Live Results Updating' : 'Connected, No Results Yet') : 'Results Unavailable'}
             </div>
             {!live.loading && (
               <div className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium ${usingLive ? 'bg-green-50 text-green-700 border border-green-200' : 'bg-amber-50 text-amber-700 border border-amber-200'}`}>
                 {usingLive ? <Wifi className="w-3 h-3" /> : <WifiOff className="w-3 h-3" />}
                 {usingLive
-                  ? (hasResults ? `Live · ${live.stationsReporting} stations reporting` : 'Live · Awaiting results')
+                  ? (isFinal ? 'All 226 constituencies declared' : hasResults ? `Live · ${live.stationsReporting} stations reporting` : 'Live · Awaiting results')
                   : 'Could not reach the results server'}
               </div>
             )}
@@ -258,7 +263,7 @@ export function HomePage() {
                       key={result.candidate.id}
                       candidate={result.candidate}
                       votes={result.votes}
-                      totalVotes={totalValidVotes}
+                      totalVotes={shareBase}
                       rank={index + 1}
                       isLeading={index === 0}
                     />
@@ -271,7 +276,7 @@ export function HomePage() {
                       key={result.candidate.id}
                       candidate={result.candidate}
                       votes={result.votes}
-                      totalVotes={totalValidVotes}
+                      totalVotes={shareBase}
                       isLeading={result === displayResults[0]}
                     />
                   ))}

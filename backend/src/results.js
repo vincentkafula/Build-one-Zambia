@@ -4,6 +4,7 @@
  */
 
 import { kv } from './db.js';
+import { officialSubmissions } from './official2026.js';
 
 const ELECTION_TYPES = ['presidential', 'parliament', 'mayoral', 'councillor'];
 
@@ -21,6 +22,9 @@ function isOfficial(submission) {
 }
 
 function getAllSubmissions(electionType, stage, round) {
+  // The official presidential result is ECZ's published one, for all 226
+  // constituencies. Figures from agents remain available as 'provisional'.
+  if (stage === 'official' && electionType === 'presidential' && round !== 'runoff') return officialSubmissions;
   const all = kv.getByPrefix('boz:results:');
   let filtered = all.filter(s => !electionType || s.electionType === electionType);
   if (stage === 'official') {
@@ -102,8 +106,8 @@ export function getLevel(electionType, levelType, levelId, stage, round) {
 // the "Declared Constituencies" list on the public results pages, so a
 // constituency shows up there the moment ANY result exists for it,
 // regardless of how it was entered.
-export function getDeclaredConstituencies(electionType) {
-  const all = getAllSubmissions(electionType);
+export function getDeclaredConstituencies(electionType, stage) {
+  const all = getAllSubmissions(electionType, stage);
   const groups = {};
   for (const s of all) {
     const id = s.constituencyId;
