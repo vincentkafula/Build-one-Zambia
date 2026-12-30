@@ -17,7 +17,7 @@ async function safeFetch(url: string, options?: RequestInit) {
   const ct = res.headers.get('content-type') || '';
   if (!ct.includes('application/json')) {
     const text = await res.text();
-    if (res.status === 429) throw new Error('Rate limit exceeded — please wait a moment and try again.');
+    if (res.status === 429) throw new Error('Too many requests. Please wait a moment and try again.');
     if (!res.ok) throw new Error(text || `HTTP ${res.status}`);
     return { ok: res.ok, status: res.status, json: async () => ({}) };
   }
@@ -283,7 +283,7 @@ export function NoticeBoard() {
           ) : filteredInbox.length === 0 ? (
             <div className="py-12 text-center text-muted-foreground">
               <MessageSquare className="w-10 h-10 mx-auto mb-2 opacity-20" />
-              <p>{search ? 'No notices match your search' : 'No notices yet — your inbox is empty'}</p>
+              <p>{search ? 'No notices match your search' : 'No notices yet. Your inbox is empty'}</p>
             </div>
           ) : (
             filteredInbox.map(n => <NoticeCard key={n.id} notice={n} onMarkRead={markRead} />)

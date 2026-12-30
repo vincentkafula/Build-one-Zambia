@@ -95,7 +95,7 @@ function OrderCard({ order, onReturnRequested }: { order: ShopOrder; onReturnReq
       {order.returnStatus && (
         <div style={{ background: '#F7F3E7', borderRadius: '2px', padding: '10px 12px', fontSize: '12px', color: '#6b6455' }}>
           <RotateCcw style={{ width: '12px', height: '12px', display: 'inline', marginRight: '6px', verticalAlign: '-2px' }} />
-          Return {order.returnStatus === 'requested' ? 'requested — awaiting review' : order.returnStatus} {order.returnReason ? `— "${order.returnReason}"` : ''}
+          Return {order.returnStatus === 'requested' ? 'requested, awaiting review' : order.returnStatus} {order.returnReason ? `"${order.returnReason}"` : ''}
         </div>
       )}
 

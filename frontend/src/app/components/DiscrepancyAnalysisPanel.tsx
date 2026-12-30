@@ -273,7 +273,7 @@ export function DiscrepancyAnalysisPanel({ electionType, levelType, levelId, lev
         <div className="flex items-center justify-between gap-3 mb-4 flex-wrap">
           <div className="flex items-center gap-2">
             <ShieldAlert size={18} className="text-red-500" />
-            <span className="font-bold text-foreground">Discrepancy Analysis — {levelName}</span>
+            <span className="font-bold text-foreground">Discrepancy Analysis: {levelName}</span>
           </div>
           <button
             onClick={load}
@@ -313,14 +313,14 @@ export function DiscrepancyAnalysisPanel({ electionType, levelType, levelId, lev
             {benefited.length > 0 && (
               <p className="text-xs text-red-700 mb-1">
                 <strong>{benefited.map(c => resolveCandidate(c.candidateId).name).join(', ')}</strong>
-                {' '}— ECZ announced <strong>more</strong> votes than agents recorded
+                : ECZ announced <strong>more</strong> votes than agents recorded
                 {' '}({benefited.reduce((s, c) => s + Math.abs(c.diff), 0).toLocaleString()} extra votes in ECZ figures)
               </p>
             )}
             {disadvantaged.length > 0 && (
               <p className="text-xs text-blue-700">
                 <strong>{disadvantaged.map(c => resolveCandidate(c.candidateId).name).join(', ')}</strong>
-                {' '}— ECZ announced <strong>fewer</strong> votes than agents recorded
+                : ECZ announced <strong>fewer</strong> votes than agents recorded
                 {' '}({disadvantaged.reduce((s, c) => s + Math.abs(c.diff), 0).toLocaleString()} missing votes in ECZ figures)
               </p>
             )}
@@ -352,15 +352,15 @@ export function DiscrepancyAnalysisPanel({ electionType, levelType, levelId, lev
           <div className="flex flex-wrap gap-4 mb-4 text-xs text-muted-foreground">
             <span className="flex items-center gap-1.5">
               <TrendingUp size={12} color="#ef4444" />
-              <span className="text-red-600 font-semibold">Benefited</span> — ECZ announced more votes than agents counted
+              <span className="text-red-600 font-semibold">Benefited</span>: ECZ announced more votes than agents counted
             </span>
             <span className="flex items-center gap-1.5">
               <TrendingDown size={12} color="#3b82f6" />
-              <span className="text-blue-600 font-semibold">Disadvantaged</span> — ECZ announced fewer votes than agents counted
+              <span className="text-blue-600 font-semibold">Disadvantaged</span>: ECZ announced fewer votes than agents counted
             </span>
             <span className="flex items-center gap-1.5">
               <Minus size={12} color="#10b981" />
-              <span className="text-green-600 font-semibold">Matched</span> — Figures agree exactly
+              <span className="text-green-600 font-semibold">Matched</span>: figures agree exactly
             </span>
           </div>
 
@@ -395,7 +395,7 @@ export function DiscrepancyAnalysisPanel({ electionType, levelType, levelId, lev
             <div>
               <div className="flex items-center gap-2 mb-3">
                 <CheckCircle2 size={15} color="#10b981" />
-                <h4 className="text-sm font-bold text-green-700">Matched — No Discrepancy ({neutral.length})</h4>
+                <h4 className="text-sm font-bold text-green-700">Matched: No Discrepancy ({neutral.length})</h4>
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                 {neutral.map(item => <CandidateAnalysisCard key={item.candidateId} item={item} />)}
@@ -426,7 +426,7 @@ export function DiscrepancyAnalysisPanel({ electionType, levelType, levelId, lev
                 </p>
                 <div className="flex items-center gap-3 text-xs text-muted-foreground">
                   <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-green-500" /> &lt;10%</span>
-                  <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-amber-500" /> 10–20%</span>
+                  <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-amber-500" /> 10 to 20%</span>
                   <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-red-500" /> &gt;20%</span>
                 </div>
               </div>

@@ -161,19 +161,19 @@ function LiveMayoralPage() {
             <div className="grid grid-cols-1 sm:grid-cols-4 gap-4 mb-6">
               <div className="bg-card border border-border rounded-lg p-6">
                 <p className="text-sm text-muted-foreground mb-1">Registered Voters</p>
-                <p className="text-3xl font-semibold text-foreground">{live.loading ? '…' : live.usingMockData ? '—' : displayRegistered.toLocaleString()}</p>
+                <p className="text-3xl font-semibold text-foreground">{live.loading ? '…' : live.usingMockData ? 'N/A' : displayRegistered.toLocaleString()}</p>
               </div>
               <div className="bg-card border border-border rounded-lg p-6">
                 <p className="text-sm text-muted-foreground mb-1">Votes Cast</p>
-                <p className="text-3xl font-semibold text-foreground">{live.loading ? '…' : live.usingMockData ? '—' : displayVotesCast.toLocaleString()}</p>
+                <p className="text-3xl font-semibold text-foreground">{live.loading ? '…' : live.usingMockData ? 'N/A' : displayVotesCast.toLocaleString()}</p>
               </div>
               <div className="bg-card border border-border rounded-lg p-6">
                 <p className="text-sm text-muted-foreground mb-1">Voter Turnout</p>
-                <p className="text-3xl font-semibold text-foreground">{live.loading ? '…' : live.usingMockData ? '—' : `${displayTurnout.toFixed(1)}%`}</p>
+                <p className="text-3xl font-semibold text-foreground">{live.loading ? '…' : live.usingMockData ? 'N/A' : `${displayTurnout.toFixed(1)}%`}</p>
               </div>
               <div className="bg-card border border-border rounded-lg p-6">
                 <p className="text-sm text-muted-foreground mb-1">Polling Stations</p>
-                <p className="text-3xl font-semibold text-foreground">{live.loading ? '…' : live.usingMockData ? '—' : displayStations}</p>
+                <p className="text-3xl font-semibold text-foreground">{live.loading ? '…' : live.usingMockData ? 'N/A' : displayStations}</p>
               </div>
             </div>
 
@@ -202,8 +202,7 @@ function LiveMayoralPage() {
                       <h3 className="text-2xl font-extrabold text-white mb-1">{winner.name}</h3>
                       <span className="inline-block px-3 py-1 rounded-full bg-white/20 text-white text-sm font-semibold mb-3">{winner.party}</span>
                       <p className="text-white/90 text-sm max-w-md mx-auto">
-                        Only one candidate was validly nominated for Mayor/Council Chairperson of {currentDistrict.name}, so
-                        no poll is required — {winner.name} is declared duly elected unopposed.
+                        Only one candidate was validly nominated for Mayor/Council Chairperson of {currentDistrict.name}, so no poll is required. {winner.name} is declared duly elected unopposed.
                       </p>
                     </div>
                   );
@@ -240,7 +239,7 @@ function LiveMayoralPage() {
                     className="w-full py-3 rounded-xl border-2 border-dashed text-sm font-semibold transition-colors"
                     style={{ borderColor: '#0ea5e9', color: '#0ea5e9' }}
                   >
-                    View Full Results — {sorted.length - 4} more candidate{sorted.length - 4 !== 1 ? 's' : ''}
+                    View Full Results: {sorted.length - 4} more candidate{sorted.length - 4 !== 1 ? 's' : ''}
                   </button>
                 );
 
@@ -325,19 +324,19 @@ function LiveMayoralPage() {
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 text-sm">
                   <div>
                     <span className="text-muted-foreground">Registered Voters:</span>
-                    <span className="ml-2 font-semibold">{live.loading ? '…' : live.usingMockData ? '—' : displayRegistered.toLocaleString()}</span>
+                    <span className="ml-2 font-semibold">{live.loading ? '…' : live.usingMockData ? 'N/A' : displayRegistered.toLocaleString()}</span>
                   </div>
                   <div>
                     <span className="text-muted-foreground">Votes Cast:</span>
-                    <span className="ml-2 font-semibold">{live.loading ? '…' : live.usingMockData ? '—' : displayVotesCast.toLocaleString()}</span>
+                    <span className="ml-2 font-semibold">{live.loading ? '…' : live.usingMockData ? 'N/A' : displayVotesCast.toLocaleString()}</span>
                   </div>
                   <div>
                     <span className="text-muted-foreground">Turnout:</span>
-                    <span className="ml-2 font-semibold">{live.loading ? '…' : live.usingMockData ? '—' : `${displayTurnout.toFixed(1)}%`}</span>
+                    <span className="ml-2 font-semibold">{live.loading ? '…' : live.usingMockData ? 'N/A' : `${displayTurnout.toFixed(1)}%`}</span>
                   </div>
                   <div>
                     <span className="text-muted-foreground">Rejected:</span>
-                    <span className="ml-2 font-semibold">{live.loading ? '…' : live.usingMockData ? '—' : displayRejected.toLocaleString()}</span>
+                    <span className="ml-2 font-semibold">{live.loading ? '…' : live.usingMockData ? 'N/A' : displayRejected.toLocaleString()}</span>
                   </div>
                 </div>
               </div>

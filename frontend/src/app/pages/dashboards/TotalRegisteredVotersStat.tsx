@@ -83,11 +83,11 @@ export function TotalRegisteredVotersStat({ color }: { color: string }) {
   const result = sumRegisteredVoters(role, scopeId, scopeName);
   if (!result) return null;
 
-  const label = role === 'national_manager' ? 'Total Registered Voters — Nation'
-    : role === 'provincial_manager' || role === 'province_manager' ? 'Total Registered Voters — Province'
-    : role === 'district_manager' ? 'Total Registered Voters — District'
-    : role === 'constituency_manager' ? 'Total Registered Voters — Constituency'
-    : 'Total Registered Voters — Ward';
+  const label = role === 'national_manager' ? 'Total Registered Voters (Nation)'
+    : role === 'provincial_manager' || role === 'province_manager' ? 'Total Registered Voters (Province)'
+    : role === 'district_manager' ? 'Total Registered Voters (District)'
+    : role === 'constituency_manager' ? 'Total Registered Voters (Constituency)'
+    : 'Total Registered Voters (Ward)';
 
   return (
     <>

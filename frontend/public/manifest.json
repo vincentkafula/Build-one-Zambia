@@ -1,7 +1,7 @@
 {
-  "name": "Build One Zambia — Election Results Portal",
+  "name": "Build One Zambia Election Results Portal",
   "short_name": "BOZ Elections",
-  "description": "Real-time 2026 Zambian General Election results — Presidential, Parliamentary, Mayoral and Councillor positions",
+  "description": "Real-time 2026 Zambian General Election results for President, Parliament, Mayors and Councillors",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#007F3D",

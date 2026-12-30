@@ -3,15 +3,15 @@ import { MapPin, Phone, Mail, Send, CheckCircle } from 'lucide-react';
 import { contactApi } from '../../lib/api';
 
 const INVOLVEMENT = [
-  { label: 'Volunteer',             desc: 'Help organise in your province, district, or ward.' },
-  { label: 'Spread the Word',       desc: 'Share our message with family, friends, and community members.' },
-  { label: 'Join a Cooperative',    desc: 'Take part in our agricultural mechanisation programme.' },
-  { label: 'Vote Build One Zambia', desc: 'On 14 August 2031, choose genuine progress.' },
+  { label: 'Volunteer',             desc: 'Help organise in your province, district or ward.' },
+  { label: 'Spread the Word',       desc: 'Tell your family, friends and community about us.' },
+  { label: 'Join a Cooperative',    desc: 'Take part in our farming equipment programme.' },
+  { label: 'Vote Build One Zambia', desc: 'On 14 August 2031, choose real progress.' },
 ];
 
 const TESTIMONIALS = [
-  { quote: 'As a farmer in Northern Province, the prospect of local fertiliser plants changes everything. No more prohibitive costs — just growth for my family and my community.', name: 'Mwansa K.', role: 'Farmer, Northern Province' },
-  { quote: 'This is the leadership Zambia has needed for generations. Equipping locals to build their own homes and run their own businesses — that is real, lasting progress.', name: 'Chanda M.', role: 'Community Leader' },
+  { quote: 'As a farmer in Northern Province, the prospect of local fertiliser plants changes everything. No more prohibitive costs, just growth for my family and my community.', name: 'Mwansa K.', role: 'Farmer, Northern Province' },
+  { quote: 'This is the leadership Zambia has needed for generations. Equipping locals to build their own homes and run their own businesses is real, lasting progress.', name: 'Chanda M.', role: 'Community Leader' },
 ];
 
 export function ContactDonatePage() {
@@ -41,7 +41,7 @@ export function ContactDonatePage() {
             JOIN THE <span style={{ color: 'var(--boz-gold)' }}>MOVEMENT</span>
           </h1>
           <p style={{ color: 'rgba(255,255,255,0.92)', fontSize: '1.05rem', lineHeight: 1.85, maxWidth: '540px', margin: '0 auto' }}>
-            The time for talk is over. This campaign is powered by people exactly like you — farmers, builders, teachers, families, and dreamers who refuse to accept the status quo.
+            The time for talk is over. This campaign runs on people like you: farmers, builders, teachers, families and dreamers who want things to change.
           </p>
         </div>
       </section>
@@ -85,7 +85,7 @@ export function ContactDonatePage() {
             {TESTIMONIALS.map(t => (
               <div key={t.name} style={{ padding: '32px', backgroundColor: '#fff', border: '1px solid #e5e7eb', borderLeft: '3px solid #dc2626' }}>
                 <p style={{ color: '#111827', fontSize: '15px', lineHeight: 1.8, fontStyle: 'italic', marginBottom: '20px' }}>"{t.quote}"</p>
-                <p style={{ fontFamily: 'Oswald, sans-serif', letterSpacing: '0.04em', color: '#000', marginBottom: '4px' }}>— {t.name}</p>
+                <p style={{ fontFamily: 'Oswald, sans-serif', letterSpacing: '0.04em', color: '#000', marginBottom: '4px' }}> {t.name}</p>
                 <p style={{ fontSize: '12px', color: '#6b7280', margin: 0 }}>{t.role}</p>
               </div>
             ))}
@@ -139,8 +139,8 @@ export function ContactDonatePage() {
               </div>
               <div style={{ padding: '24px', backgroundColor: '#fff', border: '1px solid #e5e7eb' }}>
                 <p style={{ fontSize: '12px', color: '#374151', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.06em', marginBottom: '12px' }}>OFFICE HOURS</p>
-                <p style={{ fontSize: '14px', color: '#000', margin: '4px 0' }}>Monday – Friday: 08:00 – 17:00 hrs</p>
-                <p style={{ fontSize: '14px', color: '#000', margin: '4px 0' }}>Saturday: 09:00 – 13:00 hrs</p>
+                <p style={{ fontSize: '14px', color: '#000', margin: '4px 0' }}>Monday to Friday: 08:00 to 17:00 hrs</p>
+                <p style={{ fontSize: '14px', color: '#000', margin: '4px 0' }}>Saturday: 09:00 to 13:00 hrs</p>
                 <p style={{ fontSize: '13px', color: '#6b7280', margin: '4px 0' }}>Closed on Sundays and public holidays</p>
               </div>
               <p style={{ marginTop: '24px', fontSize: '13px', color: 'rgba(255,255,255,0.95)' }}>bozplans.org · Vote: 14 August 2031</p>
@@ -165,7 +165,7 @@ export function ContactDonatePage() {
                       setSubmitted(true);
                       setFormData({ name: '', email: '', phone: '', subject: '', message: '' });
                     } catch (err) {
-                      setSendError(err instanceof Error ? err.message : 'Something went wrong — please try again or email us directly at info@bozplans.org.');
+                      setSendError(err instanceof Error ? err.message : 'Something went wrong. Please try again or email us directly at info@bozplans.org.');
                     } finally {
                       setSending(false);
                     }
@@ -198,14 +198,14 @@ export function ContactDonatePage() {
             <div style={{ textAlign: 'center', marginBottom: '48px' }}>
               <h2 style={{ fontFamily: 'Oswald, sans-serif', fontSize: 'clamp(1.8rem, 4vw, 2.8rem)', letterSpacing: '0.03em', color: '#fff', marginBottom: '16px' }}>JOIN AS A VOLUNTEER</h2>
               <p style={{ color: '#9ca3af', lineHeight: 1.8, maxWidth: '580px', margin: '0 auto', fontSize: '15px' }}>
-                Change doesn't come from above — it rises from the grassroots. Join thousands of volunteers working across Zambia's constituencies, districts, and wards.
+                Change starts with ordinary people. Join the volunteers working in Zambia's constituencies, districts and wards.
               </p>
             </div>
             <div style={{ maxWidth: '560px', margin: '0 auto', backgroundColor: '#fff', border: '1px solid #e5e7eb', padding: '36px' }}>
               <h3 style={{ fontFamily: 'Oswald, sans-serif', letterSpacing: '0.06em', fontSize: '1.2rem', color: '#000', marginBottom: '24px' }}>VOLUNTEER SIGN-UP</h3>
               <form
                 style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}
-                onSubmit={e => { e.preventDefault(); alert('Thank you! Our provincial coordinator will contact you within 48 hours. Together we rise — One Zambia!'); }}
+                onSubmit={e => { e.preventDefault(); alert('Thank you! Our provincial coordinator will contact you within 48 hours. Together we rise. One Zambia!'); }}
               >
                 <input required style={inp} placeholder="Full name" />
                 <input required type="email" style={inp} placeholder="Email address" />
@@ -213,15 +213,15 @@ export function ContactDonatePage() {
                 <input required style={inp} placeholder="Province / District / Ward" />
                 <select required style={{ ...inp, appearance: 'none' as const }}>
                   <option value="">How would you like to help?</option>
-                  <option>Volunteer — organise in my province, district, or ward</option>
-                  <option>Join a Cooperative — agricultural mechanisation programme</option>
-                  <option>Spread the Word — community outreach and social media</option>
-                  <option>Polling Agent — monitor my polling station on election day</option>
-                  <option>Legal Observer — report irregularities and uphold the vote</option>
+                  <option>Volunteer: organise in my province, district or ward</option>
+                  <option>Join a Cooperative: farming equipment programme</option>
+                  <option>Spread the Word: community outreach and social media</option>
+                  <option>Polling Agent: monitor my polling station on election day</option>
+                  <option>Legal Observer: report irregularities and protect the vote</option>
                 </select>
                 <textarea rows={3} style={{ ...inp, resize: 'none' }} placeholder="Tell us more about yourself or your skills (optional)" />
                 <button type="submit" style={{ padding: '13px', backgroundColor: '#dc2626', color: '#fff', border: 'none', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.1em', fontSize: '14px', cursor: 'pointer' }}>
-                  JOIN THE MOVEMENT — VOTE 14 AUGUST 2031
+                  JOIN THE MOVEMENT. VOTE 14 AUGUST 2031
                 </button>
               </form>
             </div>

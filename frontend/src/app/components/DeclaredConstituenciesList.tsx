@@ -76,7 +76,7 @@ export function DeclaredConstituenciesList({ electionType }: { electionType: Ele
                   <span className="w-2 h-2 rounded-full shrink-0" style={{ backgroundColor: info.color }} />
                   <p className="text-xs text-foreground truncate">
                     <span className="font-medium">{info.name}</span>
-                    <span className="text-muted-foreground"> — {leader.votes.toLocaleString()} votes ({leader.percentage}%)</span>
+                    <span className="text-muted-foreground">: {leader.votes.toLocaleString()} votes ({leader.percentage}%)</span>
                   </p>
                 </div>
               ) : (

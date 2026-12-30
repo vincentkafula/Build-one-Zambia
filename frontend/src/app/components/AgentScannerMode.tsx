@@ -19,7 +19,7 @@ async function safeFetch(url: string, options?: RequestInit) {
   const ct = res.headers.get('content-type') || '';
   if (!ct.includes('application/json')) {
     const text = await res.text();
-    if (res.status === 429) throw new Error('Rate limit exceeded — please wait a moment and try again.');
+    if (res.status === 429) throw new Error('Too many requests. Please wait a moment and try again.');
     if (!res.ok) throw new Error(text || `HTTP ${res.status}`);
     return { ok: res.ok, status: res.status, json: async () => ({}) };
   }
@@ -258,7 +258,7 @@ export function AgentScannerMode({ stationId = '', stationName = '', agentName =
             </div>
           </div>
           <p style={{ fontSize: 12, color: '#45604F', lineHeight: 1.65, margin: 0, position: 'relative' }}>
-            When the DS300 optical scanner is active at your polling station, connect here and vote counts will update <strong style={{ color: '#007F3D' }}>automatically in real time</strong> as each ballot is scanned — no manual entry required.
+            When the DS300 optical scanner is active at your polling station, connect here and vote counts will update <strong style={{ color: '#007F3D' }}>automatically in real time</strong> as each ballot is scanned. No manual entry is needed.
           </p>
         </div>
 
@@ -373,7 +373,7 @@ export function AgentScannerMode({ stationId = '', stationName = '', agentName =
             : <PulsingDot color="#007F3D" />}
           <div>
             <p style={{ fontFamily: 'Oswald, sans-serif', fontSize: 13, letterSpacing: '0.08em', color: isClosed ? '#A84708' : '#14402A', margin: 0 }}>
-              {isClosed ? 'POLL CLOSED — SCANNER STOPPED' : 'SCANNER LIVE'}
+              {isClosed ? 'POLL CLOSED. SCANNER STOPPED' : 'SCANNER LIVE'}
             </p>
             {lastUpdated && !isClosed && (
               <p style={{ fontSize: 10, color: '#45604F', margin: '2px 0 0' }}>
@@ -489,7 +489,7 @@ export function AgentScannerMode({ stationId = '', stationName = '', agentName =
               <p style={{ color: '#007F3D', margin: 0, wordBreak: 'break-all' }}>{live.reportHash}</p>
             </>
           )}
-          <p style={{ color: '#45604F', margin: '10px 0 0', fontSize: 10 }}>Last polled: {live?.polledAt ? new Date(live.polledAt).toLocaleTimeString() : '—'}</p>
+          <p style={{ color: '#45604F', margin: '10px 0 0', fontSize: 10 }}>Last polled: {live?.polledAt ? new Date(live.polledAt).toLocaleTimeString() : 'N/A'}</p>
         </div>
       )}
 
@@ -499,7 +499,7 @@ export function AgentScannerMode({ stationId = '', stationName = '', agentName =
           <div style={{ display: 'flex', gap: 12, alignItems: 'flex-start', marginBottom: 16 }}>
             <AlertTriangle size={20} color="#C2570C" style={{ flexShrink: 0, marginTop: 2 }} />
             <div>
-              <p style={{ fontFamily: 'Oswald, sans-serif', fontSize: '0.95rem', letterSpacing: '0.06em', color: '#A84708', margin: '0 0 5px' }}>POLL CLOSED — SUBMIT RESULTS</p>
+              <p style={{ fontFamily: 'Oswald, sans-serif', fontSize: '0.95rem', letterSpacing: '0.06em', color: '#A84708', margin: '0 0 5px' }}>POLL CLOSED. SUBMIT RESULTS</p>
               <p style={{ fontSize: 12, color: '#a16207', margin: 0, lineHeight: 1.6 }}>
                 The scanner has finished counting. Click below to automatically push all {(live?.ballotsScanned ?? 0).toLocaleString()} scanned ballots from the DS300 into the official election results system.
               </p>

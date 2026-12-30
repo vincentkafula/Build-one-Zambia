@@ -6,10 +6,10 @@ import bozLogo from '../../assets/photos/One_Zambia_Logo.png';
 import { SiteSearch } from './SiteSearch';
 
 const ABOUT_DROPDOWN = [
-  { label: 'Leadership',        path: '/about#leadership',   desc: 'Our national, provincial, district & branch leaders' },
-  { label: 'Events',            path: '/about/events',       desc: 'Upcoming rallies, forums, summits & past activities' },
-  { label: 'Male Candidates',   path: '/home/male',          desc: 'Meet our shadow cabinet male candidates' },
-  { label: 'Female Candidates', path: '/home/female',        desc: 'Meet our shadow cabinet female candidates' },
+  { label: 'Leadership',        path: '/about#leadership',   desc: 'Our national, provincial, district and branch leaders' },
+  { label: 'Events',            path: '/about/events',       desc: 'Rallies, forums and summits, past and upcoming' },
+  { label: 'Male Candidates',   path: '/home/male',          desc: 'Meet Vincent Kafula, our presidential candidate' },
+  { label: 'Female Candidates', path: '/home/female',        desc: 'To be announced' },
   { label: 'Opportunities',     path: '/home/opportunities', desc: 'Membership, cooperatives & internships' },
   { label: 'Contact',           path: '/contact',            desc: 'Get in touch with Build One Zambia' },
 ];
@@ -19,7 +19,7 @@ const NEWS_DROPDOWN = [
   { label: 'Live Streaming',   path: '/news/live',             desc: 'Watch live events and rallies' },
   { label: 'Party Music',      path: '/news/music',            desc: 'Campaign songs and audio content' },
   { label: 'News',             path: '/news/latest',           desc: 'Latest news and updates' },
-  { label: 'Documents',        path: '/news/documents',        desc: 'Policy papers, manifestos, and official documents' },
+  { label: 'Documents',        path: '/news/documents',        desc: 'Policy papers, manifestos and official documents' },
   { label: 'Events Gallery',   path: '/news/gallery',          desc: 'Photos and videos from campaign events' },
 ];
 

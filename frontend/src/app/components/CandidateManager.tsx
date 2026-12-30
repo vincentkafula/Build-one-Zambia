@@ -290,7 +290,7 @@ function CandidateFormModal({
                     onChange={e => set('title', e.target.value)}
                     className="w-full px-3 py-2 border border-border rounded-lg bg-background text-sm focus:outline-none focus:ring-2 focus:ring-green-500"
                   >
-                    <option value="">—</option>
+                    <option value="">None</option>
                     {TITLES.map(t => <option key={t} value={t}>{t}</option>)}
                   </select>
                 </div>

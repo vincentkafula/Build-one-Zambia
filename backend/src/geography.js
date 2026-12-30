@@ -18,7 +18,7 @@ import { dirname, join } from 'path';
 const DIR = join(dirname(fileURLToPath(import.meta.url)), 'data', 'geography');
 
 export const GEOGRAPHIES = {
-  'zambia-2021': { file: 'zambia-2021.json', label: 'ECZ 2021 boundaries — 156 constituencies, 1,858 wards, 12,152 polling stations' },
+  'zambia-2021': { file: 'zambia-2021.json', label: 'ECZ 2021 boundaries: 156 constituencies, 1,858 wards, 12,152 polling stations' },
 };
 export const DEFAULT_GEOGRAPHY_UP_TO_YEAR = 2021; // elections in or before this year default to the 2021 boundaries
 

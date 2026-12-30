@@ -68,7 +68,7 @@ function resolveCandidateList(electionType: ElectionType, chain: ReturnType<type
 
 function candidateMeta(list: Candidate[], candidateId: string) {
   const found = list.find(c => c.id === candidateId);
-  return { name: found?.name || candidateId, party: found?.party || '—', partyColor: found?.partyColor || '#6b7280' };
+  return { name: found?.name || candidateId, party: found?.party || 'N/A', partyColor: found?.partyColor || '#6b7280' };
 }
 
 function statusBadge(status: string) {
@@ -187,8 +187,8 @@ export function ConstituencyManagerFiguresPage() {
           <MapPin size={16} style={{ color: chain.resolvedByName ? '#1D4ED8' : '#dc2626', marginTop: 2, flexShrink: 0 }} />
           <p style={{ color: '#45604F', fontSize: '0.78rem', lineHeight: 1.5 }}>
             {chain.resolvedByName
-              ? `Diagnostic: this district id also exists in another province — resolved to ${chain.province.name} / ${chain.district.name} using your account's stored district name.`
-              : `Diagnostic: this district id exists in multiple provinces and couldn't be matched to your account's stored district name — showing ${chain.province.name} / ${chain.district.name}, which may be wrong. Please tell your administrator: scopeId="${districtId}", scopeName="${districtName}".`}
+              ? `Diagnostic: this district id also exists in another province. Resolved to ${chain.province.name} / ${chain.district.name} using your account's stored district name.`
+              : `Diagnostic: this district id exists in multiple provinces and couldn't be matched to your account's stored district name. Showing ${chain.province.name} / ${chain.district.name}, which may be wrong. Please tell your administrator: scopeId="${districtId}", scopeName="${districtName}".`}
           </p>
         </div>
       )}
@@ -249,7 +249,7 @@ export function ConstituencyManagerFiguresPage() {
           <option value="">Select Constituency</option>
           {constituencies.map(c => {
             const fig = figures.find(x => x.levelId === c.id);
-            const tag = fig ? (fig.status === 'approved' ? ' — Approved' : fig.status === 'rejected' ? ' — Not Approved' : ' — Pending Review') : ' — Not yet submitted';
+            const tag = fig ? (fig.status === 'approved' ? ': Approved' : fig.status === 'rejected' ? ': Not Approved' : ': Pending Review') : ': Not yet submitted';
             return <option key={c.id} value={c.id}>{c.name}{tag}</option>;
           })}
         </select>
@@ -272,7 +272,7 @@ export function ConstituencyManagerFiguresPage() {
               <div>
                 <p style={{ color: '#14402A', fontFamily: 'Oswald, sans-serif', fontSize: '0.95rem' }}>{selected.levelName || selectedConstituency?.name}</p>
                 <p style={{ color: '#45604F', fontSize: '0.75rem', marginTop: 2 }}>
-                  Constituency Manager: {selected.enteredBy || 'Unknown'} · Submitted {selected.savedAt ? new Date(selected.savedAt).toLocaleString() : '—'}
+                  Constituency Manager: {selected.enteredBy || 'Unknown'} · Submitted {selected.savedAt ? new Date(selected.savedAt).toLocaleString() : 'N/A'}
                 </p>
               </div>
               {badge && (
@@ -315,7 +315,7 @@ export function ConstituencyManagerFiguresPage() {
                 </div>
                 <div>
                   <p style={{ color: '#45604F', fontSize: '0.68rem', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.08em' }}>VOTER TURNOUT</p>
-                  <p style={{ color: '#007F3D', fontSize: '0.9rem', marginTop: 2, fontFamily: 'Oswald, sans-serif' }}>{turnout !== null ? `${turnout.toFixed(1)}%` : '—'}</p>
+                  <p style={{ color: '#007F3D', fontSize: '0.9rem', marginTop: 2, fontFamily: 'Oswald, sans-serif' }}>{turnout !== null ? `${turnout.toFixed(1)}%` : 'N/A'}</p>
                 </div>
                 <div>
                   <p style={{ color: '#45604F', fontSize: '0.68rem', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.08em' }}>REJECTED BALLOTS</p>
@@ -325,7 +325,7 @@ export function ConstituencyManagerFiguresPage() {
 
               {selected.reviewedBy && (
                 <p style={{ color: '#45604F', fontSize: '0.72rem' }}>
-                  Last reviewed by {selected.reviewedBy} on {selected.reviewedAt ? new Date(selected.reviewedAt).toLocaleString() : '—'}
+                  Last reviewed by {selected.reviewedBy} on {selected.reviewedAt ? new Date(selected.reviewedAt).toLocaleString() : 'N/A'}
                 </p>
               )}
 
@@ -402,7 +402,7 @@ export function ConstituencyManagerFiguresPage() {
       {stats.approved > 0 && (
         <div className="rounded-2xl p-5" style={{ backgroundColor: '#ffffff', border: '1px solid rgba(22,163,74,0.25)' }}>
           <p className="mb-3 text-xs" style={{ fontFamily: 'Oswald, sans-serif', letterSpacing: '0.12em', color: '#007F3D' }}>
-            APPROVED CONSTITUENCY TOTALS — {districtName.toUpperCase()}
+            APPROVED CONSTITUENCY TOTALS: {districtName.toUpperCase()}
           </p>
           <div className="space-y-2">
             {Object.entries(approvedTotals.perCandidate).map(([candidateId, v]) => {

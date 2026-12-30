@@ -60,7 +60,7 @@ function CardField({ label, value, light }: { label: string; value?: string; lig
         {label}
       </p>
       <p style={{ fontSize: '0.88rem', color: '#14402A', fontWeight: light ? 700 : 400 }}>
-        {value?.trim() ? value : '—'}
+        {value?.trim() ? value : 'N/A'}
       </p>
     </div>
   );
@@ -137,7 +137,7 @@ function VoterCardPanel({ voter, registeredHere }: { voter: VoterRollMatch; regi
             <IdCard size={16} style={{ color: '#007F3D', flexShrink: 0 }} />
             <div>
               <p style={{ fontSize: '9.5px', letterSpacing: '0.08em', fontFamily: 'Oswald, sans-serif', color: '#45604F', marginBottom: 2 }}>
-                NRC NUMBER <span style={{ color: '#45604F' }}>(on file — not printed on the card)</span>
+                NRC NUMBER <span style={{ color: '#45604F' }}>(on file, not printed on the card)</span>
               </p>
               <p style={{ fontSize: '0.95rem', color: '#14402A', fontWeight: 700 }}>{voter.nrcDisplay || voter.nrc}</p>
             </div>
@@ -253,7 +253,7 @@ export function VoterValidationPage() {
       });
 
       setStatus({ count: res.count, uploadedBy: res.uploadedBy, uploadedAt: res.uploadedAt });
-      setUploadMsg(`Loaded ${res.count.toLocaleString()} voter record${res.count !== 1 ? 's' : ''} for ${station.name}.${skipped > 0 ? ` (${skipped} row${skipped !== 1 ? 's' : ''} skipped — missing NRC or name.)` : ''}`);
+      setUploadMsg(`Loaded ${res.count.toLocaleString()} voter record${res.count !== 1 ? 's' : ''} for ${station.name}.${skipped > 0 ? ` (${skipped} row${skipped !== 1 ? 's' : ''} skipped: missing NRC or name.)` : ''}`);
     } catch (err) {
       setUploadErr(err instanceof Error ? err.message : 'Failed to read or upload this file.');
     } finally {
@@ -333,7 +333,7 @@ export function VoterValidationPage() {
             <div className="flex items-center justify-between gap-3 mb-1">
               <h2 style={{ color: '#14402A', fontFamily: 'Oswald, sans-serif', fontSize: '1.05rem' }}>
                 <FileSpreadsheet className="inline w-5 h-5 mr-2" style={{ color: '#007F3D' }} />
-                Voters Roll — {station?.name}
+                Voters Roll: {station?.name}
               </h2>
               <button onClick={loadStatus} disabled={loadingStatus} className="flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs"
                 style={{ backgroundColor: '#E3F4E9', border: '1px solid #CBE6D4', color: '#45604F' }}>
@@ -411,8 +411,7 @@ export function VoterValidationPage() {
               Verify a Voter
             </h2>
             <p style={{ color: '#45604F', fontSize: '0.78rem', marginBottom: 16 }}>
-              Enter the number printed on the voter's card — every registered detail on file comes up automatically.
-              NRC or name search are there as a backup if the card is damaged or unreadable.
+              Enter the number printed on the voter's card, and every registered detail on file comes up automatically. If the card is damaged or hard to read, search by NRC or name.
             </p>
 
             <div className="flex flex-wrap gap-2 mb-4">
@@ -515,7 +514,7 @@ export function VoterValidationPage() {
                           <p style={{ color: '#007F3D', fontSize: '0.78rem', marginTop: 4 }}>Registered at this polling station</p>
                         ) : (
                           <p style={{ color: '#A84708', fontSize: '0.78rem', marginTop: 4 }}>
-                            Registered at {m.pollingStationName} — {[m.wardName, m.constituencyName, m.districtName].filter(Boolean).join(', ')}
+                            Registered at {m.pollingStationName}, {[m.wardName, m.constituencyName, m.districtName].filter(Boolean).join(', ')}
                           </p>
                         )}
                       </div>

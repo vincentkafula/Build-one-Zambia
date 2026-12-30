@@ -1,6 +1,6 @@
 /**
  * Leadership Module — manages national and provincial party leadership.
- * Seeded on first run with the eight founding national leaders.
+ * Seeded with the presidential candidate only.
  */
 
 import { kv } from './db.js';
@@ -115,7 +115,7 @@ export function reorderLeaders(orderings) {
 // ─── Seed ───────────────────────────────────────────────────────────────────
 
 /**
- * Seed the eight founding national leaders with their actual images served
+ * Seed the presidential candidate, with the image served
  * as static files from /uploads/leaders/  (the public/ images are copied there).
  */
 export function seedLeaders(baseUrl) {
@@ -128,55 +128,6 @@ export function seedLeaders(baseUrl) {
       description: 'Founder and Presidential Candidate of Build One Zambia. Vincent leads the movement with a vision of infrastructure-led development and inclusive growth for every Zambian.',
       imageUrl: `${baseUrl}/uploads/leaders/vincent-kafula.png`,
       order: 1,
-    },
-    {
-      name: 'Mukubesa Mundia',
-      position: 'Deputy President',
-      description: 'Assist the President in executing the strategic mandate of the party and coordinating national leadership activities.',
-      imageUrl: `${baseUrl}/uploads/leaders/mukubesa-mundia.png`,
-      order: 2,
-    },
-    {
-      name: 'Mulaza Kaira',
-      position: 'Secretary General',
-      description: 'Manage the day-to-day administrative operations of the party and ensure the effective implementation of all party decisions.',
-      imageUrl: `${baseUrl}/uploads/leaders/mulaza-kaira.png`,
-      order: 3,
-    },
-    {
-      name: 'Scart Chansa Kantanta',
-      position: 'Deputy Secretary General',
-      description: 'Assist the Secretary General in managing party administration and coordinate inter-provincial communication.',
-      imageUrl: `${baseUrl}/uploads/leaders/scart-chansa-kantanta.png`,
-      order: 4,
-    },
-    {
-      name: 'Gary Nkombo',
-      position: 'Chairperson',
-      description: 'Preside over all NEC and General Council meetings and provide strategic oversight of party governance.',
-      imageUrl: `${baseUrl}/uploads/leaders/gary-nkombo.png`,
-      order: 5,
-    },
-    {
-      name: 'Willah Mudolo',
-      position: 'Deputy Chairperson',
-      description: 'Act as Chairperson in his absence and assist in coordinating party meetings and governance activities.',
-      imageUrl: `${baseUrl}/uploads/leaders/willah-mudolo.png`,
-      order: 6,
-    },
-    {
-      name: "Christopher Kang'ombe",
-      position: 'Treasurer General',
-      description: 'Oversee financial management of all national party funds and ensure fiscal accountability and transparency.',
-      imageUrl: `${baseUrl}/uploads/leaders/christopher-kangombe.png`,
-      order: 7,
-    },
-    {
-      name: 'Joseph Kalimbwe',
-      position: 'Deputy Treasurer General',
-      description: 'Assist the Treasurer General in managing national finances and ensure proper record-keeping across all provinces.',
-      imageUrl: `${baseUrl}/uploads/leaders/joseph-kalimbwe.png`,
-      order: 8,
     },
   ];
 

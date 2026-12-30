@@ -253,7 +253,7 @@ export function DistrictECZEntryPage() {
       <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full" style={{ backgroundColor: 'rgba(22,163,74,0.1)', border: '1px solid rgba(22,163,74,0.3)' }}>
         <Lock size={13} style={{ color: '#007F3D' }} />
         <span style={{ color: '#007F3D', fontSize: '0.75rem', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.08em' }}>
-          {resolvedDistrictName?.toUpperCase() || 'YOUR DISTRICT'} — LOCKED TO YOUR ASSIGNED DISTRICT
+          {resolvedDistrictName?.toUpperCase() || 'YOUR DISTRICT'} (LOCKED TO YOUR ASSIGNED DISTRICT)
         </span>
       </div>
 
@@ -281,8 +281,7 @@ export function DistrictECZEntryPage() {
           <CheckCircle2 size={16} style={{ color: '#007F3D', marginTop: 2, flexShrink: 0 }} />
           <p style={{ color: '#45604F', fontSize: '0.8rem', lineHeight: 1.5 }}>
             All {constituencyFigures.length} constituency manager figure{constituencyFigures.length !== 1 ? 's' : ''} reviewed
-            ({approvedFigs.length} approved, out of {totalConstituenciesInDistrict || constituencyFigures.length} constituencies). Enter the ECZ
-            announced figures below — they must equal the approved constituency totals shown for this district.
+            ({approvedFigs.length} approved, out of {totalConstituenciesInDistrict || constituencyFigures.length} constituencies). Enter the ECZ announced figures below. They must equal the approved constituency totals shown for this district.
           </p>
         </div>
       )}
@@ -339,12 +338,12 @@ export function DistrictECZEntryPage() {
                 <span className="text-[10px] px-1 rounded" style={{ background: 'rgba(22,163,74,0.2)', color: '#007F3D' }}>ECZ register</span>
               </label>
               <div className="w-full px-3 py-2.5 rounded-lg font-mono text-sm relative" style={{ backgroundColor: '#ffffff', border: '1px solid #CBE6D4', color: '#14402A' }}>
-                {registeredInt > 0 ? registeredInt.toLocaleString() : '—'}
+                {registeredInt > 0 ? registeredInt.toLocaleString() : 'N/A'}
                 {registeredInt > 0 && <span className="absolute right-3 top-1/2 -translate-y-1/2 text-xs" style={{ color: '#007F3D' }}>✓</span>}
               </div>
               {canEnterFigures && approvedTotals.registered !== authoritativeRegistered && (
                 <p style={{ color: '#A84708', fontSize: '0.68rem', marginTop: 4 }}>
-                  ⚠ Constituencies reported {approvedTotals.registered.toLocaleString()} — differs from the ECZ figure above
+                  ⚠ Constituencies reported {approvedTotals.registered.toLocaleString()}, which differs from the ECZ figure above
                 </p>
               )}
             </div>
@@ -366,7 +365,7 @@ export function DistrictECZEntryPage() {
             </div>
             <div>
               <label className="block text-xs mb-1.5" style={{ color: '#45604F', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.06em' }}>
-                REJECTED BALLOTS (ECZ) — Constituencies: {approvedTotals.rejected.toLocaleString()}
+                REJECTED BALLOTS (ECZ). Constituencies: {approvedTotals.rejected.toLocaleString()}
               </label>
               <input
                 type="text" inputMode="numeric" disabled={!canEnterFigures}
@@ -389,7 +388,7 @@ export function DistrictECZEntryPage() {
             type="text" disabled={!canEnterFigures}
             value={enteredBy}
             onChange={e => setEnteredBy(e.target.value)}
-            placeholder="Full name — e.g. Chanda Mulenga, District Manager"
+            placeholder="Full name, e.g. Chanda Mulenga, District Manager"
             className="w-full px-3 py-2.5 rounded-lg text-sm disabled:opacity-40"
             style={{ backgroundColor: '#E3F4E9', border: '1px solid #CBE6D4', color: '#14402A', outline: 'none' }}
           />

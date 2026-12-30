@@ -61,7 +61,7 @@ async function request<T>(method: string, path: string, body?: unknown, auth = f
   } else {
     const text = await res.text();
     if (res.status === 429) {
-      throw new Error('Rate limit exceeded — too many requests. Please wait a moment and try again.');
+      throw new Error('Too many requests. Please wait a moment and try again.');
     }
     throw new Error(text || `HTTP ${res.status}`);
   }

@@ -24,22 +24,22 @@ const PROMISES = [
   {
     icon: Home,
     title: 'Homes for Every Family',
-    desc: 'Government-provided machinery deployed in every municipality so communities can build their own homes.',
+    desc: 'Government machines in every municipality, so that communities can build their own homes.',
   },
   {
     icon: Zap,
     title: 'Power in All Provinces',
-    desc: 'Ten new power plants — one per province — delivering reliable electricity from dawn to dusk.',
+    desc: 'Ten new power plants, one in each province, for reliable electricity from dawn to dusk.',
   },
   {
     icon: Wheat,
     title: 'Fertiliser for Our Fields',
-    desc: 'A production plant in every province to boost harvests and end food insecurity.',
+    desc: 'A production plant in every province, for bigger harvests and an end to hunger.',
   },
   {
     icon: Building2,
     title: 'Cement and Stone for Growth',
-    desc: 'Local production facilities across the country to support construction and create thousands of sustainable jobs.',
+    desc: 'Local plants across the country to support construction and create thousands of lasting jobs.',
   },
 ];
 
@@ -100,8 +100,7 @@ export default function MainHomePage() {
               </button>
               <p className="text-white text-xs font-bold tracking-widest uppercase mb-2">Zambia Elections 2031</p>
               <p className="text-white text-base leading-relaxed">
-                Zambia goes to the polls on <strong>14 August 2031</strong>, electing the President, Members of
-                Parliament, Mayors/Council Chairpersons, and Councillors. For now, see the 2026 results here, and be peaceful.
+                Zambia goes to the polls on <strong>14 August 2031</strong> to elect the President, Members of Parliament, Mayors, Council Chairpersons and Councillors. For now, you can see the 2026 results here. Please be peaceful.
               </p>
             </div>
             <div className="flex gap-3 px-6 py-4">
@@ -162,7 +161,7 @@ export default function MainHomePage() {
               </h1>
 
               <p className="boz-in mb-10 leading-relaxed max-w-md" style={{ color: 'rgba(255,255,255,0.92)', fontSize: '16px', lineHeight: 1.85, '--d': 620 } as React.CSSProperties}>
-                We can start by taking small steps and making small changes that can have a big impact in the country.
+                Small steps and small changes can make a big difference to our country.
               </p>
 
               <div className="boz-in" style={{ '--d': 740 } as React.CSSProperties}>
@@ -200,7 +199,7 @@ export default function MainHomePage() {
               Zambia Is Waiting. The Time to Act Is Now.
             </p>
             <p className="text-white mt-3 leading-relaxed" style={{ fontSize: '15px' }}>
-              Let us build the Zambia we all deserve — together.
+              Let us build the Zambia we all deserve, together.
             </p>
           </div>
         </div>
@@ -217,7 +216,7 @@ export default function MainHomePage() {
                   <ImageWithFallback
                     key={src}
                     src={src}
-                    alt="Build One Zambia — building a better tomorrow"
+                    alt="Build One Zambia, building a better tomorrow"
                     className="w-full h-full object-contain p-[9%] absolute inset-0"
                     loading="lazy"
                     aria-hidden={i !== communityIndex}
@@ -253,10 +252,10 @@ export default function MainHomePage() {
                 More Than a Campaign.<br /><span style={{ color: '#dc2626' }}>A National Movement.</span>
               </h2>
               <p className="mb-5 leading-relaxed" style={{ color: '#374151', fontSize: '15px' }}>
-                Build One Zambia is more than a political campaign. It is a national movement rooted in the belief that Zambians — our farmers, builders, teachers, entrepreneurs, and young people — have everything it takes to transform this country. No more opaque tender systems. No more foreign contractors walking away with our wealth. No more empty promises.
+                Build One Zambia is more than a political campaign. It is a national movement. We believe that Zambians, our farmers, builders, teachers, entrepreneurs and young people, already have what it takes to change this country. No more secret tenders. No more foreign contractors walking away with our wealth. No more empty promises.
               </p>
               <p className="mb-8 leading-relaxed" style={{ color: '#374151', fontSize: '15px' }}>
-                From the bustling streets of Lusaka to the fertile fields of Eastern Province, from the mines of Copperbelt to the villages of Western Province, we will build one Zambia — a nation where every family has a roof over its head, every farmer has the means to succeed, and every province thrives with energy and opportunity.
+                From the busy streets of Lusaka to the fields of Eastern Province, from the Copperbelt mines to the villages of Western Province, we will build one Zambia. Every family will have a roof over its head, every farmer will have what they need to succeed, and every province will have power and opportunity.
               </p>
               <Link
                 to="/about"
@@ -285,7 +284,7 @@ export default function MainHomePage() {
               Our Promise to Every Zambian
             </h2>
             <p className="mt-4 max-w-2xl mx-auto" style={{ color: '#4b5563', fontSize: '15px', lineHeight: 1.7 }}>
-              Vote for a Zambia built by Zambians, for Zambians. Together, we rise.
+              Vote for a Zambia built by Zambians, for Zambians. Together we rise.
             </p>
           </div>
 
@@ -334,7 +333,7 @@ export default function MainHomePage() {
               A ZAMBIA FULLY CONNECTED<br />TO THE WORLD
             </h2>
             <p className="max-w-3xl mx-auto leading-relaxed" style={{ color: 'rgba(255,255,255,0.95)', fontSize: '16px', lineHeight: 1.85 }}>
-              We will connect Zambia's <strong style={{ color: '#ffffff' }}>1,858 wards</strong> with over <strong style={{ color: '#ffffff' }}>7,000 U.S. local chambers of commerce</strong>, a growing network of Chinese business associations, and international trade partners from every corner of the globe. Together, this powerful network drives economic growth, expands opportunity, and strengthens Zambia's place in the world.
+              We will connect Zambia's <strong style={{ color: '#ffffff' }}>1,858 wards</strong> with over <strong style={{ color: '#ffffff' }}>7,000 U.S. local chambers of commerce</strong>, a growing network of Chinese business associations and trade partners from around the world. Together they help our economy grow, open new opportunities and give Zambia a stronger place in the world.
             </p>
           </div>
 
@@ -350,7 +349,7 @@ export default function MainHomePage() {
                 </div>
               </div>
               <p className="text-sm leading-relaxed" style={{ color: 'rgba(255,255,255,0.95)' }}>
-                Every Zambian ward paired with a U.S. chamber of commerce — opening doors to American markets, investors, and business networks.
+                Every Zambian ward is paired with a U.S. chamber of commerce, which opens doors to American markets, investors and business networks.
               </p>
             </div>
 
@@ -364,7 +363,7 @@ export default function MainHomePage() {
                 </div>
               </div>
               <p className="text-sm leading-relaxed" style={{ color: 'rgba(255,255,255,0.95)' }}>
-                A growing network of Chinese business associations bringing manufacturing partnerships, infrastructure finance, and trade relationships to Zambia's local economy.
+                A growing network of Chinese business associations brings manufacturing partners, infrastructure finance and trade to Zambia's local economy.
               </p>
             </div>
 
@@ -378,7 +377,7 @@ export default function MainHomePage() {
                 </div>
               </div>
               <p className="text-sm leading-relaxed" style={{ color: 'rgba(255,255,255,0.95)' }}>
-                International trade partners from Europe, Asia, and beyond — giving every local entrepreneur a global stage to sell, grow, and compete.
+                Trade partners from Europe, Asia and beyond give every local entrepreneur a bigger market to sell to, grow in and compete in.
               </p>
             </div>
           </div>
@@ -388,7 +387,7 @@ export default function MainHomePage() {
             <div className="grid md:grid-cols-2 gap-10 items-center">
               <div>
                 <p className="leading-relaxed" style={{ color: '#ffffff', fontSize: '16px', lineHeight: 1.85 }}>
-                  Through these strategic partnerships, every Zambian ward gains a <strong style={{ color: '#ffffff' }}>direct link to the United States, China, and beyond</strong> — unlocking export markets, attracting investment, and empowering local entrepreneurs to compete on a global stage.
+                  Through these partnerships, every Zambian ward gains a <strong style={{ color: '#ffffff' }}>direct link to the United States, China, and beyond</strong>. It opens export markets, brings in investment and helps local entrepreneurs compete around the world.
                 </p>
               </div>
               <div className="grid grid-cols-2 gap-4">
@@ -430,7 +429,7 @@ export default function MainHomePage() {
                 Real-Time Results.<br />Station by Station.
               </h2>
               <p className="mb-8" style={{ color: '#ffffff', fontSize: '15px', lineHeight: 1.75, maxWidth: '460px' }}>
-                Our trained agents cover all 13,529 polling stations across Zambia's 10 provinces on 14 August 2031. Every result captured, verified, and published in real time.
+                Our trained agents cover all 13,529 polling stations in Zambia's 10 provinces on 14 August 2031. Every result is recorded, checked and published as it comes in.
               </p>
               <Link
                 to="/results"
@@ -459,8 +458,8 @@ export default function MainHomePage() {
           </div>
           <div className="grid md:grid-cols-2 gap-6 mb-16">
             {[
-              { quote: 'As a farmer in Northern Province, the prospect of local fertiliser plants changes everything. No more prohibitive costs — just growth for my family and my community.', name: 'Mwansa K.', role: 'Farmer, Northern Province' },
-              { quote: 'This is the leadership Zambia has needed for generations. Equipping locals to build their own homes and run their own businesses — that is real, lasting progress.', name: 'Chanda M.', role: 'Community Leader, Lusaka' },
+              { quote: 'As a farmer in Northern Province, the prospect of local fertiliser plants changes everything. No more prohibitive costs, just growth for my family and my community.', name: 'Mwansa K.', role: 'Farmer, Northern Province' },
+              { quote: 'This is the leadership Zambia has needed for generations. Equipping locals to build their own homes and run their own businesses is real, lasting progress.', name: 'Chanda M.', role: 'Community Leader, Lusaka' },
             ].map(t => (
               <div key={t.name} className="p-8" style={{ backgroundColor: '#ffffff', borderTop: '1px solid #e5e7eb', borderRight: '1px solid #e5e7eb', borderBottom: '1px solid #e5e7eb', borderLeft: '3px solid #dc2626', borderRadius: '8px' }}>
                 <p className="leading-relaxed mb-5 italic" style={{ color: '#374151', fontSize: '15px' }}>"{t.quote}"</p>

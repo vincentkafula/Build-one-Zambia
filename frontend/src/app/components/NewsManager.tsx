@@ -270,7 +270,7 @@ function PostForm({ post, onSave, onCancel }: {
                   ) : (
                     <div style={{ color: '#9ca3af' }}>
                       <ImagePlus size={28} style={{ display: 'block', margin: '0 auto 8px' }} />
-                      <p style={{ margin: 0, fontSize: '13px' }}>Drag & drop or click — JPG, PNG, WebP up to 8MB</p>
+                      <p style={{ margin: 0, fontSize: '13px' }}>Drag & drop or click. JPG, PNG or WebP up to 8MB</p>
                     </div>
                   )}
                   <input ref={fileRef} type="file" accept="image/*" style={{ display: 'none' }} onChange={e => { const f = e.target.files?.[0]; if (f) handleFile(f); }} />
@@ -630,7 +630,7 @@ export function NewsManager() {
                 <div key={path} style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '12px' }}>
                   <span style={{ padding: '2px 6px', borderRadius: '4px', backgroundColor: '#dbeafe', color: '#1d4ed8', fontWeight: 700, fontSize: '10px', minWidth: '34px', textAlign: 'center' }}>{method}</span>
                   <code style={{ color: '#374151' }}>{path}</code>
-                  <span style={{ color: '#9ca3af' }}>— {desc}</span>
+                  <span style={{ color: '#9ca3af' }}>· {desc}</span>
                 </div>
               ))}
             </div>

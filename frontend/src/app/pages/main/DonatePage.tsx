@@ -120,7 +120,7 @@ export function DonatePage() {
             const cfg = await gatewayApi.config();
             publicKey = cfg.publicKey || '';
             if (publicKey) setGwPublicKey(publicKey);
-            else configErrorDetail = 'backend responded but returned no public key — Flutterwave may not be configured on the backend.';
+            else configErrorDetail = 'backend responded but returned no public key. Flutterwave may not be configured on the backend.';
           } catch (cfgErr) {
             configErrorDetail = cfgErr instanceof Error ? cfgErr.message : 'unknown error contacting backend';
           }
@@ -134,7 +134,7 @@ export function DonatePage() {
         return;
       }
       if (!scriptReady || !window.FlutterwaveCheckout) {
-        setError('The secure payment widget could not load — this is often an ad blocker or privacy extension blocking checkout.flutterwave.com.');
+        setError('The secure payment window could not load. An ad blocker or privacy extension is often blocking checkout.flutterwave.com.');
         setShowLinkFallback(true);
         setPendingDonationId(donationId);
         setProcessing(false);
@@ -150,7 +150,7 @@ export function DonatePage() {
         customer: { email, name, phone_number: phone },
         customizations: {
           title: 'Build One Zambia',
-          description: `K${finalAmount.toLocaleString()} donation — ${name}`,
+          description: `K${finalAmount.toLocaleString()} donation from ${name}`,
         },
         callback: async (response: { status: string; transaction_id: number }) => {
           if (response.status !== 'successful' && response.status !== 'completed') {
@@ -229,9 +229,7 @@ export function DonatePage() {
           </h1>
 
           <p style={{ color: 'rgba(255,255,255,0.95)', fontSize: '15px', lineHeight: 1.8, maxWidth: '620px', margin: '0 auto' }}>
-            Every donation puts a trained, independent monitor at a polling station.
-            Help us keep Zambia's elections transparent, counted, and accountable
-            — from now through 2026 and every election after it.
+            Every donation puts a trained, independent monitor at a polling station. Help us keep Zambia's elections open, counted and accountable, now, through 2026 and in every election after it.
           </p>
         </div>
       </section>
@@ -375,15 +373,10 @@ export function DonatePage() {
           <div style={{ paddingTop: '40px' }}>
             <h3 style={{ fontFamily: SERIF, fontSize: '1.4rem', fontWeight: 700, color: '#1a1a1a', marginBottom: '16px' }}>Why your donation matters</h3>
             <p style={{ color: '#5a5648', fontSize: '14px', lineHeight: 1.85, marginBottom: '16px' }}>
-              Build One Zambia trains and deploys independent monitoring agents to polling stations across the
-              country. We are currently in the process of formation as a political party, and are not affiliated
-              with any other political party — our monitoring work stands on its own, focused on a transparent,
-              verifiable count that every Zambian can trust.
+              Build One Zambia trains independent monitoring agents and sends them to polling stations across the country. We are still being formed as a political party and are not affiliated with any other party. Our monitoring work stands on its own. Its only aim is an open count that every Zambian can check and trust.
             </p>
             <p style={{ color: '#5a5648', fontSize: '14px', lineHeight: 1.85, marginBottom: '32px' }}>
-              Election periods are short but decisive. Your donation, however small, puts real people at real
-              polling stations, watching, recording, and reporting — so that results reflect the will of the
-              people, not the convenience of the powerful.
+              Election periods are short, but they decide a lot. Your donation, however small, puts real people at real polling stations to watch, record and report. That way the results reflect the will of the people and not the convenience of the powerful.
             </p>
 
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '16px' }}>

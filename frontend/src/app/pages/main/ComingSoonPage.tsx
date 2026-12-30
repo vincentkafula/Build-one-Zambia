@@ -51,7 +51,7 @@ export function ComingSoonPage({ title, subtitle }: ComingSoonPageProps) {
           className="mb-10 text-sm"
           style={{ color: '#4b5563', lineHeight: 1.8 }}
         >
-          We are currently preparing this section. Check back soon for the latest information and updates from the Build One Zambia campaign.
+          We are still working on this page. Please check back soon for news and updates from Build One Zambia.
         </p>
 
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4">

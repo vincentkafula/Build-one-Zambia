@@ -114,9 +114,9 @@ function ChamberInvestorsSection() {
                 </div>
               )}
               <div className="space-y-1.5 text-sm text-[#45604F]">
-                <div className="flex items-center gap-2"><Users size={13} className="text-[#45604F]" /> {inv.contactPerson || '—'}</div>
-                <div className="flex items-center gap-2"><Phone size={13} className="text-[#45604F]" /> {inv.phone || '—'}</div>
-                <div className="flex items-center gap-2"><Mail size={13} className="text-[#45604F]" /> {inv.email || '—'}</div>
+                <div className="flex items-center gap-2"><Users size={13} className="text-[#45604F]" /> {inv.contactPerson || 'N/A'}</div>
+                <div className="flex items-center gap-2"><Phone size={13} className="text-[#45604F]" /> {inv.phone || 'N/A'}</div>
+                <div className="flex items-center gap-2"><Mail size={13} className="text-[#45604F]" /> {inv.email || 'N/A'}</div>
               </div>
             </div>
           ))}
@@ -162,8 +162,8 @@ function ChamberCooperativesSection() {
                 <StatusBadge status="Active" />
               </div>
               <div className="space-y-1.5 text-sm text-[#45604F]">
-                <div className="flex items-center gap-2"><Users size={13} className="text-[#45604F]" /> {String(coop.contactPerson || '—')}</div>
-                <div className="flex items-center gap-2"><Phone size={13} className="text-[#45604F]" /> {String(coop.contactPhone || '—')}</div>
+                <div className="flex items-center gap-2"><Users size={13} className="text-[#45604F]" /> {String(coop.contactPerson || 'N/A')}</div>
+                <div className="flex items-center gap-2"><Phone size={13} className="text-[#45604F]" /> {String(coop.contactPhone || 'N/A')}</div>
               </div>
             </div>
           ))}
@@ -209,8 +209,8 @@ function ChamberCoordinatorSection() {
             </div>
             <div className="space-y-2">
               {coordinator.availableHours && <Field label="Available Hours" value={coordinator.availableHours} />}
-              <div className="flex items-center gap-2 text-sm text-[#45604F]"><Phone size={13} className="text-[#45604F]" />{coordinator.phone || '—'}</div>
-              <div className="flex items-center gap-2 text-sm text-[#45604F]"><Mail size={13} className="text-[#45604F]" />{coordinator.email || '—'}</div>
+              <div className="flex items-center gap-2 text-sm text-[#45604F]"><Phone size={13} className="text-[#45604F]" />{coordinator.phone || 'N/A'}</div>
+              <div className="flex items-center gap-2 text-sm text-[#45604F]"><Mail size={13} className="text-[#45604F]" />{coordinator.email || 'N/A'}</div>
             </div>
           </>
         )}
@@ -376,7 +376,7 @@ export default function ChamberDashboard() {
         return (
           <div>
             <h2 className="text-xl mb-2" style={{ color: '#14402A' }}>Chamber of Commerce Dashboard</h2>
-            <p className="text-sm text-[#45604F] mb-6">Ward: {admin.ward} — US-Zambia Chamber of Commerce</p>
+            <p className="text-sm text-[#45604F] mb-6">Ward: {admin.ward} · US-Zambia Chamber of Commerce</p>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
               {[
                 { label: 'Companies to Invest', value: investors.count(), icon: <Globe size={20} />, color: A },
@@ -541,7 +541,7 @@ export default function ChamberDashboard() {
                       </button>
                       {isOpen && (
                         <div className="border-t border-gray-100 px-5 pb-5 pt-3 bg-[#E3F4E9] grid grid-cols-1 md:grid-cols-2 gap-3 text-sm">
-                          <div><span className="text-xs text-[#45604F] block">Current Value</span><span className="text-[#45604F]">{a.currentValue || '—'}</span></div>
+                          <div><span className="text-xs text-[#45604F] block">Current Value</span><span className="text-[#45604F]">{a.currentValue || 'N/A'}</span></div>
                           <div><span className="text-xs text-[#45604F] block">Proposed Value</span><span className="text-[#45604F]">{a.proposedValue}</span></div>
                           <div className="md:col-span-2"><span className="text-xs text-[#45604F] block">Reason</span><span className="text-[#45604F]">{a.reason}</span></div>
                           {a.adminNote && <div className="md:col-span-2 p-3 rounded-lg text-xs" style={{backgroundColor:'#ffffff',color:'#007F3D'}}><strong>Admin Note:</strong> {a.adminNote}</div>}

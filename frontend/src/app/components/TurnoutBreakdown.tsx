@@ -178,7 +178,7 @@ export function TurnoutBreakdown({
 
       <div className="mt-4 pt-3 border-t border-border flex items-center gap-4 text-xs text-muted-foreground">
         <div className="flex items-center gap-1"><span className="w-3 h-3 rounded-full bg-[#007F3D] inline-block"></span>≥70% High</div>
-        <div className="flex items-center gap-1"><span className="w-3 h-3 rounded-full bg-[#F59E0B] inline-block"></span>50–69% Moderate</div>
+        <div className="flex items-center gap-1"><span className="w-3 h-3 rounded-full bg-[#F59E0B] inline-block"></span>50 to 69% Moderate</div>
         <div className="flex items-center gap-1"><span className="w-3 h-3 rounded-full bg-[#DC2626] inline-block"></span>&lt;50% Low</div>
       </div>
     </div>

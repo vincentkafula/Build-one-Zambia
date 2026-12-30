@@ -86,7 +86,7 @@ async function initPostgres() {
 
     pgClient = client;
     pgReady  = true;
-    console.log(`[db] PostgreSQL connected — ${rows.length} keys loaded. All writes are now persisted durably.`);
+    console.log(`[db] PostgreSQL connected: ${rows.length} keys loaded. All writes are now persisted durably.`);
   } catch (err) {
     console.error('[db] PostgreSQL connection failed:', err.message);
     throw err;

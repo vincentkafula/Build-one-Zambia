@@ -102,7 +102,7 @@ export function AdoptionCertAdmin() {
         adoptionWard: positionNeedsWard(position) ? ward : undefined,
         reason: reason.trim() || undefined,
       });
-      setGrantMsg(`Adoption certificate granted to ${found.firstName} ${found.lastName} for ${position.toUpperCase()} — ${year}`);
+      setGrantMsg(`Adoption certificate granted to ${found.firstName} ${found.lastName} for ${position.toUpperCase()}, ${year}`);
       setFound(null); setSearchQ(''); setReason(''); setProvince(''); setDistrict(''); setConstituency(''); setWard('');
     } catch (e) {
       setGrantErr(e instanceof Error ? e.message : 'Failed to grant adoption');
@@ -164,7 +164,7 @@ export function AdoptionCertAdmin() {
           {/* Search member */}
           <div style={{ marginBottom: '24px' }}>
             <label style={{ display: 'block', fontSize: '12px', fontWeight: 600, color: NAVY, marginBottom: '8px', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
-              Step 1 — Find Member
+              Step 1: Find Member
             </label>
             <form onSubmit={handleSearch} style={{ display: 'flex', gap: '10px' }}>
               <div style={{ position: 'relative', flex: 1 }}>
@@ -188,7 +188,7 @@ export function AdoptionCertAdmin() {
               <div>
                 <p style={{ fontWeight: 700, color: NAVY, margin: '0 0 4px', fontSize: '15px' }}>{found.firstName} {found.lastName}</p>
                 <p style={{ color: '#6b7280', fontSize: '12px', margin: 0 }}>{found.membershipNumber} · {found.province} · Status: <strong style={{ color: found.status === 'active' ? '#16a34a' : '#dc2626' }}>{found.status.toUpperCase()}</strong></p>
-                {found.adoptionGranted && <p style={{ color: '#d97706', fontSize: '12px', marginTop: '4px' }}>⚠ Already has adoption grant — granting again will update the existing certificate.</p>}
+                {found.adoptionGranted && <p style={{ color: '#d97706', fontSize: '12px', marginTop: '4px' }}>⚠ This member already has an adoption grant. Granting again will update the existing certificate.</p>}
               </div>
               <button onClick={() => { setFound(null); setSearchQ(''); }} style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#9ca3af', padding: '4px' }}>
                 <XCircle size={18} />
@@ -200,7 +200,7 @@ export function AdoptionCertAdmin() {
           {found && (
             <form onSubmit={handleGrant}>
               <p style={{ fontSize: '12px', fontWeight: 600, color: NAVY, textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '16px' }}>
-                Step 2 — Certificate Details
+                Step 2: Certificate Details
               </p>
 
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px', marginBottom: '16px' }}>
@@ -350,7 +350,7 @@ export function AdoptionCertAdmin() {
                       </span>
                     </div>
                     <p style={{ color: '#6b7280', fontSize: '12px', margin: '0 0 3px' }}>
-                      {m.membershipNumber} · {m.adoptionCertNumber || '—'}
+                      {m.membershipNumber} · {m.adoptionCertNumber || 'N/A'}
                     </p>
                     <p style={{ color: '#6b7280', fontSize: '12px', margin: 0 }}>
                       {m.electionYear} · {[m.adoptionConstituency, m.adoptionDistrict, m.adoptionProvince].filter(Boolean).join(', ') || m.province}

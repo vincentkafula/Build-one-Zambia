@@ -119,7 +119,7 @@ async function renderAppointmentCertificatePdf({ name, position, district, apptN
   }
   sideField('sideApptNo', apptNumber);
   sideField('sidePosition', position.toUpperCase());
-  sideField('sideDistrict', (district || '—').toUpperCase());
+  sideField('sideDistrict', (district || 'N/A').toUpperCase());
   sideField('sideDate', effectiveDate);
 
   // QR code -> public verification page

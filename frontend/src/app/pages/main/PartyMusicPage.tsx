@@ -1,3 +1,4 @@
+import { plainDashes } from '../../lib/plainDashes';
 import { useState, useEffect } from 'react';
 import { Play, Music, ExternalLink, Youtube, Mic2, Radio } from 'lucide-react';
 import { API_BASE } from '../../lib/apiBase';
@@ -28,7 +29,7 @@ export function PartyMusicPage() {
   useEffect(() => {
     fetch(`${API_BASE}/music`)
       .then(r => r.json())
-      .then(data => setTracks(data.tracks || []))
+      .then(data => setTracks(plainDashes(data.tracks || [])))
       .catch(() => { /* empty state below handles this */ })
       .finally(() => setLoading(false));
   }, []);
@@ -53,7 +54,7 @@ export function PartyMusicPage() {
             PARTY <span style={{ color: 'var(--boz-gold)' }}>MUSIC</span>
           </h1>
           <p style={{ color: 'rgba(255,255,255,0.92)', fontSize: '1.05rem', lineHeight: 1.85, maxWidth: '520px', margin: '0 auto 36px' }}>
-            Listen to Build One Zambia's official campaign songs — music that unites, inspires, and carries the voice of every Zambian who believes in a better future.
+            Listen to Build One Zambia's official campaign songs. This is music for every Zambian who believes in a better future.
           </p>
           <div style={{ display: 'flex', gap: '12px', justifyContent: 'center', flexWrap: 'wrap' }}>
             <a
@@ -226,7 +227,7 @@ export function PartyMusicPage() {
           Music That Moves a Nation
         </h2>
         <p style={{ color: '#ffffff', fontSize: '15px', margin: '0 auto 28px', maxWidth: '480px' }}>
-          Subscribe to the Build One Zambia YouTube channel for new campaign music, rally anthems, and cultural performances.
+          Subscribe to the Build One Zambia YouTube channel for new campaign music, rally anthems and cultural performances.
         </p>
         <a
           href={YOUTUBE_CHANNEL}

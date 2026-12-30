@@ -20,7 +20,7 @@ async function safeFetch(url: string, options?: RequestInit) {
   const ct = res.headers.get('content-type') || '';
   if (!ct.includes('application/json')) {
     const text = await res.text();
-    if (res.status === 429) throw new Error('Rate limit exceeded — please wait a moment and try again.');
+    if (res.status === 429) throw new Error('Too many requests. Please wait a moment and try again.');
     if (!res.ok) throw new Error(text || `HTTP ${res.status}`);
     return { ok: res.ok, status: res.status, json: async () => ({}) };
   }
@@ -206,7 +206,7 @@ function BallotPreview({ candidates, markedId, onMark }: {
     ctx.fillStyle = '#fff';
     ctx.font = 'bold 13px Oswald, sans-serif';
     ctx.textAlign = 'center';
-    ctx.fillText('BUILD ONE ZAMBIA PARTY — OFFICIAL BALLOT', W / 2, 40);
+    ctx.fillText('BUILD ONE ZAMBIA PARTY: OFFICIAL BALLOT', W / 2, 40);
     ctx.font = '11px sans-serif';
     ctx.fillStyle = '#ccc';
     ctx.fillText('MARK ONLY ONE BOX WITH A ✓ OR ✗', W / 2, 60);
@@ -260,7 +260,7 @@ function BallotPreview({ candidates, markedId, onMark }: {
     ctx.fillStyle = '#6b7280';
     ctx.font = '9px monospace';
     ctx.textAlign = 'center';
-    ctx.fillText('OFFICIAL USE ONLY — DO NOT MARK BELOW THIS LINE', W / 2, fy + 18);
+    ctx.fillText('OFFICIAL USE ONLY. DO NOT MARK BELOW THIS LINE', W / 2, fy + 18);
 
   }, [candidates, markedId]);
 
@@ -365,7 +365,7 @@ export function BallotScanSystem() {
             BALLOT SCANNING & TABULATION SYSTEM
           </h2>
           <p style={{ margin: '2px 0 0', fontSize: '11px', color: '#45604F', letterSpacing: '0.06em' }}>
-            PRECINCT-COUNT OPTICAL SCANNER — ADMIN ACCESS ONLY · DS300 COMPATIBLE
+            PRECINCT-COUNT OPTICAL SCANNER · ADMIN ACCESS ONLY · DS300 COMPATIBLE
           </p>
         </div>
         <div style={{ marginLeft: 'auto', display: 'flex', alignItems: 'center', gap: '8px' }}>
@@ -871,7 +871,7 @@ function ReportModal({ report, session, onClose, onTransmit }: {
         <div id="ballot-report-print" style={{ padding: '32px' }}>
           {/* Report header */}
           <div style={{ textAlign: 'center', marginBottom: '24px', paddingBottom: '20px', borderBottom: '2px solid #14402A' }}>
-            <p style={{ fontFamily: 'Oswald, sans-serif', fontSize: '10px', letterSpacing: '0.2em', color: '#666', margin: '0 0 4px' }}>BUILD ONE ZAMBIA — OFFICIAL RESULTS</p>
+            <p style={{ fontFamily: 'Oswald, sans-serif', fontSize: '10px', letterSpacing: '0.2em', color: '#666', margin: '0 0 4px' }}>BUILD ONE ZAMBIA: OFFICIAL RESULTS</p>
             <h2 style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.5rem', color: NAVY, margin: '0 0 4px', letterSpacing: '0.08em' }}>POLL RESULTS REPORT</h2>
             <p style={{ fontSize: '12px', color: '#666', margin: 0 }}>{session.pollingStationName}</p>
           </div>
@@ -883,9 +883,9 @@ function ReportModal({ report, session, onClose, onTransmit }: {
               ['Station ID', session.pollingStationId],
               ['Election Type', session.electionType.toUpperCase()],
               ['Opened', new Date(session.openedAt).toLocaleString()],
-              ['Closed', session.closedAt ? new Date(session.closedAt).toLocaleString() : '—'],
+              ['Closed', session.closedAt ? new Date(session.closedAt).toLocaleString() : 'N/A'],
               ['Operator', session.operatorName],
-              ['Supervisor', session.supervisorName || '—'],
+              ['Supervisor', session.supervisorName || 'N/A'],
               ['Registered Voters', session.registeredVoters.toLocaleString()],
             ].map(([l, v]) => (
               <div key={l} style={{ padding: '8px 12px', backgroundColor: '#f8fafc', borderRadius: '6px' }}>
@@ -1074,7 +1074,7 @@ function ScannerTab({ onRefresh }: { onRefresh: () => void }) {
         <div style={{ marginBottom: '16px' }}>
           <label style={{ display: 'block', fontSize: '11px', color: '#45604F', marginBottom: '5px', letterSpacing: '0.06em' }}>ACTIVE SESSION</label>
           <select value={selectedId} onChange={e => setSelectedId(e.target.value)} style={{ width: '100%', padding: '9px 10px', backgroundColor: '#ffffff', border: '1px solid #CBE6D4', borderRadius: '7px', color: '#14402A', fontSize: '13px', outline: 'none', boxSizing: 'border-box' }}>
-            <option value="">— Select open session —</option>
+            <option value="">Select open session</option>
             {sessions.map(s => <option key={s.id} value={s.id}>{s.pollingStationName} · {s.electionType}</option>)}
           </select>
         </div>
@@ -1121,7 +1121,7 @@ function ScannerTab({ onRefresh }: { onRefresh: () => void }) {
             </label>
             <input type="range" min={30} max={100} value={confidence} onChange={e => setConfidence(parseInt(e.target.value))}
               style={{ width: '100%', accentColor: confidence >= 80 ? GREEN : confidence >= 60 ? AMBER : RED }} />
-            {confidence < 70 && <p style={{ color: '#A84708', fontSize: '10px', margin: '4px 0 0' }}>⚠ Low confidence — ballot will be auto-flagged for review</p>}
+            {confidence < 70 && <p style={{ color: '#A84708', fontSize: '10px', margin: '4px 0 0' }}>⚠ Low confidence. This ballot will be flagged for review</p>}
           </div>
         )}
 
@@ -1174,7 +1174,7 @@ function ScannerTab({ onRefresh }: { onRefresh: () => void }) {
       <div>
         {template && (
           <div style={{ marginBottom: '20px' }}>
-            <h4 style={{ fontFamily: 'Oswald, sans-serif', fontSize: '12px', color: '#45604F', margin: '0 0 10px', letterSpacing: '0.1em' }}>BALLOT PAPER — {template.electionType.toUpperCase()} {template.electionYear}</h4>
+            <h4 style={{ fontFamily: 'Oswald, sans-serif', fontSize: '12px', color: '#45604F', margin: '0 0 10px', letterSpacing: '0.1em' }}>BALLOT PAPER: {template.electionType.toUpperCase()} {template.electionYear}</h4>
             <div style={{ backgroundColor: '#fff', borderRadius: '8px', padding: '8px' }}>
               <BallotPreview
                 candidates={template.candidates}
@@ -1201,7 +1201,7 @@ function ScannerTab({ onRefresh }: { onRefresh: () => void }) {
                   <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                     <span style={{ fontFamily: 'monospace', fontSize: '10px', color: '#45604F' }}>#{b.sequenceNumber}</span>
                     <Badge text={b.status} color={BALLOT_STATUS_COLORS[b.status]} />
-                    <span style={{ fontSize: '11px', color: '#45604F' }}>{b.candidateName || '—'}</span>
+                    <span style={{ fontSize: '11px', color: '#45604F' }}>{b.candidateName || 'N/A'}</span>
                     {b.flagged && <Flag size={11} color={'#A84708'} />}
                   </div>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
@@ -1268,7 +1268,7 @@ function AuditTab() {
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px', flexWrap: 'wrap', gap: '10px' }}>
         <div>
           <h3 style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1rem', color: '#14402A', margin: '0 0 3px', letterSpacing: '0.08em' }}>TAMPER-EVIDENT AUDIT LOG</h3>
-          <p style={{ color: '#45604F', fontSize: '11px', margin: 0 }}>SHA-256 hash chain — every action is logged and chained</p>
+          <p style={{ color: '#45604F', fontSize: '11px', margin: 0 }}>SHA-256 hash chain: every action is logged and chained</p>
         </div>
         <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
           <button onClick={verifyChain} style={{ padding: '7px 14px', backgroundColor: `${ACCENT}20`, border: `1px solid ${ACCENT}40`, borderRadius: '7px', color: '#007F3D', fontSize: '12px', cursor: 'pointer', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.06em', display: 'flex', alignItems: 'center', gap: '5px' }}>
@@ -1346,7 +1346,7 @@ function HelpTab() {
     {
       icon: <Lock size={20} color={'#B91C1C'} />,
       title: '5. Close Poll',
-      body: 'At poll close, click CLOSE POLL on the session. The session moves to CLOSED state — no further ballots can be processed. A supervisor name can be recorded at this stage.',
+      body: 'At poll close, click CLOSE POLL on the session. The session moves to CLOSED and no more ballots can be processed. You can record a supervisor name at this stage.',
     },
     {
       icon: <Shield size={20} color={'#007F3D'} />,
@@ -1361,7 +1361,7 @@ function HelpTab() {
     {
       icon: <FileLock size={20} color={'#A84708'} />,
       title: '8. Audit Trail',
-      body: 'Every action — from opening a session to processing each ballot — is recorded in the tamper-evident audit log with a SHA-256 hash chain. Use VERIFY CHAIN to confirm log integrity. All ballot images are archived against their vote record.',
+      body: 'Every action, from opening a session to processing each ballot, is recorded in the tamper-evident audit log with a SHA-256 hash chain. Use VERIFY CHAIN to confirm the log has not been changed. All ballot images are archived with their vote record.',
     },
   ];
 
@@ -1370,7 +1370,7 @@ function HelpTab() {
       <div style={{ marginBottom: '24px' }}>
         <h3 style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1rem', color: '#14402A', margin: '0 0 6px', letterSpacing: '0.08em' }}>SYSTEM GUIDE</h3>
         <p style={{ color: '#45604F', fontSize: '12px', margin: '0 0 16px' }}>
-          BOZ Ballot Scanning & Tabulation System — compatible with ES&S DS300 precinct-count optical scanner workflow.
+          BOZ Ballot Scanning & Tabulation System, compatible with the ES&S DS300 precinct-count optical scanner workflow.
         </p>
         <div style={{ padding: '12px 16px', backgroundColor: `${AMBER}15`, border: `1px solid ${AMBER}30`, borderRadius: '8px', display: 'flex', gap: '10px', alignItems: 'flex-start', marginBottom: '20px' }}>
           <AlertOctagon size={16} color={'#A84708'} style={{ flexShrink: 0, marginTop: '1px' }} />

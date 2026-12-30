@@ -27,10 +27,10 @@ function injectLink(rel: string, href: string, extra?: Record<string, string>): 
 }
 
 function setupSEO(): void {
-  document.title = 'Build One Zambia — 2026 General Election Results';
+  document.title = 'Build One Zambia | 2026 General Election Results';
 
   // Primary meta
-  injectMeta('description', 'Real-time 2026 Zambian General Election results — Presidential, Parliamentary, Mayoral and Ward Councillor positions. Transparency you can trust.');
+  injectMeta('description', 'Real-time 2026 Zambian General Election results for President, Parliament, Mayors and Ward Councillors. Openness you can trust.');
   injectMeta('keywords', 'Zambia election 2026, presidential results, ECZ, election results, BOZ, Build One Zambia');
   injectMeta('author', 'Build One Zambia');
   injectMeta('robots', 'index, follow');
@@ -39,14 +39,14 @@ function setupSEO(): void {
 
   // Open Graph
   injectMeta('og:type', 'website', 'property');
-  injectMeta('og:title', 'Build One Zambia — 2026 General Election Results', 'property');
+  injectMeta('og:title', 'Build One Zambia | 2026 General Election Results', 'property');
   injectMeta('og:description', 'Real-time station-by-station election results for Zambia\'s 2026 General Elections. 13,529 polling stations. 8.7M registered voters.', 'property');
   injectMeta('og:locale', 'en_ZM', 'property');
   injectMeta('og:site_name', 'Build One Zambia Election Portal', 'property');
 
   // Twitter Card
   injectMeta('twitter:card', 'summary_large_image');
-  injectMeta('twitter:title', 'Zambia 2026 Election Results — Build One Zambia');
+  injectMeta('twitter:title', 'Zambia 2026 Election Results | Build One Zambia');
   injectMeta('twitter:description', 'Real-time station-by-station election results. Presidential, Parliamentary, Mayoral & Ward Councillor.');
 
   // PWA / browser

@@ -162,13 +162,13 @@ export function AppointmentCertAdmin() {
           <div style={{ padding: '14px 18px', backgroundColor: '#fffbeb', border: '1px solid #fde68a', borderRadius: '10px', marginBottom: '24px', display: 'flex', gap: '10px' }}>
             <AlertCircle size={18} color="#d97706" style={{ flexShrink: 0, marginTop: '1px' }} />
             <p style={{ margin: 0, fontSize: '13px', color: '#92400e', lineHeight: 1.6 }}>
-              Appointment certificates recognise a member holding a party office — e.g. District, Constituency, or Ward Chairperson — separate from election candidacy (Adoption Certificates).
+              Appointment certificates recognise a member who holds a party office, such as District, Constituency or Ward Chairperson. They are separate from election candidacy (Adoption Certificates).
             </p>
           </div>
 
           <div style={{ marginBottom: '24px' }}>
             <label style={{ display: 'block', fontSize: '12px', fontWeight: 600, color: NAVY, marginBottom: '8px', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
-              Step 1 — Find Member
+              Step 1: Find Member
             </label>
             <form onSubmit={handleSearch} style={{ display: 'flex', gap: '10px' }}>
               <div style={{ position: 'relative', flex: 1 }}>
@@ -191,7 +191,7 @@ export function AppointmentCertAdmin() {
               <div>
                 <p style={{ fontWeight: 700, color: NAVY, margin: '0 0 4px', fontSize: '15px' }}>{found.firstName} {found.lastName}</p>
                 <p style={{ color: '#6b7280', fontSize: '12px', margin: 0 }}>{found.membershipNumber} · {found.province} · Status: <strong style={{ color: found.status === 'active' ? '#16a34a' : '#dc2626' }}>{found.status.toUpperCase()}</strong></p>
-                {found.appointmentGranted && <p style={{ color: '#d97706', fontSize: '12px', marginTop: '4px' }}>⚠ Already has an active appointment — granting again will replace it.</p>}
+                {found.appointmentGranted && <p style={{ color: '#d97706', fontSize: '12px', marginTop: '4px' }}>⚠ This member already has an active appointment. Granting again will replace it.</p>}
               </div>
               <button onClick={() => { setFound(null); setSearchQ(''); }} style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#9ca3af', padding: '4px' }}>
                 <XCircle size={18} />
@@ -202,7 +202,7 @@ export function AppointmentCertAdmin() {
           {found && (
             <form onSubmit={handleGrant}>
               <p style={{ fontSize: '12px', fontWeight: 600, color: NAVY, textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '16px' }}>
-                Step 2 — Appointment Details
+                Step 2: Appointment Details
               </p>
 
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px', marginBottom: '16px' }}>
@@ -345,11 +345,11 @@ export function AppointmentCertAdmin() {
                     <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '6px' }}>
                       <p style={{ fontWeight: 700, color: NAVY, margin: 0, fontSize: '15px' }}>{m.firstName} {m.lastName}</p>
                       <span style={{ padding: '2px 10px', backgroundColor: `${GOLD}22`, color: '#78450a', borderRadius: '20px', fontSize: '11px', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.06em' }}>
-                        {m.appointmentPosition || '—'}
+                        {m.appointmentPosition || 'N/A'}
                       </span>
                     </div>
                     <p style={{ color: '#6b7280', fontSize: '12px', margin: '0 0 3px' }}>
-                      {m.membershipNumber} · {m.appointmentNumber || '—'}
+                      {m.membershipNumber} · {m.appointmentNumber || 'N/A'}
                     </p>
                     <p style={{ color: '#6b7280', fontSize: '12px', margin: 0 }}>
                       {m.appointmentTermYears ? `${m.appointmentTermYears}-year term` : ''} · {[m.appointmentDistrict, m.appointmentConstituency, m.appointmentWard, m.appointmentProvince].filter(Boolean).join(', ') || m.province}

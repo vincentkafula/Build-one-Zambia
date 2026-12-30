@@ -158,7 +158,7 @@ export function SuperAdminGate({ children }: Props) {
               <Shield size={15} style={{ color: '#A84708' }} />
             </div>
             <div>
-              <p className="text-sm font-semibold text-[#14402A]">Admin Panel — Super Administrator</p>
+              <p className="text-sm font-semibold text-[#14402A]">Admin Panel (Super Administrator)</p>
               <p className="text-xs" style={{ color: '#45604F' }}>
                 Signed in as <span style={{ color: '#A84708' }}>@{session.username}</span> · Session expires when tab closes
               </p>

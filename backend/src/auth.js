@@ -18,7 +18,7 @@ function resolveJwtSecret() {
   const generated = crypto.randomBytes(48).toString('hex');
   console.error('┌──────────────────────────────────────────────────────────────────┐');
   console.error('│ [auth] SECURITY WARNING: JWT_SECRET is not set.                     │');
-  console.error('│ Generated a random secret for THIS PROCESS ONLY — every existing    │');
+  console.error('│ Generated a random secret for THIS PROCESS ONLY: every existing    │');
   console.error('│ login session will be invalidated on the next restart/deploy.       │');
   console.error('│ Set a strong, permanent JWT_SECRET on this Railway service now.      │');
   console.error('└──────────────────────────────────────────────────────────────────┘');
@@ -88,9 +88,9 @@ export function verifyToken(token) {
 export function requireAuth(req, res, next) {
   const header = req.headers.authorization || '';
   const token = header.startsWith('Bearer ') ? header.slice(7) : null;
-  if (!token) return res.status(401).json({ error: 'Unauthorised — no token' });
+  if (!token) return res.status(401).json({ error: 'Unauthorised: no token' });
   const payload = verifyToken(token);
-  if (!payload) return res.status(401).json({ error: 'Unauthorised — invalid or expired token' });
+  if (!payload) return res.status(401).json({ error: 'Unauthorised: invalid or expired token' });
 
   // A JWT can be validly signed and unexpired yet belong to an account
   // that's still pending approval (see loginUser above, which now issues
@@ -126,7 +126,7 @@ export function requireRole(...roles) {
   return (req, res, next) => {
     if (!req.user) return res.status(401).json({ error: 'Unauthorised' });
     if (!roles.includes(req.user.role)) {
-      return res.status(403).json({ error: `Forbidden — requires role: ${roles.join(' | ')}` });
+      return res.status(403).json({ error: `Forbidden: requires role ${roles.join(' | ')}` });
     }
     next();
   };

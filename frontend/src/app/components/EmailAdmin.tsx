@@ -8,7 +8,7 @@ async function safeFetch(url: string, options?: RequestInit) {
   const ct = res.headers.get('content-type') || '';
   if (!ct.includes('application/json')) {
     const text = await res.text();
-    if (res.status === 429) throw new Error('Rate limit exceeded — please wait a moment and try again.');
+    if (res.status === 429) throw new Error('Too many requests. Please wait a moment and try again.');
     if (!res.ok) throw new Error(text || `HTTP ${res.status}`);
     return { ok: res.ok, status: res.status, json: async () => ({}) };
   }
@@ -75,7 +75,7 @@ export function EmailAdmin() {
         message: data.success ? `Test email sent successfully (ID: ${data.id})` : `Failed: ${data.error || 'Unknown error'}`,
       });
     } catch {
-      setTestResult({ success: false, message: 'Network error — could not reach server' });
+      setTestResult({ success: false, message: 'Network error. Could not reach the server' });
     } finally {
       setSending(false);
     }
@@ -96,7 +96,7 @@ export function EmailAdmin() {
       <div className="flex items-center justify-between">
         <div>
           <h2 className="text-xl font-bold text-foreground">Email Management</h2>
-          <p className="text-sm text-muted-foreground mt-1">Powered by Resend — transactional emails for orders, donations, and notifications</p>
+          <p className="text-sm text-muted-foreground mt-1">Powered by Resend. Sends emails for orders, donations and notifications</p>
         </div>
         <button onClick={fetchConfig} className="p-2 hover:bg-muted rounded-lg transition-colors" title="Refresh">
           <RefreshCw className={`w-4 h-4 text-muted-foreground ${loading ? 'animate-spin' : ''}`} />

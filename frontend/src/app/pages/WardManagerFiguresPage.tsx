@@ -61,7 +61,7 @@ function resolveCandidateList(electionType: ElectionType, constituencyId: string
 
 function candidateMeta(list: Candidate[], candidateId: string) {
   const found = list.find(c => c.id === candidateId);
-  return { name: found?.name || candidateId, party: found?.party || '—', partyColor: found?.partyColor || '#6b7280' };
+  return { name: found?.name || candidateId, party: found?.party || 'N/A', partyColor: found?.partyColor || '#6b7280' };
 }
 
 function statusBadge(status: string) {
@@ -230,7 +230,7 @@ export function WardManagerFiguresPage() {
           <option value="">Select Ward</option>
           {wards.map(w => {
             const fig = wardFigures.find(x => x.levelId === w.id);
-            const tag = fig ? (fig.status === 'approved' ? ' — Approved' : fig.status === 'rejected' ? ' — Not Approved' : ' — Pending Review') : ' — Not yet submitted';
+            const tag = fig ? (fig.status === 'approved' ? ': Approved' : fig.status === 'rejected' ? ': Not Approved' : ': Pending Review') : ': Not yet submitted';
             return <option key={w.id} value={w.id}>{w.name}{tag}</option>;
           })}
         </select>
@@ -253,7 +253,7 @@ export function WardManagerFiguresPage() {
               <div>
                 <p style={{ color: '#14402A', fontFamily: 'Oswald, sans-serif', fontSize: '0.95rem' }}>{selected.levelName || selectedWard?.name}</p>
                 <p style={{ color: '#45604F', fontSize: '0.75rem', marginTop: 2 }}>
-                  Ward Manager: {selected.enteredBy || 'Unknown'} · Submitted {selected.savedAt ? new Date(selected.savedAt).toLocaleString() : '—'}
+                  Ward Manager: {selected.enteredBy || 'Unknown'} · Submitted {selected.savedAt ? new Date(selected.savedAt).toLocaleString() : 'N/A'}
                 </p>
               </div>
               {badge && (
@@ -296,7 +296,7 @@ export function WardManagerFiguresPage() {
                 </div>
                 <div>
                   <p style={{ color: '#45604F', fontSize: '0.68rem', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.08em' }}>VOTER TURNOUT</p>
-                  <p style={{ color: '#007F3D', fontSize: '0.9rem', marginTop: 2, fontFamily: 'Oswald, sans-serif' }}>{turnout !== null ? `${turnout.toFixed(1)}%` : '—'}</p>
+                  <p style={{ color: '#007F3D', fontSize: '0.9rem', marginTop: 2, fontFamily: 'Oswald, sans-serif' }}>{turnout !== null ? `${turnout.toFixed(1)}%` : 'N/A'}</p>
                 </div>
                 <div>
                   <p style={{ color: '#45604F', fontSize: '0.68rem', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.08em' }}>REJECTED BALLOTS</p>
@@ -306,7 +306,7 @@ export function WardManagerFiguresPage() {
 
               {selected.reviewedBy && (
                 <p style={{ color: '#45604F', fontSize: '0.72rem' }}>
-                  Last reviewed by {selected.reviewedBy} on {selected.reviewedAt ? new Date(selected.reviewedAt).toLocaleString() : '—'}
+                  Last reviewed by {selected.reviewedBy} on {selected.reviewedAt ? new Date(selected.reviewedAt).toLocaleString() : 'N/A'}
                 </p>
               )}
 
@@ -383,7 +383,7 @@ export function WardManagerFiguresPage() {
       {stats.approved > 0 && (
         <div className="rounded-2xl p-5" style={{ backgroundColor: '#ffffff', border: '1px solid rgba(22,163,74,0.25)' }}>
           <p className="mb-3 text-xs" style={{ fontFamily: 'Oswald, sans-serif', letterSpacing: '0.12em', color: '#007F3D' }}>
-            APPROVED WARD TOTALS — {constituencyName.toUpperCase()}
+            APPROVED WARD TOTALS: {constituencyName.toUpperCase()}
           </p>
           <div className="space-y-2">
             {Object.entries(approvedTotals.perCandidate).map(([candidateId, v]) => {

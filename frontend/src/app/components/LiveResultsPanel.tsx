@@ -56,7 +56,7 @@ function resolveCandidate(id: string): { name: string; party: string; color: str
   const fb = EXTRA_FALLBACKS[id];
   if (fb) return { name: fb.name, party: fb.party, color: fb.partyColor };
   // 3. Show ID as-is — never show "Unknown"
-  return { name: id, party: '—', color: '#6b7280' };
+  return { name: id, party: 'N/A', color: '#6b7280' };
 }
 
 function resolveProvinceName(id: string): string {
@@ -396,7 +396,7 @@ export function LiveResultsPanel({
               </p>
               <p className="text-[#45604F] text-sm mt-0.5">
                 {electionPassed
-                  ? 'Zambia 2026 General Election — 13 August 2026'
+                  ? 'Zambia 2026 General Election: 13 August 2026'
                   : 'Zambia 2026 General Election · 13 August 2026'}
               </p>
             </div>

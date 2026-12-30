@@ -135,10 +135,10 @@ export function HomePage() {
   const stationsLabel    = live.loading ? 'Loading…' : unavailable ? 'Unavailable' : usingLive && hasResults
     ? `${live.stationsReporting.toLocaleString()} stations reporting`
     : usingLive
-    ? 'Connected — awaiting first results'
+    ? 'Connected, waiting for first results'
     : `${mock.stationsReporting.toLocaleString()} polling stations`;
   const showCandidates   = !live.loading && !unavailable && (hasResults || resultStage === 'provisional');
-  const figure = (n: number) => (live.loading ? '…' : unavailable ? '—' : n.toLocaleString());
+  const figure = (n: number) => (live.loading ? '…' : unavailable ? 'N/A' : n.toLocaleString());
   const totalValidVotes  = displayResults.reduce((s, r) => s + r.votes, 0);
 
   const PIE_COLORS = [
@@ -167,7 +167,7 @@ export function HomePage() {
           <div className="mb-4 flex flex-col items-center gap-2">
             <div className="inline-flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-[#007F3D] to-[#007F3D] text-white rounded-full text-sm font-semibold shadow-lg">
               <div className="w-2 h-2 bg-white rounded-full animate-pulse" />
-              {live.loading ? 'Connecting to live feed…' : usingLive ? (hasResults ? 'Live Results Updating' : 'Connected — No Results Yet') : 'Results Unavailable'}
+              {live.loading ? 'Connecting to live feed…' : usingLive ? (hasResults ? 'Live Results Updating' : 'Connected, No Results Yet') : 'Results Unavailable'}
             </div>
             {!live.loading && (
               <div className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium ${usingLive ? 'bg-green-50 text-green-700 border border-green-200' : 'bg-amber-50 text-amber-700 border border-amber-200'}`}>
@@ -182,7 +182,7 @@ export function HomePage() {
             Election Results
           </h1>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Transparency You Can Trust – Every Vote, Every Station, Every Count
+            Results You Can Trust: Every Vote, Every Station, Every Count
           </p>
         </div>
 
@@ -195,7 +195,7 @@ export function HomePage() {
           <StatCard title="Votes Cast" value={figure(totalVotes)} icon={Vote} color="success" />
           <StatCard
             title="Voter Turnout"
-            value={live.loading ? '…' : unavailable ? '—' : `${typeof turnout === 'number' ? turnout.toFixed(1) : '0.0'}%`}
+            value={live.loading ? '…' : unavailable ? 'N/A' : `${typeof turnout === 'number' ? turnout.toFixed(1) : '0.0'}%`}
             subtitle={stationsLabel}
             icon={TrendingUp}
             color="warning"
@@ -283,7 +283,7 @@ export function HomePage() {
                   className="w-full py-3 rounded-xl border-2 border-dashed text-sm font-semibold transition-colors"
                   style={{ borderColor: '#007F3D', color: '#007F3D' }}
                 >
-                  View Full Results — {displayResults.length - 4} more candidate{displayResults.length - 4 !== 1 ? 's' : ''}
+                  View Full Results: {displayResults.length - 4} more candidate{displayResults.length - 4 !== 1 ? 's' : ''}
                 </button>
               )}
               {showAllCandidates && (

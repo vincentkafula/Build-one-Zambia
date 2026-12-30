@@ -13,7 +13,7 @@ async function safeFetch(url: string, options?: RequestInit) {
   const ct = res.headers.get('content-type') || '';
   if (!ct.includes('application/json')) {
     const text = await res.text();
-    if (res.status === 429) throw new Error('Rate limit exceeded — please wait a moment and try again.');
+    if (res.status === 429) throw new Error('Too many requests. Please wait a moment and try again.');
     if (!res.ok) throw new Error(text || `HTTP ${res.status}`);
     return { ok: res.ok, status: res.status, json: async () => ({}) };
   }
@@ -174,7 +174,7 @@ export function SystemSetupDashboard() {
   const resetAgents = async () => {
     if (agentsConfirmText !== 'RESET AGENTS') return;
     if (!agentsPassword) { setAgentsResult({ ok: false, message: 'Enter the Railway-configured admin password to confirm.' }); return; }
-    if (!confirm('This will PERMANENTLY DELETE every election-role login account — polling agents through ward, constituency, district, provincial, and national managers. They will not be able to log in again until re-registered and re-approved from scratch. Admin/super_admin accounts are NOT affected. Are you absolutely sure?')) return;
+    if (!confirm('This will PERMANENTLY DELETE every election-role login account, from polling agents through ward, constituency, district, provincial and national managers. They will not be able to log in again until re-registered and re-approved from scratch. Admin/super_admin accounts are NOT affected. Are you absolutely sure?')) return;
     setAgentsResetting(true);
     setAgentsResult(null);
     try {
@@ -198,7 +198,7 @@ export function SystemSetupDashboard() {
       icon: <Database className="w-5 h-5" />,
       description: 'PostgreSQL KV store table must exist before the backend can save anything.',
       status: healthData ? 'ok' : loading ? 'loading' : 'error',
-      detail: healthData ? 'Connected — backend can read and write data.' : 'Cannot reach backend. Run the migration SQL.',
+      detail: healthData ? 'Connected. The backend can read and write data.' : 'Cannot reach backend. Run the migration SQL.',
       manual: true,
     },
     {
@@ -209,7 +209,7 @@ export function SystemSetupDashboard() {
       status: healthData?.admin === 'ready' ? 'ok' : healthData ? 'warning' : loading ? 'loading' : 'error',
       detail: healthData?.admin === 'ready'
         ? 'Admin account exists. Remember to change the default password!'
-        : 'Bootstrap pending — hit the health endpoint once.',
+        : 'Bootstrap pending. Open the health endpoint once.',
     },
     {
       id: 'candidates',
@@ -297,7 +297,7 @@ export function SystemSetupDashboard() {
         </div>
         {progress === 100 && (
           <p className="text-sm text-green-700 font-semibold mt-2 flex items-center gap-1">
-            <CheckCircle2 className="w-4 h-4" /> System fully operational — ready for election day
+            <CheckCircle2 className="w-4 h-4" /> System fully working and ready for election day
           </p>
         )}
       </div>
@@ -391,9 +391,9 @@ Authorization: Bearer <your-token>
 
                   {step.id === 'sms' && (
                     <div className="space-y-3">
-                      <p className="text-xs font-semibold text-muted-foreground">Primary — Twilio:</p>
+                      <p className="text-xs font-semibold text-muted-foreground">Primary (Twilio):</p>
                       <p className="text-xs text-muted-foreground">Set these in Railway → backend service → Variables tab.</p>
-                      <p className="text-xs font-semibold text-muted-foreground">Optional fallback — Africa's Talking (if Twilio fails):</p>
+                      <p className="text-xs font-semibold text-muted-foreground">Optional fallback (Africa's Talking, if Twilio fails):</p>
                       <p className="text-xs text-muted-foreground">Set these in Railway → backend service → Variables tab.</p>
                       <p className="text-xs text-muted-foreground">Twilio sends first. If it fails, Africa's Talking activates automatically. Only Twilio is required.</p>
                       <a
@@ -440,7 +440,7 @@ Authorization: Bearer <your-token>
           <Key className="w-4 h-4 text-primary" /> Set / Change Your PIN
         </h3>
         <p className="text-sm text-muted-foreground mb-4">
-          A 4–8 digit PIN, separate from your password, used to confirm other sensitive actions.
+          A 4 to 8 digit PIN, separate from your password, used to confirm other sensitive actions.
         </p>
         {pinResult && (
           <p className={`text-sm px-3 py-2 rounded-lg mb-3 border ${pinResult.ok ? 'text-green-700 bg-green-50 border-green-200' : 'text-red-700 bg-red-50 border-red-200'}`}>
@@ -481,7 +481,7 @@ Authorization: Bearer <your-token>
       {/* Danger Zone — reset votes (super admin only, this whole page is already gated) */}
       <div className="bg-red-50/40 border-2 border-red-300 rounded-xl p-5">
         <h3 className="text-sm font-bold text-red-700 mb-1 flex items-center gap-2">
-          <AlertTriangle className="w-4 h-4" /> Danger Zone — Reset All Votes
+          <AlertTriangle className="w-4 h-4" /> Danger Zone: Reset All Votes
         </h3>
         <p className="text-sm text-red-700/80 mb-4">
           Permanently wipes every submitted polling-station result and vote count back to zero.
@@ -499,7 +499,7 @@ Authorization: Bearer <your-token>
           Type <span className="font-mono bg-red-100 px-1 rounded">RESET</span>, then the Railway-configured admin password, to confirm:
         </label>
         <p className="text-xs text-red-700/70 mb-2">
-          This is the <span className="font-mono bg-red-100 px-1 rounded">ADMIN_PASSWORD</span> set on this service in Railway — not any account's own password, and it can't be changed from within the app.
+          This is the <span className="font-mono bg-red-100 px-1 rounded">ADMIN_PASSWORD</span> set on this service in Railway. It is not any account's own password, and it can't be changed from within the app.
         </p>
         <div className="flex flex-wrap items-center gap-2">
           <input
@@ -529,7 +529,7 @@ Authorization: Bearer <your-token>
       {/* Danger Zone — reset election agents (super admin only) */}
       <div className="bg-red-50/40 border-2 border-red-300 rounded-xl p-5">
         <h3 className="text-sm font-bold text-red-700 mb-1 flex items-center gap-2">
-          <AlertTriangle className="w-4 h-4" /> Danger Zone — Delete All Election Role Accounts
+          <AlertTriangle className="w-4 h-4" /> Danger Zone: Delete All Election Role Accounts
         </h3>
         <p className="text-sm text-red-700/80 mb-4">
           Permanently deletes every election-role login account: polling agents, plus ward, constituency, district,
@@ -547,7 +547,7 @@ Authorization: Bearer <your-token>
           Type <span className="font-mono bg-red-100 px-1 rounded">RESET AGENTS</span>, then the Railway-configured admin password, to confirm:
         </label>
         <p className="text-xs text-red-700/70 mb-2">
-          This is the <span className="font-mono bg-red-100 px-1 rounded">ADMIN_PASSWORD</span> set on this service in Railway — not any account's own password, and it can't be changed from within the app.
+          This is the <span className="font-mono bg-red-100 px-1 rounded">ADMIN_PASSWORD</span> set on this service in Railway. It is not any account's own password, and it can't be changed from within the app.
         </p>
         <div className="flex flex-wrap items-center gap-2">
           <input

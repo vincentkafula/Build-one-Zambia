@@ -78,7 +78,7 @@ app.use(express.urlencoded({ extended: true, limit: '25mb' }));
 // key piece of information for finding what's sending malformed JSON.
 app.use((err, req, res, next) => {
   if (err.type === 'entity.parse.failed' || err instanceof SyntaxError && 'body' in err) {
-    console.error(`[body-parse] ${req.method} ${req.path} — malformed JSON body:`, err.message, '| raw body received:', err.body);
+    console.error(`[body-parse] ${req.method} ${req.path}: malformed JSON body:`, err.message, '| raw body received:', err.body);
     return res.status(400).json({ error: 'Request body was not valid JSON', message: err.message });
   }
   next(err);
@@ -100,7 +100,7 @@ app.use(rateLimit({
   keyGenerator: (req) => `${ipKeyGenerator(req.ip)}|${['GET', 'HEAD', 'OPTIONS'].includes(req.method) ? 'read' : 'write'}`,
   standardHeaders: true,
   legacyHeaders: false,
-  message: { error: 'Too many requests — please slow down and try again shortly.' },
+  message: { error: 'Too many requests. Please slow down and try again shortly.' },
 }));
 
 const adminOnly = auth.requireRole(...access.ADMIN_ROLES);
@@ -367,7 +367,7 @@ app.post(`${BASE}/auth/set-pin`, auth.requireAuth, auth.requireRole('admin', 'su
   try {
     const { currentPassword, newPin } = req.body || {};
     if (!currentPassword || !newPin) return res.status(400).json({ error: 'Current password and a new PIN are required.' });
-    if (!/^\d{4,8}$/.test(String(newPin))) return res.status(400).json({ error: 'PIN must be 4–8 digits.' });
+    if (!/^\d{4,8}$/.test(String(newPin))) return res.status(400).json({ error: 'PIN must be 4 to 8 digits.' });
 
     const isEnvAdmin = req.user.username === (process.env.ADMIN_USERNAME || 'superadmin');
     if (isEnvAdmin) {
@@ -938,7 +938,7 @@ app.patch(`${BASE}/registrations/agent/:id/status`, auth.requireAuth, auth.requi
       // auto-generate a password here; an admin must use the separate
       // "Grant Login" action for these specific old records, so
       // approving never silently creates credentials as a side effect.
-      console.warn(`[activate] agent/${req.params.id} has no self-chosen username — approved, but needs manual "Grant Login" (legacy record).`);
+      console.warn(`[activate] agent/${req.params.id} has no self-chosen username: approved, but needs manual "Grant Login" (legacy record).`);
     }
   }
   res.json({ success: true, application: reg, registration: reg, activated });
@@ -974,7 +974,7 @@ app.post(`${BASE}/registrations/agent/:id/grant-login`, auth.requireAuth, auth.r
     // the admin UI, same reasoning as everywhere else: an admin should
     // never be the one holding/relaying someone else's password.
     if (reg.email) setImmediate(() => sendCredentialsResetEmail({ username, name, email: reg.email }, password));
-    res.json({ success: true, credentials: { username, password, role, generatedAt: new Date().toISOString(), name, alreadyExists: !!existingUser }, message: `Login granted for ${name}${reg.email ? ` — credentials emailed to ${reg.email}` : ''}` });
+    res.json({ success: true, credentials: { username, password, role, generatedAt: new Date().toISOString(), name, alreadyExists: !!existingUser }, message: `Login granted for ${name}${reg.email ? `. Credentials emailed to ${reg.email}` : ''}` });
   } catch (e) { res.status(500).json({ error: e.message }); }
 });
 
@@ -985,10 +985,10 @@ app.get(`${BASE}/registrations/agent/:id/credentials`, credentialsLookupLimiter,
   const reg = registrations.getAgent(req.params.id);
   if (!reg) return res.status(404).json({ success: false, credentials: null, error: 'Registration not found' });
   if (!reg.loginGranted || !reg.username) {
-    return res.json({ success: false, credentials: null, message: 'Not approved yet — check back after an admin reviews your application.' });
+    return res.json({ success: false, credentials: null, message: 'Not approved yet. Check back after an admin reviews your application.' });
   }
   if (!reg.pendingPassword) {
-    return res.json({ success: true, credentials: null, activated: true, username: reg.username, message: 'Your application has been approved — your account is now active. Log in with the username above and the password you created when you applied.' });
+    return res.json({ success: true, credentials: null, activated: true, username: reg.username, message: 'Your application has been approved and your account is now active. Log in with the username above and the password you created when you applied.' });
   }
   const credentials = { username: reg.username, password: reg.pendingPassword };
   registrations.updateAgent(req.params.id, { pendingPassword: null });
@@ -1146,7 +1146,7 @@ app.post(`${BASE}/shop/buyer/register`, formLimiter, async (req, res) => {
     if (String(password).length < 6) return res.status(400).json({ error: 'Password must be at least 6 characters.' });
     const username = String(email).toLowerCase().trim();
     if (auth.getUser(username)) {
-      return res.status(400).json({ error: 'An account with this email already exists — please sign in instead.' });
+      return res.status(400).json({ error: 'An account with this email already exists. Please sign in instead.' });
     }
     const user = await auth.registerUser({
       username, role: 'buyer', name, email: username, phone,
@@ -1316,7 +1316,7 @@ app.get(`${BASE}/membership/certificate/card`, auth.requireAuth, (req, res) => {
   const member = isAdmin(req) ? findMemberByEmailOrNumber(req.query) : ownMember(req);
   if (!member) return res.status(404).json({ error: 'Member not found' });
   if (!member.membershipNumber) {
-    return res.status(403).json({ error: 'Card is not issued yet — membership is not approved yet.' });
+    return res.status(403).json({ error: 'Your card has not been issued yet because your membership is not approved yet.' });
   }
   res.json({
     id: member.id,
@@ -1333,7 +1333,7 @@ app.get(`${BASE}/membership/certificate/adoption`, auth.requireAuth, (req, res) 
   const member = isAdmin(req) ? findMemberByEmailOrNumber(req.query) : ownMember(req);
   if (!member) return res.status(404).json({ error: 'Member not found' });
   if (!member.adoptionGranted) {
-    return res.status(403).json({ error: 'Not qualified yet — adoption has not been granted by the admin.' });
+    return res.status(403).json({ error: 'Not qualified yet. The admin has not granted adoption.' });
   }
   res.json({
     eligible: true,
@@ -1358,7 +1358,7 @@ app.get(`${BASE}/membership/certificate/appointment`, auth.requireAuth, (req, re
   const member = isAdmin(req) ? findMemberByEmailOrNumber(req.query) : ownMember(req);
   if (!member) return res.status(404).json({ error: 'Member not found' });
   if (!member.appointmentGranted) {
-    return res.status(403).json({ error: 'No active appointment — an appointment has not been granted by the admin.' });
+    return res.status(403).json({ error: 'No active appointment. The admin has not granted one.' });
   }
   res.json({
     eligible: true,
@@ -1401,7 +1401,7 @@ app.get(`${BASE}/membership/members/:id/card.pdf`, auth.requireAuth, mayOpenMemb
     const member = registrations.getMember(req.params.id);
     if (!member) return res.status(404).json({ error: 'Not found' });
     if (!member.membershipNumber) {
-      return res.status(403).json({ error: 'Card not yet issued — membership is not approved yet' });
+      return res.status(403).json({ error: 'Card not issued yet because membership is not approved yet' });
     }
     const dataUrl = await memberCard.getOrCreateCardPdf(member);
     const [, b64] = dataUrl.split(',');
@@ -1872,7 +1872,7 @@ app.get(`${BASE}/data-entry/submissions`, auth.requireAuth, staffOnly, (req, res
 app.post(`${BASE}/admin/reset-votes`, auth.requireAuth, auth.requireRole('super_admin'), async (req, res) => {
   try {
     if (req.body?.confirm !== 'RESET') {
-      return res.status(400).json({ error: 'Confirmation required — send { "confirm": "RESET" } to proceed.' });
+      return res.status(400).json({ error: 'Confirmation required: send { "confirm": "RESET" } to proceed.' });
     }
     const stepUpOk = await auth.verifyStepUp(req.user.username, req.body?.password);
     if (!stepUpOk) {
@@ -1911,7 +1911,7 @@ const ELECTION_AGENT_ROLES = [
 app.post(`${BASE}/admin/reset-agents`, auth.requireAuth, auth.requireRole('super_admin'), async (req, res) => {
   try {
     if (req.body?.confirm !== 'RESET AGENTS') {
-      return res.status(400).json({ error: 'Confirmation required — send { "confirm": "RESET AGENTS" } to proceed.' });
+      return res.status(400).json({ error: 'Confirmation required: send { "confirm": "RESET AGENTS" } to proceed.' });
     }
     const stepUpOk = await auth.verifyStepUp(req.user.username, req.body?.password);
     if (!stepUpOk) {
@@ -1983,7 +1983,7 @@ app.patch(`${BASE}/data-entry/submissions/:id/verify-level`, auth.requireAuth, s
     for (let i = 0; i < levelIndex; i++) {
       const priorLevel = VERIFICATION_LEVELS[i];
       if (sub.verificationChain?.[priorLevel]?.status !== 'approved') {
-        return res.status(409).json({ error: `Cannot approve at ${level} level — this submission is still awaiting ${priorLevel} approval.` });
+        return res.status(409).json({ error: `Cannot approve at ${level} level. This submission is still waiting for ${priorLevel} approval.` });
       }
     }
   }
@@ -2077,7 +2077,7 @@ app.post(`${BASE}/data-entry/ecz-figures`, auth.requireAuth, staffOnly, (req, re
       kv.set(officialKey, {
         id: syntheticStationId,
         pollingStationId: syntheticStationId,
-        pollingStationName: `${levelName || levelId} (ECZ-announced, direct constituency entry — no BOZ station coverage)`,
+        pollingStationName: `${levelName || levelId} (ECZ-announced, direct constituency entry, no BOZ station coverage)`,
         wardId: null, wardName: null,
         constituencyId: levelId, constituencyName: levelName || constituencyName,
         districtId, districtName, provinceId, provinceName,
@@ -2127,7 +2127,7 @@ app.post(`${BASE}/voter-roll/upload`, auth.requireAuth, (req, res) => {
   const { pollingStationId, pollingStationName, wardId, wardName, constituencyId, constituencyName, districtId, districtName, provinceId, provinceName, records } = req.body;
   if (!pollingStationId || !Array.isArray(records)) return res.status(400).json({ error: 'pollingStationId and records[] are required' });
   if (!access.canActForStation(accountOf(req), pollingStationId)) return notAllowed(res, 'You can only change the voter roll for your own polling station.');
-  if (records.length > 50000) return res.status(400).json({ error: 'Roll too large — please split into smaller files (max 50,000 records per upload).' });
+  if (records.length > 50000) return res.status(400).json({ error: 'Roll too large. Please split it into smaller files (max 50,000 records per upload).' });
   const stationRecord = voterRoll.saveStationRoll({ pollingStationId, pollingStationName, wardId, wardName, constituencyId, constituencyName, districtId, districtName, provinceId, provinceName, records, uploadedBy: req.user?.username });
   res.json({ success: true, ...stationRecord });
 });
@@ -2300,7 +2300,7 @@ async function sendApplicantWelcomeEmail(reg, roleLabel) {
     const r = await fetch('https://api.resend.com/emails', {
       method: 'POST',
       headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ from: process.env.EMAIL_FROM_ADDRESS || 'no-reply@bozplans.org', to: reg.email, subject: 'Your Build One Zambia Application — Username Inside', html }),
+      body: JSON.stringify({ from: process.env.EMAIL_FROM_ADDRESS || 'no-reply@bozplans.org', to: reg.email, subject: 'Your Build One Zambia Application: Username Inside', html }),
     });
     const data = await r.json();
     if (!r.ok) console.error(`[welcome] Resend error sending applicant email for ${reg.id}:`, data);
@@ -2460,10 +2460,10 @@ function consolidatedRegRoutes(type, noun, api) {
     const reg = api.getOne(req.params.id);
     if (!reg) return res.status(404).json({ success: false, credentials: null, error: 'Registration not found' });
     if (!reg.loginGranted || !reg.username) {
-      return res.json({ success: false, credentials: null, message: 'Not approved yet — check back after an admin reviews your application.' });
+      return res.json({ success: false, credentials: null, message: 'Not approved yet. Check back after an admin reviews your application.' });
     }
     if (!reg.pendingPassword) {
-      return res.json({ success: true, credentials: null, activated: true, username: reg.username, message: 'Your application has been approved — your account is now active. Log in with the username above and the password you created when you applied.' });
+      return res.json({ success: true, credentials: null, activated: true, username: reg.username, message: 'Your application has been approved and your account is now active. Log in with the username above and the password you created when you applied.' });
     }
     const name = reg.fullName || reg.name || ((reg.firstName||'') + ' ' + (reg.lastName||'')).trim() || 'user';
     const credentials = { username: reg.username, password: reg.pendingPassword };
@@ -2615,10 +2615,10 @@ app.get(`${BASE}/registrations/member/:id/credentials`, credentialsLookupLimiter
   const reg = registrations.getMember(req.params.id);
   if (!reg) return res.status(404).json({ success: false, credentials: null, error: 'Registration not found' });
   if (!reg.loginGranted || !reg.username) {
-    return res.json({ success: false, credentials: null, message: 'Not approved yet — check back after an admin reviews your application.' });
+    return res.json({ success: false, credentials: null, message: 'Not approved yet. Check back after an admin reviews your application.' });
   }
   if (!reg.pendingPassword) {
-    return res.json({ success: true, credentials: null, activated: true, username: reg.username, message: 'Your application has been approved — your account is now active. Log in with the username above and the password you created when you applied.' });
+    return res.json({ success: true, credentials: null, activated: true, username: reg.username, message: 'Your application has been approved and your account is now active. Log in with the username above and the password you created when you applied.' });
   }
   const name = reg.fullName || reg.name || ((reg.firstName||'') + ' ' + (reg.lastName||'')).trim() || 'user';
   const credentials = { username: reg.username, password: reg.pendingPassword };
@@ -2704,12 +2704,12 @@ async function notifyContactMessage(msg) {
 
     const html = `
       ${msg.ministerName ? `<p style="color:#666;font-size:13px;">Sent from the profile of <strong>${escape(msg.ministerName)}</strong>${msg.ministerRole ? ` (${escape(msg.ministerRole)})` : ''}.</p>` : ''}
-      <h2>New contact form submission — Build One Zambia</h2>
+      <h2>New contact form submission | Build One Zambia</h2>
       <table style="border-collapse:collapse;">
         <tr><td style="padding:4px 8px;font-weight:600;border:1px solid #ddd;">Name</td><td style="padding:4px 8px;border:1px solid #ddd;">${escape(msg.name)}</td></tr>
         <tr><td style="padding:4px 8px;font-weight:600;border:1px solid #ddd;">Email</td><td style="padding:4px 8px;border:1px solid #ddd;">${escape(msg.email)}</td></tr>
-        <tr><td style="padding:4px 8px;font-weight:600;border:1px solid #ddd;">Phone</td><td style="padding:4px 8px;border:1px solid #ddd;">${escape(msg.phone) || '—'}</td></tr>
-        <tr><td style="padding:4px 8px;font-weight:600;border:1px solid #ddd;">Subject</td><td style="padding:4px 8px;border:1px solid #ddd;">${escape(msg.subject) || '—'}</td></tr>
+        <tr><td style="padding:4px 8px;font-weight:600;border:1px solid #ddd;">Phone</td><td style="padding:4px 8px;border:1px solid #ddd;">${escape(msg.phone) || 'N/A'}</td></tr>
+        <tr><td style="padding:4px 8px;font-weight:600;border:1px solid #ddd;">Subject</td><td style="padding:4px 8px;border:1px solid #ddd;">${escape(msg.subject) || 'N/A'}</td></tr>
       </table>
       <p style="white-space:pre-wrap;">${escape(msg.message)}</p>
     `;
@@ -2744,12 +2744,12 @@ async function confirmContactMessage(msg) {
     const firstName = (msg.name || '').trim().split(/\s+/)[0] || 'there';
     const html = `
       <p>Hi ${escape(firstName)},</p>
-      <p>Thanks for reaching out to Build One Zambia — we've received your message and someone from our team will get back to you within 2 business days.</p>
+      <p>Thank you for writing to Build One Zambia. We have received your message, and someone from our team will get back to you within 2 business days.</p>
       <p style="margin:20px 0;padding:14px 16px;background:#f7f7f7;border-left:3px solid #dc2626;white-space:pre-wrap;">
         ${msg.subject ? `<strong>${escape(msg.subject)}</strong><br/>` : ''}${escape(msg.message)}
       </p>
       <p>If this wasn't you, or you need to add anything, just reply to this email or write to <a href="mailto:info@bozplans.org">info@bozplans.org</a>.</p>
-      <p>— Build One Zambia</p>
+      <p>Build One Zambia</p>
     `;
     const r = await fetch('https://api.resend.com/emails', {
       method: 'POST',
@@ -2758,7 +2758,7 @@ async function confirmContactMessage(msg) {
         from: process.env.EMAIL_FROM_ADDRESS || 'no-reply@bozplans.org',
         to: msg.email,
         reply_to: 'info@bozplans.org',
-        subject: `We've received your message — Build One Zambia`,
+        subject: `We've received your message | Build One Zambia`,
         html,
       })
     });
@@ -3144,7 +3144,7 @@ async function sendReceiptEmail(kind, record) {
     const email = record.email || record.customerEmail;
     const name = record.name || record.customerName;
     if (!email) return;
-    const subject = isDonation ? 'Thank you for your donation — Build One Zambia' : 'Your Build One Zambia order receipt';
+    const subject = isDonation ? 'Thank you for your donation | Build One Zambia' : 'Your Build One Zambia order receipt';
     const html = `
       <div style="font-family:Arial,sans-serif;max-width:480px;margin:0 auto">
         <h2 style="color:#007A30">${isDonation ? 'Thank you for your donation!' : 'Order Confirmed'}</h2>
@@ -3386,7 +3386,7 @@ async function notifyNewApplication(type, reg) {
       body: JSON.stringify({
         from: process.env.EMAIL_FROM_ADDRESS || 'no-reply@bozplans.org',
         to: APPLICATION_NOTIFY_EMAIL,
-        subject: `New ${formatRegLabel(type)} application — ${reg.fullName || reg.name || ((reg.firstName || '') + ' ' + (reg.lastName || '')).trim() || reg.id}`,
+        subject: `New ${formatRegLabel(type)} application: ${reg.fullName || reg.name || ((reg.firstName || '') + ' ' + (reg.lastName || '')).trim() || reg.id}`,
         html,
         ...(attachments.length ? { attachments } : {})
       })

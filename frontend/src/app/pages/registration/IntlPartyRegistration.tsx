@@ -65,7 +65,7 @@ export default function IntlPartyRegistration() {
       return;
     }
     if (!/^\d{4,6}$/.test(data.pin || '')) {
-      setSecurityError('PIN must be 4–6 digits.');
+      setSecurityError('PIN must be 4 to 6 digits.');
       return;
     }
     if (data.pin !== data.confirmPin) {
@@ -119,21 +119,21 @@ export default function IntlPartyRegistration() {
             </h1>
 
             <p className="mb-8 text-lg" style={{ color: '#6b7280' }}>
-              Thank you — your party's application to affiliate with Build One Zambia has been submitted.
+              Thank you. Your party's application to affiliate with Build One Zambia has been submitted.
             </p>
 
             <div className="p-6 rounded-lg mb-6 text-left" style={{ backgroundColor: `${ACCENT_COLOR}08`, border: `1px solid ${ACCENT_COLOR}30` }}>
               <p className="text-sm font-semibold mb-2" style={{ color: '#1e2d4a' }}>What happens next?</p>
               <ul className="text-sm space-y-1 list-disc list-inside" style={{ color: '#4b5563' }}>
                 <li>Our international relations team will review your application</li>
-                <li>Your login is already created with the password and PIN you set — it just stays inactive until approved</li>
+                <li>Your login is already set up with the password and PIN you chose. It will start working once you are approved</li>
                 {registrationId && <li>Reference: <span className="font-mono">{registrationId}</span></li>}
               </ul>
             </div>
 
             {activatedInfo ? (
               <div className="p-4 rounded-lg mb-6 text-left" style={{ backgroundColor: '#f0fdf4', border: '1px solid #bbf7d0' }}>
-                <p className="text-sm font-semibold text-green-800 mb-1">Approved — account active</p>
+                <p className="text-sm font-semibold text-green-800 mb-1">Approved. Your account is active</p>
                 <div className="flex items-center justify-between">
                   <code className="text-sm font-mono text-gray-900">{activatedInfo.username}</code>
                   <button onClick={() => copyText(activatedInfo.username, 'u')} className="flex items-center gap-1 text-xs px-3 py-1.5 rounded-lg border" style={{ color: ACCENT_COLOR, borderColor: ACCENT_COLOR }}>
@@ -293,9 +293,7 @@ export default function IntlPartyRegistration() {
                   Step 2: Create Your Login
                 </h2>
                 <p className="text-sm text-gray-500 mb-6">
-                  Choose the password and PIN your party's contact person will use to log in and manage
-                  your party's profile. The account is created now but stays inactive until an admin
-                  approves the application.
+                  Choose the password and PIN your party's contact person will use to log in and manage your party's profile. We create the account now, but it only starts working once an admin approves the application.
                 </p>
 
                 <div className="space-y-4 mb-6">
@@ -326,7 +324,7 @@ export default function IntlPartyRegistration() {
                   </div>
                   <div className="grid grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-sm font-medium mb-1.5" style={{ color: '#374151' }}>PIN (4–6 digits)</label>
+                      <label className="block text-sm font-medium mb-1.5" style={{ color: '#374151' }}>PIN (4 to 6 digits)</label>
                       <input
                         type={showPin ? 'text' : 'password'}
                         inputMode="numeric"

@@ -181,7 +181,7 @@ function ElectionLoginGate({ onLogin }: { onLogin: (user: Record<string, string>
             style={{ backgroundColor: '#ffffff', border: '1px solid #CBE6D4' }}>
             <Shield size={13} style={{ color: '#B91C1C' }} />
             <span style={{ fontFamily: 'Oswald, sans-serif', fontSize: '0.7rem', letterSpacing: '0.18em', color: '#45604F' }}>
-              BOZ ELECTION PORTAL — 2026
+              BOZ ELECTION PORTAL 2026
             </span>
           </div>
           <h1 style={{ fontFamily: 'Oswald, sans-serif', fontSize: '2rem', letterSpacing: '0.04em', color: '#14402A' }}>
@@ -397,7 +397,7 @@ function ElectionDashboardMain({ user }: { user: Record<string, string> }) {
               Welcome, {profile.firstName}
             </h2>
             <p className="mb-6" style={{ color: '#45604F', fontSize: '0.82rem' }}>
-              2026 Zambian General Elections — {roleDef.eczLevel} Level
+              2026 Zambian General Elections, {roleDef.eczLevel} Level
             </p>
 
             {/* Role description */}
@@ -444,7 +444,7 @@ function ElectionDashboardMain({ user }: { user: Record<string, string> }) {
         return (
           <div>
             <div className="mb-6">
-              <h2 style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.4rem', color: '#14402A' }}>Data Entry — Polling Station Results</h2>
+              <h2 style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.4rem', color: '#14402A' }}>Data Entry: Polling Station Results</h2>
               <p className="mt-1 text-sm" style={{ color: '#45604F' }}>
                 Enter the votes as officially announced at your polling station.
               </p>
@@ -465,7 +465,7 @@ function ElectionDashboardMain({ user }: { user: Record<string, string> }) {
         return (
           <div>
             <div className="mb-6">
-              <h2 style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.4rem', color: '#14402A' }}>ECZ Official Figures — {roleDef.eczLevel} Level</h2>
+              <h2 style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.4rem', color: '#14402A' }}>ECZ Official Figures: {roleDef.eczLevel} Level</h2>
               <p className="mt-1 text-sm" style={{ color: '#45604F' }}>
                 Enter the figures officially announced by the Electoral Commission of Zambia (ECZ) at {roleDef.eczLevel.toLowerCase()} level.
                 These will be compared against agent-captured polling station data to identify any discrepancies.
@@ -550,7 +550,7 @@ function ElectionDashboardMain({ user }: { user: Record<string, string> }) {
                         style={{ backgroundColor: '#E3F4E9', border: `1px solid ${C}40` }} />
                     </div>
                   ) : (
-                    <Field key={k} label={labels[k]} value={profile[k] || '—'} />
+                    <Field key={k} label={labels[k]} value={profile[k] || 'N/A'} />
                   );
                 })}
                 <Field label="ROLE" value={roleDef.label} />

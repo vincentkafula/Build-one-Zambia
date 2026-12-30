@@ -249,7 +249,7 @@ export function PollingStationECZEntryPage() {
       <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full" style={{ backgroundColor: 'rgba(22,163,74,0.1)', border: '1px solid rgba(22,163,74,0.3)' }}>
         <Lock size={13} style={{ color: '#007F3D' }} />
         <span style={{ color: '#007F3D', fontSize: '0.75rem', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.08em' }}>
-          {resolvedStationName?.toUpperCase() || 'YOUR POLLING STATION'} — LOCKED TO YOUR ASSIGNED STATION
+          {resolvedStationName?.toUpperCase() || 'YOUR POLLING STATION'} (LOCKED TO YOUR ASSIGNED STATION)
         </span>
       </div>
 
@@ -259,7 +259,7 @@ export function PollingStationECZEntryPage() {
           <p style={{ color: '#45604F', fontSize: '0.8rem', lineHeight: 1.5 }}>
             {loadingSubmission
               ? 'Checking your Data Entry submission…'
-              : 'You haven\u2019t submitted Data Entry results for this election type yet. Submit your results first — ECZ Announced Figures Entry checks against that submission.'}
+              : 'You haven\u2019t submitted Data Entry results for this election type yet. Submit your results first, because ECZ Announced Figures Entry checks against that submission.'}
           </p>
         </div>
       )}
@@ -268,8 +268,7 @@ export function PollingStationECZEntryPage() {
         <div className="flex items-start gap-3 px-4 py-3 rounded-xl" style={{ backgroundColor: 'rgba(22,163,74,0.08)', border: '1px solid rgba(22,163,74,0.2)' }}>
           <CheckCircle2 size={16} style={{ color: '#007F3D', marginTop: 2, flexShrink: 0 }} />
           <p style={{ color: '#45604F', fontSize: '0.8rem', lineHeight: 1.5 }}>
-            Your Data Entry submission for this station is on file. Enter the figures ECZ announced below — they
-            must equal your own submitted totals for this exact station.
+            Your Data Entry submission for this station is on file. Enter the figures ECZ announced below. They must equal your own submitted totals for this exact station.
           </p>
         </div>
       )}
@@ -325,7 +324,7 @@ export function PollingStationECZEntryPage() {
                 <span className="text-[10px] px-1 rounded" style={{ background: 'rgba(22,163,74,0.2)', color: '#007F3D' }}>ECZ register</span>
               </label>
               <div className="w-full px-3 py-2.5 rounded-lg font-mono text-sm relative" style={{ backgroundColor: '#ffffff', border: '1px solid #CBE6D4', color: '#14402A' }}>
-                {registeredInt > 0 ? registeredInt.toLocaleString() : '—'}
+                {registeredInt > 0 ? registeredInt.toLocaleString() : 'N/A'}
                 {registeredInt > 0 && <span className="absolute right-3 top-1/2 -translate-y-1/2 text-xs" style={{ color: '#007F3D' }}>✓</span>}
               </div>
             </div>
@@ -347,7 +346,7 @@ export function PollingStationECZEntryPage() {
             </div>
             <div>
               <label className="block text-xs mb-1.5" style={{ color: '#45604F', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.06em' }}>
-                REJECTED BALLOTS (ECZ) — Data Entry: {ownTotals.rejected.toLocaleString()}
+                REJECTED BALLOTS (ECZ). Data Entry: {ownTotals.rejected.toLocaleString()}
               </label>
               <input
                 type="text" inputMode="numeric" disabled={!canEnterFigures}
@@ -369,7 +368,7 @@ export function PollingStationECZEntryPage() {
             type="text" disabled={!canEnterFigures}
             value={enteredBy}
             onChange={e => setEnteredBy(e.target.value)}
-            placeholder="Full name — e.g. Grace Mwansa, Polling Agent"
+            placeholder="Full name, e.g. Grace Mwansa, Polling Agent"
             className="w-full px-3 py-2.5 rounded-lg text-sm disabled:opacity-40"
             style={{ backgroundColor: '#E3F4E9', border: '1px solid #CBE6D4', color: '#14402A', outline: 'none' }}
           />

@@ -20,7 +20,7 @@ const OPPORTUNITIES = [
       'Document upload',
     ],
     benefits: [
-      'Be part of history — observe the 2026 election',
+      'Be part of history and observe the 2026 election',
       'Ensure votes are counted fairly',
       'Submit verified results in real time',
       'Receive official BOZ observer credentials',
@@ -146,17 +146,17 @@ const PARTNERSHIP_STATS = [
 const VISION_POINTS = [
   {
     title: 'Export to Global Markets',
-    desc: 'Help Zambian farmers, manufacturers, and entrepreneurs export products to U.S., Chinese, and global markets.',
+    desc: 'Help Zambian farmers, manufacturers and entrepreneurs export to the U.S., China and other markets.',
     icon: Globe,
   },
   {
     title: 'Connect with International Investors',
-    desc: 'Link local businesses with investors from America, China, and around the world to expand market reach.',
+    desc: 'Link local businesses with investors from America, China and around the world.',
     icon: TrendingUp,
   },
   {
     title: 'Navigate Trade Regulations',
-    desc: 'Expert guidance to navigate trade regulations across multiple countries and build sustainable relationships.',
+    desc: 'Get expert help with trade rules in different countries and build partnerships that last.',
     icon: Briefcase,
   },
 ];
@@ -259,7 +259,7 @@ export function OpportunitiesPage() {
             GLOBAL <span style={{ color: 'var(--boz-gold)' }}>OPPORTUNITIES</span>
           </h1>
           <p style={{ color: 'rgba(255,255,255,0.92)', fontSize: '1rem', lineHeight: 1.8, maxWidth: '640px', margin: '0 auto' }}>
-            Unite Zambians, Americans, Chinese, and people from across the world — forging lasting people-to-people and economic ties between our nation and the global community, one ward at a time.
+            We want to bring together Zambians, Americans, Chinese and people from all over the world, and build lasting friendships and business ties, one ward at a time.
           </p>
         </div>
       </section>
@@ -277,10 +277,10 @@ export function OpportunitiesPage() {
 
           <div className="max-w-4xl mx-auto mb-16">
             <p className="text-center leading-relaxed mb-6" style={{ color: '#4b5563', fontSize: '1.05rem', lineHeight: 1.9 }}>
-              We connect Zambia's 1,858 wards with over 7,000 U.S. local chambers of commerce, a growing network of Chinese business associations, and international trade partners from every corner of the globe. Together, this powerful network drives economic growth, expands opportunity, and strengthens Zambia's place in the world.
+              We connect Zambia's 1,858 wards with over 7,000 U.S. local chambers of commerce, a growing network of Chinese business associations and trade partners from around the world. Together they help our economy grow, open new opportunities and give Zambia a stronger place in the world.
             </p>
             <p className="text-center leading-relaxed" style={{ color: '#4b5563', fontSize: '1.05rem', lineHeight: 1.9 }}>
-              Through these strategic partnerships, every Zambian ward gains a direct link to the United States, China, and beyond — unlocking export markets, attracting investment, and empowering local entrepreneurs to compete on a global stage.
+              Through these partnerships, every Zambian ward gains a direct link to the United States, China and beyond. It opens export markets, brings in investment and helps local entrepreneurs compete around the world.
             </p>
           </div>
 
@@ -351,7 +351,7 @@ export function OpportunitiesPage() {
             JOIN AS A MEMBER TODAY
           </h2>
           <p className="mb-8 text-sm leading-relaxed max-w-2xl mx-auto" style={{ color: '#ffffff' }}>
-            Become a member today and unlock the full benefits of our platform, including access to partnerships, cooperative registration, and internship opportunities. Together, we're building a brighter future for Zambian businesses on the global stage.
+            Become a member today and get access to partnerships, cooperative registration and internships. Together we can give Zambian businesses a brighter future.
           </p>
           <Link
             to="/register/member"
@@ -369,7 +369,7 @@ export function OpportunitiesPage() {
       <section className="py-20 px-4 text-center" style={{ backgroundColor: '#fff' }}>
         <div className="max-w-3xl mx-auto">
           <blockquote className="mb-6" style={{ fontFamily: 'Georgia, serif', fontSize: 'clamp(1.2rem, 2.5vw, 1.6rem)', color: NAVY, lineHeight: 1.8, fontStyle: 'italic' }}>
-            "This is our vision: a Zambia fully connected to the world — to America, to China, and to every nation willing to grow with us."
+            "This is our vision: a Zambia fully connected to the world, to America, to China and to every nation willing to grow with us."
           </blockquote>
           <div className="w-20 h-1 mx-auto rounded-full" style={{ backgroundColor: O }} />
         </div>

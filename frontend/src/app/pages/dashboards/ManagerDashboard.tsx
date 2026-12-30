@@ -139,7 +139,7 @@ function VoterTurnoutSection() {
       <div className="flex items-center justify-between mb-2">
         <div>
           <h2 style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.4rem', letterSpacing: '0.04em', color: '#14402A' }}>Voter Turnout by Provinces</h2>
-          <p style={{ color: '#45604F', fontSize: '0.8rem', marginTop: 3 }}>2026 Zambian General Elections — Admin only · ECZ Electoral Register</p>
+          <p style={{ color: '#45604F', fontSize: '0.8rem', marginTop: 3 }}>2026 Zambian General Elections · Admin only · ECZ Electoral Register</p>
         </div>
         <button
           onClick={() => setEditMode(v => !v)}
@@ -351,7 +351,7 @@ export default function ManagerDashboard() {
             )}
             <div className="mb-6">
               <h2 style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.4rem', letterSpacing: '0.04em', color: '#14402A' }}>Manager Dashboard</h2>
-              <p style={{ color: '#45604F', fontSize: '0.82rem', marginTop: 4 }}>2026 Zambian General Elections — National Electoral Register (ECZ Official)</p>
+              <p style={{ color: '#45604F', fontSize: '0.82rem', marginTop: 4 }}>2026 Zambian General Elections: National Electoral Register (ECZ Official)</p>
             </div>
             <div className="grid grid-cols-2 md:grid-cols-3 gap-4 mb-6">
               <StatCard label="Registered Voters" value={totalRegistered.toLocaleString()} sub="ECZ Electoral Register 2026" accentColor={A} icon={<Users size={16} />} />
@@ -361,7 +361,7 @@ export default function ManagerDashboard() {
               <StatCard label="Districts" value={totalDistricts.toLocaleString()} accentColor={A} />
               <StatCard label="Provinces" value="10" accentColor={A} />
             </div>
-            <DashCard title="Province — Registered Voters">
+            <DashCard title="Province: Registered Voters">
               <div className="space-y-3">
                 {provinceStats.map(p => (
                   <div key={p.id} className="flex items-center gap-3 py-1">
@@ -410,7 +410,7 @@ export default function ManagerDashboard() {
           <Suspense fallback={<SectionLoader />}>
             <VoterVerification
               pollingStationId="ps-mapanza-01"
-              pollingStationName="National Oversight — All Stations"
+              pollingStationName="National Oversight: All Stations"
               agentName={`${manager.firstName} ${manager.lastName}`}
               accentColor={A}
             />
@@ -447,7 +447,7 @@ export default function ManagerDashboard() {
           <div>
             <div className="mb-6">
               <h2 style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.4rem', letterSpacing: '0.04em', color: '#14402A' }}>Electoral Register by Province</h2>
-              <p style={{ color: '#45604F', fontSize: '0.82rem', marginTop: 4 }}>Source: ECZ — 2026 General Elections official register</p>
+              <p style={{ color: '#45604F', fontSize: '0.82rem', marginTop: 4 }}>Source: ECZ, 2026 General Elections official register</p>
             </div>
             <div className="overflow-x-auto">
               <table className="w-full text-sm rounded-2xl overflow-hidden" style={{ backgroundColor: '#ffffff', border: '1px solid #CBE6D4' }}>
@@ -488,14 +488,14 @@ export default function ManagerDashboard() {
           <SuperAdminGate>
             <div>
               <div className="mb-6">
-                <h2 style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.4rem', letterSpacing: '0.04em', color: '#14402A' }}>Admin Panel — Management Hub</h2>
+                <h2 style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.4rem', letterSpacing: '0.04em', color: '#14402A' }}>Admin Panel: Management Hub</h2>
                 <p style={{ color: '#45604F', fontSize: '0.82rem', marginTop: 4 }}>Manage all content, users, candidates, and system settings</p>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                 {[
                   { key: 'system-setup',      label: 'System Setup',         desc: 'Configure backend, check service health.',                          icon: <Server size={18} />,      color: '#007F3D' },
                   { key: 'election-users',    label: 'Election Users',        desc: 'Create & manage all 7 tiers of election staff.',                    icon: <Users size={18} />,       color: '#007F3D' },
-                  { key: 'shadow-cabinet',    label: 'Shadow Cabinet',        desc: 'Edit Shadow Ministers — names, roles, bios & photos for male & female pages.', icon: <Users size={18} />, color: '#007F3D' },
+                  { key: 'shadow-cabinet',    label: 'Shadow Cabinet',        desc: 'Edit Shadow Ministers: names, roles, bios & photos for male & female pages.', icon: <Users size={18} />, color: '#007F3D' },
                   { key: 'candidates',        label: 'Candidates',            desc: 'Add, edit & remove presidential, MP, mayoral & councillor candidates.', icon: <Shield size={18} />, color: '#007F3D' },
                   { key: 'leadership',        label: 'Party Leadership',      desc: 'Add or remove party leaders and officials.',                        icon: <Crown size={18} />,       color: '#007F3D' },
                   { key: 'news',              label: 'News & Posts',          desc: 'Publish, edit and remove news articles.',                           icon: <Newspaper size={18} />,   color: '#007F3D' },
@@ -509,7 +509,7 @@ export default function ManagerDashboard() {
                   { key: 'registrations',     label: 'Registrations',         desc: 'Approve or reject member registrations.',                           icon: <CheckCircle size={18} />, color: '#007F3D' },
                   { key: 'results-approval',  label: 'Results Approval',      desc: 'Verify and approve polling station results.',                       icon: <CheckCircle size={18} />, color: '#007F3D' },
                   { key: 'presidential-runoff', label: 'Presidential Runoff', desc: 'Declare an Article 101 runoff & archive concluded election years.', icon: <Shield size={18} />,      color: '#007F3D' },
-                  { key: 'past-elections',    label: 'Previous Elections',    desc: 'Upload official results for past Zambian elections (1964–2021).',  icon: <Archive size={18} />,     color: '#007F3D' },
+                  { key: 'past-elections',    label: 'Previous Elections',    desc: 'Upload official results for past Zambian elections (1964 to 2021).',  icon: <Archive size={18} />,     color: '#007F3D' },
                   { key: 'voter-roll-upload', label: 'Voter Roll Upload',     desc: 'Upload the official ECZ voter roll CSV.',                           icon: <FileText size={18} />,    color: '#007F3D' },
                   { key: 'email',             label: 'Email Settings',        desc: 'Configure Resend email service.',                                   icon: <Mail size={18} />,        color: '#007F3D' },
                   { key: 'security-centre',   label: 'Security Centre',       desc: 'Monitor system security and access logs.',                          icon: <ShieldCheck size={18} />, color: '#007F3D' },

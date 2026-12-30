@@ -124,7 +124,7 @@ function StreamForm({ initial, onSave, onCancel }: {
           <label style={lbl}>STREAM / VIDEO URL *</label>
           <input style={inp} value={form.streamUrl} onChange={e => set('streamUrl', e.target.value)} placeholder="https://youtube.com/watch?v=... or https://fb.com/..." />
           <div style={{ fontSize: '11px', color: '#4b5563', marginTop: '-8px', marginBottom: '12px' }}>
-            For YouTube, paste the watch URL or live URL — it will be converted to an embed automatically.
+            For YouTube, paste the watch URL or live URL. It will be converted to an embed automatically.
           </div>
         </div>
         <div>

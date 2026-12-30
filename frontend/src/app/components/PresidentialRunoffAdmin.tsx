@@ -87,9 +87,7 @@ export function PresidentialRunoffAdmin() {
           <h2 className="text-xl font-bold text-foreground">Presidential Runoff & Archive</h2>
         </div>
         <p className="text-sm text-muted-foreground">
-          Article 101 of the Constitution requires a runoff between the top two candidates if no one passes 50% of
-          valid votes cast in Round 1. This declares that runoff explicitly — it is never switched automatically —
-          and archives concluded results by year.
+          Article 101 of the Constitution requires a runoff between the top two candidates if no one passes 50% of valid votes cast in Round 1. This declares that runoff. It is never switched on automatically. It also archives concluded results by year.
         </p>
         {!canManage && (
           <p className="text-xs mt-2 text-amber-600">
@@ -115,7 +113,7 @@ export function PresidentialRunoffAdmin() {
           <div className="flex items-center gap-2 mb-3">
             <span className="px-3 py-1 rounded-full bg-[#007F3D] text-white text-xs font-bold uppercase">Runoff Active</span>
             <span className="text-sm text-foreground">
-              Between the two candidates declared on {config.updatedAt ? new Date(config.updatedAt).toLocaleString() : '—'} by {config.updatedBy}
+              Between the two candidates declared on {config.updatedAt ? new Date(config.updatedAt).toLocaleString() : 'N/A'} by {config.updatedBy}
             </span>
           </div>
         ) : (
@@ -128,11 +126,11 @@ export function PresidentialRunoffAdmin() {
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
           <div className="p-3 rounded-lg bg-muted/50">
             <p className="text-xs text-muted-foreground">Round 1 leader (official results)</p>
-            <p className="text-sm font-bold text-foreground">{leader ? `${leader.candidate.name} — ${leader.percentage.toFixed(2)}%` : '—'}</p>
+            <p className="text-sm font-bold text-foreground">{leader ? `${leader.candidate.name}: ${leader.percentage.toFixed(2)}%` : 'N/A'}</p>
           </div>
           <div className="p-3 rounded-lg bg-muted/50">
             <p className="text-xs text-muted-foreground">Round 1 runner-up</p>
-            <p className="text-sm font-bold text-foreground">{runnerUp ? `${runnerUp.candidate.name} — ${runnerUp.percentage.toFixed(2)}%` : '—'}</p>
+            <p className="text-sm font-bold text-foreground">{runnerUp ? `${runnerUp.candidate.name}: ${runnerUp.percentage.toFixed(2)}%` : 'N/A'}</p>
           </div>
         </div>
 
@@ -150,7 +148,7 @@ export function PresidentialRunoffAdmin() {
               disabled={!canManage || saving || !leader || !runnerUp}
               className="px-4 py-2 bg-[#007F3D] hover:bg-[#007F3D] text-white rounded-lg text-sm font-semibold disabled:opacity-50"
             >
-              Declare Runoff — {leader?.candidate.name ?? '—'} vs {runnerUp?.candidate.name ?? '—'}
+              Declare Runoff: {leader?.candidate.name ?? 'N/A'} vs {runnerUp?.candidate.name ?? 'N/A'}
             </button>
           ) : (
             <button

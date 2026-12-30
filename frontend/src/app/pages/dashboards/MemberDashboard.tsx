@@ -140,7 +140,7 @@ function ElectionSection({ title, icon: Icon, candidate, runningMate, party, slo
 }) {
   return (
     <div className="space-y-6">
-      <DashCard title={`${title} — BOZ Candidate`}>
+      <DashCard title={`${title} (BOZ Candidate)`}>
         <div className="flex items-start gap-6 flex-wrap">
           <div className="w-20 h-20 rounded-full flex items-center justify-center text-3xl shrink-0" style={{ backgroundColor: `${A}15`, border: '2px solid #CBE6D4' }}>
             <Icon className="w-10 h-10" style={{ color: '#007F3D' }} />
@@ -387,7 +387,7 @@ export default function MemberDashboard() {
     // line (distinct id), so which colour was actually chosen carries
     // through to checkout instead of collapsing into one generic line.
     const cartId = colorIndex !== null ? index * 100 + colorIndex + 1 : index;
-    const displayName = colorName ? `${product.name} — ${colorName}` : product.name;
+    const displayName = colorName ? `${product.name} · ${colorName}` : product.name;
     setCart(prev => {
       const existing = prev.find(i => i.id === cartId);
       if (existing) return prev.map(i => i.id === cartId ? { ...i, qty: i.qty + 1 } : i);
@@ -584,7 +584,7 @@ export default function MemberDashboard() {
             ) : products.length === 0 ? (
               <div className="text-center py-12">
                 <ShoppingBag className="w-16 h-16 mx-auto mb-4" style={{ color: '#45604F' }} />
-                <p style={{ color: '#007F3D' }}>Nothing in the shop right now — check back soon.</p>
+                <p style={{ color: '#007F3D' }}>Nothing in the shop right now. Check back soon.</p>
               </div>
             ) : (
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -673,7 +673,7 @@ export default function MemberDashboard() {
         );
 
       case 'election-presidential':
-        return <ElectionSection title="Presidential" icon={Vote} candidate="Vincent Kafula" runningMate="Hon. Tasila Lungu Mwansa" party="Build One Zambia" slogan="Unity · Prosperity · Progress" />;
+        return <ElectionSection title="Presidential" icon={Vote} candidate="Vincent Kafula" party="Build One Zambia" slogan="Unity · Prosperity · Progress" />;
 
       case 'election-mayoral':
         return <ElectionSection title="Mayoral" icon={Building2} candidate="BOZ Mayoral Candidate" party="Build One Zambia" slogan="Building Communities, One Ward at a Time" />;

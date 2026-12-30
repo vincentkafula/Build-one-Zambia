@@ -158,7 +158,7 @@ export default function MemberRegistration() {
       return;
     }
     if (!/^\d{4,6}$/.test(data.pin || '')) {
-      setSecurityError('PIN must be 4–6 digits.');
+      setSecurityError('PIN must be 4 to 6 digits.');
       return;
     }
     if (data.pin !== data.confirmPin) {
@@ -283,7 +283,7 @@ export default function MemberRegistration() {
                 <p className="text-sm font-semibold text-yellow-800 mb-1">What happens next?</p>
                 <ul className="text-sm text-yellow-700 space-y-1 list-disc list-inside">
                   <li>An admin will review and verify your documents</li>
-                  <li>Your account is already created, using the password and PIN you set — it just stays inactive until approved</li>
+                  <li>Your account is already set up with the password and PIN you chose. It will start working once you are approved</li>
                   <li>Return here with your reference number to check your approval status</li>
                 </ul>
               </div>
@@ -644,9 +644,7 @@ export default function MemberRegistration() {
                   Step 5: Create Your Login
                 </h2>
                 <p className="text-sm mb-6" style={{ color: '#6b7280' }}>
-                  Choose the password and PIN you'll use to log in. Your account is created now but stays
-                  inactive until an admin reviews and approves your application — you'll be able to log in
-                  as soon as that happens, using exactly what you set here.
+                  Choose the password and PIN you'll use to log in. We create your account now, but it only starts working once an admin has reviewed and approved your application. You will log in with exactly what you set here.
                 </p>
 
                 <div className="space-y-4 mb-6">
@@ -677,7 +675,7 @@ export default function MemberRegistration() {
                   </div>
                   <div className="grid grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-sm font-medium mb-1.5" style={{ color: '#374151' }}>PIN (4–6 digits)</label>
+                      <label className="block text-sm font-medium mb-1.5" style={{ color: '#374151' }}>PIN (4 to 6 digits)</label>
                       <input
                         type={showPin ? 'text' : 'password'}
                         inputMode="numeric"

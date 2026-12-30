@@ -284,7 +284,7 @@ function QuickImageModal({ product, onDone, onCancel }: {
             <div style={{ color: '#9ca3af' }}>
               <ImagePlus size={36} style={{ margin: '0 auto 10px', display: 'block' }} />
               <p style={{ margin: 0, fontSize: '13px', fontWeight: 600 }}>Drag & drop or click to upload</p>
-              <p style={{ margin: '4px 0 0', fontSize: '11px' }}>JPG, PNG, WebP — max 5MB</p>
+              <p style={{ margin: '4px 0 0', fontSize: '11px' }}>JPG, PNG or WebP, max 5MB</p>
             </div>
           )}
           <input ref={fileRef} type="file" accept="image/*" style={{ display: 'none' }} onChange={e => { const f = e.target.files?.[0]; if (f) handleFile(f); }} />
@@ -716,7 +716,7 @@ function PaymentsTab() {
                     </span>
                   </td>
                   <td style={{ padding: '12px 14px', fontSize: '13px', fontWeight: 700, color: '#111827' }}>K{p.amount.toLocaleString()}</td>
-                  <td style={{ padding: '12px 14px', fontSize: '12px', color: '#6b7280' }}>{p.phone || (p.cardLast4 ? `•••• ${p.cardLast4}` : '—')}</td>
+                  <td style={{ padding: '12px 14px', fontSize: '12px', color: '#6b7280' }}>{p.phone || (p.cardLast4 ? `•••• ${p.cardLast4}` : 'N/A')}</td>
                   <td style={{ padding: '12px 14px' }}>
                     <span style={{ display: 'inline-flex', alignItems: 'center', padding: '3px 8px', borderRadius: '12px', fontSize: '11px', fontWeight: 600, backgroundColor: `${PAY_STATUS[p.status]?.color || '#6b7280'}20`, color: PAY_STATUS[p.status]?.color || '#6b7280' }}>
                       {PAY_STATUS[p.status]?.label || p.status}
@@ -797,7 +797,7 @@ function EmailTab() {
       <div style={{ marginBottom: '20px', padding: '16px 18px', backgroundColor: '#eff6ff', border: '1px solid #bfdbfe', borderRadius: '8px' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '6px' }}>
           <Mail size={16} style={{ color: '#2563eb' }} />
-          <strong style={{ fontSize: '14px', color: '#1e40af' }}>Email System — Powered by Resend</strong>
+          <strong style={{ fontSize: '14px', color: '#1e40af' }}>Email System (powered by Resend)</strong>
         </div>
         <p style={{ fontSize: '13px', color: '#1e40af', margin: 0 }}>
           Emails are automatically sent when orders are placed, payments are confirmed, and statuses are updated. Use the tools below to test or manually resend emails.

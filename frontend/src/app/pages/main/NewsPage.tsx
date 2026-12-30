@@ -1,3 +1,4 @@
+import { plainDashes } from '../../lib/plainDashes';
 import { useState, useEffect } from 'react';
 import { ArrowLeft, Calendar, User, Tag, Search, ArrowRight, Clock } from 'lucide-react';
 import { newsApi, Post, PostListItem, PostCategory } from '../../lib/api';
@@ -145,14 +146,14 @@ export function NewsPage() {
   useEffect(() => {
     setLoading(true);
     newsApi.listPosts({ status: 'published', limit: 100 })
-      .then(res => setPosts(res.posts))
+      .then(res => setPosts(plainDashes(res.posts)))
       .catch(() => setLoadError('Could not load news right now. Please try again shortly.'))
       .finally(() => setLoading(false));
   }, []);
 
   useEffect(() => {
     if (!openArticleId) { setOpenArticle(null); return; }
-    newsApi.getPost(openArticleId).then(res => setOpenArticle(res.post)).catch(() => setOpenArticleId(null));
+    newsApi.getPost(openArticleId).then(res => setOpenArticle(plainDashes(res.post))).catch(() => setOpenArticleId(null));
   }, [openArticleId]);
 
   const filtered = posts.filter(a => {
@@ -195,7 +196,7 @@ export function NewsPage() {
             LATEST <span style={{ color: 'var(--boz-gold)' }}>NEWS</span>
           </h1>
           <p style={{ color: 'rgba(255,255,255,0.92)', fontSize: '1.05rem', lineHeight: 1.85, maxWidth: '520px', margin: '0 auto 40px' }}>
-            Stay informed with press releases, campaign updates, policy announcements, and news from across the Build One Zambia movement.
+            Press releases, campaign updates, policy announcements and news from Build One Zambia.
           </p>
 
           <div style={{ position: 'relative', maxWidth: '480px', margin: '0 auto' }}>

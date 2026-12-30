@@ -123,7 +123,7 @@ export function ContactPage() {
               <Clock className="w-5 h-5 text-accent-foreground" />
               <div>
                 <p className="text-sm font-semibold text-foreground">Response time</p>
-                <p className="text-sm text-muted-foreground">Within 24–48 hours</p>
+                <p className="text-sm text-muted-foreground">Within 24 to 48 hours</p>
               </div>
             </div>
           </div>

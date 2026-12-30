@@ -39,10 +39,7 @@ export function PersistenceStatusBanner() {
           Content you post here is not being saved permanently
         </p>
         <p className="text-red-800 mt-1">
-          The backend has no PostgreSQL database connected, so news posts, shop products, uploaded documents,
-          shadow cabinet entries, leadership additions, and YouTube/live-stream links are only stored temporarily —
-          they will be lost the next time the backend redeploys or restarts. Add a PostgreSQL database in Railway
-          and set <code className="px-1 py-0.5 rounded bg-red-100 font-mono text-xs">DATABASE_URL</code> on the
+          The backend has no PostgreSQL database connected, so news posts, shop products, uploaded documents, shadow cabinet entries, leadership additions and YouTube/live-stream links are only stored temporarily. They will be lost the next time the backend redeploys or restarts. Add a PostgreSQL database in Railway and set <code className="px-1 py-0.5 rounded bg-red-100 font-mono text-xs">DATABASE_URL</code> on the
           backend service to fix this permanently.
         </p>
       </div>

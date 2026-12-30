@@ -77,7 +77,7 @@ function InternshipCooperativesSection() {
         <p className="text-sm py-6 text-center" style={{ color: '#B91C1C' }}>{error}</p>
       ) : (
         <>
-          <p className="text-sm text-[#45604F] mb-4">{district || 'Your district'} — {items.length} registered cooperative{items.length === 1 ? '' : 's'}</p>
+          <p className="text-sm text-[#45604F] mb-4">{district || 'Your district'}: {items.length} registered cooperative{items.length === 1 ? '' : 's'}</p>
           {items.length === 0 ? (
             <div className="rounded-2xl p-8 text-center" style={{ backgroundColor: '#ffffff', border: '1px solid #CBE6D4' }}>
               <p className="text-sm text-[#45604F]">No approved cooperatives registered in your district yet.</p>
@@ -94,8 +94,8 @@ function InternshipCooperativesSection() {
                     <span className="text-xs px-2 py-0.5 rounded-full bg-green-100 text-green-700">Active</span>
                   </div>
                   <div className="border-t border-gray-100 pt-3 space-y-1.5">
-                    <p className="text-xs text-[#45604F] mb-1">Contact Person: <strong className="text-[#45604F]">{String(coop.contactPerson || '—')}</strong></p>
-                    <div className="flex items-center gap-2 text-sm text-[#45604F]"><Phone size={13} className="text-[#45604F]" />{String(coop.contactPhone || '—')}</div>
+                    <p className="text-xs text-[#45604F] mb-1">Contact Person: <strong className="text-[#45604F]">{String(coop.contactPerson || 'N/A')}</strong></p>
+                    <div className="flex items-center gap-2 text-sm text-[#45604F]"><Phone size={13} className="text-[#45604F]" />{String(coop.contactPhone || 'N/A')}</div>
                   </div>
                 </div>
               ))}
@@ -593,7 +593,7 @@ export default function InternshipDashboard() {
     <DashboardShell
       accentColor={A}
       title="Internship Portal"
-      subtitle="BOZ ZAMBIA–US PARTNERSHIP"
+      subtitle="BOZ ZAMBIA-US PARTNERSHIP"
       user={{ name: `${intern.firstName} ${intern.lastName}`, role: `${intern.ward} · ${intern.district}` }}
       navGroups={NAV}
       activeSection={active}

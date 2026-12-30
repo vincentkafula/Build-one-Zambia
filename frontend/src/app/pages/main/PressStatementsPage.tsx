@@ -1,3 +1,4 @@
+import { plainDashes } from '../../lib/plainDashes';
 import { useState, useEffect } from 'react';
 import { FileText, Download, Search, Filter, Calendar, ChevronDown, ExternalLink, Newspaper } from 'lucide-react';
 import { pressApi, PressStatement, PressType } from '../../lib/api';
@@ -174,7 +175,7 @@ export function PressStatementsPage() {
       type: selectedType === 'all' ? undefined : selectedType,
       year: selectedYear === 'all' ? undefined : selectedYear,
     })
-      .then(res => setStatements(res.statements))
+      .then(res => setStatements(plainDashes(res.statements)))
       .catch(() => setStatements([]))
       .finally(() => setLoading(false));
   }, [selectedType, selectedYear]);

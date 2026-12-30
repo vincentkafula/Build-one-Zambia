@@ -196,7 +196,7 @@ function Editor({ initial, onBack }: { initial: Draft; onBack: () => void }) {
         },
       });
       setPlacement(pl);
-      setMsg({ ok: true, text: election.published ? 'Saved and published — it now shows on the results pages.' : 'Saved as draft (not visible to the public yet).' });
+      setMsg({ ok: true, text: election.published ? 'Saved and published. It now shows on the results pages.' : 'Saved as draft (not visible to the public yet).' });
     } catch (e) {
       setMsg({ ok: false, text: e instanceof Error ? e.message : 'Save failed' });
     } finally { setBusy(false); }
@@ -238,13 +238,13 @@ function Editor({ initial, onBack }: { initial: Draft; onBack: () => void }) {
               <strong>Presidential:</strong>{' '}
               {placement.unmatched === 0
                 ? <>all rows matched the official boundaries{placement.dataLevel ? <> (down to <strong>{placement.dataLevel === 'station' ? 'polling station' : placement.dataLevel}</strong> level)</> : null}.</>
-                : <><strong>{placement.unmatched.toLocaleString()} rows</strong> did not match a place and won't show — check: {placement.samples.join('; ')}</>}
+                : <><strong>{placement.unmatched.toLocaleString()} rows</strong> did not match a place and won't show. Check: {placement.samples.join('; ')}</>}
             </div>
           )}
           {raceReports.map(([race, r]) => (
             <div key={race}>
               <strong>{KIND_LABEL[race]}:</strong> results for <strong>{r.seatsWithResults}</strong> {race === 'mayoral' ? 'councils' : race === 'councillor' ? 'wards' : 'constituencies'}
-              {r.unmatched === 0 ? ', all rows matched.' : <> — <strong>{r.unmatched.toLocaleString()} rows</strong> did not match a place and won't show. Check: {r.samples.join('; ')}</>}
+              {r.unmatched === 0 ? ', all rows matched.' : <>. <strong>{r.unmatched.toLocaleString()} rows</strong> did not match a place and won't show. Check: {r.samples.join('; ')}</>}
             </div>
           ))}
         </div>
@@ -295,7 +295,7 @@ function Editor({ initial, onBack }: { initial: Draft; onBack: () => void }) {
               <p className="mt-2 mb-2" style={{ color: '#45604F', fontSize: '0.75rem', lineHeight: 1.5 }}>{k.help}</p>
               <p className="mb-3" style={{ color: '#45604F', fontSize: '0.7rem' }}>Columns: {k.template.replace(/,/g, ', ')}</p>
               <p className="mb-3 text-xs" style={{ color: pending != null ? '#A84708' : '#45604F' }}>
-                {pending != null ? `${pending.toLocaleString()} rows loaded — not saved yet` : saved ? `${saved.toLocaleString()} rows saved` : 'Nothing uploaded yet'}
+                {pending != null ? `${pending.toLocaleString()} rows loaded, not saved yet` : saved ? `${saved.toLocaleString()} rows saved` : 'Nothing uploaded yet'}
               </p>
               <div className="flex flex-wrap gap-2">
                 <button onClick={() => fileRefs.current[k.key]?.click()}
@@ -311,7 +311,7 @@ function Editor({ initial, onBack }: { initial: Draft; onBack: () => void }) {
                 <label className="flex items-start gap-2 mt-3 text-xs cursor-pointer" style={{ color: '#45604F' }}>
                   <input type="checkbox" className="mt-0.5" checked={!!d.merge[k.key]}
                     onChange={e => setD(prev => ({ ...prev, merge: { ...prev.merge, [k.key]: e.target.checked } }))} />
-                  Add to what's already uploaded — only replace the provinces in this file (for uploading one province at a time)
+                  Add to what's already uploaded. Only replace the provinces in this file (for uploading one province at a time)
                 </label>
               )}
               <input ref={el => { fileRefs.current[k.key] = el; }} type="file" accept=".csv,.xlsx,.xls" hidden

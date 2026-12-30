@@ -13,7 +13,7 @@ async function safeFetch(url: string, options?: RequestInit) {
   const ct = res.headers.get('content-type') || '';
   if (!ct.includes('application/json')) {
     const text = await res.text();
-    if (res.status === 429) throw new Error('Rate limit exceeded — please wait a moment and try again.');
+    if (res.status === 429) throw new Error('Too many requests. Please wait a moment and try again.');
     if (!res.ok) throw new Error(text || `HTTP ${res.status}`);
     return { ok: res.ok, status: res.status, json: async () => ({}) };
   }
@@ -251,7 +251,7 @@ function ResultCard({ result, onMarkVoted, marking }: {
             cursor: marking ? 'not-allowed' : 'pointer',
           }}
         >
-          {marking ? <><RefreshCw size={16} className="animate-spin" /> RECORDING...</> : <><UserCheck size={16} /> ISSUE BALLOT — MARK AS VOTED</>}
+          {marking ? <><RefreshCw size={16} className="animate-spin" /> RECORDING...</> : <><UserCheck size={16} /> ISSUE BALLOT, MARK AS VOTED</>}
         </button>
       )}
     </div>
@@ -379,7 +379,7 @@ export function VoterVerification({ pollingStationId, pollingStationName, agentN
         <div className="flex items-center gap-3 px-4 py-3 rounded-xl mb-4" style={{ backgroundColor: 'rgba(16,185,129,0.12)', border: '1px solid #007F3D' }}>
           <CheckCircle2 size={18} color="#007F3D" />
           <p style={{ color: '#007F3D', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.05em', fontSize: '0.9rem' }}>
-            BALLOT ISSUED — Voter marked as voted successfully.
+            BALLOT ISSUED. Voter marked as voted successfully.
           </p>
         </div>
       )}

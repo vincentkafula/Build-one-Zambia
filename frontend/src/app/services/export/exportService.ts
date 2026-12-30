@@ -114,8 +114,8 @@ class ExportService {
 
     const lines = [
       '====================================================',
-      'BUILD ONE ZAMBIA — ELECTION RESULTS PORTAL',
-      `TALLY REPORT: ${electionType.toUpperCase()} — ${level}`,
+      'BUILD ONE ZAMBIA ELECTION RESULTS PORTAL',
+      `TALLY REPORT: ${electionType.toUpperCase()}, ${level}`,
       `Generated: ${new Date().toLocaleString()}`,
       '====================================================',
       '',

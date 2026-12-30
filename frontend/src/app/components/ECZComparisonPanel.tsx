@@ -157,13 +157,13 @@ export function ECZComparisonPanel({
                     {row.agentVotes.toLocaleString()}
                   </td>
                   <td className="px-4 py-2.5 text-right font-mono font-semibold text-purple-800">
-                    {row.eczVotes !== null ? row.eczVotes.toLocaleString() : <span className="text-gray-500 font-normal">—</span>}
+                    {row.eczVotes !== null ? row.eczVotes.toLocaleString() : <span className="text-gray-500 font-normal">N/A</span>}
                   </td>
                   <td className="px-4 py-2.5 text-right">
                     {row.diff !== null ? (
                       <DiscrepancyBadge diff={row.diff} />
                     ) : (
-                      <span className="text-gray-500" style={{ fontSize: 11 }}>—</span>
+                      <span className="text-gray-500" style={{ fontSize: 11 }}>N/A</span>
                     )}
                   </td>
                 </tr>
@@ -176,10 +176,10 @@ export function ECZComparisonPanel({
                   {agentTotalVotes.toLocaleString()}
                 </td>
                 <td className="px-4 py-2.5 text-right font-mono font-bold text-purple-800">
-                  {eczTotalVotes !== null ? eczTotalVotes.toLocaleString() : <span className="text-gray-500 font-normal">—</span>}
+                  {eczTotalVotes !== null ? eczTotalVotes.toLocaleString() : <span className="text-gray-500 font-normal">N/A</span>}
                 </td>
                 <td className="px-4 py-2.5 text-right">
-                  {totalVotesDiff !== null ? <DiscrepancyBadge diff={totalVotesDiff} /> : <span className="text-gray-500">—</span>}
+                  {totalVotesDiff !== null ? <DiscrepancyBadge diff={totalVotesDiff} /> : <span className="text-gray-500">N/A</span>}
                 </td>
               </tr>
 
@@ -190,10 +190,10 @@ export function ECZComparisonPanel({
                   {agentRejectedBallots.toLocaleString()}
                 </td>
                 <td className="px-4 py-2.5 text-right font-mono font-semibold text-purple-700">
-                  {eczRejected !== null ? eczRejected.toLocaleString() : <span className="text-gray-500 font-normal">—</span>}
+                  {eczRejected !== null ? eczRejected.toLocaleString() : <span className="text-gray-500 font-normal">N/A</span>}
                 </td>
                 <td className="px-4 py-2.5 text-right">
-                  {rejectedDiff !== null ? <DiscrepancyBadge diff={rejectedDiff} /> : <span className="text-gray-500">—</span>}
+                  {rejectedDiff !== null ? <DiscrepancyBadge diff={rejectedDiff} /> : <span className="text-gray-500">N/A</span>}
                 </td>
               </tr>
             </tbody>
