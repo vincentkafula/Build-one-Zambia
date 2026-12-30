@@ -2,6 +2,7 @@ import { Candidate } from '../data/mockData';
 import { Award } from 'lucide-react';
 import { ImageWithFallback } from './figma/ImageWithFallback';
 import { candidatePhotos } from '../data/candidatePhotos';
+import { unconfirmedPhotos } from '../data/pastCandidatePhotos';
 
 interface CandidateCardCompactProps {
   candidate: Candidate;
@@ -81,6 +82,9 @@ export function CandidateCardCompact({ candidate, votes, totalVotes, isLeading: 
       >
         {candidate.party}
       </span>
+      {unconfirmedPhotos.has(candidate.id) && (
+        <p className="text-xs mb-3" style={{ color: '#4b5563' }}>Photo not confirmed</p>
+      )}
 
       {/* Percentage + votes */}
       <div style={{ fontFamily: 'Oswald, sans-serif', fontSize: '26px', fontWeight: 700, color: candidate.partyColor, lineHeight: 1 }}>

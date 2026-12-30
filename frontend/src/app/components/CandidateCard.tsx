@@ -2,6 +2,7 @@ import { Candidate } from '../data/mockData';
 import { Award, Star } from 'lucide-react';
 import { ImageWithFallback } from './figma/ImageWithFallback';
 import { candidatePhotos } from '../data/candidatePhotos';
+import { unconfirmedPhotos } from '../data/pastCandidatePhotos';
 
 interface CandidateCardProps {
   candidate: Candidate;
@@ -134,6 +135,9 @@ export function CandidateCard({ candidate, votes, totalVotes, rank, isLeading: r
                 {candidate.party}
               </span>
             </div>
+            {unconfirmedPhotos.has(candidate.id) && (
+              <p className="text-xs mt-1" style={{ color: '#4b5563' }}>Photo not confirmed</p>
+            )}
           </div>
 
           {/* Vote count + percentage */}

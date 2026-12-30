@@ -40,6 +40,7 @@ import fredrickMutesa from '../../assets/photos/past/fredrick-mutesa.png';
 import godfreyMiyanda from '../../assets/photos/past/godfrey-miyanda.png';
 import nganduMagande from '../../assets/photos/past/ngandu-magande.png';
 import eliasChipimo from '../../assets/photos/past/elias-chipimo.png';
+import yobertShamapande from '../../assets/photos/past/yobert-shamapande.png';
 
 const PEOPLE: { id: string; name: RegExp; photo: string }[] = [
   { id: 'past-dean-mungomba', name: /^dean.*mungomba$/, photo: deanMungomba },
@@ -80,6 +81,7 @@ const PEOPLE: { id: string; name: RegExp; photo: string }[] = [
   { id: 'past-godfrey-miyanda', name: /godfrey.*miyanda$/, photo: godfreyMiyanda },
   { id: 'past-ngandu-magande', name: /^ng.*magande$/, photo: nganduMagande },
   { id: 'past-elias-chipimo', name: /^elias.*chipimo$/, photo: eliasChipimo },
+  { id: 'past-yobert-shamapande', name: /yobert.*shamapande$/, photo: yobertShamapande },
 ];
 
 export const pastCandidatePhotos: Record<string, string> = Object.fromEntries(PEOPLE.map(p => [p.id, p.photo]));
@@ -88,3 +90,6 @@ export const pastCandidatePhotos: Record<string, string> = Object.fromEntries(PE
 export const pastCandidateId = (name: string) =>
   // Dan Pule also stood in 2026, where his photo is stored as "dp".
   /^daniel.*pule$/.test(name) ? 'dp' : PEOPLE.find(p => p.name.test(name))?.id;
+
+/** Photos nobody has confirmed show this person. The card says so. Remove the id once it is confirmed. */
+export const unconfirmedPhotos = new Set(['past-yobert-shamapande']);
