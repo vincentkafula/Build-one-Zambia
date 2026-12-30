@@ -489,7 +489,7 @@ export function CampaignPage() {
     <div style={{ backgroundColor: '#f8fafc', fontFamily: 'Open Sans, sans-serif', color: '#1f2937' }}>
 
       {/* Hero */}
-      <section className="relative py-24 px-4 text-center overflow-hidden" style={{ background: 'linear-gradient(160deg, #007F3D 0%, #007F3D 45%, #007F3D 100%)' }}>
+      <section className="relative py-12 sm:py-14 px-4 text-center overflow-hidden" style={{ background: 'linear-gradient(160deg, #007F3D 0%, #007F3D 45%, #007F3D 100%)' }}>
         {/* Radial glow */}
         <div className="absolute inset-0 opacity-20" style={{ backgroundImage: 'radial-gradient(circle at 50% 35%, #ffffff 0%, transparent 60%)' }} />
         <div className="relative max-w-4xl mx-auto">
