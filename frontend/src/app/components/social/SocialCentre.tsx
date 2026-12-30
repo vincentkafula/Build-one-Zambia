@@ -193,7 +193,7 @@ function Accounts({ overview: o, reload }: { overview: Overview; reload: () => v
       <Card title="What still has to be set up">
         <ul className="divide-y divide-gray-100">
           {state(o.setup.vault, 'Safe storage for account access', 'Add SECRETS_KEY (a long random text) to the Backend service in Railway.')}
-          {state(o.setup.meta, 'Facebook and Instagram', `Make an app at developers.facebook.com, add META_APP_ID and META_APP_SECRET in Railway, and enter this return address in the app: ${o.setup.metaCallback}. Meta must review the app and verify the party before other people can see its posts.`)}
+          {state(o.setup.meta, 'Facebook and Instagram', `Make an app at developers.facebook.com, add META_APP_ID and META_APP_SECRET in Railway, and enter this return address in the app: ${o.setup.metaCallback}. Connect with a Facebook account that is an administrator of the app and of the Page, and switch the app to Live, or only you will see the posts.`)}
           {state(o.setup.threads, 'Threads', `Make a Threads app at developers.facebook.com, add THREADS_APP_ID and THREADS_APP_SECRET, and enter this return address: ${o.setup.threadsCallback}`)}
           {state(o.setup.ai, 'Writing assistant', 'Make a key at console.anthropic.com and add it as ANTHROPIC_API_KEY. It costs money for each text.')}
         </ul>
