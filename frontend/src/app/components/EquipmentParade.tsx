@@ -3,6 +3,7 @@ import { ChevronLeft, ChevronRight } from 'lucide-react';
 import harvesterImg from '../../assets/hero/harvester.webp';
 import plowImg from '../../assets/hero/plow.webp';
 import roadBuildingImg from '../../assets/hero/road-building.webp';
+import stoneCrusherImg from '../../assets/hero/stone-crusher.webp';
 
 interface Slide {
   label: string;
@@ -24,7 +25,7 @@ const EQUIPMENT: Slide[] = [
   { label: 'GRADER', caption: 'Road graders levelling the path for Zambia\'s future', src: roadBuildingImg, position: '50% 50%' },
   { label: 'TOWER CRANE', caption: 'Tower cranes building a stronger Zambia', ...stock('photo-1535732759880-bbd5c7265e3f'), position: '50% 30%' },
   { label: 'HARVESTER', caption: 'Combine harvesters bringing in the national harvest', src: harvesterImg, position: '50% 45%' },
-  { label: 'LARGE STONE CRUSHER', caption: 'Heavy quarry machinery processing Zambia\'s rich minerals', ...stock('photo-1680463990599-9d318aaecf71'), position: '50% 85%' },
+  { label: 'LARGE STONE CRUSHER', caption: 'Heavy quarry machinery processing Zambia\'s rich minerals', src: stoneCrusherImg, position: '50% 40%' },
   { label: 'PLANTER', caption: 'Precision planters seeding Zambia\'s food security', ...stock('photo-1655048410161-a5a908bb54a7'), position: '50% 55%' },
   { label: 'PLOW', caption: 'Plows preparing fertile Zambian soil for abundance', src: plowImg, position: '50% 30%' },
 ];
