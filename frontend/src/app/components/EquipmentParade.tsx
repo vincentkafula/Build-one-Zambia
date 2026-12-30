@@ -1,5 +1,5 @@
-import { useState, useEffect, useCallback } from 'react';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { useState, useEffect, useCallback, type ReactNode } from 'react';
+import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react';
 import harvesterImg from '../../assets/hero/harvester.webp';
 import planterImg from '../../assets/hero/planter.webp';
 import plowImg from '../../assets/hero/plow.webp';
@@ -33,12 +33,14 @@ const EQUIPMENT: Slide[] = [
 ];
 
 const SLIDE_DURATION = 5500; // ms per slide
-const ARROW = 'absolute top-1/2 -translate-y-1/2 w-11 h-11 sm:w-12 sm:h-12 rounded-full flex items-center justify-center bg-white/90 hover:bg-white shadow-lg transition-colors';
+const ARROW = 'absolute z-10 top-[130px] sm:top-[36%] -translate-y-1/2 w-11 h-11 sm:w-12 sm:h-12 rounded-full flex items-center justify-center bg-white/90 hover:bg-white shadow-lg transition-colors';
 
-export function EquipmentParade() {
+/** Campaign hero: the page's heading (children) on top of a full-width slideshow. */
+export function EquipmentParade({ children }: { children: ReactNode }) {
   const total = EQUIPMENT.length;
   const [current, setCurrent] = useState(0);
-  const [paused, setPaused] = useState(false);
+  const [held, setHeld] = useState(false);
+  const [stopped, setStopped] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   // Pictures load only when they are about to be shown, then stay ready.
   const [ready, setReady] = useState<Set<number>>(() => new Set([0, 1]));
 
@@ -49,25 +51,21 @@ export function EquipmentParade() {
   }, [total]);
 
   useEffect(() => {
-    if (paused || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (held || stopped) return;
     const t = setTimeout(() => goTo(current + 1), SLIDE_DURATION);
     return () => clearTimeout(t);
-  }, [current, paused, goTo]);
+  }, [current, held, stopped, goTo]);
 
   const slide = EQUIPMENT[current];
 
   return (
     <section
       aria-label="Equipment pictures"
-      className="relative w-full"
-      style={{ backgroundColor: '#007F3D' }}
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-      onFocus={() => setPaused(true)}
-      onBlur={() => setPaused(false)}
+      className="relative w-full overflow-hidden flex flex-col justify-end sm:min-h-[560px] lg:min-h-[max(540px,calc(100vh-160px))] lg:max-h-[1000px]"
+      style={{ backgroundColor: '#007F3D', color: '#ffffff' }}
     >
-      {/* Pictures run the full width of the screen, with nothing laid over them but the label and arrows */}
-      <div className="relative w-full overflow-hidden aspect-[3/2] sm:aspect-[16/9] sm:max-h-[78vh] sm:min-h-[420px]">
+      {/* Pictures: behind everything on larger screens, the top part of the hero on phones */}
+      <div className="absolute inset-x-0 top-0 h-[340px] sm:h-full">
         {EQUIPMENT.map((s, i) => ready.has(i) && (
           <img
             key={s.label}
@@ -80,30 +78,45 @@ export function EquipmentParade() {
             style={{ objectPosition: s.position, opacity: i === current ? 1 : 0 }}
           />
         ))}
-
-        <button onClick={() => goTo(current - 1)} aria-label="Previous" className={`${ARROW} left-3 sm:left-6`} style={{ color: '#007F3D' }}>
-          <ChevronLeft size={24} />
-        </button>
-        <button onClick={() => goTo(current + 1)} aria-label="Next" className={`${ARROW} right-3 sm:right-6`} style={{ color: '#007F3D' }}>
-          <ChevronRight size={24} />
-        </button>
+        {/* Green fade at the bottom only, so the words are easy to read and the machines stay bright */}
+        <div className="absolute inset-x-0 bottom-0 h-[55%] sm:h-[480px] lg:h-[330px] pointer-events-none hero-fade" />
       </div>
 
-      {/* Label: a green card on the picture on larger screens, a strip under it on phones and tablets */}
-      <div className="px-5 py-5 lg:absolute lg:left-6 lg:bottom-6 lg:px-7 lg:rounded-2xl lg:shadow-xl lg:min-w-[340px]" style={{ backgroundColor: '#007F3D', color: '#ffffff' }}>
-        <div className="flex items-baseline justify-between gap-6">
-          <span style={{ fontFamily: 'Oswald, sans-serif', fontSize: 'clamp(1.6rem, 2.6vw, 2.3rem)', fontWeight: 700, letterSpacing: '0.05em', lineHeight: 1.1 }}>{slide.label}</span>
-          <span className="shrink-0" style={{ fontFamily: 'Oswald, sans-serif', fontSize: '13px', letterSpacing: '0.12em', color: 'var(--boz-gold)' }}>
-            {String(current + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}
-          </span>
-        </div>
-        <p className="mt-1.5" style={{ fontSize: '15px' }}>{slide.caption}</p>
-        <div className="flex gap-1 mt-2 -ml-1.5">
-          {EQUIPMENT.map((s, i) => (
-            <button key={s.label} onClick={() => goTo(i)} aria-label={s.label} aria-current={i === current} className="h-6 px-1.5 flex items-center">
-              <span className="block h-2.5 rounded-full transition-all duration-300" style={{ width: i === current ? '32px' : '10px', backgroundColor: i === current ? 'var(--boz-gold)' : 'rgba(255,255,255,0.5)' }} />
+      <button onClick={() => goTo(current - 1)} aria-label="Previous" className={`${ARROW} left-3 sm:left-6`} style={{ color: '#007F3D' }}>
+        <ChevronLeft size={24} />
+      </button>
+      <button onClick={() => goTo(current + 1)} aria-label="Next" className={`${ARROW} right-3 sm:right-6`} style={{ color: '#007F3D' }}>
+        <ChevronRight size={24} />
+      </button>
+
+      <div className="relative w-full max-w-7xl mx-auto px-5 lg:px-8 pt-[235px] sm:pt-0 pb-6 lg:pb-8 flex flex-col lg:flex-row lg:items-end lg:justify-between gap-5 lg:gap-12">
+        <div className="max-w-3xl">{children}</div>
+
+        {/* Which machine is showing */}
+        <div
+          className="shrink-0 lg:w-[300px] pt-4 lg:pt-0 lg:pl-6 border-t lg:border-t-0 lg:border-l border-white/40"
+          onMouseEnter={() => setHeld(true)}
+          onMouseLeave={() => setHeld(false)}
+        >
+          <div className="flex items-baseline justify-between gap-4">
+            <span style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.2rem', fontWeight: 600, letterSpacing: '0.06em', lineHeight: 1.2 }}>{slide.label}</span>
+            <span className="shrink-0" style={{ fontFamily: 'Oswald, sans-serif', fontSize: '13px', letterSpacing: '0.12em', color: 'var(--boz-gold)' }}>
+              {String(current + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}
+            </span>
+          </div>
+          <p className="mt-1 lg:min-h-[42px]" style={{ fontSize: '14px', lineHeight: 1.5 }}>{slide.caption}</p>
+          <div className="flex items-center justify-between mt-1">
+            <div className="flex gap-1 -ml-1.5">
+              {EQUIPMENT.map((s, i) => (
+                <button key={s.label} onClick={() => goTo(i)} aria-label={s.label} aria-current={i === current} className="h-6 px-1.5 flex items-center">
+                  <span className="block h-2 rounded-full transition-all duration-300" style={{ width: i === current ? '28px' : '8px', backgroundColor: i === current ? 'var(--boz-gold)' : 'rgba(255,255,255,0.65)' }} />
+                </button>
+              ))}
+            </div>
+            <button onClick={() => setStopped(v => !v)} aria-label={stopped ? 'Play slideshow' : 'Pause slideshow'} className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-white/20 transition-colors">
+              {stopped ? <Play size={16} fill="currentColor" /> : <Pause size={16} fill="currentColor" />}
             </button>
-          ))}
+          </div>
         </div>
       </div>
     </section>
