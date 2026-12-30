@@ -13,13 +13,6 @@ export function DevDisclaimer() {
     }
   }, []);
 
-  // Leave room under the page, so the bar never covers the links at the very bottom.
-  useEffect(() => {
-    if (!visible) return;
-    document.body.style.paddingBottom = '64px';
-    return () => { document.body.style.paddingBottom = ''; };
-  }, [visible]);
-
   const dismiss = () => {
     sessionStorage.setItem(STORAGE_KEY, '1');
     setVisible(false);
@@ -28,6 +21,9 @@ export function DevDisclaimer() {
   if (!visible) return null;
 
   return (
+    <>
+    {/* Room under the page, so the bar never covers the links at the very bottom. */}
+    <div aria-hidden style={{ height: '52px', backgroundColor: '#007F3D' }} />
     <div className="boz-sheet-up fixed bottom-0 left-0 right-0 z-50" style={{ boxShadow: '0 -4px 24px rgba(0,0,0,0.25)' }}>
       <div style={{ backgroundColor: '#ffffff', borderTop: '3px solid #f59e0b' }}>
 
@@ -117,5 +113,6 @@ export function DevDisclaimer() {
 
       </div>
     </div>
+    </>
   );
 }
