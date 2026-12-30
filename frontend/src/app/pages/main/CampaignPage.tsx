@@ -3,11 +3,12 @@ import { Link } from 'react-router';
 import { ArrowRight, Truck, Tractor, Home, Gem, Building, ChevronDown, ChevronUp } from 'lucide-react';
 import nationalAssemblyImg from '../../../assets/hero/national-assembly.webp';
 import transportImg from '../../../assets/hero/transport-infrastructure.webp';
+import agricultureImg from '../../../assets/hero/agriculture-mechanisation.webp';
 import { ImageWithFallback } from '../../components/figma/ImageWithFallback';
 import { EquipmentParade } from '../../components/EquipmentParade';
 
 const ROADS_IMG    = transportImg;
-const FARM_IMG     = 'https://images.unsplash.com/photo-1500937386664-56d1dfef3854?w=1400&h=900&fit=crop&auto=format';
+const FARM_IMG     = agricultureImg;
 const HOUSING_IMG  = 'https://images.unsplash.com/photo-1486325212027-8081e485255e?w=1400&h=900&fit=crop&auto=format';
 const MINING_IMG   = 'https://images.unsplash.com/photo-1659174280011-0b9ec848c2d7?w=1400&h=900&fit=crop&auto=format';
 const GOV_IMG      = nationalAssemblyImg;
@@ -205,7 +206,7 @@ function AgriculturePanel() {
             Zambia's fertile soil is one of our greatest national assets. Build One Zambia is committed to placing the tools of modern agriculture directly into the hands of Zambian farmers — through transparent, accountable, cooperative-based models that eliminate middlemen and corruption.
           </BodyText>
         </div>
-        <IntroPicture src={FARM_IMG} alt="Zambian farming" />
+        <IntroPicture position="20% 50%" src={FARM_IMG} alt="Modern farm with tractors, a planter, a combine harvester, irrigation and a spraying drone" />
       </div>
 
       {[
