@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import harvesterImg from '../../assets/hero/harvester.webp';
+import planterImg from '../../assets/hero/planter.webp';
 import plowImg from '../../assets/hero/plow.webp';
 import roadBuildingImg from '../../assets/hero/road-building.webp';
 import stoneCrusherImg from '../../assets/hero/stone-crusher.webp';
@@ -27,7 +28,7 @@ const EQUIPMENT: Slide[] = [
   { label: 'TOWER CRANE', caption: 'Tower cranes building a stronger Zambia', src: towerCraneImg, position: '40% 0%' },
   { label: 'HARVESTER', caption: 'Combine harvesters bringing in the national harvest', src: harvesterImg, position: '50% 45%' },
   { label: 'LARGE STONE CRUSHER', caption: 'Heavy quarry machinery processing Zambia\'s rich minerals', src: stoneCrusherImg, position: '50% 40%' },
-  { label: 'PLANTER', caption: 'Precision planters seeding Zambia\'s food security', ...stock('photo-1655048410161-a5a908bb54a7'), position: '50% 55%' },
+  { label: 'PLANTER', caption: 'Precision planters seeding Zambia\'s food security', src: planterImg, position: '50% 15%' },
   { label: 'PLOW', caption: 'Plows preparing fertile Zambian soil for abundance', src: plowImg, position: '50% 30%' },
 ];
 
