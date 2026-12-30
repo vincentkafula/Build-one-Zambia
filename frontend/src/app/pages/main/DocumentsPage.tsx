@@ -1,3 +1,4 @@
+import { plainDashes } from '../../lib/plainDashes';
 import { useState, useEffect } from 'react';
 import { FileText, Download, Search, BookOpen, Scale, FileCheck, Shield, ChevronRight,
   Eye, FileSpreadsheet, X, Loader2, ExternalLink } from 'lucide-react';
@@ -68,7 +69,7 @@ export function DocumentsPage() {
 
   useEffect(() => {
     documentsApi.list()
-      .then(res => setDocuments(res.documents))
+      .then(res => setDocuments(plainDashes(res.documents)))
       .catch(() => setLoadError('Could not load documents right now. Please try again shortly.'))
       .finally(() => setLoading(false));
   }, []);
@@ -129,7 +130,7 @@ export function DocumentsPage() {
             PARTY <span style={{ color: 'var(--boz-gold)' }}>DOCUMENTS</span>
           </h1>
           <p style={{ color: 'rgba(255,255,255,0.92)', fontSize: '1.05rem', lineHeight: 1.85, maxWidth: '560px', margin: '0 auto 40px' }}>
-            Access, read, and download official Build One Zambia documents — freely available to all Zambians in the spirit of transparency and openness.
+            Read and download official Build One Zambia documents. They are free for all Zambians, because we believe in being open.
           </p>
           <div style={{ position: 'relative', maxWidth: '480px', margin: '0 auto' }}>
             <Search style={{ position: 'absolute', left: '16px', top: '50%', transform: 'translateY(-50%)', width: '16px', height: '16px', color: 'rgba(255,255,255,0.95)' }} />
@@ -220,9 +221,9 @@ export function DocumentsPage() {
                         doc.pages ? `${doc.pages} pages` : null,
                         doc.sizeBytes ? formatBytes(doc.sizeBytes) : null,
                         doc.format?.toUpperCase(),
-                        hasFile ? '✓ Available' : hasExternal ? '↗ External' : '— Coming soon',
+                        hasFile ? '✓ Available' : hasExternal ? '↗ External' : 'Coming soon',
                       ].filter(Boolean).map(chip => (
-                        <span key={chip} style={{ fontSize: '11px', padding: '3px 10px', backgroundColor: '#ffffff', color: chip === '✓ Available' ? '#16a34a' : chip === '— Coming soon' ? '#4b5563' : '#9ca3af', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.06em' }}>
+                        <span key={chip} style={{ fontSize: '11px', padding: '3px 10px', backgroundColor: '#ffffff', color: chip === '✓ Available' ? '#16a34a' : chip === 'Coming soon' ? '#4b5563' : '#9ca3af', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.06em' }}>
                           {chip}
                         </span>
                       ))}
@@ -290,7 +291,7 @@ export function DocumentsPage() {
           Know Your Party. Know Your Rights.
         </h2>
         <p style={{ color: '#ffffff', fontSize: '15px', margin: '0 auto', maxWidth: '500px' }}>
-          An informed citizen is the strongest foundation of democracy. Read, share, and hold us accountable.
+          Democracy is strongest when citizens are informed. Read these documents, share them and hold us accountable.
         </p>
       </section>
 

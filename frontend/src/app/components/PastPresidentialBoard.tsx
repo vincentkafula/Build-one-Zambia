@@ -167,7 +167,7 @@ export function PastPresidentialBoard({ electionId }: { electionId: string }) {
 
   const exportCsv = () => {
     if (!drill || !detail) return;
-    const rows: (string | number)[][] = [[`${detail.title} — Presidential results — ${resultsLabel}`], [], ['Candidate', 'Party', 'Votes', '% of votes cast']];
+    const rows: (string | number)[][] = [[`${detail.title}: Presidential results, ${resultsLabel}`], [], ['Candidate', 'Party', 'Votes', '% of votes cast']];
     results.forEach(r => rows.push([r.candidate, r.party, r.votes, (r.pct ?? 0).toFixed(2)]));
     if (drill.childLevel && drill.children.length) {
       rows.push([], [LEVEL_LABEL[drill.childLevel], 'Leading candidate', 'Party', 'Share %', 'Margin', 'Registered', 'Votes cast', 'Turnout %']);
@@ -209,7 +209,7 @@ export function PastPresidentialBoard({ electionId }: { electionId: string }) {
             <p className="text-sm text-muted-foreground flex items-center gap-1.5 flex-wrap">
               <ShieldCheck className="w-3.5 h-3.5" style={{ color: '#F59E0B' }} />
               <span className="font-semibold text-foreground">Official Results</span>
-              — as declared by the Electoral Commission of Zambia
+              , as declared by the Electoral Commission of Zambia
               {detail.date ? <> · polling day {new Date(detail.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}</> : null}
             </p>
           </div>
@@ -228,7 +228,7 @@ export function PastPresidentialBoard({ electionId }: { electionId: string }) {
           </div>
           <p className="text-sm text-foreground">
             <strong>{winner.candidate}</strong> ({winner.party}) was declared President-elect with <strong>{(winner.pct ?? 0).toFixed(2)}%</strong> of the votes cast
-            {national?.results[1] ? <> — runner-up <strong>{national.results[1].candidate}</strong> ({national.results[1].party}) with {(national.results[1].pct ?? 0).toFixed(2)}%</> : null}.
+            {national?.results[1] ? <>. The runner-up was <strong>{national.results[1].candidate}</strong> ({national.results[1].party}) with {(national.results[1].pct ?? 0).toFixed(2)}%</> : null}.
           </p>
         </div>
       )}
@@ -301,16 +301,16 @@ export function PastPresidentialBoard({ electionId }: { electionId: string }) {
               className="w-full py-3 rounded-xl border-2 border-dashed text-sm font-semibold transition-colors"
               style={{ borderColor: '#DC2626', color: '#DC2626' }}
             >
-              View Full Results — {candidateResults.length - 4} more candidate{candidateResults.length - 4 !== 1 ? 's' : ''}
+              View Full Results: {candidateResults.length - 4} more candidate{candidateResults.length - 4 !== 1 ? 's' : ''}
             </button>
           )}
 
           {/* Stats — directly below the candidates, as on the 2026 board */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <StatCard title="Registered Voters" value={f?.registered ? fmt(f.registered) : '—'} subtitle={scopeLabel} />
-            <StatCard title="Votes Cast" value={f?.totalCast ? fmt(f.totalCast) : '—'} subtitle={scopeLabel} />
-            <StatCard title="Voter Turnout" value={f?.turnoutPct != null ? `${f.turnoutPct.toFixed(1)}%` : '—'} subtitle={scopeLabel} />
-            <StatCard title="Rejected Ballots" value={f?.rejected != null ? fmt(f.rejected) : '—'} subtitle={scopeLabel} />
+            <StatCard title="Registered Voters" value={f?.registered ? fmt(f.registered) : 'N/A'} subtitle={scopeLabel} />
+            <StatCard title="Votes Cast" value={f?.totalCast ? fmt(f.totalCast) : 'N/A'} subtitle={scopeLabel} />
+            <StatCard title="Voter Turnout" value={f?.turnoutPct != null ? `${f.turnoutPct.toFixed(1)}%` : 'N/A'} subtitle={scopeLabel} />
+            <StatCard title="Rejected Ballots" value={f?.rejected != null ? fmt(f.rejected) : 'N/A'} subtitle={scopeLabel} />
           </div>
 
           <p className="text-sm text-muted-foreground text-center sm:text-left">
@@ -371,7 +371,7 @@ export function PastPresidentialBoard({ electionId }: { electionId: string }) {
                 </div>
                 <div className="flex justify-between text-sm mb-4">
                   <span className="text-muted-foreground">Rejected Ballots</span>
-                  <span className="font-semibold">{f?.rejected != null ? fmt(f.rejected) : '—'}</span>
+                  <span className="font-semibold">{f?.rejected != null ? fmt(f.rejected) : 'N/A'}</span>
                 </div>
                 <div className="grid grid-cols-2 gap-x-2 gap-y-1 max-h-44 overflow-y-auto pr-1">
                   {candidateResults.map(c => (
@@ -429,11 +429,11 @@ export function PastPresidentialBoard({ electionId }: { electionId: string }) {
                         ? <span className="text-muted-foreground text-xs">No separate results</span>
                         : <><span className="inline-block w-2 h-2 rounded-full mr-1.5" style={{ background: colorOf(c.winner.party) }} />{c.winner.candidate} <span className="text-muted-foreground">· {c.winner.party}</span></>}
                     </td>
-                    <td className="py-2 pr-4 text-right text-foreground">{c.winner && c.hasResults !== false ? `${(c.winner.pct ?? 0).toFixed(2)}%` : '—'}</td>
-                    <td className="py-2 pr-4 text-right text-foreground hidden sm:table-cell">{c.margin != null ? fmt(c.margin) : '—'}</td>
-                    <td className="py-2 pr-4 text-right text-foreground hidden md:table-cell">{c.registered ? fmt(c.registered) : '—'}</td>
-                    <td className="py-2 pr-4 text-right text-foreground hidden md:table-cell">{c.totalCast ? fmt(c.totalCast) : '—'}</td>
-                    <td className="py-2 pr-2 text-right text-foreground hidden sm:table-cell">{c.turnoutPct != null ? `${c.turnoutPct.toFixed(1)}%` : '—'}</td>
+                    <td className="py-2 pr-4 text-right text-foreground">{c.winner && c.hasResults !== false ? `${(c.winner.pct ?? 0).toFixed(2)}%` : 'N/A'}</td>
+                    <td className="py-2 pr-4 text-right text-foreground hidden sm:table-cell">{c.margin != null ? fmt(c.margin) : 'N/A'}</td>
+                    <td className="py-2 pr-4 text-right text-foreground hidden md:table-cell">{c.registered ? fmt(c.registered) : 'N/A'}</td>
+                    <td className="py-2 pr-4 text-right text-foreground hidden md:table-cell">{c.totalCast ? fmt(c.totalCast) : 'N/A'}</td>
+                    <td className="py-2 pr-2 text-right text-foreground hidden sm:table-cell">{c.turnoutPct != null ? `${c.turnoutPct.toFixed(1)}%` : 'N/A'}</td>
                     <td className="text-muted-foreground"><ChevronRight className="w-4 h-4" /></td>
                   </tr>
                 ))}
@@ -457,10 +457,10 @@ export function PastPresidentialBoard({ electionId }: { electionId: string }) {
                 </div>
                 {st.note && <p className="text-xs text-muted-foreground mb-3 ml-6">Polling district: {st.note}</p>}
                 <div className="grid grid-cols-2 gap-2 text-sm mb-3">
-                  <div><span className="text-muted-foreground">Registered:</span><span className="ml-1 font-semibold text-foreground">{st.registered ? fmt(st.registered) : '—'}</span></div>
-                  <div><span className="text-muted-foreground">Cast:</span><span className="ml-1 font-semibold text-foreground">{st.totalCast ? fmt(st.totalCast) : '—'}</span></div>
-                  <div><span className="text-muted-foreground">Turnout:</span><span className="ml-1 font-semibold text-foreground">{st.turnoutPct != null ? `${st.turnoutPct.toFixed(1)}%` : '—'}</span></div>
-                  <div><span className="text-muted-foreground">Rejected:</span><span className="ml-1 font-semibold text-foreground">{st.rejected != null ? fmt(st.rejected) : '—'}</span></div>
+                  <div><span className="text-muted-foreground">Registered:</span><span className="ml-1 font-semibold text-foreground">{st.registered ? fmt(st.registered) : 'N/A'}</span></div>
+                  <div><span className="text-muted-foreground">Cast:</span><span className="ml-1 font-semibold text-foreground">{st.totalCast ? fmt(st.totalCast) : 'N/A'}</span></div>
+                  <div><span className="text-muted-foreground">Turnout:</span><span className="ml-1 font-semibold text-foreground">{st.turnoutPct != null ? `${st.turnoutPct.toFixed(1)}%` : 'N/A'}</span></div>
+                  <div><span className="text-muted-foreground">Rejected:</span><span className="ml-1 font-semibold text-foreground">{st.rejected != null ? fmt(st.rejected) : 'N/A'}</span></div>
                 </div>
                 {st.results && st.results.length > 0 ? (
                   <div className="space-y-1">

@@ -136,10 +136,10 @@ function loadFlutterwaveScript(forceRetry = false): Promise<boolean> {
       };
       poll();
     };
-    script.onerror = () => finish(false, 'script failed to download (onerror fired — likely blocked)');
+    script.onerror = () => finish(false, 'script failed to download (onerror fired, likely blocked)');
     document.body.appendChild(script);
     // Absolute fallback in case neither onload nor onerror ever fires at all.
-    setTimeout(() => finish(!!window.FlutterwaveCheckout, 'onload/onerror never fired — timed out after 10s'), 10000);
+    setTimeout(() => finish(!!window.FlutterwaveCheckout, 'onload/onerror never fired, timed out after 10s'), 10000);
   });
   return flwLoadPromise;
 }
@@ -375,7 +375,7 @@ export function DonationFlow() {
         return;
       }
       if (!scriptReady || !window.FlutterwaveCheckout) {
-        setSubmitError(`The secure payment widget from Flutterwave could not load. This is often caused by an ad blocker, privacy extension, or VPN blocking checkout.flutterwave.com — try disabling it or using a different browser, then try again. (Detail: ${flwLastFailureReason || 'unknown'})`);
+        setSubmitError(`The secure payment window from Flutterwave could not load. This is often caused by an ad blocker, privacy extension or VPN blocking checkout.flutterwave.com. Try turning it off or using a different browser, then try again. (Detail: ${flwLastFailureReason || 'unknown'})`);
         setShowLinkFallback(true);
         setPendingDonationId(donationId);
         setProcessing(false);
@@ -391,8 +391,8 @@ export function DonationFlow() {
         payment_options: 'card',
         customer: { email: s.email, name: s.name },
         customizations: {
-          title: 'Build One Zambia — Donation',
-          description: `${amt} donation — ${s.name}`,
+          title: 'Build One Zambia Donation',
+          description: `${amt} donation from ${s.name}`,
           logo: 'https://buildonezambia.com/logo.png',
         },
         callback: async (response: { status: string; transaction_id: number }) => {
@@ -458,7 +458,7 @@ export function DonationFlow() {
           </p>
         ) : (
           <p style={{ color: '#9ca3af', fontSize: '15px', lineHeight: 1.8, maxWidth: '420px', margin: '0 auto 8px' }}>
-            Your donation of <strong style={{ color: '#111111' }}>{amt}</strong> has been recorded and is awaiting confirmation — our team will verify your {s.category === 'bank' ? 'bank transfer' : 'mobile money payment'} and email a receipt to <strong style={{ color: '#111111' }}>{s.email}</strong>.
+            Your donation of <strong style={{ color: '#111111' }}>{amt}</strong> has been recorded and is waiting for confirmation. Our team will verify your {s.category === 'bank' ? 'bank transfer' : 'mobile money payment'} and email a receipt to <strong style={{ color: '#111111' }}>{s.email}</strong>.
           </p>
         )}
         <p style={{ color: '#6b7280', fontSize: '13px', marginBottom: '32px' }}>Together we build One Zambia. Thank you for your support.</p>
@@ -482,7 +482,7 @@ export function DonationFlow() {
 
   const methodLabel =
     s.category === 'card'   ? 'Card Payment (via Flutterwave)' :
-    s.category === 'bank'   ? `Bank Transfer — ${s.bank ? BANKS[s.bank].label : ''}` :
+    s.category === 'bank'   ? `Bank Transfer: ${s.bank ? BANKS[s.bank].label : ''}` :
     s.category === 'mobile' ? `${s.net ? NETS[s.net].label : ''} (+260 ${s.phone})` : '';
 
   // ── Shared button styles ────────────────────────────────────────────────────
@@ -511,7 +511,7 @@ export function DonationFlow() {
       {step === 1 && (
         <div>
           <h3 style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.4rem', letterSpacing: '0.04em', color: '#111111', marginBottom: '6px' }}>CHOOSE YOUR AMOUNT</h3>
-          <p style={{ color: '#6b7280', fontSize: '14px', marginBottom: '28px' }}>Every kwacha goes directly to grassroots outreach across all 10 provinces.</p>
+          <p style={{ color: '#6b7280', fontSize: '14px', marginBottom: '28px' }}>Every kwacha goes directly to work in communities across all 10 provinces.</p>
 
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '12px', marginBottom: '16px' }}>
             {TIERS.map(t => (
@@ -566,7 +566,7 @@ export function DonationFlow() {
         <div>
           <h3 style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.4rem', letterSpacing: '0.04em', color: '#111111', marginBottom: '6px' }}>SELECT PAYMENT METHOD</h3>
           <p style={{ color: '#6b7280', fontSize: '14px', marginBottom: '28px' }}>
-            Donating <span style={{ color: '#dc2626' }}>{amt}</span> — choose how you'd like to pay.
+            Donating <span style={{ color: '#dc2626' }}>{amt}</span>. Choose how you'd like to pay.
           </p>
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', marginBottom: '32px' }}>
@@ -644,8 +644,7 @@ export function DonationFlow() {
             <>
               <h3 style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.4rem', letterSpacing: '0.04em', color: '#111111', marginBottom: '6px' }}>CARD PAYMENT</h3>
               <p style={{ color: '#6b7280', fontSize: '14px', marginBottom: '24px' }}>
-                You'll enter your card details securely on Flutterwave's own payment screen after you confirm below —
-                nothing is collected or stored on this site.
+                After you confirm below, you will enter your card details on Flutterwave's own secure payment screen. Nothing is collected or stored on this site.
               </p>
 
               <div style={{

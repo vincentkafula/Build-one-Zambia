@@ -244,5 +244,5 @@ export function resolveCandidate(id: string): { id: string; name: string; party:
   const known = presidentialCandidates.find(c => c.id === id)
     || (ALL_KNOWN_CANDIDATES[id] ? { id, ...ALL_KNOWN_CANDIDATES[id] } as Candidate : null)
     || (MP_CANDIDATES_BY_ID[id] ? MP_CANDIDATES_BY_ID[id] as Candidate : null);
-  return known || { id, name: id, party: '—', partyColor: '#6b7280' };
+  return known || { id, name: id, party: 'N/A', partyColor: '#6b7280' };
 }

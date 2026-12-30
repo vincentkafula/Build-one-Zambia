@@ -191,7 +191,7 @@ class APIClient {
       const ct = response.headers.get('content-type') || '';
       if (!ct.includes('application/json')) {
         const text = await response.text();
-        if (response.status === 429) throw new Error('Rate limit exceeded — please wait a moment and try again.');
+        if (response.status === 429) throw new Error('Too many requests. Please wait a moment and try again.');
         throw new Error(text || `HTTP ${response.status}`);
       }
       const error = await response.json().catch(() => ({ error: 'Unknown error' }));

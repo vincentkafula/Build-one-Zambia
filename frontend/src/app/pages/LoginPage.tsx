@@ -172,7 +172,7 @@ export default function LoginPage() {
               {loading ? (
                 <span className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
               ) : lockoutMs > 0 ? (
-                <><Timer className="w-4 h-4" /> Locked — {Math.ceil(lockoutMs / 1000)}s</>
+                <><Timer className="w-4 h-4" /> Locked: {Math.ceil(lockoutMs / 1000)}s</>
               ) : (
                 <>Sign In <ChevronRight className="w-4 h-4" /></>
               )}

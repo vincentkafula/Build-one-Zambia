@@ -65,9 +65,9 @@ function loadFlutterwaveScript(forceRetry = false): Promise<boolean> {
       };
       poll();
     };
-    script.onerror = () => finish(false, 'script failed to download (onerror fired — likely blocked)');
+    script.onerror = () => finish(false, 'script failed to download (onerror fired, likely blocked)');
     document.body.appendChild(script);
-    setTimeout(() => finish(!!window.FlutterwaveCheckout, 'onload/onerror never fired — timed out after 10s'), 10000);
+    setTimeout(() => finish(!!window.FlutterwaveCheckout, 'onload/onerror never fired, timed out after 10s'), 10000);
   });
   return flwLoadPromise;
 }
@@ -292,7 +292,7 @@ export function ShopCheckout({ cart, onClose, onUpdateQty, onRemove, buyer }: Pr
       return;
     }
     if (!scriptReady || !window.FlutterwaveCheckout) {
-      setError(`The secure payment widget from Flutterwave could not load. This is often caused by an ad blocker, privacy extension, or VPN blocking checkout.flutterwave.com — try disabling it or using a different browser, then try again. (Detail: ${flwLastFailureReason || 'unknown'})`);
+      setError(`The secure payment window from Flutterwave could not load. This is often caused by an ad blocker, privacy extension or VPN blocking checkout.flutterwave.com. Try turning it off or using a different browser, then try again. (Detail: ${flwLastFailureReason || 'unknown'})`);
       setShowLinkFallback(true);
       setPendingOrderId(oId);
       setProcessing(false);
@@ -319,7 +319,7 @@ export function ShopCheckout({ cart, onClose, onUpdateQty, onRemove, buyer }: Pr
       meta: { orderId: oId },
       customizations: {
         title: 'BOZ Campaign Shop',
-        description: `Order #${oId.slice(-8).toUpperCase()} — ${cart.length} item${cart.length !== 1 ? 's' : ''}`,
+        description: `Order #${oId.slice(-8).toUpperCase()}: ${cart.length} item${cart.length !== 1 ? 's' : ''}`,
         logo: 'https://buildonezambia.com/logo.png',
       },
       callback: async (response: { status: string; transaction_id: number; tx_ref: string; flw_ref: string }) => {
@@ -540,7 +540,7 @@ export function ShopCheckout({ cart, onClose, onUpdateQty, onRemove, buyer }: Pr
                     <p style={{ margin: 0, fontSize: '12px', color: '#1f2937', fontFamily: 'Oswald, sans-serif' }}>
                       Shipping to {province}: <strong style={{ color: '#dc2626' }}>K{shippingCost.toLocaleString()}</strong>
                     </p>
-                    <p style={{ margin: '2px 0 0', fontSize: '11px', color: '#4b5563' }}>Delivered within 7–14 business days</p>
+                    <p style={{ margin: '2px 0 0', fontSize: '11px', color: '#4b5563' }}>Delivered within 7 to 14 business days</p>
                   </div>
                 </div>
               )}
@@ -556,9 +556,9 @@ export function ShopCheckout({ cart, onClose, onUpdateQty, onRemove, buyer }: Pr
               <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', marginBottom: '24px' }}>
                 {[
                   { key: 'card' as PayMethod, label: 'Visa / Mastercard', sub: 'Secure card payment via Flutterwave', icon: '💳', color: '#1a3a8f' },
-                  { key: 'airtel' as PayMethod, label: 'Airtel Money', sub: 'Airtel mobile money — USSD push to your phone', icon: '📱', color: '#e2001a' },
-                  { key: 'zamtel' as PayMethod, label: 'Zamtel Money', sub: 'Zamtel mobile money — USSD push to your phone', icon: '📱', color: '#009245' },
-                  { key: 'mtn' as PayMethod, label: 'MTN Money', sub: 'MTN mobile money — USSD push to your phone', icon: '📱', color: '#ffc000' },
+                  { key: 'airtel' as PayMethod, label: 'Airtel Money', sub: 'Airtel mobile money, with a USSD prompt sent to your phone', icon: '📱', color: '#e2001a' },
+                  { key: 'zamtel' as PayMethod, label: 'Zamtel Money', sub: 'Zamtel mobile money, with a USSD prompt sent to your phone', icon: '📱', color: '#009245' },
+                  { key: 'mtn' as PayMethod, label: 'MTN Money', sub: 'MTN mobile money, with a USSD prompt sent to your phone', icon: '📱', color: '#ffc000' },
                 ].map(m => (
                   <button key={m.key} onClick={() => setMethod(m.key)}
                     style={{ display: 'flex', alignItems: 'center', gap: '14px', padding: '14px 16px', backgroundColor: method === m.key ? 'rgba(220,38,38,0.06)' : '#ffffff', border: `1px solid ${method === m.key ? '#dc2626' : '#c9d1cc'}`, cursor: 'pointer', textAlign: 'left', color: '#fff', transition: 'all 0.15s' }}>
@@ -582,7 +582,7 @@ export function ShopCheckout({ cart, onClose, onUpdateQty, onRemove, buyer }: Pr
                     <p style={{ fontFamily: 'Oswald, sans-serif', fontSize: '12px', letterSpacing: '0.08em', color: '#1d4ed8', margin: 0 }}>SECURE CARD CHECKOUT</p>
                   </div>
                   <p style={{ fontSize: '12px', color: '#4b5563', lineHeight: 1.7, margin: '0 0 10px' }}>
-                    A secure Flutterwave payment popup will open when you click Pay Now. Your card details are processed directly by Flutterwave — we never see your card number.
+                    A secure Flutterwave payment window will open when you click Pay Now. Flutterwave handles your card details directly, and we never see your card number.
                   </p>
                   <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
                     {['VISA', 'MASTERCARD', '3D SECURE', 'PCI DSS'].map(b => (
@@ -608,7 +608,7 @@ export function ShopCheckout({ cart, onClose, onUpdateQty, onRemove, buyer }: Pr
                     <div style={{ backgroundColor: '#ffffff', border: '1px solid #dfe5e1', padding: '14px', fontSize: '12px', color: '#4b5563', lineHeight: 1.8 }}>
                       <p style={{ color: '#111111', fontFamily: 'Oswald, sans-serif', fontSize: '11px', letterSpacing: '0.1em', marginBottom: '8px' }}>HOW IT WORKS</p>
                       <p style={{ margin: '0 0 4px' }}>1. Enter your {net.label} number above</p>
-                      <p style={{ margin: '0 0 4px' }}>2. Click Pay — a USSD prompt is sent to your phone</p>
+                      <p style={{ margin: '0 0 4px' }}>2. Click Pay, and a USSD prompt is sent to your phone</p>
                       <p style={{ margin: '0 0 4px' }}>3. Approve the <strong style={{ color: net.color }}>K{total.toLocaleString()}</strong> payment on your device</p>
                       <p style={{ margin: 0 }}>4. Your order confirms automatically once approved</p>
                     </div>
@@ -710,7 +710,7 @@ export function ShopCheckout({ cart, onClose, onUpdateQty, onRemove, buyer }: Pr
               )}
 
               <p style={{ fontSize: '11px', color: '#4b5563', lineHeight: 1.7 }}>
-                By completing this purchase you confirm all proceeds support the Build One Zambia campaign fund. Items are dispatched within 7–14 business days.
+                By completing this purchase you confirm all proceeds support the Build One Zambia campaign fund. Items are dispatched within 7 to 14 business days.
               </p>
             </>
           )}
@@ -745,7 +745,7 @@ export function ShopCheckout({ cart, onClose, onUpdateQty, onRemove, buyer }: Pr
               <div style={{ backgroundColor: '#ffffff', border: '1px solid #dfe5e1', padding: '16px', textAlign: 'left', marginBottom: '32px' }}>
                 <p style={{ fontFamily: 'Oswald, sans-serif', fontSize: '11px', letterSpacing: '0.1em', color: '#dc2626', marginBottom: '8px' }}>WHAT HAPPENS NEXT</p>
                 <p style={{ fontSize: '12px', color: '#4b5563', lineHeight: 1.8, margin: 0 }}>
-                  {email ? `A confirmation email has been sent to ${email}.` : ''} Our team will contact you on <strong style={{ color: '#1f2937' }}>{phone}</strong> to confirm your order. Items are dispatched to <strong style={{ color: '#1f2937' }}>{city}, {province}</strong> within 7–14 business days.
+                  {email ? `A confirmation email has been sent to ${email}.` : ''} Our team will contact you on <strong style={{ color: '#1f2937' }}>{phone}</strong> to confirm your order. Items are dispatched to <strong style={{ color: '#1f2937' }}>{city}, {province}</strong> within 7 to 14 business days.
                 </p>
               </div>
               <button onClick={close} style={{ ...s.btnRed, maxWidth: '280px', margin: '0 auto' }}>
@@ -785,7 +785,7 @@ export function ShopCheckout({ cart, onClose, onUpdateQty, onRemove, buyer }: Pr
             )}
             {step === 'cart' && cart.length === 0 && (
               <button style={s.btnRed} onClick={close}>
-                Your cart is empty — back to shop
+                Your cart is empty. Back to shop
               </button>
             )}
             {step === 'details' && (

@@ -12,7 +12,7 @@ async function safeFetch(url: string, options?: RequestInit) {
   const ct = res.headers.get('content-type') || '';
   if (!ct.includes('application/json')) {
     const text = await res.text();
-    if (res.status === 429) throw new Error('Rate limit exceeded — please wait a moment and try again.');
+    if (res.status === 429) throw new Error('Too many requests. Please wait a moment and try again.');
     if (!res.ok) throw new Error(text || `HTTP ${res.status}`);
     return { ok: res.ok, status: res.status, json: async () => ({}) };
   }
@@ -124,7 +124,7 @@ function VerificationChainStrip({ chain }: { chain?: VerificationChain }) {
         return (
           <span key={level} className="flex items-center gap-1.5">
             <span
-              title={`${CHAIN_LABELS[level]}: ${status}${entry?.by ? ` — ${entry.by}` : ''}`}
+              title={`${CHAIN_LABELS[level]}: ${status}${entry?.by ? ` (${entry.by})` : ''}`}
               className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full border text-[10px] font-semibold ${colorClass}`}
             >
               {icon}
@@ -191,7 +191,7 @@ function SubmissionRow({
 
   const turnout = sub.registeredVoters > 0
     ? ((sub.totalVotesCast / sub.registeredVoters) * 100).toFixed(1)
-    : '—';
+    : 'N/A';
 
   return (
     <div className={`rounded-xl border overflow-hidden ${sub.status === 'pending' ? 'border-amber-300' : sub.status === 'approved' ? 'border-green-300' : sub.status === 'rejected' ? 'border-red-300' : 'border-blue-300'}`}>
@@ -254,8 +254,8 @@ function SubmissionRow({
             <div className={`flex items-center justify-between gap-3 rounded-lg px-3 py-2.5 text-sm ${sub.locked !== false ? 'bg-red-50 border border-red-200' : 'bg-amber-50 border border-amber-200'}`}>
               <span className={sub.locked !== false ? 'text-red-800' : 'text-amber-800'}>
                 {sub.locked !== false
-                  ? 'Locked — the agent cannot resubmit or edit this result.'
-                  : 'Unlocked — the agent can submit one corrected result before it locks again.'}
+                  ? 'Locked. The agent cannot resubmit or edit this result.'
+                  : 'Unlocked. The agent can submit one corrected result before it locks again.'}
               </span>
               {sub.locked !== false && (
                 <button
@@ -414,13 +414,13 @@ export function ResultsApprovalQueue() {
           {myLevel && !isOverride && (
             <p className="text-xs mt-1 flex items-center gap-1.5" style={{ color: '#7dd3fc' }}>
               <ShieldCheck className="w-3.5 h-3.5" />
-              Signed in as {CHAIN_LABELS[myLevel]} Manager{electionUser?.scopeName ? ` — ${electionUser.scopeName}` : ''}
+              Signed in as {CHAIN_LABELS[myLevel]} Manager{electionUser?.scopeName ? `: ${electionUser.scopeName}` : ''}
             </p>
           )}
           {isOverride && (
             <p className="text-xs mt-1 flex items-center gap-1.5" style={{ color: '#7dd3fc' }}>
               <ShieldCheck className="w-3.5 h-3.5" />
-              Admin override — you can act at any level on any submission
+              Admin override: you can act at any level on any submission
             </p>
           )}
           {!myLevel && !isOverride && (
@@ -507,7 +507,7 @@ export function ResultsApprovalQueue() {
         <div className="flex flex-col items-center justify-center py-20 text-muted-foreground">
           <Vote className="w-12 h-12 mb-3 opacity-20" />
           <p className="font-medium text-foreground">
-            {filterStatus === 'pending' ? 'No pending submissions — all clear!' : 'No submissions match your filters'}
+            {filterStatus === 'pending' ? 'No pending submissions. All clear!' : 'No submissions match your filters'}
           </p>
           <p className="text-sm mt-1">Polling agents submit results via their dashboard during election day</p>
         </div>

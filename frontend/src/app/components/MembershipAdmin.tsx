@@ -121,7 +121,7 @@ function MemberRow({ member, onGrant, onRevoke, onUpdateTier, onUpdateStatus, lo
           </div>
           <div style={{ display: 'flex', gap: '8px' }}>
             <input value={grantReason} onChange={e => setGrantReason(e.target.value)}
-              placeholder="Reason for granting adoption (optional) — e.g. Active participant, ward mobiliser…"
+              placeholder="Reason for granting adoption (optional), e.g. Active participant, ward mobiliser…"
               style={{ flex: 1, padding: '8px 12px', border: '1px solid #bbf7d0', borderRadius: '6px', fontSize: '13px', outline: 'none' }} />
             <button
               onClick={() => {
@@ -138,7 +138,7 @@ function MemberRow({ member, onGrant, onRevoke, onUpdateTier, onUpdateStatus, lo
               Cancel
             </button>
           </div>
-          {!grantedByName.trim() && <p style={{ margin: '6px 0 0', fontSize: '11px', color: '#b45309' }}>"Granted by" is required — this name appears on the certificate.</p>}
+          {!grantedByName.trim() && <p style={{ margin: '6px 0 0', fontSize: '11px', color: '#b45309' }}>"Granted by" is required. This name appears on the certificate.</p>}
         </div>
       )}
 
@@ -166,7 +166,7 @@ function MemberRow({ member, onGrant, onRevoke, onUpdateTier, onUpdateStatus, lo
           {member.adoptionGranted && (
             <div style={{ padding: '10px 12px', backgroundColor: '#f0fdf4', border: '1px solid #bbf7d0', borderRadius: '8px', marginBottom: '12px', fontSize: '12px', color: '#007F3D' }}>
               <strong>Adoption granted</strong> by {member.adoptionGrantedBy} on {new Date(member.adoptionGrantedAt!).toLocaleDateString('en-ZM')}
-              {member.adoptionReason && <> — "{member.adoptionReason}"</>}
+              {member.adoptionReason && <>:{member.adoptionReason}"</>}
             </div>
           )}
 

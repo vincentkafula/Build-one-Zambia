@@ -30,7 +30,7 @@ export default function PaymentCompletePage() {
     }
     if (!transactionId || !id) {
       setState('error');
-      setMessage('Missing payment details — if you were charged, please contact support with your reference number.');
+      setMessage('Some payment details are missing. If you were charged, please contact support with your reference number.');
       return;
     }
 

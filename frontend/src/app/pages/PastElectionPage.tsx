@@ -77,7 +77,7 @@ export default function PastElectionPage() {
               <div className="mt-10 bg-card border border-border rounded-2xl p-6">
                 <h2 className="text-lg font-bold text-foreground flex items-center gap-2 mb-5">
                   <div className="w-1 h-6 bg-gradient-to-b from-[#DC2626] to-[#F59E0B] rounded-full" />
-                  {data.year} National Assembly — {totalSeats} {totalSeats === 1 ? 'constituency' : 'constituencies'}{province ? ` in ${province}` : ''}
+                  {data.year} National Assembly: {totalSeats} {totalSeats === 1 ? 'constituency' : 'constituencies'}{province ? ` in ${province}` : ''}
                 </h2>
                 <div className="flex h-6 rounded-lg overflow-hidden mb-3">
                   {seats.map(p => <div key={p.party} title={`${p.party}: ${p.seats}`} style={{ width: `${(p.seats / totalSeats) * 100}%`, background: colorOf(p.party) }} />)}
@@ -119,7 +119,7 @@ export default function PastElectionPage() {
                               <td className="py-2 pr-4 text-muted-foreground hidden md:table-cell">{c.province}</td>
                               <td className="py-2 pr-4 text-foreground">{c.winner.candidate}</td>
                               <td className="py-2 pr-4"><span className="inline-block w-2 h-2 rounded-full mr-1.5" style={{ background: colorOf(c.winner.party) }} />{c.winner.party}</td>
-                              <td className="py-2 pr-2 text-right text-foreground">{c.unopposed ? 'Unopposed' : c.margin != null ? fmt(c.margin) : '—'}</td>
+                              <td className="py-2 pr-2 text-right text-foreground">{c.unopposed ? 'Unopposed' : c.margin != null ? fmt(c.margin) : 'N/A'}</td>
                               <td className="text-muted-foreground">{isOpen ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}</td>
                             </tr>
                             {isOpen && (

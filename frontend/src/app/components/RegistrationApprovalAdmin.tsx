@@ -7,7 +7,7 @@ async function safeFetch(url: string, options?: RequestInit) {
   const ct = res.headers.get('content-type') || '';
   if (!ct.includes('application/json')) {
     const text = await res.text();
-    if (res.status === 429) throw new Error('Rate limit exceeded — please wait a moment and try again.');
+    if (res.status === 429) throw new Error('Too many requests. Please wait a moment and try again.');
     if (!res.ok) throw new Error(text || `HTTP ${res.status}`);
     return { ok: res.ok, status: res.status, json: async () => ({}) };
   }
@@ -100,7 +100,7 @@ function CredentialBox({ creds, name }: { creds: GeneratedCredentials; name: str
       <div className="px-4 py-2 flex items-center gap-2" style={{ background: A }}>
         <CheckCircle size={14} className="text-white" />
         <span className="text-white text-xs font-semibold" style={{ fontFamily: 'Oswald, sans-serif', letterSpacing: '0.1em' }}>
-          LOGIN CREDENTIALS — {name.toUpperCase()}
+          LOGIN CREDENTIALS: {name.toUpperCase()}
         </span>
       </div>
       <div className="bg-white px-5 py-4 space-y-3">
@@ -486,8 +486,7 @@ function AgentDetail({ reg }: { reg: AgentReg }) {
     <div className="space-y-4">
       {reg.accountCreationFailed && (
         <div className="rounded-lg border border-amber-300 bg-amber-50 px-3 py-2 text-xs text-amber-800">
-          <strong>Account creation failed at submission time:</strong> {reg.accountCreationError || 'Unknown error'}.
-          This applicant has no login account yet — use "Grant Login" below to create one manually once approved.
+          <strong>Account creation failed at submission time:</strong> {reg.accountCreationError || 'Unknown error'}. This applicant has no login account yet. Use "Grant Login" below to create one manually once approved.
         </div>
       )}
       <div>
@@ -639,13 +638,13 @@ function RegRow({
       // record with no self-chosen username at all.
       const existingUsername = (reg as AgentReg).username;
       if (existingUsername) {
-        setActionMsg(`Approved — ${existingUsername} has been emailed their login confirmation.`);
+        setActionMsg(`Approved. ${existingUsername} has been emailed their login confirmation.`);
       } else {
         const rawName = (reg as any).fullName || (reg as any).name || (reg as any).cooperativeName || '';
         const autoUser = rawName.toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 16) || ('user' + Date.now().toString().slice(-5));
         const autoPass = Math.random().toString(36).slice(2, 7).toUpperCase() + Math.floor(Math.random() * 90 + 10) + '!';
         setGrantUsername(autoUser); setGrantPassword(autoPass); setShowGrantLogin(true);
-        setActionMsg('Approved — this is a legacy record with no self-chosen username. Use "Grant Login" below to create one; the new credentials will be emailed to the applicant.');
+        setActionMsg('Approved. This is an older record with no self-chosen username. Use "Grant Login" below to create one, and the new credentials will be emailed to the applicant.');
       }
     } else {
       setActionMsg('Application rejected.');
@@ -770,7 +769,7 @@ function RegRow({
               <div className="p-3 rounded-lg text-xs text-green-800 bg-green-50 border border-green-200">
                 ✓ Application approved.
                 {(reg as any).loginCreated
-                  ? ` Login granted — username: ${(reg as any).username}`
+                  ? ` Login granted. Username: ${(reg as any).username}`
                   : ' Grant login credentials to activate the account.'}
               </div>
               {!(reg as any).loginCreated && (
@@ -785,7 +784,7 @@ function RegRow({
 
           {showGrantLogin && (
             <div className="mt-3 p-4 rounded-xl border border-blue-200 bg-blue-50 space-y-3">
-              <p className="text-xs font-semibold text-blue-800">Grant Login — applicant uses these to sign in</p>
+              <p className="text-xs font-semibold text-blue-800">Grant Login: applicant uses these to sign in</p>
               <div className="grid grid-cols-2 gap-3">
                 <div>
                   <label className="block text-xs text-blue-700 mb-1 font-medium">USERNAME</label>
@@ -881,7 +880,7 @@ export function RegistrationApprovalAdmin() {
       if (status === 'approved' && username && password) {
         try { await grantLogin(activeTab, id, username, password); } catch {}
       }
-      setMsg(status === 'approved' ? '✓ Approved — applicant notified by email.' : '✗ Registration rejected.');
+      setMsg(status === 'approved' ? '✓ Approved. Applicant notified by email.' : '✗ Registration rejected.');
       await loadData();
       return res.credentials || null;
     } catch {

@@ -28,7 +28,7 @@ export function DevDisclaimer() {
         <div className="flex items-center gap-3 px-5 py-3">
           <TriangleAlert className="w-4 h-4 shrink-0" style={{ color: '#f59e0b' }} />
           <p style={{ fontFamily: 'Oswald, sans-serif', fontSize: '13px', letterSpacing: '0.1em', color: '#92400e' }}>
-            DISCLAIMER — Build One Zambia Political Party
+            DISCLAIMER: Build One Zambia Political Party
           </p>
           <button
             onClick={() => setExpanded(v => !v)}
@@ -56,14 +56,14 @@ export function DevDisclaimer() {
             <div className="max-w-4xl mx-auto pt-4 space-y-4" style={{ fontSize: '12px', color: '#334155', lineHeight: 1.8 }}>
 
               <p style={{ color: '#475569', borderBottom: '1px solid rgba(255,255,255,0.08)', paddingBottom: '12px', fontSize: '11px', letterSpacing: '0.06em' }}>
-                Build One Zambia Political Party — Official Website Disclosure
+                Build One Zambia Political Party: Official Website Disclosure
               </p>
               <div style={{ borderBottom: '1px solid rgba(255,255,255,0.06)', paddingBottom: '4px' }} />
 
               <section>
                 <p className="mb-1" style={{ fontFamily: 'Oswald, sans-serif', fontSize: '12px', letterSpacing: '0.08em', color: '#92400e' }}>1. PARTY STATUS</p>
                 <p>
-                  Build One Zambia is a political party currently undergoing formal registration in accordance with the laws of the Republic of Zambia. As such, all activities, publications, and representations on this website are made in that capacity. The founders of Build One Zambia acknowledge that a political party is distinct in nature and purpose from a private commercial entity — it is a constitutional vehicle through which the development and governance of a nation may be pursued on behalf of its citizens.
+                  Build One Zambia is a political party currently undergoing formal registration in accordance with the laws of the Republic of Zambia. As such, all activities, publications, and representations on this website are made in that capacity. The founders of Build One Zambia acknowledge that a political party is distinct in nature and purpose from a private commercial entity. It is a constitutional vehicle through which the development and governance of a nation may be pursued on behalf of its citizens.
                 </p>
               </section>
 
@@ -98,7 +98,7 @@ export function DevDisclaimer() {
               <section>
                 <p className="mb-1" style={{ fontFamily: 'Oswald, sans-serif', fontSize: '12px', letterSpacing: '0.08em', color: '#92400e' }}>4. DONATIONS AND FINANCIAL SUPPORT</p>
                 <p>
-                  Any person choosing to donate to or financially support Build One Zambia does so on the basis of the party's cause, values, and vision for Zambia — and not on the basis of any individual featured on this website. Build One Zambia expressly discourages any donor from making a financial decision premised upon the assumed membership, endorsement, or participation of any featured individual.
+                  Any person choosing to donate to or financially support Build One Zambia does so on the basis of the party's cause, values, and vision for Zambia, and not on the basis of any individual featured on this website. Build One Zambia expressly discourages any donor from making a financial decision premised upon the assumed membership, endorsement, or participation of any featured individual.
                 </p>
               </section>
 
@@ -115,7 +115,7 @@ export function DevDisclaimer() {
                   className="px-5 py-2 rounded-lg text-xs font-bold transition-colors"
                   style={{ backgroundColor: '#f59e0b', color: '#0d1117', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.08em' }}
                 >
-                  I UNDERSTAND — CLOSE
+                  I UNDERSTAND, CLOSE
                 </button>
               </div>
             </div>

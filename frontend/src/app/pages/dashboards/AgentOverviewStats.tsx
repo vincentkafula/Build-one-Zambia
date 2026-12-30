@@ -71,12 +71,12 @@ export function AgentOverviewStats({ color }: { color: string }) {
     <>
       <StatCard
         label="Registered Voters"
-        value={registeredVoters > 0 ? registeredVoters.toLocaleString() : '—'}
+        value={registeredVoters > 0 ? registeredVoters.toLocaleString() : 'N/A'}
         color={color}
       />
       <StatCard
         label="Voter Turnout"
-        value={loading ? '…' : (turnoutPct !== null ? `${turnoutPct.toFixed(1)}%` : '—')}
+        value={loading ? '…' : (turnoutPct !== null ? `${turnoutPct.toFixed(1)}%` : 'N/A')}
         color={color}
       />
     </>

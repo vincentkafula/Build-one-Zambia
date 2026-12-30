@@ -64,7 +64,7 @@ export function Navigation() {
       {!isOnline && (
         <div className="bg-amber-500 text-white text-center text-xs py-1.5 px-4 flex items-center justify-center gap-2 font-medium">
           <WifiOff className="w-3.5 h-3.5 shrink-0" />
-          You are offline — results will sync automatically when connectivity is restored
+          You are offline. Results will sync automatically when the connection is back
         </div>
       )}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

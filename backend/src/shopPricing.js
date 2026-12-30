@@ -70,8 +70,8 @@ const MAX_QTY = 1000;
 const has = (obj, key) => Object.prototype.hasOwnProperty.call(obj, key);
 const formatPrice = (n) => `K${n.toLocaleString('en-US')}`;
 
-/** "BOZ Hoodie — Green, Size M" is priced as "BOZ Hoodie". */
-const baseName = (name) => String(name || '').split(' — ')[0].trim();
+/** "BOZ Hoodie · Green, Size M" is priced as "BOZ Hoodie". Older carts and the mobile app use a dash. */
+const baseName = (name) => String(name || '').split(/ — | · /)[0].trim();
 
 // Checkout builds the address as "street, [flat,] city, province, Zambia".
 function provinceOf(body) {

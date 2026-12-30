@@ -26,7 +26,7 @@ function Field({ label, value }: { label: string; value: string }) {
   return (
     <div>
       <p className="text-xs mb-1" style={{ color: '#45604F', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.08em' }}>{label}</p>
-      <p style={{ color: '#45604F', fontSize: '0.9rem' }}>{value || '—'}</p>
+      <p style={{ color: '#45604F', fontSize: '0.9rem' }}>{value || 'N/A'}</p>
     </div>
   );
 }
@@ -63,10 +63,10 @@ export default function IntlPartyDashboard() {
   const isAdminAccess = sessionUser?.role === 'super_admin' || sessionUser?.role === 'admin';
 
   const party = {
-    name: sessionUser?.name || (isAdminAccess ? 'Admin Access — Preview Party' : 'International Party'),
+    name: sessionUser?.name || (isAdminAccess ? 'Admin Access: Preview Party' : 'International Party'),
     country: sessionUser?.scopeName || 'Not specified',
-    email: sessionUser?.email || '—',
-    phone: sessionUser?.phone || '—',
+    email: sessionUser?.email || 'N/A',
+    phone: sessionUser?.phone || 'N/A',
     status: 'Active',
   };
 
@@ -111,11 +111,7 @@ export default function IntlPartyDashboard() {
 
             <DashCard title="About this Partnership">
               <p className="text-sm" style={{ color: '#45604F', lineHeight: 1.7 }}>
-                This dashboard is where your party's designated contact manages your affiliation profile with
-                Build One Zambia — party details, delegation contacts, and the status of your application. Once
-                fully approved, your BOZ liaison will reach out to coordinate next steps (delegation visits,
-                policy exchange, or election-observation arrangements, depending on the affiliation type you
-                requested).
+                This is where your party's contact person manages your profile with Build One Zambia: party details, delegation contacts and the status of your application. Once you are fully approved, your BOZ liaison will contact you about the next steps. These may be delegation visits, policy exchange or election observation, depending on the type of affiliation you asked for.
               </p>
             </DashCard>
           </div>
@@ -133,8 +129,7 @@ export default function IntlPartyDashboard() {
                 <Field label="Contact Phone" value={party.phone} />
               </div>
               <p className="text-xs mt-5" style={{ color: '#45604F' }}>
-                To update these details, contact info@bozplans.org — changes to a registered party's official
-                information are reviewed by our team before being applied.
+                To update these details, contact info@bozplans.org. Our team reviews changes to a registered party's official information before applying them.
               </p>
             </DashCard>
           </div>

@@ -126,7 +126,7 @@ export function getTotalsForUser(user) {
     ? user.scopeType
     : (ROLE_TO_LEVEL[user?.role] || null);
 
-  if (!level) return { error: 'No scope or role on this user — cannot determine which totals to show.' };
+  if (!level) return { error: 'No scope or role on this user: cannot determine which totals to show.' };
 
   if (level === 'national') return { level: 'national', ...getNational() };
 

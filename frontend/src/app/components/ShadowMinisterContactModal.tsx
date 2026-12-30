@@ -40,7 +40,7 @@ export function ShadowMinisterContactModal({ minister, onClose }: Props) {
         name: name.trim(),
         email: email.trim(),
         phone: phone.trim(),
-        subject: `${reason} — Message for ${minister.name} (${minister.role})`,
+        subject: `${reason}: Message for ${minister.name} (${minister.role})`,
         message: `${confidential ? '[Constituent asked to remain confidential]\n\n' : ''}${message.trim()}`,
         ministerName: minister.name,
         ministerRole: minister.role,
@@ -48,7 +48,7 @@ export function ShadowMinisterContactModal({ minister, onClose }: Props) {
       });
       setSent(true);
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Something went wrong — please try again or email info@bozplans.org directly.');
+      setError(err instanceof Error ? err.message : 'Something went wrong. Please try again or email info@bozplans.org directly.');
     } finally {
       setSending(false);
     }

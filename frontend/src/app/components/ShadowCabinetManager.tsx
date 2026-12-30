@@ -106,11 +106,11 @@ function MemberForm({
           <input value={form.headline || ''} onChange={e => set('headline', e.target.value)} placeholder="One-line policy headline displayed on card" className={INP} />
         </div>
         <div className="sm:col-span-2">
-          <label className="block text-xs font-semibold text-muted-foreground mb-1">BIO — PARAGRAPH 1 *</label>
+          <label className="block text-xs font-semibold text-muted-foreground mb-1">BIO (PARAGRAPH 1) *</label>
           <textarea rows={4} value={form.bio1} onChange={e => set('bio1', e.target.value)} placeholder="Background, career history..." className={TA} />
         </div>
         <div className="sm:col-span-2">
-          <label className="block text-xs font-semibold text-muted-foreground mb-1">BIO — PARAGRAPH 2</label>
+          <label className="block text-xs font-semibold text-muted-foreground mb-1">BIO (PARAGRAPH 2)</label>
           <textarea rows={4} value={form.bio2} onChange={e => set('bio2', e.target.value)} placeholder="Policy vision, achievements..." className={TA} />
         </div>
         <div className="sm:col-span-2">
@@ -199,7 +199,7 @@ export default function ShadowCabinetManager() {
     [newList[idx], newList[swapIdx]] = [newList[swapIdx], newList[idx]];
     setMembers(newList);
     try { await shadowCabinetApi.reorder(gender, newList.map(m => m.id)); }
-    catch { setError('Reorder failed — reload to resync'); load(); }
+    catch { setError('Reorder failed. Reload to resync'); load(); }
   }
 
   return (
@@ -208,7 +208,7 @@ export default function ShadowCabinetManager() {
         <div>
           <h2 className="text-xl font-bold">Shadow Cabinet Manager</h2>
           <p className="text-sm text-muted-foreground mt-1">
-            Edit the "MEET ALL CANDIDATES" section — names, roles, bios, photos, and display order.
+            Edit the "MEET ALL CANDIDATES" section: names, roles, bios, photos and display order.
           </p>
         </div>
         <div className="flex items-center gap-2 flex-wrap">
@@ -250,8 +250,7 @@ export default function ShadowCabinetManager() {
           <ImageIcon className="w-10 h-10 text-muted-foreground/30" />
           <p className="text-sm text-muted-foreground">No {gender} shadow cabinet members added yet.</p>
           <p className="text-xs text-muted-foreground/60 max-w-md">
-            The existing team bios on the website are currently hardcoded. Add members here to manage them
-            from the Admin Panel — they appear in a new section on the public Candidates page.
+            The existing team bios on the website are currently hardcoded. Add members here to manage them from the Admin Panel. They appear in a new section on the public Candidates page.
           </p>
           <button onClick={() => setShowForm(true)}
             className="flex items-center gap-2 px-4 py-2 rounded-xl bg-primary text-primary-foreground text-sm mt-2">

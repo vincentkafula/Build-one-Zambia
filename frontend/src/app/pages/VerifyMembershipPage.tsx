@@ -67,7 +67,7 @@ function Row({ label, value }: { label: string; value?: string }) {
   return (
     <div style={{ display: 'flex', justifyContent: 'space-between', gap: '12px' }}>
       <dt style={{ color: '#6b7280' }}>{label}</dt>
-      <dd style={{ fontWeight: 600, color: '#111827', textAlign: 'right' }}>{value || '—'}</dd>
+      <dd style={{ fontWeight: 600, color: '#111827', textAlign: 'right' }}>{value || 'N/A'}</dd>
     </div>
   );
 }

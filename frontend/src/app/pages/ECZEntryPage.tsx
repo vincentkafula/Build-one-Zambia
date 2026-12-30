@@ -305,7 +305,7 @@ export function ECZEntryPage() {
                       onChange={e => { setProvince(e.target.value); setDistrict(''); setConstituency(''); setWard(''); }}
                       className="w-full border border-gray-300 rounded-lg px-3 py-2.5 text-gray-800 focus:outline-none focus:ring-2 focus:ring-purple-500"
                     >
-                      <option value="">— Select Province —</option>
+                      <option value="">Select Province</option>
                       {provinces.map(p => <option key={p.id} value={p.id}>{p.name}</option>)}
                     </select>
                   </div>
@@ -319,7 +319,7 @@ export function ECZEntryPage() {
                       disabled={!province}
                       className="w-full border border-gray-300 rounded-lg px-3 py-2.5 text-gray-800 focus:outline-none focus:ring-2 focus:ring-purple-500 disabled:opacity-50"
                     >
-                      <option value="">— Select District —</option>
+                      <option value="">Select District</option>
                       {currentProvince?.districts.map(d => <option key={d.id} value={d.id}>{d.name}</option>)}
                     </select>
                   </div>
@@ -333,7 +333,7 @@ export function ECZEntryPage() {
                       disabled={!district}
                       className="w-full border border-gray-300 rounded-lg px-3 py-2.5 text-gray-800 focus:outline-none focus:ring-2 focus:ring-purple-500 disabled:opacity-50"
                     >
-                      <option value="">— Select Constituency —</option>
+                      <option value="">Select Constituency</option>
                       {currentDistrict?.constituencies.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}
                     </select>
                   </div>
@@ -347,7 +347,7 @@ export function ECZEntryPage() {
                       disabled={!constituency}
                       className="w-full border border-gray-300 rounded-lg px-3 py-2.5 text-gray-800 focus:outline-none focus:ring-2 focus:ring-purple-500 disabled:opacity-50"
                     >
-                      <option value="">— Select Ward —</option>
+                      <option value="">Select Ward</option>
                       {currentConstituency?.wards.map(w => <option key={w.id} value={w.id}>{w.name}</option>)}
                     </select>
                   </div>
@@ -368,7 +368,7 @@ export function ECZEntryPage() {
             <div className="flex items-start gap-3 p-4 bg-amber-50 border border-amber-200 rounded-xl">
               <AlertCircle className="w-5 h-5 text-amber-600 flex-shrink-0 mt-0.5" />
               <div className="text-sm text-amber-800">
-                <strong>Existing ECZ figures found</strong> — entered by <strong>{existing.enteredBy}</strong> on {new Date(existing.timestamp).toLocaleString()}. Submitting will overwrite them.
+                <strong>Existing ECZ figures found</strong>, entered by <strong>{existing.enteredBy}</strong> on {new Date(existing.timestamp).toLocaleString()}. Submitting will overwrite them.
               </div>
             </div>
           )}
@@ -444,7 +444,7 @@ export function ECZEntryPage() {
                     {match ? <CheckCircle2 className="w-4 h-4" /> : <AlertCircle className="w-4 h-4" />}
                     Candidate votes: {sum.toLocaleString()} + Rejected: {rej.toLocaleString()} = {(sum + rej).toLocaleString()}
                     {tot > 0 && ` (Total announced: ${tot.toLocaleString()})`}
-                    {!match && ' — MISMATCH'}
+                    {!match && ': MISMATCH'}
                   </div>
                 );
               })()}
@@ -461,7 +461,7 @@ export function ECZEntryPage() {
                 type="text"
                 value={enteredBy}
                 onChange={e => setEnteredBy(e.target.value)}
-                placeholder="Full name and role (e.g. John Banda – Provincial Coordinator)"
+                placeholder="Full name and role (e.g. John Banda, Provincial Coordinator)"
                 className="w-full border border-gray-300 rounded-lg px-3 py-2.5 text-gray-900 focus:outline-none focus:ring-2 focus:ring-purple-500"
               />
             </div>
@@ -524,9 +524,9 @@ export function ECZEntryPage() {
         <div className="mt-10 p-5 bg-blue-50 border border-blue-200 rounded-2xl">
           <h3 className="font-bold text-blue-800 mb-2">How the Comparison Works</h3>
           <ul className="text-sm text-blue-700 space-y-1 list-disc list-inside">
-            <li><strong>Agent Total</strong> — automatically summed from all polling station figures entered by your field agents.</li>
-            <li><strong>ECZ Announced</strong> — the figure officially declared by ECZ at each level (entered here).</li>
-            <li><strong>Discrepancy</strong> — the difference (Agent − ECZ). Zero means both sets of figures agree perfectly.</li>
+            <li><strong>Agent Total</strong>: added up automatically from all polling station figures entered by your field agents.</li>
+            <li><strong>ECZ Announced</strong>: the figure officially declared by ECZ at each level (entered here).</li>
+            <li><strong>Discrepancy</strong>: the difference (Agent − ECZ). Zero means both sets of figures agree perfectly.</li>
             <li>You can enter ECZ figures at any level independently: ward, constituency, district, province, or national.</li>
             <li>All four election types (Presidential, MP, Mayoral, Councillor) can each have their own ECZ figure entries.</li>
           </ul>

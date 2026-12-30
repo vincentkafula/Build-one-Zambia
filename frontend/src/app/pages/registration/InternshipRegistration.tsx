@@ -353,7 +353,7 @@ export default function InternshipRegistration() {
                     {membershipValid === true && membershipInfo?.fullName && (
                       <div className="mt-2 flex items-center gap-2 text-sm text-green-700 bg-green-50 border border-green-200 rounded-lg px-3 py-2">
                         <BadgeCheck size={14} className="shrink-0" />
-                        <span>Verified: <strong>{membershipInfo.fullName}</strong> — Active BOZ Member</span>
+                        <span>Verified: <strong>{membershipInfo.fullName}</strong>, Active BOZ Member</span>
                       </div>
                     )}
                     {membershipValid === false && membershipInfo?.error && (

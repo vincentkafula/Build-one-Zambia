@@ -97,7 +97,7 @@ function CertificateVisual({ cert }: { cert: CoopCertificate }) {
           fontFamily: 'Oswald, sans-serif', fontSize: '4rem', fontWeight: 700, letterSpacing: '0.1em',
           color: 'rgba(220,38,38,0.15)', pointerEvents: 'none', whiteSpace: 'nowrap', zIndex: 1,
         }}>
-          SAMPLE — NOT VALID
+          SAMPLE: NOT VALID
         </div>
       )}
       <div style={{ textAlign: 'center', marginBottom: '20px' }}>
@@ -131,7 +131,7 @@ function CertificateVisual({ cert }: { cert: CoopCertificate }) {
         {cert.members.map(m => (
           <p key={m.membershipNumber} style={{ margin: 0 }}>
             {m.position}. {m.fullName || <span style={{ color: '#b91c1c' }}>Unknown member ({m.membershipNumber})</span>}
-            <span style={{ color: '#888' }}> — {m.membershipNumber}</span>
+            <span style={{ color: '#888' }}> · {m.membershipNumber}</span>
           </p>
         ))}
       </div>
@@ -236,9 +236,9 @@ function EquipmentSection({ view }: { view: 'approved' | 'applied' }) {
                       <td className="py-3 pr-4 text-[#45604F]">{eq.category}</td>
                       {view === 'approved' ? (
                         <>
-                          <td className="py-3 pr-4 text-[#45604F]">{eq.approvedDate ? new Date(eq.approvedDate).toLocaleDateString() : '—'}</td>
+                          <td className="py-3 pr-4 text-[#45604F]">{eq.approvedDate ? new Date(eq.approvedDate).toLocaleDateString() : 'N/A'}</td>
                           <td className="py-3 pr-4"><StatusBadge status={eq.condition} /></td>
-                          <td className="py-3 text-[#45604F]">{eq.assignedBy || '—'}</td>
+                          <td className="py-3 text-[#45604F]">{eq.assignedBy || 'N/A'}</td>
                         </>
                       ) : (
                         <>
@@ -403,9 +403,9 @@ function InvestorsSection({ source }: { source: 'coop' | 'chamber' }) {
                 <StatusBadge status={inv.status} />
               </div>
               <div className="grid grid-cols-2 gap-3 mb-3">
-                <div className="flex items-center gap-2 text-sm text-[#45604F]"><Users size={14} className="text-[#45604F]" />{inv.contactPerson || '—'}</div>
-                <div className="flex items-center gap-2 text-sm text-[#45604F]"><Phone size={14} className="text-[#45604F]" />{inv.phone || '—'}</div>
-                <div className="flex items-center gap-2 text-sm text-[#45604F] col-span-2"><Mail size={14} className="text-[#45604F]" />{inv.email || '—'}</div>
+                <div className="flex items-center gap-2 text-sm text-[#45604F]"><Users size={14} className="text-[#45604F]" />{inv.contactPerson || 'N/A'}</div>
+                <div className="flex items-center gap-2 text-sm text-[#45604F]"><Phone size={14} className="text-[#45604F]" />{inv.phone || 'N/A'}</div>
+                <div className="flex items-center gap-2 text-sm text-[#45604F] col-span-2"><Mail size={14} className="text-[#45604F]" />{inv.email || 'N/A'}</div>
               </div>
               {inv.investmentInterest && (
                 <div className="rounded-lg px-3 py-2 text-sm" style={{ backgroundColor: '#ffffff', color: '#007F3D' }}>
@@ -457,16 +457,14 @@ function CertificateSection() {
               <div className="flex items-start gap-3 mb-5 rounded-lg px-4 py-3" style={{ backgroundColor: 'rgba(245,158,11,0.1)', border: '1px solid rgba(245,158,11,0.3)' }}>
                 <AlertCircle size={18} style={{ color: '#A84708', flexShrink: 0, marginTop: 2 }} />
                 <p className="text-sm" style={{ color: '#A84708' }}>
-                  <strong>Template preview only</strong> — no real application is linked to this account, so this is sample data
-                  showing how the certificate will look. A real cooperative's certificate is populated from their actual
-                  approved application.
+                  <strong>Template preview only</strong>. No real application is linked to this account, so this is sample data showing how the certificate will look. A real cooperative's certificate is filled in from their approved application.
                 </p>
               </div>
             ) : (
               <div className="flex items-start gap-3 mb-5 rounded-lg px-4 py-3" style={{ backgroundColor: '#ffffff', border: '1px solid rgba(0,113,43,0.3)' }}>
                 <ShieldCheck size={18} style={{ color: '#007F3D', flexShrink: 0, marginTop: 2 }} />
                 <p className="text-sm" style={{ color: '#007F3D' }}>
-                  Populated automatically from your online cooperative application — {cert.memberCount} registered members.
+                  Filled in automatically from your online cooperative application: {cert.memberCount} registered members.
                 </p>
               </div>
             )}
@@ -533,7 +531,7 @@ export default function CooperativeDashboard() {
   const isAdminAccess = sessionUser?.role === 'super_admin' || sessionUser?.role === 'admin';
 
   const [org, setOrg] = useState({
-    name: sessionUser?.name || (isAdminAccess ? 'Admin Access — Preview Cooperative' : 'Cooperative'),
+    name: sessionUser?.name || (isAdminAccess ? 'Admin Access: Preview Cooperative' : 'Cooperative'),
     regNumber: sessionUser?.registrationId || '',
     phone: sessionUser?.phone || '',
     email: sessionUser?.email || '',

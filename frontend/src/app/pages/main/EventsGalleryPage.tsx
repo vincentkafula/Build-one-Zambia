@@ -1,3 +1,4 @@
+import { plainDashes } from '../../lib/plainDashes';
 import { useState, useEffect } from 'react';
 import { X, ChevronLeft, ChevronRight, Camera, Video } from 'lucide-react';
 import { API_BASE } from '../../lib/apiBase';
@@ -35,7 +36,7 @@ export function EventsGalleryPage() {
   useEffect(() => {
     fetch(`${API_BASE}/events`)
       .then(r => r.json())
-      .then(data => setEvents((data.events || []).filter((e: BOZEvent) => e.hasPhoto)))
+      .then(data => setEvents(plainDashes<BOZEvent[]>(data.events || []).filter((e: BOZEvent) => e.hasPhoto)))
       .catch(() => { /* leave empty — the empty-state message below handles this */ })
       .finally(() => setLoading(false));
   }, []);
@@ -65,7 +66,7 @@ export function EventsGalleryPage() {
             EVENTS <span style={{ color: 'var(--boz-gold)' }}>GALLERY</span>
           </h1>
           <p style={{ color: 'rgba(255,255,255,0.92)', fontSize: '1.02rem', lineHeight: 1.85, maxWidth: '520px', margin: '0 auto' }}>
-            Photos from rallies, forums, and events across the Build One Zambia movement.
+            Photos from Build One Zambia rallies, forums and events.
           </p>
         </div>
       </section>
@@ -199,7 +200,7 @@ export function EventsGalleryPage() {
           Be Part of the Movement
         </h2>
         <p style={{ color: '#ffffff', fontSize: '15px', margin: '0 auto 28px', maxWidth: '480px' }}>
-          Join us at upcoming events across Zambia and help build the nation we deserve.
+          Join us at an event near you and help build the nation we deserve.
         </p>
         <a
           href="https://www.youtube.com/@BuildOneZambia"

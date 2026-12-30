@@ -19,7 +19,7 @@ export function useLoadedList<T>(load: () => Promise<T[]>) {
   }, []);
 
   const count = (n: number = items.length): number | string =>
-    state === 'loading' ? '…' : state === 'failed' ? '—' : n;
+    state === 'loading' ? '…' : state === 'failed' ? 'N/A' : n;
 
   return { items, state, count };
 }

@@ -235,7 +235,7 @@ export function ConstituencyECZEntryForm({ constituencyId, constituencyNameFallb
         provinceId: chain?.province.id,
         source: directEczMode ? 'ecz_direct_constituency' : 'ward_aggregation',
         notes: directEczMode
-          ? `Entered directly from ECZ's constituency-level announcement — ${wardFigures.length === 0 ? 'no' : 'incomplete'} ward-level BOZ coverage for this constituency.`
+          ? `Entered directly from ECZ's constituency-level announcement. ${wardFigures.length === 0 ? 'No' : 'Incomplete'} ward-level BOZ coverage for this constituency.`
           : undefined,
       });
       setSaved(true);
@@ -270,7 +270,7 @@ export function ConstituencyECZEntryForm({ constituencyId, constituencyNameFallb
       <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full" style={{ backgroundColor: 'rgba(22,163,74,0.1)', border: '1px solid rgba(22,163,74,0.3)' }}>
         <Lock size={13} style={{ color: '#007F3D' }} />
         <span style={{ color: '#007F3D', fontSize: '0.75rem', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.08em' }}>
-          {resolvedConstituencyName?.toUpperCase() || 'CONSTITUENCY'}{locked ? ' — LOCKED TO YOUR ASSIGNED CONSTITUENCY' : ''}
+          {resolvedConstituencyName?.toUpperCase() || 'CONSTITUENCY'}{locked ? ' (LOCKED TO YOUR ASSIGNED CONSTITUENCY)' : ''}
         </span>
       </div>
 
@@ -298,16 +298,14 @@ export function ConstituencyECZEntryForm({ constituencyId, constituencyNameFallb
               <p style={{ color: '#45604F', fontSize: '0.8rem', lineHeight: 1.5 }}>
                 {wardFigures.length === 0
                   ? 'No ward manager figures have been received yet for this election type in your constituency. Turn on direct ECZ entry above to enter the figures officially announced by ECZ at constituency level.'
-                  : `${pendingCount} ward manager figure${pendingCount !== 1 ? 's' : ''} still need review. Go to Ward Manager Figures and mark each as Approved or Not Approved before entering ward-verified ECZ figures \u2014 or turn on direct ECZ entry above instead.`}
+                  : `${pendingCount} ward manager figure${pendingCount !== 1 ? 's' : ''} still need review. Go to Ward Manager Figures and mark each as Approved or Not Approved before entering ward-verified ECZ figures, or turn on direct ECZ entry above.`}
               </p>
             </div>
           ) : directEczMode ? (
             <div className="flex items-start gap-3 px-4 py-3 rounded-xl" style={{ backgroundColor: 'rgba(245,158,11,0.08)', border: '1px solid rgba(245,158,11,0.2)' }}>
               <AlertCircle size={16} style={{ color: '#A84708', marginTop: 2, flexShrink: 0 }} />
               <p style={{ color: '#45604F', fontSize: '0.8rem', lineHeight: 1.5 }}>
-                Direct ECZ entry is on — the figures below will be saved as the official result for this constituency,
-                officially announced by ECZ, without requiring them to match ward-level totals. This appears on the
-                public results pages immediately upon saving.
+                Direct ECZ entry is on. The figures below will be saved as the official result for this constituency, as announced by ECZ, without having to match the ward totals. They appear on the public results pages as soon as you save.
               </p>
             </div>
           ) : (
@@ -315,8 +313,7 @@ export function ConstituencyECZEntryForm({ constituencyId, constituencyNameFallb
               <CheckCircle2 size={16} style={{ color: '#007F3D', marginTop: 2, flexShrink: 0 }} />
               <p style={{ color: '#45604F', fontSize: '0.8rem', lineHeight: 1.5 }}>
                 All {wardFigures.length} ward manager figure{wardFigures.length !== 1 ? 's' : ''} reviewed
-                ({approvedFigs.length} approved, out of {totalWardsInConstituency || wardFigures.length} wards). Enter the ECZ
-                announced figures below — they must equal the approved ward totals shown for this constituency.
+                ({approvedFigs.length} approved, out of {totalWardsInConstituency || wardFigures.length} wards). Enter the ECZ announced figures below. They must equal the approved ward totals shown for this constituency.
               </p>
             </div>
           )}
@@ -375,12 +372,12 @@ export function ConstituencyECZEntryForm({ constituencyId, constituencyNameFallb
                 <span className="text-[10px] px-1 rounded" style={{ background: 'rgba(22,163,74,0.2)', color: '#007F3D' }}>ECZ register</span>
               </label>
               <div className="w-full px-3 py-2.5 rounded-lg font-mono text-sm relative" style={{ backgroundColor: '#ffffff', border: '1px solid #CBE6D4', color: '#14402A' }}>
-                {registeredInt > 0 ? registeredInt.toLocaleString() : '—'}
+                {registeredInt > 0 ? registeredInt.toLocaleString() : 'N/A'}
                 {registeredInt > 0 && <span className="absolute right-3 top-1/2 -translate-y-1/2 text-xs" style={{ color: '#007F3D' }}>✓</span>}
               </div>
               {canEnterFigures && approvedTotals.registered !== authoritativeRegistered && (
                 <p style={{ color: '#A84708', fontSize: '0.68rem', marginTop: 4 }}>
-                  ⚠ Wards reported {approvedTotals.registered.toLocaleString()} — differs from the ECZ figure above
+                  ⚠ Wards reported {approvedTotals.registered.toLocaleString()}, which differs from the ECZ figure above
                 </p>
               )}
             </div>
@@ -402,7 +399,7 @@ export function ConstituencyECZEntryForm({ constituencyId, constituencyNameFallb
             </div>
             <div>
               <label className="block text-xs mb-1.5" style={{ color: '#45604F', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.06em' }}>
-                REJECTED BALLOTS (ECZ) — Wards: {approvedTotals.rejected.toLocaleString()}
+                REJECTED BALLOTS (ECZ). Wards: {approvedTotals.rejected.toLocaleString()}
               </label>
               <input
                 type="text" inputMode="numeric" disabled={!canEnterFigures}
@@ -424,7 +421,7 @@ export function ConstituencyECZEntryForm({ constituencyId, constituencyNameFallb
             type="text" disabled={!canEnterFigures}
             value={enteredBy}
             onChange={e => setEnteredBy(e.target.value)}
-            placeholder="Full name — e.g. Joseph Banda, Constituency Manager"
+            placeholder="Full name, e.g. Joseph Banda, Constituency Manager"
             className="w-full px-3 py-2.5 rounded-lg text-sm disabled:opacity-40"
             style={{ backgroundColor: '#E3F4E9', border: '1px solid #CBE6D4', color: '#14402A', outline: 'none' }}
           />

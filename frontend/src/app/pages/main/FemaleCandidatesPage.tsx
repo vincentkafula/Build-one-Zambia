@@ -1,3 +1,4 @@
+import { plainDashes } from '../../lib/plainDashes';
 import { useState, useEffect } from 'react';
 import { Heart, Users, Leaf, ArrowRight, CheckCircle, ChevronLeft, ChevronRight } from 'lucide-react';
 import { Link } from 'react-router';
@@ -85,14 +86,14 @@ function RedactedNameF() {
 const CANDIDATES = [
   {
     name: 'Hon. Tasila Lungu Mwansa',
-    role: 'Vice Presidential Candidate — Build One Zambia',
+    role: 'Vice Presidential Candidate of Build One Zambia',
     credentials: 'MP for Chawama (2021) · PF Chairperson Chawama · Nkoloma Ward Councillor (2016)',
     constituency: 'National',
     focus: 'Inclusive Governance & Community Leadership',
-    headline: 'Zambia\'s future depends on ensuring every voice — especially women, youth, and the marginalised — is heard at the decision-making table.',
-    bio1: 'Hon. Tasila Lungu Mwansa was born on 10 May 1983 and has distinguished herself as one of Zambia\'s most dynamic and compassionate political figures. Her political career began at the grassroots level as Nkoloma Ward Councillor in 2016, before she won the parliamentary seat for Chawama in the 2021 general elections — a constituency with one of the highest population densities in Lusaka, facing persistent challenges of unemployment, infrastructure deficits, and social inequality.',
+    headline: 'Zambia\'s future depends on ensuring every voice, especially women, youth, and the marginalised, is heard at the decision-making table.',
+    bio1: 'Hon. Tasila Lungu Mwansa was born on 10 May 1983 and has distinguished herself as one of Zambia\'s most dynamic and compassionate political figures. Her political career began at the grassroots level as Nkoloma Ward Councillor in 2016, before she won the parliamentary seat for Chawama in the 2021 general elections, a constituency with one of the highest population densities in Lusaka, facing persistent challenges of unemployment, infrastructure deficits, and social inequality.',
     bio2: 'Beyond politics, Tasila is a committed philanthropist whose charitable work spans education access, women\'s empowerment, and youth development. Her blend of empathy, legislative experience, and grassroots credibility make her an ideal partner to the presidential candidate. As Vice President, she will serve as a strong advocate for inclusive governance.',
-    quote: '"Inclusive governance is not a preference — it is the only governance model that actually works for all Zambians."',
+    quote: '"Inclusive governance is not a preference. It is the only governance model that actually works for all Zambians."',
     signature: 'Tasila Lungu Mwansa',
   },
   {
@@ -102,7 +103,7 @@ const CANDIDATES = [
     constituency: 'National',
     focus: 'Fiscal Discipline & Macroeconomic Stability',
     headline: 'Zambia\'s fiscal credibility must be rebuilt through disciplined frameworks, sustainable debt resolution, and strengthened revenue mobilisation.',
-    bio1: 'H.E. Chileshe Mpundu Kapwepwe is one of Africa\'s most respected figures in international economic governance. She has built a distinguished career spanning Zambia\'s national treasury, international financial institutions, and pan-African economic integration. She served as Deputy Minister of Finance in Zambia and as an IMF Executive Director — representing Africa\'s interests at the world\'s premier international monetary institution.',
+    bio1: 'H.E. Chileshe Mpundu Kapwepwe is one of Africa\'s most respected figures in international economic governance. She has built a distinguished career spanning Zambia\'s national treasury, international financial institutions, and pan-African economic integration. She served as Deputy Minister of Finance in Zambia and as an IMF Executive Director, representing Africa\'s interests at the world\'s premier international monetary institution.',
     bio2: 'As Secretary-General of COMESA, she has championed regional trade integration, digital financial systems, and the harmonisation of investment policies across 21 member states. She holds an MBA and is a Fellow of the Chartered Certified Accountants (FCCA), and was named one of Africa\'s Most Influential Women in 2023. As Minister of Finance, she will implement disciplined fiscal frameworks and pursue sustainable debt resolution.',
     quote: '"Zambia cannot grow its way out of poverty without first establishing the fiscal credibility that attracts investment."',
     signature: 'Chileshe M. Kapwepwe',
@@ -113,8 +114,8 @@ const CANDIDATES = [
     credentials: 'Former CEO, African Risk Capacity Insurance Ltd · Africa Regional Director, British International Investment · MBA',
     constituency: 'National',
     focus: 'AfCFTA Integration & Industrial Development',
-    headline: 'Zambia\'s raw commodities must be transformed into finished products — creating jobs, adding value, and building lasting economic strength.',
-    bio1: 'Dr. Dolika Banda brings over 36 years of experience in global finance, development economics, and business leadership. As former CEO of African Risk Capacity Insurance Limited — a specialised agency of the African Union — she led the development of innovative sovereign risk insurance mechanisms protecting African nations against climate-related agricultural losses.',
+    headline: 'Zambia\'s raw commodities must be transformed into finished products, creating jobs, adding value, and building lasting economic strength.',
+    bio1: 'Dr. Dolika Banda brings over 36 years of experience in global finance, development economics, and business leadership. As former CEO of African Risk Capacity Insurance Limited, a specialised agency of the African Union, she led the development of innovative sovereign risk insurance mechanisms protecting African nations against climate-related agricultural losses.',
     bio2: 'As Africa Regional Director for British International Investment, she managed a substantial portfolio of investments across multiple African markets, focusing on job-creating businesses in financial services, manufacturing, and agri-processing. She also served as Chair of Standard Chartered Bank Zambia\'s Board. As Minister of Trade, she will spearhead Zambia\'s AfCFTA integration strategy and build industrial clusters that add value to raw commodities.',
     quote: '"Every tonne of copper that leaves Zambia unprocessed is a Zambian job that was never created."',
     signature: 'Dolika Banda',
@@ -125,22 +126,22 @@ const CANDIDATES = [
     credentials: 'Over 40 Years in Health & Research · Pioneer of Zambia\'s HIV/AIDS Programmes · Founder, SWAA · Global Roles with WHO and UNAIDS',
     constituency: 'National',
     focus: 'Universal Health Coverage & Health Systems Strengthening',
-    headline: 'Every Zambian deserves access to quality healthcare — not as a privilege of proximity to a city, but as a constitutional right.',
-    bio1: 'Prof. Nkandu Luo is one of the most distinguished figures in African public health, with a career spanning more than four decades in medical research, health policy, and international health governance. She is a pioneer whose early work on HIV/AIDS in Zambia helped establish the institutional infrastructure that has since saved hundreds of thousands of lives — including the establishment of national blood screening centres and the creation of the National AIDS Council.',
+    headline: 'Every Zambian deserves access to quality healthcare, not as a privilege of proximity to a city, but as a constitutional right.',
+    bio1: 'Prof. Nkandu Luo is one of the most distinguished figures in African public health, with a career spanning more than four decades in medical research, health policy, and international health governance. She is a pioneer whose early work on HIV/AIDS in Zambia helped establish the institutional infrastructure that has since saved hundreds of thousands of lives, including the establishment of national blood screening centres and the creation of the National AIDS Council.',
     bio2: 'As founder of the Society for Women Against AIDS in Africa (SWAA), she championed the gendered dimensions of the AIDS epidemic. Her global roles with WHO and UNAIDS placed her at the centre of international health policy development. As Minister of Health, she will pursue universal health coverage, strengthen primary healthcare infrastructure in rural areas, rebuild health worker capacity, and reduce Zambia\'s dependence on donor-funded health programmes.',
     quote: '"A nation that cannot protect the health of its mothers and children cannot claim to be developing."',
     signature: 'Nkandu Luo',
   },
   {
     name: 'Hon. Saboi Imboela',
-    role: 'Minister in the Presidency — Women, Youth & Persons with Disabilities',
+    role: 'Minister in the Presidency: Women, Youth & Persons with Disabilities',
     credentials: 'NDC President · Master\'s in International Law and Politics · Musician, Lecturer and UNDP Consultant',
     constituency: 'National',
     focus: 'Gender Equality, Youth Empowerment & Inclusion',
-    headline: 'Gender equality, meaningful youth participation, and genuine inclusion for persons with disabilities are not aspirations — they are obligations.',
-    bio1: 'Hon. Saboi Imboela is one of Zambia\'s most multifaceted public figures — a lawyer, musician, lecturer, and political leader whose professional life embodies the intersection of culture, human rights, and democratic advocacy. As President of the National Democratic Congress (NDC), she has consistently championed an inclusive political vision centring gender equality, youth participation, and disability rights.',
+    headline: 'Gender equality, meaningful youth participation, and genuine inclusion for persons with disabilities are not aspirations. They are obligations.',
+    bio1: 'Hon. Saboi Imboela is one of Zambia\'s most multifaceted public figures, a lawyer, musician, lecturer, and political leader whose professional life embodies the intersection of culture, human rights, and democratic advocacy. As President of the National Democratic Congress (NDC), she has consistently championed an inclusive political vision centring gender equality, youth participation, and disability rights.',
     bio2: 'She holds a Master\'s degree in International Law and Politics and her work as a UNDP consultant has given her practical understanding of how international development programmes are designed and implemented. As a musician, she has used her artistic platform to advocate for women\'s rights and challenge gender-based violence. As Minister, she will expand economic opportunities for women, create meaningful youth employment pathways, and ensure Zambia\'s frameworks protect persons with disabilities.',
-    quote: '"Culture can change minds that law cannot reach. I use every platform available to me — as a lawyer, a politician, and a musician."',
+    quote: '"Culture can change minds that law cannot reach. I use every platform available to me, as a lawyer, a politician, and a musician."',
     signature: 'Saboi Imboela',
   },
   {
@@ -149,10 +150,10 @@ const CANDIDATES = [
     credentials: 'Qualified Nurse · Former Kalulushi District Commissioner · First Female MP for Kalulushi',
     constituency: 'Kalulushi',
     focus: 'Social Protection & Community Welfare',
-    headline: 'Zambia\'s most vulnerable communities — children, the elderly, persons with disabilities — deserve a social protection system that truly protects them.',
+    headline: 'Zambia\'s most vulnerable communities, children, the elderly, persons with disabilities, deserve a social protection system that truly protects them.',
     bio1: 'Hon. Kampamba Mulenga carries an exceptional breadth of experience across healthcare, public administration, and parliamentary service. As a qualified nurse, she began her career in direct service to Zambia\'s most vulnerable communities. Her appointment as Kalulushi District Commissioner provided executive experience in local government administration and community development programming.',
     bio2: 'When she became the first female Member of Parliament for Kalulushi, she broke historic barriers and became a symbol of women\'s political empowerment in the Copperbelt region. Her parliamentary service spanned committees covering Information, Fisheries, and Community Development. As Minister of Social Development, Mulenga will prioritise strengthening Zambia\'s social protection systems, expanding cash transfer programmes, and improving social services for vulnerable groups.',
-    quote: '"I began my career as a nurse — I know what poverty looks like in a person\'s body. That is why I entered politics."',
+    quote: '"I began my career as a nurse, I know what poverty looks like in a person\'s body. That is why I entered politics."',
     signature: 'Kampamba Mulenga',
   },
   {
@@ -162,9 +163,9 @@ const CANDIDATES = [
     constituency: 'National',
     focus: 'Civil Service Reform & Citizen-Centred Delivery',
     headline: 'Zambia\'s civil service must become a high-performance institution defined by accountability, innovation, and genuine commitment to citizens.',
-    bio1: 'Dr. Dora Siliya is one of Zambia\'s most accomplished and versatile public servants, with a career encompassing journalism, business, diplomacy, and senior ministerial leadership across multiple government portfolios. Her academic credentials are exceptional: a PhD in Development Studies, an MPhil in Political Economy, and a BA in Mass Communication — giving her sophisticated analytical tools for policy design and powerful communication skills for driving institutional change.',
+    bio1: 'Dr. Dora Siliya is one of Zambia\'s most accomplished and versatile public servants, with a career encompassing journalism, business, diplomacy, and senior ministerial leadership across multiple government portfolios. Her academic credentials are exceptional: a PhD in Development Studies, an MPhil in Political Economy, and a BA in Mass Communication, giving her sophisticated analytical tools for policy design and powerful communication skills for driving institutional change.',
     bio2: 'As a former minister with experience spanning trade, education, and agriculture portfolios, Dr. Siliya has led large government departments through complex reform processes. Her entrepreneurial credentials include co-founding Platinum Communications. As Minister of Public Service and Administration, she will lead a comprehensive transformation of Zambia\'s civil service: modernising HR systems, implementing performance management frameworks, and embedding citizen-centred service delivery as the defining ethos.',
-    quote: '"A civil service that serves citizens — not itself — is the most powerful anti-poverty tool a government possesses."',
+    quote: '"A civil service that serves citizens, not itself, is the most powerful anti-poverty tool a government possesses."',
     signature: 'Dora Siliya',
   },
   {
@@ -173,10 +174,10 @@ const CANDIDATES = [
     credentials: 'New Heritage Party President · FCCA · Former Barclays Zambia Chair',
     constituency: 'National',
     focus: 'Affordable Housing & Urban Development',
-    headline: 'Every Zambian family deserves dignified, affordable housing in a well-planned community — not just those who can afford a mortgage.',
+    headline: 'Every Zambian family deserves dignified, affordable housing in a well-planned community, not just those who can afford a mortgage.',
     bio1: 'Hon. Chishala Kateka brings formidable financial expertise and governance experience to the challenge of human settlements. As a Fellow of the Chartered Certified Accountants (FCCA), she has the professional credentials to understand the complex financing requirements of housing development. Her tenure as Chair of Barclays Zambia\'s Board of Directors placed her at the apex of one of Zambia\'s leading financial institutions.',
     bio2: 'As President of the New Heritage Party, Kateka has articulated a vision for a Zambia where all citizens can access decent, dignified housing. As Minister of Human Settlements, she will develop a national affordable housing strategy that mobilises public and private finance, streamlines planning approval processes, upgrades informal settlements with infrastructure and tenure security, and creates community housing cooperatives that empower low-income households.',
-    quote: '"Housing is not a luxury — it is the foundation of every other aspect of human dignity and economic participation."',
+    quote: '"Housing is not a luxury. It is the foundation of every other aspect of human dignity and economic participation."',
     signature: 'Chishala Kateka',
   },
   {
@@ -185,8 +186,8 @@ const CANDIDATES = [
     credentials: 'BBA · Pioneer CEO of Barclays Zambia and UBA Uganda · Former Minister of Finance and Commerce',
     constituency: 'National',
     focus: 'Tourism Development & Natural Heritage',
-    headline: 'Zambia\'s extraordinary natural assets — from Victoria Falls to Lake Tanganyika — represent an untapped economic engine waiting to be unlocked.',
-    bio1: 'Hon. Margaret Mwanakatwe is one of Zambia\'s most distinguished business and public policy leaders. As the inaugural Chief Executive Officer of Barclays Bank Zambia, she led the establishment of a major banking institution from inception — an entrepreneurial achievement demonstrating exceptional organisational capability and strategic vision. She subsequently served as CEO of United Bank for Africa (UBA) Uganda, extending her financial sector leadership across borders.',
+    headline: 'Zambia\'s extraordinary natural assets, from Victoria Falls to Lake Tanganyika, represent an untapped economic engine waiting to be unlocked.',
+    bio1: 'Hon. Margaret Mwanakatwe is one of Zambia\'s most distinguished business and public policy leaders. As the inaugural Chief Executive Officer of Barclays Bank Zambia, she led the establishment of a major banking institution from inception, an entrepreneurial achievement demonstrating exceptional organisational capability and strategic vision. She subsequently served as CEO of United Bank for Africa (UBA) Uganda, extending her financial sector leadership across borders.',
     bio2: 'Her transition from private sector leadership to government saw her serve as Minister of Finance and Minister of Commerce. As Minister of Tourism, Mwanakatwe will pursue a comprehensive tourism development strategy that leverages Zambia\'s extraordinary natural assets to generate sustainable economic growth, foreign exchange earnings, and local employment, while advancing eco-tourism standards that protect Zambia\'s natural heritage.',
     quote: '"Zambia is one of the world\'s most beautiful countries. Our task is to ensure that beauty creates jobs for Zambian families."',
     signature: 'Margaret Mwanakatwe',
@@ -198,8 +199,8 @@ const CANDIDATES = [
     constituency: 'National',
     focus: 'Inter-Ministerial Coordination & Policy Development',
     headline: 'Effective governance requires not just good policies, but the institutional coordination and follow-through discipline to actually implement them.',
-    bio1: 'Mwitwa Mushibwe is a University of Zambia graduate whose deep engagement with governance systems, policy development, and public administration has prepared her for the demanding coordination role of Minister in the Presidency. Her understanding of Zambia\'s governance architecture — how institutions relate to one another, how policy is developed and implemented, and where coordination failures undermine effective government — makes her a valuable facilitator in the Office of the Presidency.',
-    bio2: 'As a member of Build One Zambia\'s leadership team, Mushibwe has been closely involved in the development of the shadow government\'s policy platform — contributing to governance reform proposals, inter-ministerial coordination frameworks, and national development priorities. In the Presidency, she will serve as a key liaison between the President, the Vice President, and the wider cabinet — ensuring coherent policy development and maintaining the discipline of implementation follow-through.',
+    bio1: 'Mwitwa Mushibwe is a University of Zambia graduate whose deep engagement with governance systems, policy development, and public administration has prepared her for the demanding coordination role of Minister in the Presidency. Her understanding of Zambia\'s governance architecture, how institutions relate to one another, how policy is developed and implemented, and where coordination failures undermine effective government, makes her a valuable facilitator in the Office of the Presidency.',
+    bio2: 'As a member of Build One Zambia\'s leadership team, Mushibwe has been closely involved in the development of the shadow government\'s policy platform, contributing to governance reform proposals, inter-ministerial coordination frameworks, and national development priorities. In the Presidency, she will serve as a key liaison between the President, the Vice President, and the wider cabinet, ensuring coherent policy development and maintaining the discipline of implementation follow-through.',
     quote: '"Policy without implementation is just a document. My role is to make sure that every commitment becomes an outcome."',
     signature: 'Mwitwa Mushibwe',
   },
@@ -213,9 +214,9 @@ const STATS = [
 ];
 
 const ACTION_CARDS = [
-  { icon: Heart, title: 'Make Donation',   desc: 'Donate now to help our female candidates reach every constituency. Make a difference by taking action with your donation.', path: '/contact' },
-  { icon: Users, title: 'Campaign Events', desc: 'Join us in supporting our female candidates at rallies and community meetings across all ten provinces of Zambia.', path: '/contact' },
-  { icon: Leaf,  title: 'Join Volunteer',  desc: 'Join our team of volunteers and help make a positive impact in your community today.', path: '/contact' },
+  { icon: Heart, title: 'Make Donation',   desc: 'Donate now to help our female candidates reach every constituency.', path: '/contact' },
+  { icon: Users, title: 'Campaign Events', desc: 'Come and support our female candidates at rallies and community meetings in all ten provinces.', path: '/contact' },
+  { icon: Leaf,  title: 'Join Volunteer',  desc: 'Join our volunteers and help make a difference in your community today.', path: '/contact' },
 ];
 
 function ShadowMemberPhoto({ id, name }: { id: string; name: string }) {
@@ -279,7 +280,7 @@ export function FemaleCandidatesPage() {
       .then(res => setLiveCandidates(res.candidates.filter(c => c.electionType !== 'presidential')))
       .catch(() => setLiveCandidates([]));
     shadowCabinetApi.list('female')
-      .then(res => setShadowMembers(res.members))
+      .then(res => setShadowMembers(plainDashes(res.members)))
       .catch(() => setShadowMembers([]));
   }, []);
 
@@ -306,12 +307,12 @@ export function FemaleCandidatesPage() {
       <section className="relative py-16 px-4 text-center overflow-hidden" style={{ background: 'linear-gradient(135deg, #007F3D 0%, #007F3D 40%, #007F3D 100%)' }}>
         <div className="absolute inset-0 opacity-10" style={{ backgroundImage: `radial-gradient(circle at 50% 40%, ${O} 0%, transparent 60%)` }} />
         <div className="relative max-w-4xl mx-auto">
-          <p className="text-xs tracking-widest mb-4" style={{ color: 'var(--boz-cream)', fontFamily: 'Oswald, sans-serif' }}>BUILD ONE ZAMBIA · SHADOW GOVERNMENT CABINET 2026–2031</p>
+          <p className="text-xs tracking-widest mb-4" style={{ color: 'var(--boz-cream)', fontFamily: 'Oswald, sans-serif' }}>BUILD ONE ZAMBIA · SHADOW GOVERNMENT CABINET 2026 TO 2031</p>
           <h1 className="mb-4" style={{ fontFamily: 'Oswald, sans-serif', fontSize: 'clamp(2.2rem, 5vw, 4rem)', lineHeight: 1.1, letterSpacing: '0.03em', color: '#ffffff' }}>
             FEMALE <span style={{ color: 'var(--boz-gold)' }}>CANDIDATES</span>
           </h1>
           <p style={{ color: 'rgba(255,255,255,0.92)', fontSize: '1rem', lineHeight: 1.8, maxWidth: '560px', margin: '0 auto' }}>
-            Meet the women of Build One Zambia's Shadow Government Cabinet — bold, experienced, and committed to building a nation where every family thrives.
+            Meet the women of Build One Zambia's Shadow Government Cabinet. They are bold and experienced, and they want a nation where every family does well.
           </p>
         </div>
       </section>
@@ -369,16 +370,16 @@ export function FemaleCandidatesPage() {
             {/* Text */}
             <div className="pt-2">
               <p className="text-xs tracking-widest mb-5" style={{ color: O_TEXT, fontFamily: 'Oswald, sans-serif', letterSpacing: '0.15em' }}>
-                SHADOW CABINET — FEMALE MINISTER
+                SHADOW CABINET: FEMALE MINISTER
               </p>
               <h3 className="mb-2" style={{ fontFamily: 'Georgia, "Times New Roman", serif', fontSize: 'clamp(1.5rem, 3vw, 2.2rem)', lineHeight: 1.3, color: NAVY, fontWeight: 700 }}>
                 <RedactedNameF />
               </h3>
               <p className="mb-1 text-sm" style={{ color: O_TEXT, fontFamily: 'Oswald, sans-serif', letterSpacing: '0.06em' }}>{c.role}</p>
-              <p className="mb-6 text-xs italic" style={{ color: '#5f6673' }}>Identity pending formal confirmation — to be announced</p>
+              <p className="mb-6 text-xs italic" style={{ color: '#5f6673' }}>To be announced once formally confirmed</p>
               <div className="mb-8 p-5 rounded-xl" style={{ backgroundColor: '#f9fafb', border: '1px solid #e5e7eb' }}>
                 <p style={{ fontSize: '0.9rem', color: '#6b7280', lineHeight: 1.8, fontStyle: 'italic' }}>
-                  This individual has been identified by the founders of Build One Zambia as a prospective shadow minister. Their full profile will be published upon formal confirmation of their participation.
+                  The founders of Build One Zambia have identified this person as a possible shadow minister. We will publish their full profile once they have formally confirmed that they are taking part.
                 </p>
               </div>
               <blockquote className="mb-8 pl-5 py-1" style={{ borderLeft: `4px solid ${O}` }}>
@@ -593,7 +594,7 @@ export function FemaleCandidatesPage() {
           <p className="text-xs tracking-widest mb-3" style={{ color: '#111111', fontFamily: 'Oswald, sans-serif' }}>GET INVOLVED</p>
           <h2 className="mb-4" style={{ fontFamily: 'Oswald, sans-serif', fontSize: 'clamp(1.5rem, 3vw, 2.2rem)', letterSpacing: '0.03em', color: '#111111' }}>STAND BEHIND OUR WOMEN LEADERS</h2>
           <p className="mb-8 text-sm leading-relaxed" style={{ color: '#111111' }}>
-            Volunteer, donate, or simply spread the word. Together we can build a Zambia where women's voices lead the way to a better future.
+            Volunteer, donate or simply tell a friend. Together we can build a Zambia where women's voices lead the way.
           </p>
           <Link to="/register/member" className="boz-cta inline-flex items-center gap-2 px-8 py-3.5 rounded-full"
             style={{ fontFamily: 'Oswald, sans-serif', fontSize: '13px', letterSpacing: '0.12em', backgroundColor: '#ffffff', color: O_TEXT, textDecoration: 'none' }}

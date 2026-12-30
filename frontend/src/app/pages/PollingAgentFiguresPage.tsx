@@ -87,7 +87,7 @@ function candidateMeta(list: Candidate[], candidateId: string, fallbackName?: st
   const found = list.find(c => c.id === candidateId);
   return {
     name: found?.name || fallbackName || candidateId,
-    party: found?.party || fallbackParty || '—',
+    party: found?.party || fallbackParty || 'N/A',
     partyColor: found?.partyColor || '#6b7280',
   };
 }
@@ -265,7 +265,7 @@ export function PollingAgentFiguresPage() {
           <option value="">Select Polling Station</option>
           {stations.map(s => {
             const sub = submissions.find(x => x.pollingStationId === s.id);
-            const tag = sub ? (sub.status === 'approved' ? ' — Approved' : sub.status === 'rejected' ? ' — Not Approved' : ' — Pending Review') : ' — Not yet submitted';
+            const tag = sub ? (sub.status === 'approved' ? ': Approved' : sub.status === 'rejected' ? ': Not Approved' : ': Pending Review') : ': Not yet submitted';
             return <option key={s.id} value={s.id}>{s.name}{tag}</option>;
           })}
         </select>
@@ -332,7 +332,7 @@ export function PollingAgentFiguresPage() {
                 </div>
                 <div>
                   <p style={{ color: '#45604F', fontSize: '0.68rem', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.08em' }}>VOTER TURNOUT</p>
-                  <p style={{ color: '#007F3D', fontSize: '0.9rem', marginTop: 2, fontFamily: 'Oswald, sans-serif' }}>{turnout !== null ? `${turnout.toFixed(1)}%` : '—'}</p>
+                  <p style={{ color: '#007F3D', fontSize: '0.9rem', marginTop: 2, fontFamily: 'Oswald, sans-serif' }}>{turnout !== null ? `${turnout.toFixed(1)}%` : 'N/A'}</p>
                 </div>
                 <div>
                   <p style={{ color: '#45604F', fontSize: '0.68rem', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.08em' }}>REJECTED BALLOTS</p>
@@ -342,7 +342,7 @@ export function PollingAgentFiguresPage() {
 
               {selected.reviewedBy && (
                 <p style={{ color: '#45604F', fontSize: '0.72rem' }}>
-                  Last reviewed by {selected.reviewedBy} on {selected.reviewedAt ? new Date(selected.reviewedAt).toLocaleString() : '—'}
+                  Last reviewed by {selected.reviewedBy} on {selected.reviewedAt ? new Date(selected.reviewedAt).toLocaleString() : 'N/A'}
                 </p>
               )}
 
@@ -419,7 +419,7 @@ export function PollingAgentFiguresPage() {
       {stats.approved > 0 && (
         <div className="rounded-2xl p-5" style={{ backgroundColor: '#ffffff', border: '1px solid rgba(22,163,74,0.25)' }}>
           <p className="mb-3 text-xs" style={{ fontFamily: 'Oswald, sans-serif', letterSpacing: '0.12em', color: '#007F3D' }}>
-            APPROVED POLLING AGENT TOTALS — {wardName.toUpperCase()}
+            APPROVED POLLING AGENT TOTALS: {wardName.toUpperCase()}
           </p>
           <div className="space-y-2">
             {Object.entries(approvedTotals.perCandidate).map(([candidateId, v]) => {

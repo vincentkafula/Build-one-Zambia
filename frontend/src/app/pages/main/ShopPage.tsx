@@ -161,7 +161,7 @@ export const PRODUCTS: ShopItem[] = [
       { name: 'Gray',   swatch: '#6b7280', img: '/products/web/socks-gray.png' },
     ],
   },
-  { id: 25, name: 'Manifesto & Policy Books',     price: 'K20',   priceNum: 20,   tag: 'PRINT',       desc: 'The full 2031 manifesto, policy pamphlets, and ideology guides — sold as collectibles.',           img: '/products/web/book-green.png', colors: [
+  { id: 25, name: 'Manifesto & Policy Books',     price: 'K20',   priceNum: 20,   tag: 'PRINT',       desc: 'The full 2031 manifesto, policy pamphlets and ideology guides, sold as collectibles.',           img: '/products/web/book-green.png', colors: [
       { name: 'Green',  swatch: '#00712B', img: '/products/web/book-green.png' },
       { name: 'Orange', swatch: '#EA580C', img: '/products/web/book-orange.png' },
       { name: 'Blue',   swatch: '#1D4ED8', img: '/products/web/book-blue.png' },
@@ -170,7 +170,7 @@ export const PRODUCTS: ShopItem[] = [
       { name: 'Yellow', swatch: '#F0B429', img: '/products/web/book-yellow.png' },
     ] },
   { id: 26, name: 'BOZ Umbrella',                 price: 'K220',  priceNum: 220,  tag: 'ACCESSORIES', desc: 'Full-size automatic umbrella in party colours with the Build One Zambia logo printed on each panel. Ideal for outdoor rallies and events.', img: '/products/web/umbrella-color.png', colors: SHOP_COLORS },
-  { id: 27, name: 'BOZ Polo Shirt',               price: 'K195',  priceNum: 195,  tag: 'APPAREL',     desc: 'Premium cotton polo shirt embroidered with the Build One Zambia logo on the chest. Available in 6 colours. Sizes S–3XL.', img: '/products/web/polo-green.png',
+  { id: 27, name: 'BOZ Polo Shirt',               price: 'K195',  priceNum: 195,  tag: 'APPAREL',     desc: 'Premium cotton polo shirt embroidered with the Build One Zambia logo on the chest. Available in 6 colours. Sizes S to 3XL.', img: '/products/web/polo-green.png',
     sizes: ['S', 'M', 'L', 'XL', 'XXL', '3XL'],
     colors: [
       { name: 'Green',  swatch: '#00712B', img: '/products/web/polo-green.png' },
@@ -253,7 +253,7 @@ export const PRODUCTS: ShopItem[] = [
       { name: 'Yellow', swatch: '#F0B429', img: '/products/web/diary-yellow.png' },
     ] },
   { id: 41, name: 'BOZ Phone Grip',               price: 'K35',   priceNum: 35,   tag: 'TECH',        desc: 'Collapsible phone grip and stand with the party logo.',                                          img: '/products/web/phone-grip-preview.png', colors: SHOP_COLORS },
-  { id: 42, name: 'BOZ Laptop Sleeve',            price: 'K165',  priceNum: 165,  tag: 'BAGS',        desc: 'Padded 13–15" laptop sleeve with embroidered BOZ logo.',                                         img: '/products/web/laptop-sleeve-preview.png', colors: SHOP_COLORS },
+  { id: 42, name: 'BOZ Laptop Sleeve',            price: 'K165',  priceNum: 165,  tag: 'BAGS',        desc: 'Padded 13 to 15" laptop sleeve with embroidered BOZ logo.',                                         img: '/products/web/laptop-sleeve-preview.png', colors: SHOP_COLORS },
   { id: 43, name: 'Campaign Duffel Bag',          price: 'K420',  priceNum: 420,  tag: 'BAGS',        desc: 'Large duffel bag for agents and volunteers travelling between wards.',                          img: '/products/web/duffel-bag-preview.png', colors: SHOP_COLORS },
   { id: 44, name: 'BOZ Windbreaker',              price: 'K380',  priceNum: 380,  tag: 'APPAREL',     desc: 'Lightweight windbreaker in party colours, ideal for outdoor canvassing.',                       img: '/products/web/windbreaker-green.png',
     sizes: ['S', 'M', 'L', 'XL', 'XXL'],
@@ -357,7 +357,7 @@ function ProductCard({ product, cart, addedId, onAdd, onBuyNow }: { product: Pro
       // Each colour+size combination becomes its own cart line (distinct
       // id), so the exact variant the buyer picked carries through to
       // checkout instead of collapsing into a single generic line.
-      onAdd({ ...product, id: product.id * 1000 + colorIdx * 10 + sizeIdx + 1, name: variantLabel ? `${product.name} — ${variantLabel}` : product.name, img: activeColor?.img ?? product.img });
+      onAdd({ ...product, id: product.id * 1000 + colorIdx * 10 + sizeIdx + 1, name: variantLabel ? `${product.name} · ${variantLabel}` : product.name, img: activeColor?.img ?? product.img });
     } else {
       onAdd(product);
     }
@@ -756,7 +756,7 @@ function ProductDetailModal({
               <strong>This item:</strong> {product.name}
             </p>
             {bundleExtras.map(p => (
-              <p key={p.id} style={{ fontSize: '13px', color: '#565959', margin: '0 0 4px' }}>{p.name} — {p.price}</p>
+              <p key={p.id} style={{ fontSize: '13px', color: '#565959', margin: '0 0 4px' }}>{p.name}: {p.price}</p>
             ))}
             <p style={{ fontSize: '16px', fontWeight: 700, color: '#0F1111', margin: '10px 0 12px' }}>Total price: K{bundleTotal.toLocaleString()}</p>
             <button
@@ -985,7 +985,7 @@ export function ShopPage() {
           style={{ background: 'none', border: 'none', color: '#F0EAD6', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '6px', fontFamily: 'Oswald, sans-serif', fontSize: '11px', letterSpacing: '0.06em', padding: '2px 0' }}
         >
           <User style={{ width: '13px', height: '13px' }} />
-          {buyer ? `MY ACCOUNT — ${buyer.name.split(' ')[0]}` : 'SIGN IN / REGISTER'}
+          {buyer ? `MY ACCOUNT: ${buyer.name.split(' ')[0]}` : 'SIGN IN / REGISTER'}
         </button>
       </div>
 
@@ -1008,7 +1008,7 @@ export function ShopPage() {
           style={{ position: 'fixed', top: '92px', right: '16px', zIndex: 200, borderRadius: '6px', display: 'flex', alignItems: 'center', gap: '10px', backgroundColor: RED, color: '#fff', border: 'none', padding: '14px 24px', cursor: 'pointer', fontFamily: 'Oswald, sans-serif', fontSize: '13px', letterSpacing: '0.1em', boxShadow: '0 8px 32px rgba(220,38,38,0.45)' }}
         >
           <ShoppingCart style={{ width: '18px', height: '18px' }} />
-          VIEW CART ({cartCount}) — K{cart.reduce((s, i) => s + i.priceNum * i.qty, 0).toLocaleString()}
+          VIEW CART ({cartCount}): K{cart.reduce((s, i) => s + i.priceNum * i.qty, 0).toLocaleString()}
         </button>
       )}
 

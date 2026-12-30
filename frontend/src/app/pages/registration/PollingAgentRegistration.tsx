@@ -34,7 +34,7 @@ async function safeFetch(url: string, options?: RequestInit) {
   const ct = res.headers.get('content-type') || '';
   if (!ct.includes('application/json')) {
     const text = await res.text();
-    if (res.status === 429) throw new Error('Rate limit exceeded — please wait a moment and try again.');
+    if (res.status === 429) throw new Error('Too many requests. Please wait a moment and try again.');
     if (!res.ok) throw new Error(text || `HTTP ${res.status}`);
     return { ok: res.ok, status: res.status, json: async () => ({}) };
   }
@@ -60,13 +60,13 @@ const STEPS = [
 // ── Role tier configuration ───────────────────────────────────────────────────
 
 const ROLES = [
-  { key: 'super_national',  label: 'Super National Manager',  limit: 1,     scopeType: 'national',       desc: '1 position — National oversight of all election results' },
-  { key: 'national',        label: 'National Manager',        limit: 10,    scopeType: 'national',       desc: '10 positions — National results management' },
-  { key: 'provincial',      label: 'Provincial Manager',      limit: 10,    scopeType: 'province',       desc: '10 positions — One per province' },
-  { key: 'district',        label: 'District Manager',        limit: 116,   scopeType: 'district',       desc: '116 positions — One per district' },
-  { key: 'constituency',    label: 'Constituency Manager',    limit: 226,   scopeType: 'constituency',   desc: '226 positions — One per constituency' },
-  { key: 'ward',            label: 'Ward Manager',            limit: 1858,  scopeType: 'ward',           desc: '1,858 positions — One per ward' },
-  { key: 'agent',           label: 'Polling Agent',           limit: 13529, scopeType: 'polling_station',desc: '13,529 positions — One per polling station' },
+  { key: 'super_national',  label: 'Super National Manager',  limit: 1,     scopeType: 'national',       desc: '1 position: National oversight of all election results' },
+  { key: 'national',        label: 'National Manager',        limit: 10,    scopeType: 'national',       desc: '10 positions: National results management' },
+  { key: 'provincial',      label: 'Provincial Manager',      limit: 10,    scopeType: 'province',       desc: '10 positions: One per province' },
+  { key: 'district',        label: 'District Manager',        limit: 116,   scopeType: 'district',       desc: '116 positions: One per district' },
+  { key: 'constituency',    label: 'Constituency Manager',    limit: 226,   scopeType: 'constituency',   desc: '226 positions: One per constituency' },
+  { key: 'ward',            label: 'Ward Manager',            limit: 1858,  scopeType: 'ward',           desc: '1,858 positions: One per ward' },
+  { key: 'agent',           label: 'Polling Agent',           limit: 13529, scopeType: 'polling_station',desc: '13,529 positions: One per polling station' },
 ] as const;
 
 type RoleKey = typeof ROLES[number]['key'];
@@ -395,7 +395,7 @@ export default function PollingAgentRegistration() {
   const onSubmitClick = () => {
     setSecurityError('');
     if (!username || !/^[a-zA-Z0-9_.]{4,20}$/.test(username)) {
-      setSecurityError('Username must be 4-20 characters — letters, numbers, underscore, or period only.');
+      setSecurityError('Username must be 4-20 characters: letters, numbers, underscore or period only.');
       return;
     }
     if (!password || password.length < 8) {
@@ -528,8 +528,7 @@ export default function PollingAgentRegistration() {
             </p>
           </div>
           <p className="text-xs text-gray-500 mb-6">
-            Your login is already created with the password you set — it stays inactive until an
-            admin approves your application, then you can log in right away.
+            Your login is already set up with the password you chose. Once an admin approves your application, you can log in right away.
           </p>
           <button
             onClick={() => navigate('/')}
@@ -808,7 +807,7 @@ export default function PollingAgentRegistration() {
                 {roleConfig && roleConfig.scopeType !== 'national' && (
                 <Field label="Province" required>
                   <SelectField value={loc.provinceId} onChange={setProvince}>
-                    <option value="">— Select Province —</option>
+                    <option value="">Select Province</option>
                     {provinces.map(p => <option key={p.id} value={p.id}>{p.name} Province</option>)}
                   </SelectField>
                 </Field>
@@ -818,7 +817,7 @@ export default function PollingAgentRegistration() {
                 {roleConfig && ['district','constituency','ward','polling_station'].includes(roleConfig.scopeType) && (
                 <Field label="District" required>
                   <SelectField value={loc.districtId} onChange={setDistrict} disabled={!selProvince}>
-                    <option value="">— {selProvince ? 'Select District' : 'Select Province first'} —</option>
+                    <option value=""> {selProvince ? 'Select District' : 'Select Province first'} </option>
                     {selProvince?.districts.map(d => <option key={d.id} value={d.id}>{d.name}</option>)}
                   </SelectField>
                 </Field>
@@ -828,7 +827,7 @@ export default function PollingAgentRegistration() {
                 {roleConfig && ['constituency','ward','polling_station'].includes(roleConfig.scopeType) && (
                 <Field label="Constituency" required>
                   <SelectField value={loc.constituencyId} onChange={setConstituency} disabled={!selDistrict}>
-                    <option value="">— {selDistrict ? 'Select Constituency' : 'Select District first'} —</option>
+                    <option value=""> {selDistrict ? 'Select Constituency' : 'Select District first'} </option>
                     {selDistrict?.constituencies.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}
                   </SelectField>
                 </Field>
@@ -838,7 +837,7 @@ export default function PollingAgentRegistration() {
                 {roleConfig && ['ward','polling_station'].includes(roleConfig.scopeType) && (
                 <Field label="Ward" required>
                   <SelectField value={loc.wardId} onChange={setWard} disabled={!selConstituency}>
-                    <option value="">— {selConstituency ? 'Select Ward' : 'Select Constituency first'} —</option>
+                    <option value=""> {selConstituency ? 'Select Ward' : 'Select Constituency first'} </option>
                     {selConstituency?.wards.map(w => <option key={w.id} value={w.id}>{w.name}</option>)}
                   </SelectField>
                 </Field>
@@ -848,10 +847,10 @@ export default function PollingAgentRegistration() {
                 {roleConfig?.scopeType === 'polling_station' && (
                 <Field label="Polling Station" required>
                   <SelectField value={loc.pollingStationId} onChange={setPollingStation} disabled={!selWard}>
-                    <option value="">— {selWard ? 'Select Polling Station' : 'Select Ward first'} —</option>
+                    <option value=""> {selWard ? 'Select Polling Station' : 'Select Ward first'} </option>
                     {selWard?.pollingStations.map(s => (
                       <option key={s.id} value={s.id} disabled={takenScopeIds.has(s.id)}>
-                        {s.name} ({s.registeredVoters.toLocaleString()} voters){takenScopeIds.has(s.id) ? ' — Already Applied' : ''}
+                        {s.name} ({s.registeredVoters.toLocaleString()} voters){takenScopeIds.has(s.id) ? ' (Already Applied)' : ''}
                       </option>
                     ))}
                   </SelectField>
@@ -935,9 +934,9 @@ export default function PollingAgentRegistration() {
 
                 {/* Role */}
                 <ReviewSection title="Applied Role" onEdit={() => setStep(2)}>
-                  <ReviewRow label="Role" value={roleConfig?.label ?? '—'} highlight />
-                  <ReviewRow label="Positions Available" value={roleCap ? `${roleCap.remaining.toLocaleString()} of ${roleCap.limit.toLocaleString()}` : '—'} />
-                  <ReviewRow label="Scope" value={roleConfig?.scopeType ?? '—'} />
+                  <ReviewRow label="Role" value={roleConfig?.label ?? 'N/A'} highlight />
+                  <ReviewRow label="Positions Available" value={roleCap ? `${roleCap.remaining.toLocaleString()} of ${roleCap.limit.toLocaleString()}` : 'N/A'} />
+                  <ReviewRow label="Scope" value={roleConfig?.scopeType ?? 'N/A'} />
                 </ReviewSection>
 
                 {/* Personal */}
@@ -946,9 +945,9 @@ export default function PollingAgentRegistration() {
                   <ReviewRow label="Date of Birth" value={personal.dateOfBirth} />
                   <ReviewRow label="NRC Number" value={personal.nrcNumber} />
                   <ReviewRow label="Voter's Card Number" value={personal.voterCardNumber} />
-                  <ReviewRow label="Place of Birth" value={personal.placeOfBirth || '—'} />
-                  <ReviewRow label="Chief" value={personal.chief || '—'} />
-                  <ReviewRow label="Town" value={personal.town || '—'} />
+                  <ReviewRow label="Place of Birth" value={personal.placeOfBirth || 'N/A'} />
+                  <ReviewRow label="Chief" value={personal.chief || 'N/A'} />
+                  <ReviewRow label="Town" value={personal.town || 'N/A'} />
                   <ReviewRow label="Grade" value={personal.grade} />
                   <ReviewRow label="Email" value={personal.email} />
                   <ReviewRow label="Address" value={personal.address} />
@@ -969,7 +968,7 @@ export default function PollingAgentRegistration() {
                     <ReviewRow
                       key={doc.key}
                       label={doc.label}
-                      value={docs[doc.key] ? `✓ ${docs[doc.key]!.name}` : doc.required ? '⚠ Missing (required)' : '— Not uploaded'}
+                      value={docs[doc.key] ? `✓ ${docs[doc.key]!.name}` : doc.required ? '⚠ Missing (required)' : 'Not uploaded'}
                     />
                   ))}
                 </ReviewSection>
@@ -982,8 +981,7 @@ export default function PollingAgentRegistration() {
                   <h3 className="text-sm font-bold text-gray-900">Create Your Login</h3>
                 </div>
                 <p className="text-xs text-gray-500 mb-4">
-                  Your account is created now but stays inactive until an admin approves this application —
-                  you'll log in with exactly what you set here.
+                  We create your account now, but it only starts working once an admin approves this application. You will log in with exactly what you set here.
                 </p>
                 <div className="space-y-3">
                   <div>
@@ -996,7 +994,7 @@ export default function PollingAgentRegistration() {
                       className="w-full px-3 py-2.5 rounded-lg border border-gray-300 text-sm"
                     />
                     {username && !/^[a-zA-Z0-9_.]{4,20}$/.test(username) && (
-                      <p className="text-xs text-red-600 mt-1">4-20 characters — letters, numbers, underscore, or period only.</p>
+                      <p className="text-xs text-red-600 mt-1">4-20 characters: letters, numbers, underscore or period only.</p>
                     )}
                   </div>
                   <div>

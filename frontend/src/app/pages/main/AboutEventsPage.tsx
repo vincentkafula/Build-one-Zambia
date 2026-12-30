@@ -1,3 +1,4 @@
+import { plainDashes } from '../../lib/plainDashes';
 import { API_BASE } from '@/app/lib/apiBase';
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router';
@@ -23,23 +24,23 @@ const UPCOMING = [
     id: 1,
     title: 'National Delegates Conference',
     date: 'Saturday, 19 July 2026',
-    time: '08:00 – 17:00',
+    time: '08:00 to 17:00',
     venue: 'Mulungushi International Conference Centre, Lusaka',
     province: 'Lusaka Province',
     type: 'Conference',
-    desc: 'The first national delegates conference of Build One Zambia. All provincial, district, and constituency delegates are expected to attend. The agenda includes ratification of the party constitution, election of national officers, and adoption of the 2031 manifesto.',
+    desc: 'The first national delegates conference of Build One Zambia. All provincial, district and constituency delegates are expected to attend. Delegates will ratify the party constitution, elect national officers and adopt the 2031 manifesto.',
     seats: 2000,
     color: O,
   },
   {
     id: 2,
-    title: 'Copperbelt Rally — Kitwe',
+    title: 'Copperbelt Rally, Kitwe',
     date: 'Saturday, 26 July 2026',
-    time: '10:00 – 15:00',
+    time: '10:00 to 15:00',
     venue: 'Nkana Stadium, Kitwe',
     province: 'Copperbelt Province',
     type: 'Rally',
-    desc: 'A major public rally across the Copperbelt province bringing together mining communities, youth groups, and business leaders. Presidential candidate Vincent Kafula will address the crowd on economic transformation and job creation.',
+    desc: 'A major public rally for the Copperbelt, bringing together mining communities, youth groups and business leaders. Presidential candidate Vincent Kafula will speak about jobs and changing the economy.',
     seats: 15000,
     color: '#1d4ed8',
   },
@@ -47,11 +48,11 @@ const UPCOMING = [
     id: 3,
     title: 'Women in Leadership Forum',
     date: 'Friday, 1 August 2026',
-    time: '09:00 – 16:00',
+    time: '09:00 to 16:00',
     venue: 'Pamodzi Hotel, Lusaka',
     province: 'Lusaka Province',
     type: 'Forum',
-    desc: 'A national forum bringing together women leaders from all ten provinces to discuss policy priorities on gender equity, maternal health, education, and economic empowerment ahead of the 2026 general election.',
+    desc: 'A national forum where women leaders from all ten provinces will discuss gender equity, maternal health, education and economic empowerment ahead of the 2026 general election.',
     seats: 500,
     color: '#7c3aed',
   },
@@ -59,23 +60,23 @@ const UPCOMING = [
     id: 4,
     title: 'Youth Economic Summit',
     date: 'Saturday, 9 August 2026',
-    time: '09:00 – 17:00',
+    time: '09:00 to 17:00',
     venue: 'Ndola Civic Centre, Ndola',
     province: 'Copperbelt Province',
     type: 'Summit',
-    desc: 'A two-session summit for young entrepreneurs and graduates across Zambia. Sessions will cover SME financing, BOZ cooperative programmes, chamber of commerce partnerships, and the party\'s youth economic empowerment agenda.',
+    desc: 'A two-session summit for young entrepreneurs and graduates across Zambia. It will cover finance for small businesses, BOZ cooperatives, chamber of commerce partnerships and the party\'s plans for young people.',
     seats: 800,
     color: '#047857',
   },
   {
     id: 5,
-    title: 'Election Day — Zambia General Elections',
+    title: 'Election Day: Zambia General Elections',
     date: 'Thursday, 13 August 2026',
-    time: 'Polls open 06:00 – 18:00',
+    time: 'Polls open 06:00 to 18:00',
     venue: 'All 13,529 Polling Stations Nationwide',
     province: 'National',
     type: 'Election Day',
-    desc: 'Zambians go to the polls to elect a President, Members of the National Assembly, Mayors, Council Chairpersons, and Ward Councillors. BOZ agents will be stationed at every polling station across all 10 provinces.',
+    desc: 'Zambians go to the polls to elect a President, Members of the National Assembly, Mayors, Council Chairpersons and Ward Councillors. BOZ agents will be at every polling station in all 10 provinces.',
     seats: 8786300,
     color: O,
   },
@@ -84,11 +85,11 @@ const UPCOMING = [
 const PAST = [
   {
     id: 101,
-    title: 'Manifesto Launch — Lusaka',
+    title: 'Manifesto Launch, Lusaka',
     date: '1 May 2026',
     venue: 'Mulungushi Conference Centre, Lusaka',
     type: 'Launch',
-    desc: 'Build One Zambia officially unveiled its 2031 election manifesto to the public, press, and invited stakeholders.',
+    desc: 'Build One Zambia officially launched its 2031 election manifesto for the public, the press and invited guests.',
     color: '#0891b2',
   },
   {
@@ -97,7 +98,7 @@ const PAST = [
     date: '8 March 2026',
     venue: 'Intercontinental Hotel, Lusaka',
     type: 'Symposium',
-    desc: 'International Women\'s Day symposium attended by delegates from all 10 provinces, celebrating women in Zambian politics.',
+    desc: 'Delegates from all 10 provinces came together on International Women\'s Day to celebrate women in Zambian politics.',
     color: '#7c3aed',
   },
   {
@@ -106,16 +107,16 @@ const PAST = [
     date: '15 April 2026',
     venue: 'Chipata Agricultural Showgrounds',
     type: 'Forum',
-    desc: 'Smallholder farmers from Eastern Province engaged directly with the BOZ policy team on agricultural priorities.',
+    desc: 'Small-scale farmers from Eastern Province met the BOZ policy team to talk about what farming needs.',
     color: '#047857',
   },
   {
     id: 104,
-    title: 'Youth Economic Forum — Ndola',
+    title: 'Youth Economic Forum, Ndola',
     date: '20 March 2026',
     venue: 'Ndola Civic Centre',
     type: 'Forum',
-    desc: 'Young entrepreneurs pitched business ideas and engaged with the BOZ team on youth economic policy.',
+    desc: 'Young entrepreneurs pitched their business ideas and discussed youth economic policy with the BOZ team.',
     color: '#d97706',
   },
   {
@@ -124,7 +125,7 @@ const PAST = [
     date: '14 February 2026',
     venue: 'Lusaka, Zambia',
     type: 'Founding',
-    desc: 'The founding meeting of Build One Zambia, where the core leadership team gathered to formally establish the party and adopt its founding values.',
+    desc: 'The founding meeting of Build One Zambia, where the core leadership team formally established the party and adopted its founding values.',
     color: O,
   },
 ];
@@ -159,7 +160,7 @@ export function AboutEventsPage() {
   useEffect(() => {
     fetch(`${BACKEND}/events`)
       .then(r => r.json())
-      .then(d => { if (Array.isArray(d.events) && d.events.length > 0) setLiveEvents(d.events); })
+      .then(d => { if (Array.isArray(d.events) && d.events.length > 0) setLiveEvents(plainDashes(d.events)); })
       .catch(() => {}); // fall back to hardcoded data silently
   }, []);
 
@@ -186,7 +187,7 @@ export function AboutEventsPage() {
             EVENTS & ACTIVITIES
           </h1>
           <p style={{ color: 'rgba(255,255,255,0.95)', marginTop: '16px', fontSize: '15px', maxWidth: '560px', margin: '16px auto 0' }}>
-            Rallies, forums, summits, and key milestones on the road to the 2026 General Election.
+            Rallies, forums, summits and key dates on the road to the 2026 General Election.
           </p>
         </div>
       </section>

@@ -348,13 +348,13 @@ export function DataEntryPage() {
               <AlertCircle className={`w-5 h-5 mt-0.5 ${alreadySubmitted.locked ? 'text-red-500' : 'text-amber-500'}`} />
               <div>
                 <h3 className={`font-semibold mb-1 ${alreadySubmitted.locked ? 'text-red-800' : 'text-amber-800'}`}>
-                  {alreadySubmitted.locked ? 'Result Locked — Cannot Resubmit' : 'Correction Window Open'}
+                  {alreadySubmitted.locked ? 'Result Locked. Cannot Resubmit' : 'Correction Window Open'}
                 </h3>
                 <p className={`text-sm ${alreadySubmitted.locked ? 'text-red-700' : 'text-amber-700'}`}>
                   This polling station already submitted {electionType} results on{' '}
                   {new Date(alreadySubmitted.submittedAt).toLocaleString('en-ZM')}. Status: <strong>{alreadySubmitted.status}</strong>.
                   {alreadySubmitted.locked
-                    ? ' This result is locked and cannot be changed. Contact a super admin if this needs correcting — they can unlock it for exactly one more submission.'
+                    ? ' This result is locked and cannot be changed. If it needs correcting, contact a super admin, who can unlock it for one more submission.'
                     : ' A super admin has unlocked this result for one corrected submission. Submitting below will replace the previous entry and lock it again.'}
                 </p>
               </div>
@@ -486,7 +486,7 @@ export function DataEntryPage() {
             <div className="mb-6 pt-6 border-t border-border">
             <h3 className="font-semibold text-foreground mb-1">Voting Statistics</h3>
             <p className="text-xs text-muted-foreground mb-4">
-              Enter the number of rejected ballots only — Total Votes Cast and Voter Turnout are automatically calculated.
+              Enter the number of rejected ballots only. Total Votes Cast and Voter Turnout are calculated automatically.
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
               {/* Registered Voters — read-only */}
@@ -499,7 +499,7 @@ export function DataEntryPage() {
                   <input
                     type="text"
                     readOnly
-                    value={formData.registeredVoters ? Number(formData.registeredVoters).toLocaleString() : '—'}
+                    value={formData.registeredVoters ? Number(formData.registeredVoters).toLocaleString() : 'N/A'}
                     className="w-full px-3 py-2 rounded-lg font-semibold cursor-default select-none" style={{ backgroundColor: "#ffffff", color: "#14402A", border: "1px solid #CBE6D4" }}
                   />
                   {formData.registeredVoters && (
@@ -546,7 +546,7 @@ export function DataEntryPage() {
                   <span className="text-[10px] bg-[#007F3D]/20 text-[#007F3D] px-1 rounded ml-1">Auto-calculated</span>
                 </p>
                 <p className="text-2xl font-bold text-foreground">
-                  {registeredVotersNum > 0 ? `${voterTurnoutPct.toFixed(1)}%` : '—'}
+                  {registeredVotersNum > 0 ? `${voterTurnoutPct.toFixed(1)}%` : 'N/A'}
                 </p>
                 <p className="text-xs text-muted-foreground mt-0.5">
                   {registeredVotersNum > 0
@@ -563,7 +563,7 @@ export function DataEntryPage() {
             <div className="mb-6 pt-6 border-t border-border">
               {isPresidentialRunoff && (
                 <div className="mb-4 flex items-center gap-2 px-3 py-2 rounded-lg bg-green-50 border border-green-300 text-green-800 text-sm font-medium">
-                  <span className="px-2 py-0.5 rounded-full bg-[#007F3D] text-white text-xs font-bold uppercase">Runoff — Round 2</span>
+                  <span className="px-2 py-0.5 rounded-full bg-[#007F3D] text-white text-xs font-bold uppercase">Runoff (Round 2)</span>
                   Only the two runoff candidates are shown below.
                 </div>
               )}
@@ -830,7 +830,7 @@ export function DataEntryPage() {
           <ul className="text-sm text-muted-foreground space-y-1 list-disc list-inside">
             <li>First select the type of election you are entering results for</li>
             <li>Enter votes per candidate and the number of rejected ballots only</li>
-            <li><strong className="text-foreground">Total Votes Cast and Voter Turnout are automatically calculated</strong> — do not manually compute</li>
+            <li><strong className="text-foreground">Total Votes Cast and Voter Turnout are automatically calculated</strong>. Do not work them out by hand</li>
             <li><strong className="text-foreground">MANDATORY:</strong> Upload scanned/photographed copies of official signed vote sheets</li>
             <li>All entries and documents are timestamped and cannot be modified after submission</li>
             <li>Report any discrepancies to your constituency coordinator immediately</li>

@@ -12,7 +12,7 @@ async function safeFetch(url: string, options?: RequestInit) {
   const ct = res.headers.get('content-type') || '';
   if (!ct.includes('application/json')) {
     const text = await res.text();
-    if (res.status === 429) throw new Error('Rate limit exceeded — please wait a moment and try again.');
+    if (res.status === 429) throw new Error('Too many requests. Please wait a moment and try again.');
     if (!res.ok) throw new Error(text || `HTTP ${res.status}`);
     return { ok: res.ok, status: res.status, json: async () => ({}) };
   }
@@ -92,7 +92,7 @@ function EventForm({ initial, existingPhotoUrl, onSave, onCancel, saving }: { in
         </div>
         <div>
           <label className="block text-xs font-semibold text-muted-foreground mb-1">TIME</label>
-          <input value={form.time} onChange={e => set('time', e.target.value)} placeholder="e.g. 10:00 – 15:00" className={INP} />
+          <input value={form.time} onChange={e => set('time', e.target.value)} placeholder="e.g. 10:00 to 15:00" className={INP} />
         </div>
         <div className="sm:col-span-2">
           <label className="block text-xs font-semibold text-muted-foreground mb-1">VENUE *</label>

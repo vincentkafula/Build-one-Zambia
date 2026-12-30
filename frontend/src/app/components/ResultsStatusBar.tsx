@@ -40,13 +40,13 @@ export function ResultsStatusBar({ title, stage, onStageChange }: ResultsStatusB
             <p className="text-sm text-muted-foreground flex items-center gap-1.5">
               <Radio className="w-3.5 h-3.5" style={{ color: '#007F3D' }} />
               <span className="font-semibold text-foreground">Provisional Results</span>
-              — as submitted by polling agents, not yet verified — last updated {updatedLabel}
+              , as submitted by polling agents, not yet verified. Last updated {updatedLabel}
             </p>
           ) : (
             <p className="text-sm text-muted-foreground flex items-center gap-1.5">
               <ShieldCheck className="w-3.5 h-3.5" style={{ color: '#F59E0B' }} />
               <span className="font-semibold text-foreground">Official Results</span>
-              — verified and approved by ward, constituency, district, provincial and national managers
+              , verified and approved by ward, constituency, district, provincial and national managers
             </p>
           )}
         </div>

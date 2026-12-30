@@ -58,7 +58,7 @@ function resolveCandidate(candidateId: string, map: Map<string, Candidate>): Can
   const fallback = CANDIDATE_FALLBACKS[candidateId];
   if (fallback) return { id: candidateId, ...fallback };
   // 3. Last resort — show ID
-  return { id: candidateId, name: candidateId, party: '—', partyColor: '#6b7280' };
+  return { id: candidateId, name: candidateId, party: 'N/A', partyColor: '#6b7280' };
 }
 
 function toCandidate(bc: BackendCandidate): Candidate {

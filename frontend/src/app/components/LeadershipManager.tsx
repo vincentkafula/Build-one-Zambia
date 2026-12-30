@@ -70,7 +70,7 @@ function ImageModal({ leader, onDone, onCancel }: {
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '16px' }}>
           <div>
             <h3 style={{ margin: 0, fontSize: '16px', fontWeight: 700, color: '#111827', display: 'flex', alignItems: 'center', gap: '8px' }}><Camera size={17} /> Change Photo</h3>
-            <p style={{ margin: '4px 0 0', fontSize: '12px', color: '#6b7280' }}>{leader.name} — {leader.position}</p>
+            <p style={{ margin: '4px 0 0', fontSize: '12px', color: '#6b7280' }}>{leader.name}: {leader.position}</p>
           </div>
           <button onClick={onCancel} style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#6b7280' }}><X size={18} /></button>
         </div>
@@ -87,7 +87,7 @@ function ImageModal({ leader, onDone, onCancel }: {
             <div style={{ textAlign: 'center', color: '#9ca3af', padding: '20px' }}>
               <ImagePlus size={32} style={{ display: 'block', margin: '0 auto 8px' }} />
               <p style={{ margin: 0, fontSize: '13px' }}>Drag & drop or click to upload</p>
-              <p style={{ margin: '4px 0 0', fontSize: '11px' }}>JPG, PNG, WebP — max 8MB</p>
+              <p style={{ margin: '4px 0 0', fontSize: '11px' }}>JPG, PNG or WebP, max 8MB</p>
             </div>
           )}
           <input ref={fileRef} type="file" accept="image/*" style={{ display: 'none' }} onChange={e => { const f = e.target.files?.[0]; if (f) handleFile(f); }} />
@@ -191,7 +191,7 @@ function LeaderForm({ leader, onSave, onCancel }: {
               <div>
                 <label style={{ fontSize: '12px', fontWeight: 600, color: '#374151', display: 'block', marginBottom: '4px' }}>Province</label>
                 <select style={{ ...inp, appearance: 'none' }} value={province} onChange={e => setProvince(e.target.value)}>
-                  <option value="">— Select —</option>
+                  <option value="">Select</option>
                   {PROVINCES.map(p => <option key={p} value={p}>{p}</option>)}
                 </select>
               </div>
@@ -384,7 +384,7 @@ export function LeadershipManager() {
     setSeeding(true);
     try {
       const res = await leadershipApi.seed();
-      setMsg(res.seeded > 0 ? `Seeded ${res.seeded} national leaders` : `${res.skipped} leaders already exist — skipped`);
+      setMsg(res.seeded > 0 ? `Seeded ${res.seeded} national leaders` : `${res.skipped} leaders already exist and were skipped`);
       load();
     } catch (e) {
       setMsg(e instanceof Error ? e.message : 'Seed failed');
@@ -503,7 +503,7 @@ export function LeadershipManager() {
         </div>
       ) : (
         <div>
-          <p style={{ margin: '0 0 12px', fontSize: '12px', color: '#9ca3af' }}>{filtered.length} leader{filtered.length !== 1 ? 's' : ''} — click a photo to change it</p>
+          <p style={{ margin: '0 0 12px', fontSize: '12px', color: '#9ca3af' }}>{filtered.length} leader{filtered.length !== 1 ? 's' : ''}. Click a photo to change it</p>
           {filtered.map((leader, idx) => {
             const groupLeaders = filtered.filter(l => l.tier === leader.tier && (l.province || '') === (leader.province || ''));
             const groupIdx = groupLeaders.findIndex(l => l.id === leader.id);

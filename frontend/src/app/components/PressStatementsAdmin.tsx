@@ -238,7 +238,7 @@ function UploadForm({
             <span className="absolute top-1 left-1 w-4 h-4 bg-white rounded-full transition-transform" style={{ transform: form.published ? 'translateX(20px)' : 'none' }} />
           </button>
           <span className="text-sm text-gray-600">
-            {form.published ? 'Published — visible to public' : 'Draft — hidden from public'}
+            {form.published ? 'Published (visible to public)' : 'Draft (hidden from public)'}
           </span>
         </div>
       </div>

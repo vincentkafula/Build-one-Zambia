@@ -104,7 +104,7 @@ async function getAccessToken(force = false) {
 
   const last = kv.get(K.lastAuthAttempt) || 0;
   if (now - last < 5 * 60 * 1000) {
-    throw new Error('CJ token request rate-limited (1 per 5 min) — will retry on next sync');
+    throw new Error('CJ token request rate-limited (1 per 5 min): will retry on next sync');
   }
   kv.set(K.lastAuthAttempt, now);
 
@@ -341,7 +341,7 @@ export async function syncCjProducts() {
 
 export function startCjSync() {
   if (!cjConfigured()) {
-    console.warn('[cj] CJ_API_KEY not set — CJ products disabled (branded products still show)');
+    console.warn('[cj] CJ_API_KEY not set: CJ products disabled (branded products still show)');
     setStatus({ state: 'disabled', message: 'CJ_API_KEY not set' });
     return;
   }

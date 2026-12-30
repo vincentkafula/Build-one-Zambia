@@ -47,15 +47,15 @@ const ROLE_CONFIGS: Record<string, RoleConfig> = {
   agent:                { label:'Polling Station Agent',  color: '#007F3D', eczLevel:'polling_station', canEnterPollingResults:true,  sections:['overview','data-entry','voter-validation','ecz-entry','comparison','personal-details','security'], comparisonTitle:'Your Results vs ECZ Results', eczEntryTitle:'ECZ Official Figures' },
   polling_agent:        { label:'Polling Station Agent',  color: '#007F3D', eczLevel:'polling_station', canEnterPollingResults:true,  sections:['overview','data-entry','voter-validation','ecz-entry','comparison','personal-details','security'], comparisonTitle:'Your Results vs ECZ Results', eczEntryTitle:'ECZ Official Figures' },
   election_agent:       { label:'Election Agent',         color: '#007F3D', eczLevel:'polling_station', canEnterPollingResults:true,  sections:['overview','data-entry','voter-validation','ecz-entry','comparison','personal-details','security'], comparisonTitle:'Your Results vs ECZ Results', eczEntryTitle:'ECZ Official Figures' },
-  ward_manager:         { label:'Ward Manager',           color: '#007F3D', eczLevel:'ward',            canEnterPollingResults:false, sections:['overview','polling-agents','ecz-entry','comparison','discrepancy','personal-details','security'], comparisonTitle:'All Polling Station Results vs ECZ (Ward)', eczEntryTitle:'ECZ Announced Figures — Ward Level' },
-  constituency_manager: { label:'Constituency Manager',   color: '#007F3D', eczLevel:'constituency',    canEnterPollingResults:false, sections:['overview','ward-managers','ecz-entry','comparison','discrepancy','personal-details','security'], comparisonTitle:'All Polling Station Results vs ECZ (Constituency)', eczEntryTitle:'ECZ Announced Figures — Constituency Level' },
-  district_manager:     { label:'District Manager',       color: '#007F3D', eczLevel:'district',        canEnterPollingResults:false, sections:['overview','constituency-managers','ecz-entry','comparison','discrepancy','personal-details','security'], comparisonTitle:'All Polling Station Results vs ECZ (District)', eczEntryTitle:'ECZ Announced Figures — District Level' },
-  provincial_manager:   { label:'Provincial Manager',     color: '#007F3D', eczLevel:'province',        canEnterPollingResults:false, sections:['overview','district-managers','ecz-entry','comparison','discrepancy','personal-details','security'], comparisonTitle:'All Polling Station Results vs ECZ (Province)', eczEntryTitle:'ECZ Announced Figures — Province Level' },
-  province_manager:     { label:'Provincial Manager',     color: '#007F3D', eczLevel:'province',        canEnterPollingResults:false, sections:['overview','district-managers','ecz-entry','comparison','discrepancy','personal-details','security'], comparisonTitle:'All Polling Station Results vs ECZ (Province)', eczEntryTitle:'ECZ Announced Figures — Province Level' },
-  national_manager:     { label:'National Manager',       color: '#007F3D', eczLevel:'national',        canEnterPollingResults:false, sections:['overview','province-managers','ecz-entry','constituency-entry','comparison','discrepancy','personal-details','security'], comparisonTitle:'All Results vs ECZ (National)', eczEntryTitle:'ECZ Announced Figures — National Level' },
-  super_admin:          { label:'Super Administrator',    color: '#007F3D', eczLevel:'national',        canEnterPollingResults:false, sections:['overview','ecz-entry','constituency-entry','comparison','discrepancy','personal-details','security'], comparisonTitle:'All Results vs ECZ (National)', eczEntryTitle:'ECZ Announced Figures — National Level' },
-  admin:                { label:'Administrator',          color: '#007F3D', eczLevel:'national',        canEnterPollingResults:false, sections:['overview','ecz-entry','constituency-entry','comparison','discrepancy','personal-details','security'], comparisonTitle:'All Results vs ECZ (National)', eczEntryTitle:'ECZ Announced Figures — National Level' },
-  manager:              { label:'Manager',                color: '#007F3D', eczLevel:'national',        canEnterPollingResults:false, sections:['overview','ecz-entry','constituency-entry','comparison','discrepancy','personal-details','security'], comparisonTitle:'All Results vs ECZ (National)', eczEntryTitle:'ECZ Announced Figures — National Level' },
+  ward_manager:         { label:'Ward Manager',           color: '#007F3D', eczLevel:'ward',            canEnterPollingResults:false, sections:['overview','polling-agents','ecz-entry','comparison','discrepancy','personal-details','security'], comparisonTitle:'All Polling Station Results vs ECZ (Ward)', eczEntryTitle:'ECZ Announced Figures: Ward Level' },
+  constituency_manager: { label:'Constituency Manager',   color: '#007F3D', eczLevel:'constituency',    canEnterPollingResults:false, sections:['overview','ward-managers','ecz-entry','comparison','discrepancy','personal-details','security'], comparisonTitle:'All Polling Station Results vs ECZ (Constituency)', eczEntryTitle:'ECZ Announced Figures: Constituency Level' },
+  district_manager:     { label:'District Manager',       color: '#007F3D', eczLevel:'district',        canEnterPollingResults:false, sections:['overview','constituency-managers','ecz-entry','comparison','discrepancy','personal-details','security'], comparisonTitle:'All Polling Station Results vs ECZ (District)', eczEntryTitle:'ECZ Announced Figures: District Level' },
+  provincial_manager:   { label:'Provincial Manager',     color: '#007F3D', eczLevel:'province',        canEnterPollingResults:false, sections:['overview','district-managers','ecz-entry','comparison','discrepancy','personal-details','security'], comparisonTitle:'All Polling Station Results vs ECZ (Province)', eczEntryTitle:'ECZ Announced Figures: Province Level' },
+  province_manager:     { label:'Provincial Manager',     color: '#007F3D', eczLevel:'province',        canEnterPollingResults:false, sections:['overview','district-managers','ecz-entry','comparison','discrepancy','personal-details','security'], comparisonTitle:'All Polling Station Results vs ECZ (Province)', eczEntryTitle:'ECZ Announced Figures: Province Level' },
+  national_manager:     { label:'National Manager',       color: '#007F3D', eczLevel:'national',        canEnterPollingResults:false, sections:['overview','province-managers','ecz-entry','constituency-entry','comparison','discrepancy','personal-details','security'], comparisonTitle:'All Results vs ECZ (National)', eczEntryTitle:'ECZ Announced Figures: National Level' },
+  super_admin:          { label:'Super Administrator',    color: '#007F3D', eczLevel:'national',        canEnterPollingResults:false, sections:['overview','ecz-entry','constituency-entry','comparison','discrepancy','personal-details','security'], comparisonTitle:'All Results vs ECZ (National)', eczEntryTitle:'ECZ Announced Figures: National Level' },
+  admin:                { label:'Administrator',          color: '#007F3D', eczLevel:'national',        canEnterPollingResults:false, sections:['overview','ecz-entry','constituency-entry','comparison','discrepancy','personal-details','security'], comparisonTitle:'All Results vs ECZ (National)', eczEntryTitle:'ECZ Announced Figures: National Level' },
+  manager:              { label:'Manager',                color: '#007F3D', eczLevel:'national',        canEnterPollingResults:false, sections:['overview','ecz-entry','constituency-entry','comparison','discrepancy','personal-details','security'], comparisonTitle:'All Results vs ECZ (National)', eczEntryTitle:'ECZ Announced Figures: National Level' },
 };
 
 interface NavItem { key: SectionKey; label: string; icon: React.ReactNode; group: string }
@@ -86,7 +86,7 @@ function Field({label,value}:{label:string;value:string}) {
   return (
     <div>
       <p className="text-xs mb-1" style={{color:'#45604F',fontFamily:'Oswald, sans-serif',letterSpacing:'0.09em'}}>{label}</p>
-      <p style={{color:'#45604F',fontSize:'0.88rem'}}>{value||'—'}</p>
+      <p style={{color:'#45604F',fontSize:'0.88rem'}}>{value||'N/A'}</p>
     </div>
   );
 }
@@ -136,7 +136,7 @@ function MatchGauge({ percent, color }: { percent: number | null; color: string 
         {percent !== null && (
           <path d={`M ${start.x} ${start.y} A ${r} ${r} 0 ${largeArc} 1 ${end.x} ${end.y}`} fill="none" stroke={gaugeColor} strokeWidth="14" strokeLinecap="round" />
         )}
-        <text x={cx} y={cy - 6} textAnchor="middle" style={{ fontFamily: 'Oswald, sans-serif', fontSize: 26, fill: '#fff' }}>{percent !== null ? `${percent}%` : '—'}</text>
+        <text x={cx} y={cy - 6} textAnchor="middle" style={{ fontFamily: 'Oswald, sans-serif', fontSize: 26, fill: '#fff' }}>{percent !== null ? `${percent}%` : 'N/A'}</text>
         <text x={cx} y={cy + 14} textAnchor="middle" style={{ fontSize: 10, fill: 'rgba(255,255,255,0.8)' }}>Match Accuracy</text>
       </svg>
     </div>
@@ -380,7 +380,7 @@ export default function ElectionDashboard() {
             </div>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
               <Stat label="Role" value={conf.label.split(' ')[0]} color={conf.color}/>
-              <Stat label="Area" value={profile.scopeName.split(' ').slice(0,2).join(' ')||'—'} color={conf.color}/>
+              <Stat label="Area" value={profile.scopeName.split(' ').slice(0,2).join(' ')||'N/A'} color={conf.color}/>
               <Stat label="ECZ Level" value={conf.eczLevel.charAt(0).toUpperCase()+conf.eczLevel.slice(1)} color={conf.color}/>
               <Stat label="Status" value="Active" color="#007F3D"/>
               {(role === 'agent' || role === 'polling_agent' || role === 'election_agent') && (
@@ -428,7 +428,7 @@ export default function ElectionDashboard() {
         return (
           <div>
             <div className="mb-5">
-              <h2 style={{fontFamily:'Oswald, sans-serif',fontSize:'1.4rem',letterSpacing:'0.04em',color:'#14402A'}}>Data Entry — Polling Station Results</h2>
+              <h2 style={{fontFamily:'Oswald, sans-serif',fontSize:'1.4rem',letterSpacing:'0.04em',color:'#14402A'}}>Data Entry: Polling Station Results</h2>
               <p style={{color:'#45604F',fontSize:'0.82rem',marginTop:4}}>
                 Enter the official vote counts for your assigned polling station: <strong style={{color:conf.color}}>{profile.scopeName}</strong>
               </p>
@@ -443,8 +443,7 @@ export default function ElectionDashboard() {
             <div className="mb-5">
               <h2 style={{fontFamily:'Oswald, sans-serif',fontSize:'1.4rem',letterSpacing:'0.04em',color:'#14402A'}}>Voter Validation</h2>
               <p style={{color:'#45604F',fontSize:'0.82rem',marginTop:4,maxWidth:600}}>
-                Upload the official voters roll for your polling station, then check whether a voter is registered
-                there — or find out which polling station to direct them to instead.
+                Upload the official voters roll for your polling station, then check whether a voter is registered there, or find out which polling station to send them to.
               </p>
             </div>
             <Suspense fallback={<SectionLoader/>}><VoterValidationPage/></Suspense>
@@ -564,9 +563,7 @@ export default function ElectionDashboard() {
             <div className="mb-5">
               <h2 style={{fontFamily:'Oswald, sans-serif',fontSize:'1.4rem',letterSpacing:'0.04em',color:'#14402A'}}>Enter Constituency Results</h2>
               <p style={{color:'#45604F',fontSize:'0.82rem',marginTop:4,maxWidth:640}}>
-                Enter ECZ-announced figures directly for any constituency in the country — useful where there's no
-                Constituency Manager assigned, or where BOZ agents didn't cover every polling station and you're
-                relying on the ECZ's own constituency-level announcement instead.
+                Enter ECZ-announced figures directly for any constituency in the country. This helps where there is no Constituency Manager, or where BOZ agents didn't cover every polling station and you are relying on the ECZ's own announcement.
               </p>
             </div>
             <Suspense fallback={<SectionLoader/>}><NationalConstituencyEntryPage/></Suspense>

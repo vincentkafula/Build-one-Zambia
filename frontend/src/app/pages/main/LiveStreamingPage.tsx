@@ -1,3 +1,4 @@
+import { plainDashes } from '../../lib/plainDashes';
 import { useState, useEffect } from 'react';
 import { Play, Radio, Calendar, Clock, Eye, ExternalLink, Bell, Wifi } from 'lucide-react';
 import nationalAssemblyImg from '../../../assets/hero/national-assembly.webp';
@@ -45,8 +46,8 @@ export function LiveStreamingPage() {
       streamApi.list({ status: 'ended' }) as unknown as Promise<{ streams: StreamItem[] }>,
     ])
       .then(([up, ended]) => {
-        setUpcoming((up.streams || []).slice(0, 6));
-        setPast((ended.streams || []).slice(0, 8));
+        setUpcoming(plainDashes(up.streams || []).slice(0, 6));
+        setPast(plainDashes(ended.streams || []).slice(0, 8));
       })
       .catch(() => { /* leave empty — sections below handle the empty state */ })
       .finally(() => setLoading(false));
@@ -73,7 +74,7 @@ export function LiveStreamingPage() {
             WATCH BUILD ONE ZAMBIA <span style={{ color: 'var(--boz-gold)' }}>LIVE</span>
           </h1>
           <p style={{ color: 'rgba(255,255,255,0.92)', fontSize: '15px', lineHeight: 1.8, marginBottom: '40px', maxWidth: '520px', margin: '0 auto 40px' }}>
-            Stream rallies, policy debates, press conferences, and election night coverage — live and on demand from every corner of Zambia.
+            Watch rallies, policy debates, press conferences and election night coverage, live or later, from every corner of Zambia.
           </p>
 
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '1px', backgroundColor: '#007F3D', border: '1px solid #33996A', marginBottom: '40px', maxWidth: '640px', marginLeft: 'auto', marginRight: 'auto' }}>
@@ -130,7 +131,7 @@ export function LiveStreamingPage() {
           </div>
 
           {!loading && upcoming.length === 0 && (
-            <p style={{ color: 'rgba(255,255,255,0.95)', fontSize: '14px' }}>No upcoming streams scheduled right now — check back soon, or watch past broadcasts below.</p>
+            <p style={{ color: 'rgba(255,255,255,0.95)', fontSize: '14px' }}>No streams are scheduled right now. Check back soon, or watch past broadcasts below.</p>
           )}
 
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))', gap: '24px' }}>

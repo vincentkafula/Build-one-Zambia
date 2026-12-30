@@ -259,7 +259,7 @@ function downloadPDF(rows: StationBreakdownRow[], roster: RosterCandidate[], gro
   doc.setTextColor(255, 255, 255);
   doc.setFontSize(13);
   doc.setFont('helvetica', 'bold');
-  doc.text('BOZ — Build One Zambia', pageW / 2, 9, { align: 'center' });
+  doc.text('Build One Zambia (BOZ)', pageW / 2, 9, { align: 'center' });
   doc.setFontSize(9);
   doc.setFont('helvetica', 'normal');
   doc.text('Official Election Results Report', pageW / 2, 15, { align: 'center' });
@@ -343,7 +343,7 @@ function downloadPDF(rows: StationBreakdownRow[], roster: RosterCandidate[], gro
     doc.setPage(i);
     doc.setFontSize(7);
     doc.setTextColor(150, 150, 150);
-    doc.text('BOZ — Build One Zambia · Confidential Election Results', 8, doc.internal.pageSize.getHeight() - 6);
+    doc.text('Build One Zambia (BOZ) · Confidential Election Results', 8, doc.internal.pageSize.getHeight() - 6);
     doc.text(`Page ${i} of ${totalPages}`, pageW - 8, doc.internal.pageSize.getHeight() - 6, { align: 'right' });
   }
 

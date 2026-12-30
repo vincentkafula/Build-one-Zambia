@@ -186,13 +186,13 @@ function UploadPanel({ onDone, editTarget, onCancel }: {
             <div style={{ color: '#007F3D', fontSize: '13px', marginBottom: '4px' }}>
               Drop your file here or <span style={{ color: '#dc2626' }}>click to browse</span>
             </div>
-            <div style={{ color: '#4b5563', fontSize: '11px' }}>PDF, Excel (.xlsx/.xls), Word (.docx), CSV — max 25 MB</div>
+            <div style={{ color: '#4b5563', fontSize: '11px' }}>PDF, Excel (.xlsx/.xls), Word (.docx) or CSV, max 25 MB</div>
           </>
         )}
       </div>
 
       <div style={{ fontSize: '11px', color: '#4b5563', marginBottom: '12px', textAlign: 'center' }}>
-        — OR —
+        OR
       </div>
 
       <label style={lbl}>EXTERNAL URL (Google Drive, Dropbox, etc.)</label>

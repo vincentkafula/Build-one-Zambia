@@ -12,7 +12,7 @@ function StatChip({ label, value, color }: { label: string; value: number | stri
   return (
     <div className="bg-white rounded-xl border border-gray-200 p-4 flex items-center gap-3">
       <div className="w-10 h-10 rounded-lg flex items-center justify-center text-white text-lg font-bold" style={{ background: color }}>
-        {typeof value === 'number' ? value : '—'}
+        {typeof value === 'number' ? value : 'N/A'}
       </div>
       <div>
         <p className="text-xs text-gray-400">{label}</p>
@@ -61,7 +61,7 @@ function AmendmentRow({
             {cfg.icon} {cfg.label}
           </span>
           <span className="text-sm font-medium text-gray-800 truncate">{amendment.chamberName}</span>
-          <span className="text-xs text-gray-400 hidden md:inline shrink-0">— {amendment.fieldLabel}</span>
+          <span className="text-xs text-gray-400 hidden md:inline shrink-0">· {amendment.fieldLabel}</span>
         </div>
         <div className="flex items-center gap-3 shrink-0">
           <span className="text-xs text-gray-400">{new Date(amendment.submittedAt).toLocaleDateString()}</span>
@@ -78,7 +78,7 @@ function AmendmentRow({
             </div>
             <div>
               <p className="text-xs text-gray-400 mb-0.5">Current Value</p>
-              <p className="text-gray-700">{amendment.currentValue || '—'}</p>
+              <p className="text-gray-700">{amendment.currentValue || 'N/A'}</p>
             </div>
             <div>
               <p className="text-xs text-gray-400 mb-0.5">Proposed Value</p>
@@ -203,7 +203,7 @@ export function ChamberAmendmentsAdmin() {
 
       {/* Stats */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
-        <StatChip label="Total Chambers" value={stats?.total ?? '—'} color={NAVY} />
+        <StatChip label="Total Chambers" value={stats?.total ?? 'N/A'} color={NAVY} />
         <StatChip label="Pending Amendments" value={pendingCount} color="#d97706" />
         <StatChip label="Approved" value={amendments.filter(a => a.status === 'approved').length} color="#16a34a" />
         <StatChip label="Rejected" value={amendments.filter(a => a.status === 'rejected').length} color="#dc2626" />

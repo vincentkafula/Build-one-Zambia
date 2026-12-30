@@ -7,7 +7,7 @@ const address = '1 Test Rd, Lusaka, Lusaka, Zambia';
 const bag = { id: '10001', name: 'Campaign Tote Bag — Black', priceNum: 80, qty: 1 };
 
 test('a correct order is accepted and priced by the server', () => {
-  const o = priceOrder({ items: [bag, { id: '2011', name: 'BOZ Hoodie — Green, Size M', priceNum: 280, qty: 2 }], total: 690, deliveryAddress: address });
+  const o = priceOrder({ items: [bag, { id: '2011', name: 'BOZ Hoodie · Green, Size M', priceNum: 280, qty: 2 }], total: 690, deliveryAddress: address });
   assert.equal(o.subtotal, 640);
   assert.equal(o.shippingCost, 50);
   assert.equal(o.total, 690);

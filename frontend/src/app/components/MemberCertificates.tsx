@@ -140,7 +140,7 @@ const POSITION_LABELS: Record<string, string> = {
 
 function electionScope(cert: AdoptionCert): string {
   const pos = cert.electionPosition;
-  if (pos === 'presidential') return 'Zambia — National';
+  if (pos === 'presidential') return 'Zambia (National)';
   if (pos === 'mp') return [cert.adoptionConstituency, cert.adoptionDistrict, cert.adoptionProvince].filter(Boolean).join(', ');
   if (pos === 'mayoral') return [cert.adoptionDistrict, cert.adoptionProvince].filter(Boolean).join(', ');
   return [cert.adoptionWard, cert.adoptionConstituency, cert.adoptionDistrict].filter(Boolean).join(', ');
@@ -293,8 +293,8 @@ function NotAppointedYet({ reason }: { reason: string }) {
 // ─── Appointment Certificate Visual ──────────────────────────────────────────
 
 function AppointmentCertVisual({ cert }: { cert: AppointmentCert & { eligible: true } }) {
-  const effective = cert.appointmentEffectiveDate ? new Date(cert.appointmentEffectiveDate).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) : '—';
-  const issued    = cert.issuedAt ? new Date(cert.issuedAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) : '—';
+  const effective = cert.appointmentEffectiveDate ? new Date(cert.appointmentEffectiveDate).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) : 'N/A';
+  const issued    = cert.issuedAt ? new Date(cert.issuedAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) : 'N/A';
   const location  = [cert.appointmentDistrict, cert.appointmentConstituency, cert.appointmentWard, cert.appointmentProvince].filter(Boolean)[0] || 'National';
 
   return (
@@ -431,7 +431,7 @@ export function MembershipCertSection({ member }: { member: typeof memberData })
           style={{ padding: '12px 24px', backgroundColor: A, color: '#fff', border: 'none', borderRadius: '8px', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.08em', fontSize: '13px', cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
           <Download size={15} /> DOWNLOAD / PRINT
         </button>
-        <button onClick={() => { navigator.share?.({ title: 'My BOZ Membership', text: `${member.firstName} ${member.lastName} — BOZ Member` }).catch(() => {}); }}
+        <button onClick={() => { navigator.share?.({ title: 'My BOZ Membership', text: `${member.firstName} ${member.lastName} (BOZ Member)` }).catch(() => {}); }}
           style={{ padding: '12px 24px', border: `1px solid ${A}`, color: A, backgroundColor: 'transparent', borderRadius: '8px', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.08em', fontSize: '13px', cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
           <Share2 size={15} /> SHARE
         </button>
@@ -535,7 +535,7 @@ export function MembershipCardSection({ member }: { member: typeof memberData })
           <CreditCard size={36} color={A} />
         </div>
         <h3 style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.4rem', color: NAVY, letterSpacing: '0.06em', margin: '0 0 8px' }}>MEMBERSHIP CARD</h3>
-        <p style={{ color: '#6b7280', fontSize: '0.9rem', marginBottom: '20px' }}>Your BOZ membership card with your photo, name, and membership ID — ready to print or keep on your phone.</p>
+        <p style={{ color: '#6b7280', fontSize: '0.9rem', marginBottom: '20px' }}>Your BOZ membership card with your photo, name and membership ID, ready to print or keep on your phone.</p>
         {error && <p style={{ color: '#dc2626', fontSize: '12px', marginBottom: '12px' }}>{error}</p>}
         <button onClick={fetchCard} disabled={loading}
           style={{ padding: '12px 28px', backgroundColor: A, color: '#fff', border: 'none', borderRadius: '8px', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.08em', fontSize: '14px', cursor: loading ? 'not-allowed' : 'pointer', display: 'inline-flex', alignItems: 'center', gap: '8px', opacity: loading ? 0.7 : 1 }}>
@@ -599,7 +599,7 @@ export function AdoptionCertSection({ member }: { member: typeof memberData }) {
           setShown(true);
         } catch (e2) {
           // If member not in backend yet, show not qualified
-          setCert({ eligible: false, reason: 'Not qualified yet — adoption has not been granted by the admin. Keep participating in party activities to qualify.' });
+          setCert({ eligible: false, reason: 'Not qualified yet. The admin has not granted adoption. Keep taking part in party activities to qualify.' });
           setShown(true);
         }
       }
@@ -615,7 +615,7 @@ export function AdoptionCertSection({ member }: { member: typeof memberData }) {
         </div>
         <h3 style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.4rem', color: NAVY, letterSpacing: '0.06em', margin: '0 0 8px' }}>ADOPTION CERTIFICATE</h3>
         <p style={{ color: '#6b7280', fontSize: '0.9rem', marginBottom: '20px', maxWidth: '380px', margin: '0 auto 20px', lineHeight: 1.6 }}>
-          Granted only to members selected to represent BOZ as Presidential, MP, Mayoral, or Councillor candidates through competition — authorised by the Secretary General.
+          Granted only to members chosen through competition to represent BOZ as Presidential, MP, Mayoral or Councillor candidates, and authorised by the Secretary General.
         </p>
         {error && <p style={{ color: '#dc2626', fontSize: '12px', marginBottom: '12px' }}>{error}</p>}
         <button onClick={fetchCert} disabled={loading}
@@ -627,7 +627,7 @@ export function AdoptionCertSection({ member }: { member: typeof memberData }) {
   }
 
   if (cert && !cert.eligible) {
-    return <NotQualifiedYet reason={cert.reason || 'Not qualified yet — adoption has not been granted by the admin.'} />;
+    return <NotQualifiedYet reason={cert.reason || 'Not qualified yet. The admin has not granted adoption.'} />;
   }
 
   return (
@@ -638,7 +638,7 @@ export function AdoptionCertSection({ member }: { member: typeof memberData }) {
           style={{ padding: '12px 24px', backgroundColor: GREEN, color: '#fff', border: 'none', borderRadius: '8px', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.08em', fontSize: '13px', cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
           <Download size={15} /> DOWNLOAD / PRINT
         </button>
-        <button onClick={() => { navigator.share?.({ title: 'My BOZ Adoption Certificate', text: `${member.firstName} ${member.lastName} — BOZ Adopted Member` }).catch(() => {}); }}
+        <button onClick={() => { navigator.share?.({ title: 'My BOZ Adoption Certificate', text: `${member.firstName} ${member.lastName} (BOZ Adopted Member)` }).catch(() => {}); }}
           style={{ padding: '12px 24px', border: `1px solid ${GREEN}`, color: GREEN, backgroundColor: 'transparent', borderRadius: '8px', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.08em', fontSize: '13px', cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
           <Share2 size={15} /> SHARE
         </button>
@@ -685,7 +685,7 @@ export function AppointmentCertSection({ member }: { member: typeof memberData }
       setCert(data);
       setShown(true);
     } catch (e: unknown) {
-      setCert({ eligible: false, reason: 'No active appointment — an appointment has not been granted by the admin.' });
+      setCert({ eligible: false, reason: 'No active appointment. The admin has not granted one.' });
       setShown(true);
     }
     setLoading(false);
@@ -699,7 +699,7 @@ export function AppointmentCertSection({ member }: { member: typeof memberData }
         </div>
         <h3 style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.4rem', color: NAVY, letterSpacing: '0.06em', margin: '0 0 8px' }}>APPOINTMENT CERTIFICATE</h3>
         <p style={{ color: '#6b7280', fontSize: '0.9rem', marginBottom: '20px', maxWidth: '380px', margin: '0 auto 20px', lineHeight: 1.6 }}>
-          Issued when a superadmin appoints a member to a party office — e.g. District, Constituency, or Ward Chairperson.
+          Issued when a superadmin appoints a member to a party office, such as District, Constituency or Ward Chairperson.
         </p>
         {error && <p style={{ color: '#dc2626', fontSize: '12px', marginBottom: '12px' }}>{error}</p>}
         <button onClick={fetchCert} disabled={loading}
@@ -711,7 +711,7 @@ export function AppointmentCertSection({ member }: { member: typeof memberData }
   }
 
   if (cert && !cert.eligible) {
-    return <NotAppointedYet reason={cert.reason || 'No active appointment — an appointment has not been granted by the admin.'} />;
+    return <NotAppointedYet reason={cert.reason || 'No active appointment. The admin has not granted one.'} />;
   }
 
   return (
@@ -722,7 +722,7 @@ export function AppointmentCertSection({ member }: { member: typeof memberData }
           style={{ padding: '12px 24px', backgroundColor: GREEN, color: '#fff', border: 'none', borderRadius: '8px', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.08em', fontSize: '13px', cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
           <Download size={15} /> DOWNLOAD / PRINT
         </button>
-        <button onClick={() => { navigator.share?.({ title: 'My BOZ Appointment Certificate', text: `${member.firstName} ${member.lastName} — BOZ Appointed Officer` }).catch(() => {}); }}
+        <button onClick={() => { navigator.share?.({ title: 'My BOZ Appointment Certificate', text: `${member.firstName} ${member.lastName} (BOZ Appointed Officer)` }).catch(() => {}); }}
           style={{ padding: '12px 24px', border: `1px solid ${GREEN}`, color: GREEN, backgroundColor: 'transparent', borderRadius: '8px', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.08em', fontSize: '13px', cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
           <Share2 size={15} /> SHARE
         </button>

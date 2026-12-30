@@ -7,9 +7,7 @@ const SECTIONS = [
   },
   {
     num: '2', title: 'Copyright and Limited License',
-    body: `Unless otherwise indicated, all content on the Sites — including the BOZ name and logo, designs, text, graphics, images, data, software, audio and video files, and the selection and arrangement of such content (the "Site Materials") — is the proprietary property of BOZ or its licensors and is protected under the Copyright and Performance Rights Act of Zambia and applicable international copyright treaties.
-
-You are granted a limited, non-transferable, revocable licence to access and use the Sites and Site Materials solely for personal, non-commercial, informational purposes. This licence does not permit you to: resell or commercially exploit the Sites or any Site Materials; reproduce, distribute, publicly display or perform any Site Materials; modify or create derivative works; use bots, scrapers, or similar automated data-collection tools; download any portion of the Sites beyond ordinary page caching; or use the Sites for any purpose other than their intended use.`,
+    body: `Unless otherwise indicated, all content on the Sites, including the BOZ name and logo, designs, text, graphics, images, data, software, audio and video files, and the selection and arrangement of such content (the "Site Materials"), is the proprietary property of BOZ or its licensors and is protected under the Copyright and Performance Rights Act of Zambia and applicable international copyright treaties. You are granted a limited, non-transferable, revocable licence to access and use the Sites and Site Materials solely for personal, non-commercial, informational purposes. This licence does not permit you to: resell or commercially exploit the Sites or any Site Materials; reproduce, distribute, publicly display or perform any Site Materials; modify or create derivative works; use bots, scrapers, or similar automated data-collection tools; download any portion of the Sites beyond ordinary page caching; or use the Sites for any purpose other than their intended use.`,
   },
   {
     num: '3', title: 'Repeat Infringer Policy',
@@ -140,7 +138,7 @@ export function TermsOfServicePage() {
         {/* Footer note */}
         <div className="mt-12 pt-8 border-t border-gray-200 text-center">
           <p style={{ fontSize: '12px', color: '#5f6673', fontStyle: 'italic' }}>
-            Build One Zambia — Paid for and authorised by Build One Zambia, under the leadership of Vincent Kafula.
+            Build One Zambia. Paid for and authorised by Build One Zambia, under the leadership of Vincent Kafula.
           </p>
           <Link to="/" style={{ display: 'inline-block', marginTop: '16px', fontSize: '13px', color: '#007F3D', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.08em' }}>
             ← RETURN TO HOME

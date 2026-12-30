@@ -63,7 +63,7 @@ export function BuyerAuth({ onClose, onAuthed }: Props) {
       setToken(res.token);
       onAuthed(res.buyer);
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Something went wrong — please try again.');
+      setError(err instanceof Error ? err.message : 'Something went wrong. Please try again.');
     } finally {
       setLoading(false);
     }
@@ -79,7 +79,7 @@ export function BuyerAuth({ onClose, onAuthed }: Props) {
               <span style={{ fontFamily: 'Oswald, sans-serif', fontSize: '10px', letterSpacing: '0.14em', color: RED }}>BOZ CAMPAIGN STORE</span>
             </div>
             <h2 style={{ fontFamily: 'Oswald, sans-serif', fontSize: '20px', margin: 0 }}>{mode === 'signin' ? 'Sign in to continue' : 'Create your account'}</h2>
-            <p style={{ fontSize: '12.5px', color: '#6b6455', margin: '4px 0 0' }}>You don't need to be a BOZ member — just a quick account so we can deliver your order.</p>
+            <p style={{ fontSize: '12.5px', color: '#6b6455', margin: '4px 0 0' }}>You don't need to be a BOZ member. A quick account is enough for us to deliver your order.</p>
           </div>
           <button onClick={onClose} style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#6b6455', padding: '4px' }} aria-label="Close">
             <X style={{ width: '18px', height: '18px' }} />

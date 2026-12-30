@@ -63,7 +63,7 @@ function AuditRow({ event }: { event: AuditEvent }) {
         <span className="text-xs font-semibold text-gray-700 shrink-0" style={{ minWidth: 160 }}>
           {event.type.replace(/_/g, ' ')}
         </span>
-        <span className="text-xs text-gray-500 truncate flex-1">{event.detail ?? '—'}</span>
+        <span className="text-xs text-gray-500 truncate flex-1">{event.detail ?? 'N/A'}</span>
         {event.actor && (
           <span className="text-xs text-blue-600 shrink-0 hidden md:inline">{event.actor}</span>
         )}
@@ -74,10 +74,10 @@ function AuditRow({ event }: { event: AuditEvent }) {
           {[
             ['ID', event.id],
             ['Time', new Date(event.timestamp).toLocaleString()],
-            ['Actor', event.actor ?? '—'],
-            ['IP', event.ip ?? '—'],
-            ['Target', event.target ?? '—'],
-            ['User-Agent', event.userAgent ?? '—'],
+            ['Actor', event.actor ?? 'N/A'],
+            ['IP', event.ip ?? 'N/A'],
+            ['Target', event.target ?? 'N/A'],
+            ['User-Agent', event.userAgent ?? 'N/A'],
           ].map(([k, v]) => (
             <div key={k}>
               <p className="text-gray-400 mb-0.5">{k}</p>
@@ -255,7 +255,7 @@ export function SecurityDashboard() {
           {/* Security posture summary */}
           <div className="bg-white border border-gray-200 rounded-xl p-6">
             <h3 className="mb-4 text-sm font-semibold" style={{ fontFamily: 'Oswald, sans-serif', color: NAVY, letterSpacing: '0.04em' }}>
-              SECURITY POSTURE — ACTIVE CONTROLS
+              SECURITY POSTURE: ACTIVE CONTROLS
             </h3>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
               {[
@@ -324,7 +324,7 @@ export function SecurityDashboard() {
               className="px-4 py-2 text-sm border border-gray-300 rounded-lg disabled:opacity-40 hover:bg-gray-50">
               ← Previous
             </button>
-            <span className="text-xs text-gray-400">Showing {auditOffset + 1}–{Math.min(auditOffset + 100, auditTotal)} of {auditTotal}</span>
+            <span className="text-xs text-gray-400">Showing {auditOffset + 1}to{Math.min(auditOffset + 100, auditTotal)} of {auditTotal}</span>
             <button disabled={auditOffset + 100 >= auditTotal} onClick={() => setAuditOffset(auditOffset + 100)}
               className="px-4 py-2 text-sm border border-gray-300 rounded-lg disabled:opacity-40 hover:bg-gray-50">
               Next →
@@ -404,7 +404,7 @@ export function SecurityDashboard() {
                 <div className="flex-1 min-w-0">
                   <p className="text-sm font-semibold text-gray-800">{s.username}</p>
                   <p className="text-xs text-gray-400">
-                    {s.role} · IP: {s.ip ?? '—'} · created {new Date(s.createdAt).toLocaleString()}
+                    {s.role} · IP: {s.ip ?? 'N/A'} · created {new Date(s.createdAt).toLocaleString()}
                   </p>
                   {s.userAgent && <p className="text-xs text-gray-300 truncate">{s.userAgent}</p>}
                 </div>

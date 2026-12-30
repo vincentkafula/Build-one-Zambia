@@ -1,3 +1,4 @@
+import { plainDashes } from '../../lib/plainDashes';
 import { useState, useEffect } from 'react';
 import { Heart, Users, Leaf, ArrowRight, CheckCircle, ChevronLeft, ChevronRight } from 'lucide-react';
 import { Link } from 'react-router';
@@ -82,13 +83,13 @@ const CARD_PHOTOS = [
 const CANDIDATES = [
   {
     name: 'Vincent Kafula',
-    role: 'Presidential Candidate — Build One Zambia',
+    role: 'Presidential Candidate of Build One Zambia',
     credentials: 'BCom Economics (UNISA) · Co-founder, Vink Multi Services Pty Ltd',
     constituency: 'National',
     focus: 'Economic Empowerment & National Unity',
-    bio1: 'Vincent Kafula was born in Ndola in 1988 into a working-class family — an experience that shaped his deep understanding of the economic struggles facing ordinary Zambians. Despite significant financial hardship in his formative years, he earned a BCom in Economics from UNISA and co-founded Vink Multi Services Pty Ltd, growing it from a start-up into a multi-sector business across services, logistics, and trading.',
-    bio2: 'As presidential candidate, Kafula brings a vision rooted in economic empowerment, national unity, and institutional reform. His platform is focused on job creation through SME support, education investment, agricultural modernisation, and responsible mineral resource governance — a personal story that resonates deeply with millions of Zambians.',
-    quote: '"Every Zambian — regardless of background — deserves a genuine opportunity to build a prosperous life."',
+    bio1: 'Vincent Kafula was born in Ndola in 1988 into a working-class family. Growing up there taught him what ordinary Zambians go through to make ends meet. Money was tight in his early years, but he earned a BCom in Economics from UNISA. He later co-founded Vink Multi Services Pty Ltd and grew it from a start-up into a business working in services, logistics and trading.',
+    bio2: 'As presidential candidate, Kafula wants people to have economic power, a united nation and institutions that work. He is focused on creating jobs by supporting small businesses, investing in education, modernising farming and managing our minerals responsibly. Millions of Zambians will recognise their own story in his.',
+    quote: '"Every Zambian, regardless of background, deserves a genuine opportunity to build a prosperous life."',
     signature: 'Vincent Kafula',
   },
   {
@@ -99,7 +100,7 @@ const CANDIDATES = [
     focus: 'Energy Sector Transformation',
     bio1: 'Dr. Lubinda Haabazoka is one of Zambia\'s most prominent economists and a leading voice on energy economics, structural development, and financial policy. He serves as Director of the Graduate School of Business at UNZA and has advised the World Bank on energy and economic policy, consulted with international hedge funds, and structured over $600 million in project finance across the energy and extractive sectors.',
     bio2: 'A sought-after commentator on CNN, Bloomberg, and the Financial Times, his expertise spans renewable energy finance, power sector restructuring, and the economics of hydropower, solar, and thermal systems. As Minister of Energy, he will pursue electricity sector transformation encompassing energy source diversification, private sector investment, and rural electrification.',
-    quote: '"Zambia\'s electricity deficit is not a technical problem — it is a governance problem. We know how to fix it."',
+    quote: '"Zambia\'s electricity deficit is not a technical problem. It is a governance problem. We know how to fix it."',
     signature: 'Lubinda Haabazoka',
   },
   {
@@ -109,18 +110,18 @@ const CANDIDATES = [
     constituency: 'National',
     focus: 'Labour Reform & Job Creation',
     bio1: 'Makebi Zulu is one of Zambia\'s most accomplished legal practitioners, having attained the prestigious rank of Senior Counsel. He holds a Bachelor of Laws from UNZA and is the founding partner of Makebi Zulu Advocates, with extensive experience in employment law, industrial relations, constitutional matters, and commercial litigation.',
-    bio2: 'His career includes service as Member of Parliament for Malambo Constituency and as Eastern Province Minister. He has practised extensively before the Industrial Relations Court, representing both employers and workers — giving him a uniquely balanced understanding of the competing interests that must be reconciled in effective labour policy.',
+    bio2: 'His career includes service as Member of Parliament for Malambo Constituency and as Eastern Province Minister. He has practised extensively before the Industrial Relations Court, representing both employers and workers, giving him a uniquely balanced understanding of the competing interests that must be reconciled in effective labour policy.',
     quote: '"Zambia\'s workers deserve a legal framework that protects their rights and a business climate that creates their jobs."',
     signature: 'Makebi Zulu',
   },
   {
     name: 'Hon. Robert \'Bob\' Sichinga',
     role: 'Shadow Minister of Agriculture & Rural Development',
-    credentials: 'Harvard-educated Economist · Former Minister of Commerce (2011–2016) and Agriculture (2013–2016)',
+    credentials: 'Harvard-educated Economist · Former Minister of Commerce (2011 to 2016) and Agriculture (2013 to 2016)',
     constituency: 'National',
     focus: 'Agriculture & Food Security',
-    bio1: 'Hon. Robert \'Bob\' Sichinga is a Harvard-educated economist with a distinguished record in both Zambia\'s public service and private sector. His ministerial career in the Patriotic Front government included tenures as Minister of Commerce, Trade and Industry and Minister of Agriculture and Livestock — advancing policies promoting mechanised farming, irrigation infrastructure, and agro-processing investment.',
-    bio2: 'His conviction is that Zambia\'s agricultural sector — endowed with fertile land, abundant water, and a predominantly rural population — represents the country\'s most reliable pathway to broad-based prosperity. He will pursue a national food security strategy built on smallholder empowerment, post-harvest infrastructure, and agri-processing zones.',
+    bio1: 'Hon. Robert \'Bob\' Sichinga is a Harvard-educated economist with a distinguished record in both Zambia\'s public service and private sector. His ministerial career in the Patriotic Front government included tenures as Minister of Commerce, Trade and Industry and Minister of Agriculture and Livestock, advancing policies promoting mechanised farming, irrigation infrastructure, and agro-processing investment.',
+    bio2: 'His conviction is that Zambia\'s agricultural sector, endowed with fertile land, abundant water, and a predominantly rural population, represents the country\'s most reliable pathway to broad-based prosperity. He will pursue a national food security strategy built on smallholder empowerment, post-harvest infrastructure, and agri-processing zones.',
     quote: '"Our farmers feed the nation. It is time the nation fed them back with investment, markets, and dignity."',
     signature: 'Bob Sichinga',
   },
@@ -131,8 +132,8 @@ const CANDIDATES = [
     constituency: 'National',
     focus: 'Constitutional Reform & Rule of Law',
     bio1: 'John Sangwa is widely regarded as one of Zambia\'s foremost constitutional lawyers and public interest advocates. A Senior Counsel of exceptional reputation, he holds an LLB from UNZA and completed advanced training at the National Institute of Trial Advocacy in the United States. As a founding partner and former UNZA Law School lecturer, he has shaped both legal practice and legal education in Zambia for several decades.',
-    bio2: 'Sangwa has built a reputation for principled advocacy — publicly challenging constitutional violations by governments of all political persuasions. His deep knowledge of Zambia\'s constitutional framework and the reforms required to strengthen democratic governance make him exceptionally well-suited to lead the Ministry of Justice and Constitutional Development.',
-    quote: '"The constitution is the supreme law. No leader — regardless of party — stands above it."',
+    bio2: 'Sangwa has built a reputation for principled advocacy, publicly challenging constitutional violations by governments of all political persuasions. His deep knowledge of Zambia\'s constitutional framework and the reforms required to strengthen democratic governance make him exceptionally well-suited to lead the Ministry of Justice and Constitutional Development.',
+    quote: '"The constitution is the supreme law. No leader, regardless of party, stands above it."',
     signature: 'John Sangwa',
   },
   {
@@ -143,18 +144,18 @@ const CANDIDATES = [
     focus: 'Transport Infrastructure & Urban Mobility',
     bio1: 'Hon. Miles Bwalya Sampa has held some of Zambia\'s most significant political and administrative leadership positions. As Mayor of Lusaka, he managed one of sub-Saharan Africa\'s fastest-growing capital cities, grappling directly with congested road networks, inadequate public transport, deteriorating street infrastructure, and the challenge of planning mobility networks for a rapidly growing city.',
     bio2: 'As President of the Patriotic Front and Member of Parliament for Matero, he continues to engage directly with transport challenges facing urban communities. As Minister of Transport, he will develop a national integrated transport strategy addressing road networks, railway rehabilitation, urban public transport modernisation, and airport infrastructure development.',
-    quote: '"Connect our communities and commerce will follow. Infrastructure is not a luxury — it is justice."',
+    quote: '"Connect our communities and commerce will follow. Infrastructure is not a luxury. It is justice."',
     signature: 'Miles Sampa',
   },
   {
     name: 'Hon. Harry Kalaba',
     role: 'Shadow Minister of International Relations',
-    credentials: 'MP for Bahati · Former Minister of Foreign Affairs (2014–2018) · Founder, Citizens First Party · UNZA Graduate',
+    credentials: 'MP for Bahati · Former Minister of Foreign Affairs (2014 to 2018) · Founder, Citizens First Party · UNZA Graduate',
     constituency: 'Bahati',
     focus: 'Ethical Diplomacy & South-South Cooperation',
-    bio1: 'Hon. Harry Kalaba served as Zambia\'s Minister of Foreign Affairs from 2014 to 2018. His 2018 resignation from cabinet — publicly citing concerns about corruption and ethical governance — demonstrated a rare commitment to principle over personal political advancement. A UNZA graduate, he founded the Citizens First Party as a vehicle for politics grounded in ethical governance, anti-corruption, and economic justice.',
+    bio1: 'Hon. Harry Kalaba served as Zambia\'s Minister of Foreign Affairs from 2014 to 2018. His 2018 resignation from cabinet, publicly citing concerns about corruption and ethical governance, demonstrated a rare commitment to principle over personal political advancement. A UNZA graduate, he founded the Citizens First Party as a vehicle for politics grounded in ethical governance, anti-corruption, and economic justice.',
     bio2: 'His four years as Foreign Affairs Minister gave him direct experience in diplomatic negotiation, multilateral institution engagement, and the management of Zambia\'s bilateral relationships across Africa and the wider world. As Minister of International Relations, he will pursue an ethical diplomacy agenda advancing Zambia\'s trade and investment partnerships.',
-    quote: '"Zambia\'s diplomacy must serve its people — not the interests of those who happen to be in power."',
+    quote: '"Zambia\'s diplomacy must serve its people, not the interests of those who happen to be in power."',
     signature: 'Harry Kalaba',
   },
   {
@@ -163,8 +164,8 @@ const CANDIDATES = [
     credentials: 'Founder, The Post Newspapers · IPI World Press Hero Award (2000) · DBA, LLM, MA, LLB, Bachelor of Accountancy',
     constituency: 'National',
     focus: 'Digital Transformation & Media Freedom',
-    bio1: 'Dr. Fred M\'membe is one of Africa\'s most academically accomplished and publicly known media and political figures. As founder and editor of The Post Newspapers — once Zambia\'s most influential independent newspaper — he led one of the continent\'s most courageous journalistic enterprises and earned the IPI World Press Hero Award in 2000. His credentials span a DBA, LLM in Taxation, MA in Economic Policy Management, LLB, and Bachelor of Accountancy.',
-    bio2: 'As President of the Socialist Party, he has articulated a vision centred on economic justice, media freedom, and digital technology as a tool for democratic participation. As Minister of Communications and Digital Technologies, he will lead Zambia\'s digital transformation — expanding broadband infrastructure, bridging the urban-rural digital divide, and developing a regulatory framework that promotes innovation.',
+    bio1: 'Dr. Fred M\'membe is one of Africa\'s most academically accomplished and publicly known media and political figures. As founder and editor of The Post Newspapers, once Zambia\'s most influential independent newspaper, he led one of the continent\'s most courageous journalistic enterprises and earned the IPI World Press Hero Award in 2000. His credentials span a DBA, LLM in Taxation, MA in Economic Policy Management, LLB, and Bachelor of Accountancy.',
+    bio2: 'As President of the Socialist Party, he has articulated a vision centred on economic justice, media freedom, and digital technology as a tool for democratic participation. As Minister of Communications and Digital Technologies, he will lead Zambia\'s digital transformation, expanding broadband infrastructure, bridging the urban-rural digital divide, and developing a regulatory framework that promotes innovation.',
     quote: '"Digital technology is the great equaliser. Every Zambian village deserves the same connectivity as Lusaka\'s CBD."',
     signature: 'Fred M\'membe',
   },
@@ -176,18 +177,18 @@ const CANDIDATES = [
     focus: 'Democratic Governance & Social Cohesion',
     bio1: 'Dr. Sishuwa Sishuwa is one of Africa\'s leading academic voices on Zambian politics, governance, and democratic development. He holds a PhD in Modern History from Oxford and serves as a Senior Lecturer at Stellenbosch University. His 2024 book, Party Politics and Populism in Zambia, represents a landmark scholarly contribution to understanding Zambia\'s democratic trajectory.',
     bio2: 'Beyond academia, Dr. Sishuwa has been a consistent and courageous public commentator on Zambian political affairs, challenging abuses of power, documenting electoral irregularities, and advocating for institutional accountability. As Minister of Home Affairs, he will pursue an evidence-based, rights-centred approach encompassing immigration, civil registration, and security sector reform.',
-    quote: '"History is the most honest teacher — and Zambia\'s history demands that we build institutions that outlast any one leader."',
+    quote: '"History is the most honest teacher, and Zambia\'s history demands that we build institutions that outlast any one leader."',
     signature: 'Sishuwa Sishuwa',
   },
   {
     name: 'Hon. Sakwiba Sikota, SC',
     role: 'Shadow Minister of Police',
-    credentials: 'Senior Counsel · Law and Politics, Keele University · MP for Livingstone (2001–2011) · Founder, Central Chambers',
+    credentials: 'Senior Counsel · Law and Politics, Keele University · MP for Livingstone (2001 to 2011) · Founder, Central Chambers',
     constituency: 'Livingstone',
     focus: 'Police Reform & Constitutional Rights',
     bio1: 'Hon. Sakwiba Sikota is a Senior Counsel and founding partner of Central Chambers, with expertise in constitutional law, media law, and commercial litigation. He studied Law and Politics at Keele University in the UK. From 2001 to 2011 he served as Member of Parliament for Livingstone, where he championed tourism development, community rights, and legislative accountability.',
-    bio2: 'His specialisation in constitutional and media law — including extensive work on freedom of expression, press freedom, and state accountability — gives him a distinctive perspective on policing. As Minister of Police, he will lead a comprehensive transformation of the Zambia Police Service: professionalising training, establishing accountability mechanisms, and building genuine community policing capacity.',
-    quote: '"A police service that upholds constitutional rights is not a weak police service — it is a trusted one."',
+    bio2: 'His specialisation in constitutional and media law, including extensive work on freedom of expression, press freedom, and state accountability, gives him a distinctive perspective on policing. As Minister of Police, he will lead a comprehensive transformation of the Zambia Police Service: professionalising training, establishing accountability mechanisms, and building genuine community policing capacity.',
+    quote: '"A police service that upholds constitutional rights is not a weak police service. It is a trusted one."',
     signature: 'Sakwiba Sikota',
   },
   {
@@ -196,9 +197,9 @@ const CANDIDATES = [
     credentials: 'Lawyer and Advocate · Founder, \'Zambia Must Prosper\' Agenda · Anti-Corruption Expert',
     constituency: 'National',
     focus: 'Prison Reform & Rehabilitation',
-    bio1: 'Kelvin Bwalya Fube — widely known as KBF — is a lawyer, advocate, and political entrepreneur who has spent over a decade building a public platform focused on national renewal, anti-corruption, and economic reform. He launched his \'Zambia Must Prosper\' agenda in 2018 as a grassroots mobilisation effort challenging systemic governance failures.',
+    bio1: 'Kelvin Bwalya Fube, widely known as KBF, is a lawyer, advocate, and political entrepreneur who has spent over a decade building a public platform focused on national renewal, anti-corruption, and economic reform. He launched his \'Zambia Must Prosper\' agenda in 2018 as a grassroots mobilisation effort challenging systemic governance failures.',
     bio2: 'KBF approaches correctional services with a transformative vision: prisons should not merely be places of punishment, but centres for rehabilitation, skills development, and genuine reintegration. As Minister, he will implement a comprehensive prison reform agenda including vocational training, mental health support, educational opportunities, and community partnership frameworks for ex-offenders.',
-    quote: '"Rehabilitation is not weakness — it is the most cost-effective crime prevention strategy a government can invest in."',
+    quote: '"Rehabilitation is not weakness. It is the most cost-effective crime prevention strategy a government can invest in."',
     signature: 'KBF',
   },
   {
@@ -215,7 +216,7 @@ const CANDIDATES = [
   {
     name: 'Hon. Gary Nkombo',
     role: 'Shadow Minister of Basic Education',
-    credentials: 'Educator and Politician · MP for Mazabuka Central (2006–2021) · UPND Party Whip · Former Minister of Local Government',
+    credentials: 'Educator and Politician · MP for Mazabuka Central (2006 to 2021) · UPND Party Whip · Former Minister of Local Government',
     constituency: 'Mazabuka Central',
     focus: 'Education Reform & Universal Access',
     bio1: 'Hon. Gary Nkombo brings a rare combination of classroom experience and national legislative leadership to the Ministry of Basic Education. A trained educator, he served as Member of Parliament for Mazabuka Central from 2006 to 2021, making him one of Zambia\'s most experienced legislators. He served as the UPND Party Whip, requiring exceptional organisational acumen and the ability to build consensus across diverse political perspectives.',
@@ -231,7 +232,7 @@ const CANDIDATES = [
     focus: 'Higher Education & Knowledge Economy',
     bio1: 'Hon. Highvie Hambulo Hamududu is one of Zambia\'s most respected voices on public finance, economic development, and higher education policy. He holds a BA in Economics and has served both as a university lecturer and as a parliamentarian, bringing academic rigour to legislative debates. As Chair of Zambia\'s Parliamentary Budget Committee, he played a pivotal role in scrutinising government expenditure and fiscal policy proposals.',
     bio2: 'As President of the Party for National Unity and Progress (PNUP), Hamududu has articulated a vision for Zambia\'s economic transformation centred on knowledge, innovation, and human capital. As Minister of Higher Education and Innovation, he will strengthen university-industry partnerships, expand technical and vocational education, increase research funding, and support STEM education at scale.',
-    quote: '"Zambia\'s universities must become engines of innovation — generating solutions to Zambian problems."',
+    quote: '"Zambia\'s universities must become engines of innovation, generating solutions to Zambian problems."',
     signature: 'Highvie Hamududu',
   },
   {
@@ -240,9 +241,9 @@ const CANDIDATES = [
     credentials: 'MA Economic Policy Management · BSc Electrical/Mechanical Engineering · MP for Kamfinsa (2021) · Former Mayor of Kitwe',
     constituency: 'Kamfinsa',
     focus: 'Mineral Resource Governance & Value Addition',
-    bio1: 'Hon. Christopher C. Kang\'ombe is a technically accomplished leader whose combination of engineering expertise and economic policy training positions him exceptionally well to steward Zambia\'s vast mineral resources. He holds a BSc in Electrical/Mechanical Engineering and an MA in Economic Policy Management. His tenure as Mayor of Kitwe — the Copperbelt\'s most significant industrial city — gave him practical experience of how mining shapes urban economies and community welfare.',
+    bio1: 'Hon. Christopher C. Kang\'ombe is a technically accomplished leader whose combination of engineering expertise and economic policy training positions him exceptionally well to steward Zambia\'s vast mineral resources. He holds a BSc in Electrical/Mechanical Engineering and an MA in Economic Policy Management. His tenure as Mayor of Kitwe, the Copperbelt\'s most significant industrial city, gave him practical experience of how mining shapes urban economies and community welfare.',
     bio2: 'As Member of Parliament for Kamfinsa Constituency since 2021, he represents a Copperbelt community whose lives are intimately bound up with the mining industry. As Minister of Mineral and Petroleum Resources, he will develop a comprehensive resource governance strategy maximising Zambia\'s fiscal receipts, ensuring environmental responsibility, promoting local content, and advancing downstream beneficiation of copper and other minerals.',
-    quote: '"Zambia\'s mineral wealth must translate into lasting prosperity for its people — not just profits for its extractors."',
+    quote: '"Zambia\'s mineral wealth must translate into lasting prosperity for its people, not just profits for its extractors."',
     signature: 'Christopher Kang\'ombe',
   },
   {
@@ -251,7 +252,7 @@ const CANDIDATES = [
     credentials: 'EFF President · BArch, LLB, MPhil Intellectual Property · Author and Activist',
     constituency: 'National',
     focus: 'Environmental Protection & Climate Action',
-    bio1: 'Hon. Kasonde C. Mwenda is a uniquely multidisciplinary leader — an architect, lawyer, intellectual property expert, author, and environmental activist — whose diverse intellectual formation gives him an exceptional ability to integrate environmental protection with economic development imperatives. He holds a Bachelor of Architecture, a Bachelor of Laws, and an MPhil in Intellectual Property.',
+    bio1: 'Hon. Kasonde C. Mwenda is a uniquely multidisciplinary leader, an architect, lawyer, intellectual property expert, author, and environmental activist, whose diverse intellectual formation gives him an exceptional ability to integrate environmental protection with economic development imperatives. He holds a Bachelor of Architecture, a Bachelor of Laws, and an MPhil in Intellectual Property.',
     bio2: 'As President of the Economic Freedom Fighters (EFF) Zambia, he has articulated a political vision that challenges resource exploitation frameworks failing to deliver genuine benefits to local communities. As Minister of Environment, Forestry and Fisheries, he will advance Zambia\'s climate commitments, strengthen forest conservation, combat illegal logging and wildlife trafficking, and promote community-led natural resource management.',
     quote: '"Zambia\'s ecological heritage is its greatest long-term asset. We cannot afford to trade it for short-term profit."',
     signature: 'Kasonde Mwenda',
@@ -274,7 +275,7 @@ const CANDIDATES = [
     constituency: 'National',
     focus: 'Defence Modernisation & Veterans\' Welfare',
     bio1: 'John Kapila is a dynamic leader whose professional background in strategic leadership, resource management, and organisational development equips him to provide civilian oversight of Zambia\'s defence establishment with fresh energy and reform-oriented vision. His experience in managing complex organisations and building high-performance institutional cultures translates directly to the challenges of modernising the Zambia Defence Force.',
-    bio2: 'Kapila brings an entrepreneurial perspective to the defence portfolio — one that values efficiency, clear accountability, outcomes-based management, and the welfare of personnel. As Minister of Defence and Military Veterans, he will prioritise a comprehensive welfare programme for Zambia\'s military veterans, develop structured skills transfer pathways for retiring service members, and advance the modernisation of defence capabilities.',
+    bio2: 'Kapila brings an entrepreneurial perspective to the defence portfolio, one that values efficiency, clear accountability, outcomes-based management, and the welfare of personnel. As Minister of Defence and Military Veterans, he will prioritise a comprehensive welfare programme for Zambia\'s military veterans, develop structured skills transfer pathways for retiring service members, and advance the modernisation of defence capabilities.',
     quote: '"Those who served Zambia in uniform deserve a nation that serves them in return."',
     signature: 'John Kapila',
   },
@@ -284,7 +285,7 @@ const CANDIDATES = [
     credentials: 'Graduate, Lusaka Open University · Sustainable Construction and Urban Planning',
     constituency: 'National',
     focus: 'Sustainable Infrastructure & Local Employment',
-    bio1: 'Sililo Mwala brings a grounded, community-centred perspective to infrastructure development — one that prioritises transparency, environmental sustainability, and the creation of local employment opportunities through construction and public works programmes. A graduate of Lusaka Open University, he has developed expertise in sustainable construction practices and urban planning principles.',
+    bio1: 'Sililo Mwala brings a grounded, community-centred perspective to infrastructure development, one that prioritises transparency, environmental sustainability, and the creation of local employment opportunities through construction and public works programmes. A graduate of Lusaka Open University, he has developed expertise in sustainable construction practices and urban planning principles.',
     bio2: 'His approach is fundamentally pragmatic: infrastructure projects must be managed transparently to ensure value for public money, construction must maximise local employment and skills transfer, and built infrastructure must be maintained to deliver sustained economic benefits. As Minister of Public Works, he will oversee Zambia\'s infrastructure portfolio with an emphasis on transparent project management and climate-resilient construction standards.',
     quote: '"Every kwacha spent on infrastructure must create a Zambian job, use a Zambian material, and build a lasting asset."',
     signature: 'Sililo Mwala',
@@ -295,30 +296,30 @@ const CANDIDATES = [
     credentials: 'National Institute of Public Administration (NIPA) · Charter in Marketing (CIM) · Water Sector Development Expert',
     constituency: 'National',
     focus: 'Water Security & Sanitation Access',
-    bio1: 'Hon. Given Lubinda combines public administration expertise with a deep commitment to equitable access to water and sanitation — services whose absence condemns communities to preventable disease, economic marginalisation, and diminished human dignity. His educational background at the National Institute of Public Administration and Charter in Marketing from CIM equip him to manage complex public service delivery systems.',
+    bio1: 'Hon. Given Lubinda combines public administration expertise with a deep commitment to equitable access to water and sanitation, services whose absence condemns communities to preventable disease, economic marginalisation, and diminished human dignity. His educational background at the National Institute of Public Administration and Charter in Marketing from CIM equip him to manage complex public service delivery systems.',
     bio2: 'Zambia\'s water and sanitation sector faces profound challenges: significant portions of the rural population lack access to safe drinking water, urban sanitation systems are overwhelmed by population growth, and climate variability is threatening water security. As Minister, he will champion a national water security strategy including accelerated rural water point construction, urban sanitation modernisation, and water utility governance reform.',
-    quote: '"Access to safe water is not a development aspiration — it is a constitutional right and a human necessity."',
+    quote: '"Access to safe water is not a development aspiration. It is a constitutional right and a human necessity."',
     signature: 'Given Lubinda',
   },
   {
     name: 'Hon. Binwell Chansa Mpundu',
     role: 'Shadow Minister of Sports, Arts & Culture',
-    credentials: 'Independent MP for Nkana · Former Kitwe District Commissioner (2017–2020) · Businessman and Youth Advocate',
+    credentials: 'Independent MP for Nkana · Former Kitwe District Commissioner (2017 to 2020) · Businessman and Youth Advocate',
     constituency: 'Nkana',
     focus: 'Creative Economy & Cultural Heritage',
     bio1: 'Hon. Binwell Chansa Mpundu serves as Independent Member of Parliament for Nkana Constituency, bringing an independent, community-first perspective to national politics. His earlier service as Kitwe District Commissioner from 2017 to 2020 gave him executive experience in local government administration, including the management of cultural and sports facilities, community events, and youth development programmes.',
-    bio2: 'As a businessman and youth advocate, Mpundu understands the economic potential of the creative and sports industries. He recognises that Zambia\'s extraordinary cultural heritage — spanning 73 ethnic groups, rich musical traditions, visual arts, crafts, and cultural festivals — represents both an intrinsic national treasure and an underutilised economic asset. As Minister, he will develop a national strategy to harness the power of sport, arts, and culture.',
-    quote: '"Zambia\'s culture is not a soft asset — it is an economic engine waiting to be ignited."',
+    bio2: 'As a businessman and youth advocate, Mpundu understands the economic potential of the creative and sports industries. He recognises that Zambia\'s extraordinary cultural heritage, spanning 73 ethnic groups, rich musical traditions, visual arts, crafts, and cultural festivals, represents both an intrinsic national treasure and an underutilised economic asset. As Minister, he will develop a national strategy to harness the power of sport, arts, and culture.',
+    quote: '"Zambia\'s culture is not a soft asset. It is an economic engine waiting to be ignited."',
     signature: 'Binwell Mpundu',
   },
   {
     name: 'Hon. Franklyn Luando',
-    role: 'Minister in the Presidency — Planning, Monitoring & Evaluation',
+    role: 'Minister in the Presidency: Planning, Monitoring & Evaluation',
     credentials: 'FCCA and FCMA · Founder, F.C.L Accountancy Tuition Centre · Financial Strategy Expert',
     constituency: 'National',
     focus: 'Government Performance & Accountability',
-    bio1: 'Hon. Franklyn Luando is a dual Fellow — holding both the Fellowship of the Chartered Certified Accountants (FCCA) and the Fellowship of the Chartered Institute of Management Accountants (FCMA) — placing him among the most technically qualified financial professionals in Zambia. As founder of F.C.L Accountancy Tuition Centre, he has invested in developing the next generation of Zambian financial professionals.',
-    bio2: 'In the Office of the Presidency, Luando will serve as the engine of government performance — designing and implementing the national development planning framework, establishing robust monitoring and evaluation systems for all government programmes, driving evidence-based decision-making across ministries, and ensuring that ministerial commitments translate into measurable outcomes for Zambian citizens.',
+    bio1: 'Hon. Franklyn Luando is a dual Fellow, holding both the Fellowship of the Chartered Certified Accountants (FCCA) and the Fellowship of the Chartered Institute of Management Accountants (FCMA), placing him among the most technically qualified financial professionals in Zambia. As founder of F.C.L Accountancy Tuition Centre, he has invested in developing the next generation of Zambian financial professionals.',
+    bio2: 'In the Office of the Presidency, Luando will serve as the engine of government performance, designing and implementing the national development planning framework, establishing robust monitoring and evaluation systems for all government programmes, driving evidence-based decision-making across ministries, and ensuring that ministerial commitments translate into measurable outcomes for Zambian citizens.',
     quote: '"What gets measured gets managed. Zambia\'s government must be as accountable to results as it is to voters."',
     signature: 'Franklyn Luando',
   },
@@ -328,7 +329,7 @@ const CANDIDATES = [
     credentials: 'Lecturer, Cape Peninsula University of Technology · Former Executive, Graca Machel Trust · MBA, LLB, ACCA',
     constituency: 'National',
     focus: 'SME Development & Entrepreneurship',
-    bio1: 'Hon. Kanyanta Chanda Kapwepwe is a multi-disciplinary professional whose career intersects law, business, academia, and international development. Currently lecturing at the Cape Peninsula University of Technology in South Africa, she holds an MBA, a Bachelor of Laws (LLB), and ACCA professional qualifications — a combination equipping her to design legally robust business support frameworks.',
+    bio1: 'Hon. Kanyanta Chanda Kapwepwe is a multi-disciplinary professional whose career intersects law, business, academia, and international development. Currently lecturing at the Cape Peninsula University of Technology in South Africa, she holds an MBA, a Bachelor of Laws (LLB), and ACCA professional qualifications, a combination equipping her to design legally robust business support frameworks.',
     bio2: 'Executive roles at the Graca Machel Trust and Habitat for Humanity gave her frontline experience in community-centred economic development, women\'s enterprise empowerment, and sustainable livelihoods programming across sub-Saharan Africa. As Minister, she will implement a national SME support ecosystem including simplified business registration, innovative financing vehicles, mentorship networks, and dedicated industrial parks.',
     quote: '"Every entrepreneur who fails due to red tape is a job Zambia never created. That is the real cost of bad policy."',
     signature: 'Kanyanta Kapwepwe',
@@ -343,9 +344,9 @@ const STATS = [
 ];
 
 const ACTION_CARDS = [
-  { icon: Heart, title: 'Make Donation',   desc: 'Support our male candidates by donating to their constituency campaigns. Every kwacha makes a direct difference on the ground.', path: '/contact' },
-  { icon: Users, title: 'Campaign Events', desc: 'Join us at rallies, community meetings, and hustings across all ten provinces as our candidates take their message to the people.', path: '/contact' },
-  { icon: Leaf,  title: 'Join Volunteer',  desc: 'Join our team of campaign volunteers and help make a positive impact in your constituency today.', path: '/contact' },
+  { icon: Heart, title: 'Make Donation',   desc: 'Donate to our male candidates\' constituency campaigns. Every kwacha makes a difference on the ground.', path: '/contact' },
+  { icon: Users, title: 'Campaign Events', desc: 'Join us at rallies, community meetings and hustings in all ten provinces as our candidates speak to the people.', path: '/contact' },
+  { icon: Leaf,  title: 'Join Volunteer',  desc: 'Join our campaign volunteers and help make a difference in your constituency today.', path: '/contact' },
 ];
 
 // ── Redaction helpers ─────────────────────────────────────────────────────────
@@ -484,7 +485,7 @@ export function MaleCandidatesPage() {
       .then(res => setLiveCandidates(res.candidates.filter(c => c.electionType !== 'presidential')))
       .catch(() => setLiveCandidates([]));
     shadowCabinetApi.list('male')
-      .then(res => setShadowMembers(res.members))
+      .then(res => setShadowMembers(plainDashes(res.members)))
       .catch(() => setShadowMembers([]));
   }, []);
 
@@ -514,12 +515,12 @@ export function MaleCandidatesPage() {
       <section className="relative py-16 px-4 text-center overflow-hidden" style={{ background: 'linear-gradient(135deg, #007F3D 0%, #007F3D 40%, #007F3D 100%)' }}>
         <div className="absolute inset-0 opacity-10" style={{ backgroundImage: `radial-gradient(circle at 50% 40%, ${O} 0%, transparent 60%)` }} />
         <div className="relative max-w-4xl mx-auto">
-          <p className="text-xs tracking-widest mb-4" style={{ color: 'var(--boz-cream)', fontFamily: 'Oswald, sans-serif' }}>BUILD ONE ZAMBIA · SHADOW GOVERNMENT CABINET 2026–2031</p>
+          <p className="text-xs tracking-widest mb-4" style={{ color: 'var(--boz-cream)', fontFamily: 'Oswald, sans-serif' }}>BUILD ONE ZAMBIA · SHADOW GOVERNMENT CABINET 2026 TO 2031</p>
           <h1 className="mb-4" style={{ fontFamily: 'Oswald, sans-serif', fontSize: 'clamp(2.2rem, 5vw, 4rem)', lineHeight: 1.1, letterSpacing: '0.03em', color: '#ffffff' }}>
             MALE <span style={{ color: 'var(--boz-gold)' }}>CANDIDATES</span>
           </h1>
           <p style={{ color: 'rgba(255,255,255,0.92)', fontSize: '1rem', lineHeight: 1.8, maxWidth: '560px', margin: '0 auto' }}>
-            Meet the men of Build One Zambia's Shadow Government Cabinet — experienced, visionary, and committed to a better Zambia.
+            Meet the men of Build One Zambia's Shadow Government Cabinet. They bring experience and ideas, and they want a better Zambia.
           </p>
         </div>
       </section>
@@ -588,12 +589,12 @@ export function MaleCandidatesPage() {
               </h3>
               <p className="mb-1 text-sm" style={{ color: O_TEXT, fontFamily: 'Oswald, sans-serif', letterSpacing: '0.06em' }}>{c.role}</p>
               <p className="mb-6 text-xs italic" style={{ color: '#5f6673' }}>
-                {isRedacted(featuredIdx) ? 'Identity pending formal confirmation — to be announced' : c.credentials}
+                {isRedacted(featuredIdx) ? 'To be announced once formally confirmed' : c.credentials}
               </p>
               {isRedacted(featuredIdx) ? (
                 <div className="mb-8 p-5 rounded-xl" style={{ backgroundColor: '#f9fafb', border: '1px solid #e5e7eb' }}>
                   <p style={{ fontSize: '0.9rem', color: '#6b7280', lineHeight: 1.8, fontStyle: 'italic' }}>
-                    This individual has been identified by the founders of Build One Zambia as a prospective shadow minister. Their full profile will be published upon formal confirmation of their participation.
+                    The founders of Build One Zambia have identified this person as a possible shadow minister. We will publish their full profile once they have formally confirmed that they are taking part.
                   </p>
                 </div>
               ) : (
@@ -810,7 +811,7 @@ export function MaleCandidatesPage() {
           <p className="text-xs tracking-widest mb-3" style={{ color: '#111111', fontFamily: 'Oswald, sans-serif' }}>GET INVOLVED</p>
           <h2 className="mb-4" style={{ fontFamily: 'Oswald, sans-serif', fontSize: 'clamp(1.5rem, 3vw, 2.2rem)', letterSpacing: '0.03em', color: '#111111' }}>STAND BEHIND YOUR CANDIDATE</h2>
           <p className="mb-8 text-sm leading-relaxed" style={{ color: '#111111' }}>
-            Volunteer, donate, or simply spread the word. Every act of support brings Zambia one step closer to the change it deserves.
+            Volunteer, donate or simply tell a friend. Every bit of support brings Zambia closer to the change it deserves.
           </p>
           <Link to="/register/member" className="boz-cta inline-flex items-center gap-2 px-8 py-3.5 rounded-full"
             style={{ fontFamily: 'Oswald, sans-serif', fontSize: '13px', letterSpacing: '0.12em', backgroundColor: '#ffffff', color: O_TEXT, textDecoration: 'none' }}

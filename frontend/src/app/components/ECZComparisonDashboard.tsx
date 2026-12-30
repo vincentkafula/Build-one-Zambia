@@ -152,7 +152,7 @@ function ComparisonRow({ comp, onDelete, onEdit }: {
               Agent Total {agentHasData ? `(${comp.agentStationsReporting} stn)` : '(no data)'}
             </p>
             <p className={`text-sm font-mono font-bold ${agentHasData ? 'text-blue-800' : 'text-muted-foreground'}`}>
-              {agentHasData ? comp.agentTotalVotesCast.toLocaleString() : '—'}
+              {agentHasData ? comp.agentTotalVotesCast.toLocaleString() : 'N/A'}
             </p>
           </div>
 
@@ -214,10 +214,10 @@ function ComparisonRow({ comp, onDelete, onEdit }: {
                     <td className="px-3 py-2.5 text-muted-foreground">{cand.party}</td>
                     <td className="px-4 py-2.5 text-right font-mono font-semibold text-purple-800">{d.eczVotes.toLocaleString()}</td>
                     <td className="px-4 py-2.5 text-right font-mono font-semibold text-blue-800">
-                      {agentHasData ? d.agentVotes.toLocaleString() : <span className="text-muted-foreground">—</span>}
+                      {agentHasData ? d.agentVotes.toLocaleString() : <span className="text-muted-foreground">N/A</span>}
                     </td>
                     <td className="px-4 py-2.5 text-right">
-                      {agentHasData ? <DiffChip diff={d.diff} pct={d.diffPct} /> : <span className="text-muted-foreground text-xs">—</span>}
+                      {agentHasData ? <DiffChip diff={d.diff} pct={d.diffPct} /> : <span className="text-muted-foreground text-xs">N/A</span>}
                     </td>
                   </tr>
                 );
@@ -227,14 +227,14 @@ function ComparisonRow({ comp, onDelete, onEdit }: {
               <tr className="bg-blue-50/40 border-t-2 border-blue-200">
                 <td className="px-4 py-2.5 font-bold text-foreground" colSpan={2}>Total Valid Votes Cast</td>
                 <td className="px-4 py-2.5 text-right font-mono font-bold text-purple-800">{comp.eczTotalVotesCast.toLocaleString()}</td>
-                <td className="px-4 py-2.5 text-right font-mono font-bold text-blue-800">{agentHasData ? comp.agentTotalVotesCast.toLocaleString() : '—'}</td>
-                <td className="px-4 py-2.5 text-right">{agentHasData ? <DiffChip diff={comp.totalVotesDiff} /> : '—'}</td>
+                <td className="px-4 py-2.5 text-right font-mono font-bold text-blue-800">{agentHasData ? comp.agentTotalVotesCast.toLocaleString() : 'N/A'}</td>
+                <td className="px-4 py-2.5 text-right">{agentHasData ? <DiffChip diff={comp.totalVotesDiff} /> : 'N/A'}</td>
               </tr>
               <tr className="bg-orange-50/40">
                 <td className="px-4 py-2.5 font-semibold text-foreground" colSpan={2}>Rejected Ballots</td>
                 <td className="px-4 py-2.5 text-right font-mono font-semibold text-purple-700">{comp.eczRejectedBallots.toLocaleString()}</td>
-                <td className="px-4 py-2.5 text-right font-mono font-semibold text-blue-700">{agentHasData ? comp.agentRejectedBallots.toLocaleString() : '—'}</td>
-                <td className="px-4 py-2.5 text-right">{agentHasData ? <DiffChip diff={comp.rejectedDiff} /> : '—'}</td>
+                <td className="px-4 py-2.5 text-right font-mono font-semibold text-blue-700">{agentHasData ? comp.agentRejectedBallots.toLocaleString() : 'N/A'}</td>
+                <td className="px-4 py-2.5 text-right">{agentHasData ? <DiffChip diff={comp.rejectedDiff} /> : 'N/A'}</td>
               </tr>
             </tbody>
           </table>

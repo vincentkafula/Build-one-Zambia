@@ -9,7 +9,7 @@ async function safeFetch(url: string, options?: RequestInit) {
   const ct = res.headers.get('content-type') || '';
   if (!ct.includes('application/json')) {
     const text = await res.text();
-    if (res.status === 429) throw new Error('Rate limit exceeded — please wait a moment and try again.');
+    if (res.status === 429) throw new Error('Too many requests. Please wait a moment and try again.');
     if (!res.ok) throw new Error(text || `HTTP ${res.status}`);
     return { ok: res.ok, status: res.status, json: async () => ({}) };
   }
@@ -244,7 +244,7 @@ export function VoterRollUpload() {
 
       {/* Format guide */}
       <div style={{ backgroundColor: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '8px', padding: '14px 16px', marginBottom: '16px', fontSize: '12px', color: '#475569' }}>
-        <p style={{ fontWeight: 600, marginBottom: '6px', color: '#1e2d4a' }}>CSV format — header + data rows (column names are flexible):</p>
+        <p style={{ fontWeight: 600, marginBottom: '6px', color: '#1e2d4a' }}>CSV format: header and data rows (column names are flexible):</p>
         <code style={{ backgroundColor: '#e2e8f0', padding: '4px 8px', borderRadius: '4px', fontSize: '11px', display: 'block', lineHeight: 1.8 }}>
           fullName, nrcId, voterNumber, pollingStation, constituency, district, province
         </code>

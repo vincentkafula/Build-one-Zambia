@@ -89,8 +89,7 @@ export function ChambersPage() {
             </h1>
 
             <p className="text-xl mb-8" style={{ color: '#9ca3af', lineHeight: '1.7' }}>
-              Connecting businesses, entrepreneurs, and economic opportunities across all 10 provinces of Zambia. 
-              From ward-level chambers to national networks, we're building a thriving business ecosystem.
+              We bring together businesses, entrepreneurs and opportunities in all 10 provinces of Zambia, from ward chambers to national networks.
             </p>
 
             <div className="flex flex-wrap items-center justify-center gap-8 text-sm">
@@ -375,8 +374,7 @@ export function ChambersPage() {
               Join Your Local Chamber
             </h2>
             <p className="text-lg mb-8" style={{ color: '#9ca3af', lineHeight: '1.7' }}>
-              Connect with fellow business owners, access resources, and grow your enterprise. 
-              Chambers of commerce provide networking, advocacy, and support for businesses of all sizes.
+              Meet other business owners, find support and grow your business. Chambers of commerce help businesses of every size with contacts, advice and a stronger voice.
             </p>
             <div className="flex flex-wrap justify-center gap-4">
               <a

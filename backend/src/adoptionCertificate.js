@@ -133,7 +133,7 @@ async function renderAdoptionCertificatePdf({ name, position, constituency, cert
   }
   sideField('sideCertNo', certNumber);
   sideField('sidePosition', position.toUpperCase());
-  sideField('sideConst', constituency || '—');
+  sideField('sideConst', constituency || 'N/A');
   sideField('sideDate', formatShortDate(grantedAtIso));
 
   // QR code -> public verification page

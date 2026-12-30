@@ -399,25 +399,25 @@ function LeadershipAccordion() {
     {
       id: 'national',
       title: 'National Leadership',
-      description: 'The National Leadership constitutes the highest governing body of the party. These officials are elected at the National Conference and are collectively responsible for the overall strategic direction, policy formulation, and governance of the organisation at a national level.',
+      description: 'The National Leadership is the highest body in the party. Its members are elected at the National Conference. Together they set the party\'s direction, write its policies and run it at national level.',
       leaders: nationalLeaders,
     },
     {
       id: 'provincial',
       title: 'Provincial Leadership',
-      description: 'The Provincial Leadership is responsible for driving the party\'s mandate within a specific province. These officials are elected at the Provincial Conference and work to implement national resolutions while responding to the unique political and social dynamics of their province.',
+      description: 'The Provincial Leadership runs the party in one province. Its members are elected at the Provincial Conference. They carry out national decisions while paying attention to what matters to the people of their province.',
       leaders: PROVINCIAL_LEADERS[selectedProvince].map(l => ({ ...l, redacted: true })),
     },
     {
       id: 'district',
       title: 'District Leadership',
-      description: 'The District Leadership coordinates party activities across branches within a defined district. These officials bridge the gap between provincial leadership and branch structures, ensuring effective implementation of programmes and growth of the party at the local government level.',
+      description: 'The District Leadership brings together all the branches in one district. Its members are the link between the province and the branches. They make sure programmes happen and that the party grows locally.',
       leaders: getDistrictLeaders(selectedDistrict).map(l => ({ ...l, redacted: true })),
     },
     {
       id: 'branch',
       title: 'Branch Leadership',
-      description: 'The Branch Leadership is the most grassroots tier of the party. Each of Zambia\'s 1,858 wards has its own Branch with elected officials who are the direct interface between the party and the community. Select your ward below to view its leadership.',
+      description: 'The Branch Leadership is the level closest to the people. Each of Zambia\'s 1,858 wards has its own branch, with elected officials who speak to the community directly. Choose your ward below to see its leadership.',
       leaders: branchLeaders.map(l => ({ ...l, redacted: true })),
     },
   ];
@@ -612,7 +612,7 @@ function LeadershipAccordion() {
                           className="w-full appearance-none px-4 py-3 pr-10 cursor-pointer outline-none rounded-lg disabled:opacity-40"
                           style={{ backgroundColor: '#ffffff', border: `1px solid ${branchDistrict ? '#007F3D' : '#d9dccf'}`, fontFamily: 'Oswald, sans-serif', fontSize: '0.9rem', color: '#14210f' }}
                         >
-                          <option value="" style={{ backgroundColor: '#ffffff' }}>— Select District —</option>
+                          <option value="" style={{ backgroundColor: '#ffffff' }}>Select District</option>
                           {branchDistricts.map(d => (
                             <option key={d.name} value={d.name} style={{ backgroundColor: '#ffffff' }}>{d.name}</option>
                           ))}
@@ -639,7 +639,7 @@ function LeadershipAccordion() {
                           className="w-full appearance-none px-4 py-3 pr-10 cursor-pointer outline-none rounded-lg disabled:opacity-40"
                           style={{ backgroundColor: '#ffffff', border: `1px solid ${branchConstituency ? '#007F3D' : '#d9dccf'}`, fontFamily: 'Oswald, sans-serif', fontSize: '0.9rem', color: '#14210f' }}
                         >
-                          <option value="" style={{ backgroundColor: '#ffffff' }}>— Select Constituency —</option>
+                          <option value="" style={{ backgroundColor: '#ffffff' }}>Select Constituency</option>
                           {branchConstituencies.map(c => (
                             <option key={c.id} value={c.id} style={{ backgroundColor: '#ffffff' }}>{c.name}</option>
                           ))}
@@ -663,7 +663,7 @@ function LeadershipAccordion() {
                           className="w-full appearance-none px-4 py-3 pr-10 cursor-pointer outline-none rounded-lg disabled:opacity-40"
                           style={{ backgroundColor: '#ffffff', border: `1px solid ${branchWard ? '#007F3D' : '#d9dccf'}`, fontFamily: 'Oswald, sans-serif', fontSize: '0.9rem', color: '#14210f' }}
                         >
-                          <option value="" style={{ backgroundColor: '#ffffff' }}>— Select Ward —</option>
+                          <option value="" style={{ backgroundColor: '#ffffff' }}>Select Ward</option>
                           {branchWards.map(w => (
                             <option key={w.id} value={w.id} style={{ backgroundColor: '#ffffff' }}>{w.name}</option>
                           ))}
@@ -681,7 +681,7 @@ function LeadershipAccordion() {
                     <p className="text-sm" style={{ color: '#1a1a1a', fontStyle: 'italic' }}>
                       Showing Branch Leadership for{' '}
                       <span style={{ color: '#14210f' }}>{selectedWardObj.name}</span>
-                      {' '}—{' '}
+                      {' '}in{' '}
                       <span style={{ color: '#1a1a1a' }}>{selectedWardObj.constituencyName} Constituency, {selectedWardObj.districtName} District, {selectedWardObj.provinceName}</span>
                     </p>
                   ) : (
@@ -729,14 +729,14 @@ function LeadershipAccordion() {
 
 // Hardcoded fallback national leaders — all images now displayed
 const FALLBACK_NATIONAL = [
-  { id: 'f1', name: 'Vincent Kafula',        position: 'Presidential Candidate',  description: 'Founder and Presidential Candidate of Build One Zambia. Vincent leads the movement with a vision of infrastructure-led development and inclusive growth for every Zambian.', imageUrl: '', hasCustomImage: false, _localImg: vincentKafulaLeaderPhoto, whiteBg: true,  redacted: false },
-  { id: 'f2', name: 'Mukubesa Mundia',       position: 'Deputy President',        description: 'Assist the President in executing the strategic mandate of the party and coordinating national leadership activities.', imageUrl: '', hasCustomImage: false, _localImg: mukubesaMundia,        redacted: false },
-  { id: 'f3', name: 'Mulaza Kaira',          position: 'Secretary General',       description: 'Manage the day-to-day administrative operations of the party and ensure the effective implementation of all party decisions.', imageUrl: '', hasCustomImage: false, _localImg: mulazaKaira,              redacted: false },
-  { id: 'f4', name: 'Scart Chansa Kantanta', position: 'Deputy Secretary General',description: 'Assist the Secretary General in managing party administration and coordinate inter-provincial communication.', imageUrl: '', hasCustomImage: false, _localImg: scartChansa,              redacted: false },
-  { id: 'f5', name: 'Gary Nkombo',           position: 'Chairperson',             description: 'Preside over all NEC and General Council meetings and provide strategic oversight of party governance.', imageUrl: '', hasCustomImage: false, _localImg: garyNkombo,                   redacted: false },
-  { id: 'f6', name: 'Willah Mudolo',         position: 'Deputy Chairperson',      description: 'Act as Chairperson in his absence and assist in coordinating party meetings and governance activities.', imageUrl: '', hasCustomImage: false, _localImg: willahMudolo,                                       redacted: false },
-  { id: 'f7', name: 'Christopher Kang\'ombe',position: 'Treasurer General',       description: 'Oversee financial management of all national party funds and ensure fiscal accountability and transparency.', imageUrl: '', hasCustomImage: false, _localImg: christopherKangombe,      redacted: false },
-  { id: 'f8', name: 'Joseph Kalimbwe',       position: 'Deputy Treasurer General',description: 'Assist the Treasurer General in managing national finances and ensure proper record-keeping across all provinces.', imageUrl: '', hasCustomImage: false, _localImg: josephKalimbwe,           redacted: false },
+  { id: 'f1', name: 'Vincent Kafula',        position: 'Presidential Candidate',  description: 'Founder and Presidential Candidate of Build One Zambia. Vincent wants growth that starts with roads, power and homes, and that reaches every Zambian.', imageUrl: '', hasCustomImage: false, _localImg: vincentKafulaLeaderPhoto, whiteBg: true,  redacted: false },
+  { id: 'f2', name: 'Mukubesa Mundia',       position: 'Deputy President',        description: 'Assists the President in carrying out the party\'s plans and coordinates the work of the national leadership.', imageUrl: '', hasCustomImage: false, _localImg: mukubesaMundia,        redacted: false },
+  { id: 'f3', name: 'Mulaza Kaira',          position: 'Secretary General',       description: 'Runs the party\'s daily administration and makes sure party decisions are carried out.', imageUrl: '', hasCustomImage: false, _localImg: mulazaKaira,              redacted: false },
+  { id: 'f4', name: 'Scart Chansa Kantanta', position: 'Deputy Secretary General',description: 'Assists the Secretary General with party administration and keeps the provinces in touch with each other.', imageUrl: '', hasCustomImage: false, _localImg: scartChansa,              redacted: false },
+  { id: 'f5', name: 'Gary Nkombo',           position: 'Chairperson',             description: 'Chairs all NEC and General Council meetings and oversees how the party is governed.', imageUrl: '', hasCustomImage: false, _localImg: garyNkombo,                   redacted: false },
+  { id: 'f6', name: 'Willah Mudolo',         position: 'Deputy Chairperson',      description: 'Stands in when the Chairperson is away and helps to organise party meetings.', imageUrl: '', hasCustomImage: false, _localImg: willahMudolo,                                       redacted: false },
+  { id: 'f7', name: 'Christopher Kang\'ombe',position: 'Treasurer General',       description: 'Looks after all national party funds and makes sure they are accounted for openly.', imageUrl: '', hasCustomImage: false, _localImg: christopherKangombe,      redacted: false },
+  { id: 'f8', name: 'Joseph Kalimbwe',       position: 'Deputy Treasurer General',description: 'Assists the Treasurer General with national finances and makes sure records are kept properly in every province.', imageUrl: '', hasCustomImage: false, _localImg: josephKalimbwe,           redacted: false },
 ] as (Partial<Leader> & { _localImg?: string })[];
 
 export function AboutPage() {
@@ -767,7 +767,7 @@ export function AboutPage() {
             ABOUT <span style={{ color: 'var(--boz-gold)' }}>BUILD ONE ZAMBIA</span>
           </h1>
           <p className="max-w-2xl mx-auto" style={{ color: 'rgba(255,255,255,0.92)', fontSize: '1.1rem', lineHeight: 1.8 }}>
-            A national movement rooted in the belief that Zambians have everything it takes to transform this country.
+            We are a national movement. We believe Zambians already have what it takes to change this country.
           </p>
         </div>
       </section>
@@ -779,13 +779,13 @@ export function AboutPage() {
             <SectionLabel text="OUR FOUNDATION" />
             <H2>Building a Better Future Together</H2>
             <BodyText className="mb-5">
-              At the heart of Build One Zambia is a simple, powerful conviction: when our people work together, there is nothing we cannot achieve.
+              Build One Zambia rests on a simple belief: when our people work together, there is nothing we cannot do.
             </BodyText>
             <BodyText className="mb-5">
-              Our leadership is committed to listening — especially to Zambia's youth, the generation that will shape tomorrow. We are dedicated to understanding their needs, amplifying their ideas, and connecting them with experienced leaders who can help turn vision into reality. By bridging the gap between young Zambians and established decision-makers, we aim to empower the next generation to live meaningful lives and drive lasting, positive change across every corner of our nation.
+              Our leaders are here to listen, especially to young people, because they will live with the choices we make today. We want to understand what they need, take their ideas seriously and put them in touch with experienced leaders who can help make things happen. When young Zambians and decision-makers sit at the same table, the whole country gains.
             </BodyText>
             <BodyText>
-              True progress demands genuine collaboration between youth and seasoned leaders. That partnership is the key to unlocking Zambia's enormous potential and securing a brighter, more prosperous future for every citizen.
+              Real progress needs young people and experienced leaders working side by side. That is how Zambia will reach its potential and how every citizen will share in a better future.
             </BodyText>
           </div>
           <div className="relative overflow-hidden h-[250px] sm:h-[400px] lg:h-[480px]">
@@ -805,22 +805,22 @@ export function AboutPage() {
           <SectionLabel text="OUR STRATEGY" />
           <H2>Taking the First Step</H2>
           <BodyText className="mb-5">
-            Every great journey begins with a single, deliberate step. Ours starts here.
+            Every journey begins with one step. Ours starts here.
           </BodyText>
           <Blockquote>
-            We begin with small, strategic steps — changes that may appear modest but will leave a profound impact on the future of our country.
+            We will begin with small, careful steps. They may look modest, but they will make a big difference to the future of our country.
           </Blockquote>
           <BodyText className="mb-5">
-            Zambia's public debt currently stands at approximately USD 28.9 billion. Addressing this burden sustainably demands a disciplined and strategic approach: borrowing only for productive investments that generate export revenue and improve the lives of ordinary Zambians — never for consumption or private contracts.
+            Zambia's public debt is about USD 28.9 billion. Dealing with it takes discipline. We will borrow only for investments that earn export income and improve the lives of ordinary Zambians. We will never borrow for consumption or for private contracts.
           </BodyText>
-          <BodyText className="mb-4">Our debt strategy focuses on targeted, asset-based borrowing that builds real national capacity:</BodyText>
+          <BodyText className="mb-4">When we do borrow, it will be for equipment the country can own and use:</BodyText>
           <BulletList items={[
-            'Agricultural equipment to empower small-scale farmers, boost food security, and grow agricultural exports.',
-            'Road construction equipment to strengthen municipal infrastructure and eliminate the tender system that has enabled corruption and the misuse of public funds.',
-            'Housing construction equipment to accelerate the delivery of affordable homes in our rapidly growing cities.',
+            'Farming equipment, so that small-scale farmers can grow more food and sell more abroad.',
+            'Road-building equipment, so that municipalities can do the work themselves and we can end the tender system that has allowed corruption and the misuse of public funds.',
+            'House-building equipment, so that affordable homes go up faster in our growing cities.',
           ]} />
           <BodyText className="mt-4">
-            By prioritising productive assets over consumable spending, we will catalyse self-sustaining economic growth, create dignified employment, and break the cycle of unsustainable debt.
+            If we spend on things that produce, and not on things that are used up, the economy can grow on its own strength. People will have decent work, and we can break the cycle of debt.
           </BodyText>
         </div>
       </section>
@@ -839,10 +839,10 @@ export function AboutPage() {
             <SectionLabel text="THE ROAD AHEAD" />
             <H2>Our Path Forward</H2>
             <BodyText className="mb-5">
-              Realising this vision requires experienced politicians, skilled professionals, and dedicated leaders capable of driving genuine economic transformation and infrastructure development. We are committed to assembling the expertise needed to deliver the results Zambia urgently deserves.
+              To make this happen we need experienced politicians, skilled professionals and dedicated leaders who can turn plans into roads, jobs and industry. We are committed to bringing those people together, because Zambia needs results now.
             </BodyText>
             <BodyText className="mb-5">
-              Together — youth, leaders, and communities — we are taking meaningful action today to secure a thriving, equitable tomorrow for our nation.
+              Young people, leaders and communities are already working together today, so that our nation is safer, fairer and better off tomorrow.
             </BodyText>
             <Blockquote>Join us. The future of Zambia starts now.</Blockquote>
           </div>
@@ -857,7 +857,7 @@ export function AboutPage() {
             <SectionLabel text="OUR LEADERSHIP" onLight />
             <H2 onLight>Leadership</H2>
             <BodyText className="mb-10" onLight>
-              Build One Zambia is led by dedicated leaders at every level — from national to branch — working together to bring our vision to life across the country.
+              Build One Zambia has leaders at every level, from national to branch. They work together to bring our plans to life across the country.
             </BodyText>
 
             <LeadershipAccordion />
@@ -871,7 +871,7 @@ export function AboutPage() {
           <SectionLabel text="GET INVOLVED" />
           <H2>Membership</H2>
           <BodyText className="mb-10">
-            Membership of Build One Zambia (BOZ) is open to every Zambian aged 18 years or older, regardless of tribe, race, colour, or creed — to all who accept our principles, policies, and programmes.
+            Any Zambian aged 18 or older can join Build One Zambia (BOZ), whatever their tribe, race, colour or creed. All we ask is that you accept our principles, policies and programmes.
           </BodyText>
 
           <div className="grid md:grid-cols-3 gap-6">
@@ -882,11 +882,11 @@ export function AboutPage() {
               },
               {
                 heading: 'Objectives',
-                content: 'To uplift the quality of life of all Zambians, with a particular focus on the poorest and most vulnerable.',
+                content: 'To improve the lives of all Zambians, starting with the poorest and most vulnerable.',
               },
               {
                 heading: 'Our Policy',
-                content: 'The Constitution of Zambia remains the foundational policy document of Build One Zambia.',
+                content: 'The Constitution of Zambia is the foundation of everything in our policies.',
               },
             ].map(item => (
               <div key={item.heading} className="p-7" style={{ backgroundColor: 'rgba(0,0,0,0.16)', border: '1px solid rgba(255,255,255,0.18)', borderRadius: '8px' }}>
@@ -904,22 +904,22 @@ export function AboutPage() {
           <SectionLabel text="OUR IDENTITY" />
           <H2>The Symbol of Build One Zambia</H2>
           <BodyText className="mb-5">
-            The emblem of Build One Zambia is a powerful declaration of unity, freedom, and shared progress for all Zambians. Its circular design is divided into green and orange halves, each representing a pillar of our national mission.
+            Our emblem stands for unity, freedom and progress for all Zambians. It is a circle, half green and half orange, and each half stands for a part of our mission.
           </BodyText>
           <BodyText className="mb-5">
-            At its centre, three icons speak to our development agenda: an excavator for construction and infrastructure; industrial buildings for manufacturing and economic growth; and a tractor for agriculture and food security. Together, these symbols embody BOZ's commitment to a modern, self-sufficient Zambia — built through collective effort across the sectors that uplift every community.
+            Three pictures sit at the centre. The excavator stands for construction and infrastructure. The industrial buildings stand for manufacturing and economic growth. The tractor stands for farming and food security. Together they show the Zambia we want to build: modern, able to provide for itself, and built by all of us.
           </BodyText>
           <BodyText className="mb-10">
-            The flag of BOZ features three equal horizontal bands: black, green, and gold.
+            The BOZ flag has three equal horizontal bands: black, green and gold.
           </BodyText>
 
           <h3 className="mb-8 text-white" style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.3rem', letterSpacing: '0.06em' }}>What the Colours Stand For</h3>
 
           <div className="grid md:grid-cols-3 gap-6 mb-10">
             {[
-              { colour: '#1a1a1a', name: 'Black', border: '#333', desc: 'Honours the resilient people of Zambia — the everyday citizens, workers, farmers, and young people who have faced hardship and fought tirelessly across generations for dignity, justice, and genuine freedom.' },
-              { colour: '#007F3D', name: 'Green', border: '#007F3D', desc: "Celebrates Zambia's rich land and natural fertility — the life-giving soil that has sustained our families for centuries, yet has too often been underutilised or exploited under past systems." },
-              { colour: '#854d0e', name: 'Gold', border: '#92400e', desc: "Represents our country's vast mineral wealth — copper, emeralds, and other resources — as well as the broader natural riches of our nation. This wealth belongs to all Zambians, not to a privileged elite." },
+              { colour: '#1a1a1a', name: 'Black', border: '#333', desc: 'For the people of Zambia. The citizens, workers, farmers and young people who have faced hardship and kept fighting, generation after generation, for dignity, justice and real freedom.' },
+              { colour: '#007F3D', name: 'Green', border: '#007F3D', desc: "For our land. Its fertile soil has fed our families for centuries, yet past systems have too often neglected or exploited it." },
+              { colour: '#854d0e', name: 'Gold', border: '#92400e', desc: "For our wealth. Copper, emeralds and the other riches of our country belong to all Zambians, not to a privileged few." },
             ].map(c => (
               <div key={c.name} className="p-6" style={{ backgroundColor: 'rgba(0,0,0,0.16)', border: '1px solid rgba(255,255,255,0.18)', borderRadius: '8px' }}>
                 <div className="w-10 h-10 rounded-full mb-4" style={{ backgroundColor: c.colour, border: `2px solid ${c.border}` }} />
@@ -931,10 +931,10 @@ export function AboutPage() {
 
           <h3 className="mb-4 text-white" style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.3rem', letterSpacing: '0.06em' }}>The Meaning of Unity</h3>
           <BodyText className="mb-4">
-            The interlocking halves of the emblem represent the coming together of Zambia's diverse communities — regardless of tribe, region, language, or background — in a shared pursuit of freedom, fairness, and national renewal. This design echoes historic movements for inclusive progress and reflects BOZ's unwavering commitment to non-tribal, people-centred politics.
+            The two halves of the emblem lock together, just as Zambia's communities do, whatever their tribe, region, language or background. The design recalls earlier movements that brought people together, and it reflects our promise to put people before tribe in politics.
           </BodyText>
           <Blockquote>
-            The BOZ symbol is our promise, our identity, and our rallying cry: Build One Zambia — for the people, by the people.
+            The BOZ symbol is our promise, our identity and our rallying cry. Build One Zambia, for the people, by the people.
           </Blockquote>
         </div>
       </section>
@@ -945,7 +945,7 @@ export function AboutPage() {
           <h2 className="mb-4 text-white" style={{ fontFamily: 'Oswald, sans-serif', fontSize: 'clamp(2rem, 4vw, 3rem)', letterSpacing: '0.03em' }}>
             Join us. The future of Zambia starts now.
           </h2>
-          <p className="text-white mb-8" style={{ fontSize: '15px' }}>Vote Build One Zambia — 14 August 2031</p>
+          <p className="text-white mb-8" style={{ fontSize: '15px' }}>Vote Build One Zambia on 14 August 2031</p>
           <Link
             to="/contact"
             className="boz-cta inline-flex items-center gap-2 px-8 py-4 font-bold bg-white"

@@ -33,9 +33,7 @@ export function NationalConstituencyEntryPage() {
           <MapPin size={18} style={{ color: '#007F3D' }} /> Pick a Constituency
         </h2>
         <p className="mb-4" style={{ color: '#45604F', fontSize: '0.8rem', lineHeight: 1.5 }}>
-          Choose any province, district, and constituency in the country to enter its ECZ-announced figures — for
-          constituencies without their own assigned Constituency Manager, or where BOZ agents didn't cover every
-          polling station.
+          Choose any province, district and constituency in the country to enter its ECZ-announced figures. Use this for constituencies without their own Constituency Manager, or where BOZ agents didn't cover every polling station.
         </p>
         <div className="flex flex-wrap items-center gap-2">
           <select

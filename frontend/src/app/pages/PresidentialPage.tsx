@@ -248,10 +248,10 @@ function LivePresidentialBoard() {
           <div className="mb-6 rounded-2xl border-2 border-amber-400 bg-amber-50 dark:bg-amber-950/30 p-5 flex items-start gap-4">
             <AlertTriangle className="w-6 h-6 text-amber-600 shrink-0 mt-0.5" />
             <div>
-              <h3 className="font-bold text-amber-900 dark:text-amber-200">Runoff Required — Article 101 of the Constitution</h3>
+              <h3 className="font-bold text-amber-900 dark:text-amber-200">Runoff Required: Article 101 of the Constitution</h3>
               <p className="text-sm text-amber-800 dark:text-amber-300 mt-1">
                 No candidate has passed 50% of valid votes cast in Round 1
-                {round1Leader ? <> — <strong>{round1Leader.candidate.name}</strong> leads with {round1Leader.percentage.toFixed(2)}%</> : null}
+                {round1Leader ? <>. <strong>{round1Leader.candidate.name}</strong> leads with {round1Leader.percentage.toFixed(2)}%</> : null}
                 {round1RunnerUp ? <>, followed by <strong>{round1RunnerUp.candidate.name}</strong> ({round1RunnerUp.percentage.toFixed(2)}%)</> : null}.
                 A runoff between the top two candidates is required once Round 1 is fully certified.
               </p>
@@ -262,10 +262,10 @@ function LivePresidentialBoard() {
         {presConfig?.round === 'runoff' && (
           <div className="mb-6 rounded-2xl border-2 border-[#007F3D] bg-green-50 dark:bg-green-950/20 p-4 flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-3">
-              <div className="px-3 py-1 rounded-full bg-[#007F3D] text-white text-xs font-bold uppercase tracking-wide">Runoff — Round 2</div>
+              <div className="px-3 py-1 rounded-full bg-[#007F3D] text-white text-xs font-bold uppercase tracking-wide">Runoff (Round 2)</div>
               <p className="text-sm text-foreground">
                 Voting is between the top two Round 1 finishers
-                {round1Leader ? <> — <strong>{round1Leader.candidate.name}</strong></> : null}
+                {round1Leader ? <>: <strong>{round1Leader.candidate.name}</strong></> : null}
                 {round1RunnerUp ? <> and <strong>{round1RunnerUp.candidate.name}</strong></> : null}.
               </p>
             </div>
@@ -347,7 +347,7 @@ function LivePresidentialBoard() {
                 className="w-full py-3 rounded-xl border-2 border-dashed text-sm font-semibold transition-colors"
                 style={{ borderColor: '#DC2626', color: '#DC2626' }}
               >
-                View Full Results — {candidateResults.length - 4} more candidate{candidateResults.length - 4 !== 1 ? 's' : ''}
+                View Full Results: {candidateResults.length - 4} more candidate{candidateResults.length - 4 !== 1 ? 's' : ''}
               </button>
             )}
 
@@ -355,20 +355,20 @@ function LivePresidentialBoard() {
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
               <StatCard
                 title="Registered Voters"
-                value={live.loading ? '…' : live.usingMockData ? '—' : totalRegistered.toLocaleString()}
+                value={live.loading ? '…' : live.usingMockData ? 'N/A' : totalRegistered.toLocaleString()}
               />
               <StatCard
                 title="Votes Cast"
-                value={live.loading ? '…' : live.usingMockData ? '—' : totalVotes.toLocaleString()}
+                value={live.loading ? '…' : live.usingMockData ? 'N/A' : totalVotes.toLocaleString()}
               />
               <StatCard
                 title="Voter Turnout"
-                value={live.loading ? '…' : live.usingMockData ? '—' : `${turnout.toFixed(1)}%`}
+                value={live.loading ? '…' : live.usingMockData ? 'N/A' : `${turnout.toFixed(1)}%`}
                 subtitle={`${filteredStations.length} stations`}
               />
               <StatCard
                 title="Rejected Ballots"
-                value={live.loading ? '…' : live.usingMockData ? '—' : totalRejected.toLocaleString()}
+                value={live.loading ? '…' : live.usingMockData ? 'N/A' : totalRejected.toLocaleString()}
               />
             </div>
 
@@ -451,7 +451,7 @@ function LivePresidentialBoard() {
               ) : (
                 <div className="h-[300px] flex flex-col items-center justify-center text-muted-foreground gap-2">
                   <div className="w-24 h-24 rounded-full border-4 border-dashed border-muted-foreground/30 flex items-center justify-center">
-                    <span className="text-3xl text-muted-foreground/30">—</span>
+                    <span className="text-3xl text-muted-foreground/30">N/A</span>
                   </div>
                   <p className="text-sm">No votes recorded yet</p>
                 </div>
@@ -656,8 +656,7 @@ function LivePresidentialBoard() {
         {/* Downloads */}
         <div className="mt-10 pt-6 border-t border-border flex flex-col items-center gap-3">
           <p className="text-xs text-muted-foreground text-center max-w-md">
-            Includes every polling station under the currently selected location — grouped by ward, constituency,
-            district and province — whether or not it has reported yet, for every candidate.
+            Includes every polling station in the selected location, grouped by ward, constituency, district and province, for every candidate, whether or not it has reported yet.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
             <DownloadButton

@@ -11,7 +11,7 @@ async function safeFetch(url: string, options?: RequestInit) {
   const ct = res.headers.get('content-type') || '';
   if (!ct.includes('application/json')) {
     const text = await res.text();
-    if (res.status === 429) throw new Error('Rate limit exceeded — please wait a moment and try again.');
+    if (res.status === 429) throw new Error('Too many requests. Please wait a moment and try again.');
     if (!res.ok) throw new Error(text || `HTTP ${res.status}`);
     return { ok: res.ok, status: res.status, json: async () => ({}) };
   }
@@ -65,7 +65,7 @@ function TrackForm({ initial, onSave, onCancel, saving }: { initial: FormData; o
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div className="sm:col-span-2">
           <label className="block text-xs font-semibold text-muted-foreground mb-1">TRACK TITLE *</label>
-          <input required value={form.title} onChange={e => set('title', e.target.value)} placeholder="e.g. Build One Zambia — Official Campaign Anthem" className={INP} />
+          <input required value={form.title} onChange={e => set('title', e.target.value)} placeholder="e.g. Build One Zambia: Official Campaign Anthem" className={INP} />
         </div>
         <div>
           <label className="block text-xs font-semibold text-muted-foreground mb-1">ARTIST</label>
@@ -84,7 +84,7 @@ function TrackForm({ initial, onSave, onCancel, saving }: { initial: FormData; o
             placeholder="Paste the full YouTube link or just the video ID"
             className={INP}
           />
-          <p className="text-xs text-muted-foreground mt-1">Paste the whole YouTube URL — the video ID is pulled out automatically.</p>
+          <p className="text-xs text-muted-foreground mt-1">Paste the whole YouTube URL. The video ID is picked out automatically.</p>
         </div>
         <div className="sm:col-span-2">
           <label className="block text-xs font-semibold text-muted-foreground mb-1">CUSTOM THUMBNAIL URL (optional)</label>
@@ -161,7 +161,7 @@ export function MusicManager() {
             <Music className="w-5 h-5 text-primary" />
             <h2 className="text-xl font-bold text-foreground">Party Music Manager</h2>
           </div>
-          <p className="text-sm text-muted-foreground">Add and manage the campaign tracks shown on the public Party Music page. Playback uses YouTube — no audio files are uploaded here.</p>
+          <p className="text-sm text-muted-foreground">Add and manage the campaign tracks shown on the public Party Music page. Playback uses YouTube, so no audio files are uploaded here.</p>
         </div>
         <div className="flex gap-2">
           <button onClick={load} disabled={loading} className="p-2 rounded-lg border border-border hover:bg-muted">

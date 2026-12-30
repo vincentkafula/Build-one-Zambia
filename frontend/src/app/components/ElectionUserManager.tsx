@@ -19,7 +19,7 @@ async function safeFetch(url: string, options?: RequestInit) {
   const ct = res.headers.get('content-type') || '';
   if (!ct.includes('application/json')) {
     const text = await res.text();
-    if (res.status === 429) throw new Error('Rate limit exceeded — please wait a moment and try again.');
+    if (res.status === 429) throw new Error('Too many requests. Please wait a moment and try again.');
     if (!res.ok) throw new Error(text || `HTTP ${res.status}`);
     return { ok: res.ok, status: res.status, json: async () => ({}) };
   }
@@ -270,7 +270,7 @@ function CreateUserForm({ onCreated, defaultRole, users }: { onCreated: () => vo
             <label className="block text-xs font-semibold text-muted-foreground mb-1">PROVINCE *</label>
             <div className="relative">
               <select required value={provinceId} onChange={e => changeProvince(e.target.value)} className={INP + ' appearance-none pr-8'}>
-                <option value="">— Select Province —</option>
+                <option value="">Select Province</option>
                 {provinces.map(p => <option key={p.id} value={p.id}>{p.name} Province</option>)}
               </select>
               <ChevronDown className="w-4 h-4 absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground pointer-events-none" />
@@ -283,7 +283,7 @@ function CreateUserForm({ onCreated, defaultRole, users }: { onCreated: () => vo
               <label className="block text-xs font-semibold text-muted-foreground mb-1">DISTRICT *</label>
               <div className="relative">
                 <select required value={districtId} onChange={e => changeDistrict(e.target.value)} disabled={!selProvince} className={INP + ' appearance-none pr-8 disabled:opacity-50'}>
-                  <option value="">— {selProvince ? 'Select District' : 'Select Province first'} —</option>
+                  <option value=""> {selProvince ? 'Select District' : 'Select Province first'} </option>
                   {selProvince?.districts.map(d => <option key={d.id} value={d.id}>{d.name}</option>)}
                 </select>
                 <ChevronDown className="w-4 h-4 absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground pointer-events-none" />
@@ -297,7 +297,7 @@ function CreateUserForm({ onCreated, defaultRole, users }: { onCreated: () => vo
               <label className="block text-xs font-semibold text-muted-foreground mb-1">CONSTITUENCY *</label>
               <div className="relative">
                 <select required value={constituencyId} onChange={e => changeConstituency(e.target.value)} disabled={!selDistrict} className={INP + ' appearance-none pr-8 disabled:opacity-50'}>
-                  <option value="">— {selDistrict ? 'Select Constituency' : 'Select District first'} —</option>
+                  <option value=""> {selDistrict ? 'Select Constituency' : 'Select District first'} </option>
                   {selDistrict?.constituencies.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}
                 </select>
                 <ChevronDown className="w-4 h-4 absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground pointer-events-none" />
@@ -311,7 +311,7 @@ function CreateUserForm({ onCreated, defaultRole, users }: { onCreated: () => vo
               <label className="block text-xs font-semibold text-muted-foreground mb-1">WARD *</label>
               <div className="relative">
                 <select required value={wardId} onChange={e => changeWard(e.target.value)} disabled={!selConstituency} className={INP + ' appearance-none pr-8 disabled:opacity-50'}>
-                  <option value="">— {selConstituency ? 'Select Ward' : 'Select Constituency first'} —</option>
+                  <option value=""> {selConstituency ? 'Select Ward' : 'Select Constituency first'} </option>
                   {selConstituency?.wards.map(w => <option key={w.id} value={w.id}>{w.name}</option>)}
                 </select>
                 <ChevronDown className="w-4 h-4 absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground pointer-events-none" />
@@ -325,7 +325,7 @@ function CreateUserForm({ onCreated, defaultRole, users }: { onCreated: () => vo
               <label className="block text-xs font-semibold text-muted-foreground mb-1">POLLING STATION *</label>
               <div className="relative">
                 <select required value={pollingStationId} onChange={e => setPollingStationId(e.target.value)} disabled={!selWard} className={INP + ' appearance-none pr-8 disabled:opacity-50'}>
-                  <option value="">— {selWard ? 'Select Polling Station' : 'Select Ward first'} —</option>
+                  <option value=""> {selWard ? 'Select Polling Station' : 'Select Ward first'} </option>
                   {selWard?.pollingStations.map(s => (
                     <option key={s.id} value={s.id}>{s.name} ({s.registeredVoters.toLocaleString()} voters)</option>
                   ))}
@@ -355,7 +355,7 @@ function CreateUserForm({ onCreated, defaultRole, users }: { onCreated: () => vo
         <div className="flex items-center gap-2 px-3 py-2 bg-amber-50 border border-amber-300 rounded-lg text-sm text-amber-800">
           <AlertCircle className="w-4 h-4 shrink-0" />
           This area already has an active {ROLE_CONFIG[form.role as RoleKey]?.label ?? String(form.role).replace(/_/g, ' ')}
-          {occupant?.name ? <> — <strong>{occupant.name}</strong></> : null}. Remove that account first before creating a new one here.
+          {occupant?.name ? <>: <strong>{occupant.name}</strong></> : null}. Remove that account first before creating a new one here.
         </div>
       )}
       {error   && <div className="flex items-center gap-2 px-3 py-2 bg-red-50 border border-red-200 rounded-lg text-sm text-red-700"><AlertCircle className="w-4 h-4 shrink-0" />{error}</div>}
@@ -504,7 +504,7 @@ function UserRow({ user, onRefresh }: { user: ElectionUser; onRefresh: () => voi
   };
 
   const removeUser = async () => {
-    if (!confirm(`Permanently remove ${user.name} (@${user.username})?\n\nThis deletes their login account completely — they will lose all dashboard/agent access immediately and this cannot be undone.`)) return;
+    if (!confirm(`Permanently remove ${user.name} (@${user.username})?\n\nThis deletes their login account completely. They will lose all dashboard and agent access immediately, and this cannot be undone.`)) return;
     setDeactivating(true);
     try { await api('DELETE', `/election-users/${user.username}`); onRefresh(); }
     catch (e) { alert(e instanceof Error ? e.message : 'Failed'); setDeactivating(false); }
@@ -529,9 +529,9 @@ function UserRow({ user, onRefresh }: { user: ElectionUser; onRefresh: () => voi
         <div className="border-t  px-4 py-3 space-y-3 /10" style={{ backgroundColor: "#007F3D", color: "#7dd3fc", border: "1px solid #3b82f6" }}>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
             {[
-              { label: 'Email', value: user.email || '—' },
-              { label: 'Phone', value: user.phone || '—' },
-              { label: 'Scope ID', value: user.scopeId || user.pollingStationId || '—' },
+              { label: 'Email', value: user.email || 'N/A' },
+              { label: 'Phone', value: user.phone || 'N/A' },
+              { label: 'Scope ID', value: user.scopeId || user.pollingStationId || 'N/A' },
               { label: 'Last Login', value: user.lastLogin ? new Date(user.lastLogin).toLocaleDateString() : 'Never' },
             ].map(({ label, value }) => (
               <div key={label} className="bg-card rounded-lg p-2 border border-border">

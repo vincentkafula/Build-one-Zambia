@@ -102,7 +102,7 @@ export function PastSeatBoard({ electionId, race }: { electionId: string; race: 
   const tallyTotal = (drill.tally || []).reduce((s, t) => s + t.seats, 0);
 
   const exportCsv = () => {
-    const rows: (string | number)[][] = [[`${drill.title} — ${st.title} — ${seat ? seat.name : scopeName}`], []];
+    const rows: (string | number)[][] = [[`${drill.title}: ${st.title}, ${seat ? seat.name : scopeName}`], []];
     if (seat && r) {
       rows.push(['Candidate', 'Party', 'Votes', '%']);
       r.candidates.forEach(c => rows.push([c.candidate, c.party, c.votes, (c.pct ?? 0).toFixed(2)]));
@@ -128,7 +128,7 @@ export function PastSeatBoard({ electionId, race }: { electionId: string; race: 
             <p className="text-sm text-muted-foreground flex items-center gap-1.5 flex-wrap">
               <ShieldCheck className="w-3.5 h-3.5" style={{ color: '#F59E0B' }} />
               <span className="font-semibold text-foreground">Official Results</span>
-              — as declared by the Electoral Commission of Zambia
+              , as declared by the Electoral Commission of Zambia
               {drill.date ? <> · polling day {new Date(drill.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}</> : null}
             </p>
           </div>
@@ -166,10 +166,10 @@ export function PastSeatBoard({ electionId, race }: { electionId: string; race: 
           <>
             <div className="grid grid-cols-1 sm:grid-cols-4 gap-4 mb-6">
               {[
-                ['Registered Voters', r?.registered ? fmt(r.registered) : seat.voters ? fmt(seat.voters) : '—'],
-                ['Votes Cast', r?.totalCast ? fmt(r.totalCast) : '—'],
-                ['Voter Turnout', r?.turnoutPct != null ? `${r.turnoutPct.toFixed(1)}%` : '—'],
-                ['Rejected Ballots', r?.rejected != null ? fmt(r.rejected) : '—'],
+                ['Registered Voters', r?.registered ? fmt(r.registered) : seat.voters ? fmt(seat.voters) : 'N/A'],
+                ['Votes Cast', r?.totalCast ? fmt(r.totalCast) : 'N/A'],
+                ['Voter Turnout', r?.turnoutPct != null ? `${r.turnoutPct.toFixed(1)}%` : 'N/A'],
+                ['Rejected Ballots', r?.rejected != null ? fmt(r.rejected) : 'N/A'],
               ].map(([t, v]) => (
                 <div key={t} className="bg-card border border-border rounded-lg p-6">
                   <p className="text-sm text-muted-foreground mb-1">{t}</p>
@@ -200,7 +200,7 @@ export function PastSeatBoard({ electionId, race }: { electionId: string; race: 
                   <h3 className="text-2xl font-extrabold text-white mb-1">{r.winner.candidate}</h3>
                   <span className="inline-block px-3 py-1 rounded-full bg-white/20 text-white text-sm font-semibold mb-3">{r.winner.party}</span>
                   <p className="text-white/90 text-sm max-w-md mx-auto">
-                    Only one candidate was validly nominated for {st.officeShort} of {seat.name}, so no poll was held — {r.winner.candidate} was declared duly elected unopposed.
+                    Only one candidate was validly nominated for {st.officeShort} of {seat.name}, so no poll was held. {r.winner.candidate} was declared duly elected unopposed.
                   </p>
                 </div>
               ) : (
@@ -223,7 +223,7 @@ export function PastSeatBoard({ electionId, race }: { electionId: string; race: 
                       </div>
                       {sorted.length > 4 && (
                         <button onClick={() => setShowAll(true)} className="w-full py-3 rounded-xl border-2 border-dashed text-sm font-semibold" style={{ borderColor: st.accent, color: st.accent }}>
-                          View Full Results — {sorted.length - 4} more candidate{sorted.length - 4 !== 1 ? 's' : ''}
+                          View Full Results: {sorted.length - 4} more candidate{sorted.length - 4 !== 1 ? 's' : ''}
                         </button>
                       )}
                     </div>
@@ -262,9 +262,9 @@ export function PastSeatBoard({ electionId, race }: { electionId: string; race: 
                 <div className="mt-4 pt-4 border-t border-border">
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 text-sm">
                     <div><span className="text-muted-foreground">Elected:</span><span className="ml-2 font-semibold">{r.winner?.candidate} ({r.winner?.party})</span></div>
-                    <div><span className="text-muted-foreground">Margin:</span><span className="ml-2 font-semibold">{r.unopposed ? 'Unopposed' : r.margin != null ? fmt(r.margin) : '—'}</span></div>
+                    <div><span className="text-muted-foreground">Margin:</span><span className="ml-2 font-semibold">{r.unopposed ? 'Unopposed' : r.margin != null ? fmt(r.margin) : 'N/A'}</span></div>
                     <div><span className="text-muted-foreground">Valid votes:</span><span className="ml-2 font-semibold">{fmt(r.validVotes)}</span></div>
-                    <div><span className="text-muted-foreground">Turnout:</span><span className="ml-2 font-semibold">{r.turnoutPct != null ? `${r.turnoutPct.toFixed(1)}%` : '—'}</span></div>
+                    <div><span className="text-muted-foreground">Turnout:</span><span className="ml-2 font-semibold">{r.turnoutPct != null ? `${r.turnoutPct.toFixed(1)}%` : 'N/A'}</span></div>
                   </div>
                 </div>
               )}
@@ -286,13 +286,13 @@ export function PastSeatBoard({ electionId, race }: { electionId: string; race: 
               </div>
               <div className="bg-card border border-border rounded-lg p-6">
                 <p className="text-sm text-muted-foreground mb-1">Most {st.seatPlural} won</p>
-                <p className="text-3xl font-semibold text-foreground">{drill.tally?.[0] ? `${drill.tally[0].party} · ${drill.tally[0].seats}` : '—'}</p>
+                <p className="text-3xl font-semibold text-foreground">{drill.tally?.[0] ? `${drill.tally[0].party} · ${drill.tally[0].seats}` : 'N/A'}</p>
               </div>
             </div>
 
             {tallyTotal > 0 && (
               <div className="bg-card border border-border rounded-lg p-6 mb-6">
-                <h2 className="text-lg font-bold text-foreground mb-4">{st.officeShort} seats won by party — {scopeName}</h2>
+                <h2 className="text-lg font-bold text-foreground mb-4">{st.officeShort} seats won by party: {scopeName}</h2>
                 <div className="flex h-6 rounded-lg overflow-hidden mb-3">
                   {drill.tally!.map(t => <div key={t.party} title={`${t.party}: ${t.seats}`} style={{ width: `${(t.seats / tallyTotal) * 100}%`, background: colorOf(t.party) }} />)}
                 </div>
@@ -339,7 +339,7 @@ export function PastSeatBoard({ electionId, race }: { electionId: string; race: 
                       <td className="py-2 pr-4 text-right text-foreground">{b.seats}</td>
                       <td className="py-2 pr-4 text-right text-foreground">{b.declared}</td>
                       <td className="py-2 pr-4 text-foreground">
-                        {b.leading ? <><span className="inline-block w-2 h-2 rounded-full mr-1.5" style={{ background: colorOf(b.leading.party) }} />{b.leading.party} · {b.leading.seats}</> : <span className="text-muted-foreground text-xs">—</span>}
+                        {b.leading ? <><span className="inline-block w-2 h-2 rounded-full mr-1.5" style={{ background: colorOf(b.leading.party) }} />{b.leading.party} · {b.leading.seats}</> : <span className="text-muted-foreground text-xs">N/A</span>}
                       </td>
                       <td className="text-muted-foreground"><ChevronRight className="w-4 h-4" /></td>
                     </tr>
@@ -382,8 +382,8 @@ export function PastSeatBoard({ electionId, race }: { electionId: string; race: 
                       <td className="py-2 pr-4 text-foreground">
                         {s.winner ? <><span className="inline-block w-2 h-2 rounded-full mr-1.5" style={{ background: colorOf(s.winner.party) }} />{s.winner.candidate} <span className="text-muted-foreground">· {s.winner.party}</span></> : <span className="text-muted-foreground text-xs">No results uploaded</span>}
                       </td>
-                      <td className="py-2 pr-4 text-right text-foreground">{s.winner ? (s.unopposed ? '—' : `${(s.winner.pct ?? 0).toFixed(1)}%`) : '—'}</td>
-                      <td className="py-2 pr-2 text-right text-foreground hidden sm:table-cell">{s.unopposed ? 'Unopposed' : s.margin != null ? fmt(s.margin) : '—'}</td>
+                      <td className="py-2 pr-4 text-right text-foreground">{s.winner ? (s.unopposed ? 'N/A' : `${(s.winner.pct ?? 0).toFixed(1)}%`) : 'N/A'}</td>
+                      <td className="py-2 pr-2 text-right text-foreground hidden sm:table-cell">{s.unopposed ? 'Unopposed' : s.margin != null ? fmt(s.margin) : 'N/A'}</td>
                       <td className="text-muted-foreground"><ChevronRight className="w-4 h-4" /></td>
                     </tr>
                   ))}
@@ -396,7 +396,7 @@ export function PastSeatBoard({ electionId, race }: { electionId: string; race: 
 
         {!seat && drill.seats === null && (
           <p className="text-sm text-muted-foreground text-center mb-6">
-            There are {fmt(totalSeats)} {st.seatPlural} in {scopeName} — choose a province or district above to list them.
+            There are {fmt(totalSeats)} {st.seatPlural} in {scopeName}. Choose a province or district above to list them.
           </p>
         )}
       </div>

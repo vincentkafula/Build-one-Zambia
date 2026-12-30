@@ -10,7 +10,7 @@ export default function NotFoundPage() {
       <h1 className="text-6xl font-bold text-foreground mb-3">404</h1>
       <h2 className="text-2xl font-semibold text-foreground mb-3">Page not found</h2>
       <p className="text-muted-foreground max-w-md mb-8">
-        The page you're looking for doesn't exist or has been moved. Check the URL or navigate back to safety.
+        We can't find the page you're looking for. It may have moved, or the address may be wrong. Check the address or go back to the home page.
       </p>
       <div className="flex flex-wrap gap-3 justify-center">
         <Link

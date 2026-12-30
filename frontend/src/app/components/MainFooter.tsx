@@ -97,9 +97,9 @@ export function MainFooter() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="text-white text-center sm:text-left">
             <p className="font-bold text-xl" style={{ fontFamily: 'Oswald, sans-serif', letterSpacing: '0.04em' }}>
-              BUILD ONE ZAMBIA — TOGETHER WE RISE
+              BUILD ONE ZAMBIA: TOGETHER WE RISE
             </p>
-            <p className="text-white text-sm mt-1">Support transparency, democracy, and development for all Zambians</p>
+            <p className="text-white text-sm mt-1">Support openness, democracy and development for all Zambians</p>
           </div>
           <Link
             to="/donate"
@@ -124,7 +124,7 @@ export function MainFooter() {
               </div>
             </div>
             <p className="text-sm leading-relaxed mb-6" style={{ color: 'rgba(255,255,255,0.95)' }}>
-              Committed to transparency, accountability, and building a better Zambia for every citizen through democratic participation.
+              We believe in openness and accountability, and in a better Zambia that every citizen helps to build.
             </p>
             <div className="flex gap-3 mb-6">
               {SOCIALS.map(({ icon: Icon, label, href }) => (

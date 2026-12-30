@@ -74,7 +74,7 @@ export function ShadowMinisterProfileModal({ member, onClose }: Props) {
                     <Quote size={16} style={{ color: O, flexShrink: 0, marginTop: 2 }} />
                     <div>
                       <p className="text-sm" style={{ color: '#374151', fontStyle: 'italic', lineHeight: 1.6 }}>{member.quote}</p>
-                      {member.signature && <p className="text-xs mt-2" style={{ color: '#9ca3af' }}>— {member.signature}</p>}
+                      {member.signature && <p className="text-xs mt-2" style={{ color: '#9ca3af' }}> {member.signature}</p>}
                     </div>
                   </div>
                 )}
