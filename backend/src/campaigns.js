@@ -300,6 +300,14 @@ async function post(path, body, headers = {}) {
   }
 }
 
+/** A short message to the office, for example when a post could not be published. Never throws. */
+export async function alertOffice(subject, text) {
+  if (!connected()) return;
+  const to = process.env.ADMIN_EMAIL || 'info@bozplans.org';
+  const r = await post('/emails', { from: FROM(), to: [to], subject, html: layout({ heading: subject, body: formatBody(text), footer: '' }), text });
+  if (!r.ok) console.warn('[mail] alert not sent:', r.message);
+}
+
 const tomorrow = () => new Date(Date.parse(`${today()}T00:10:00Z`) + 86_400_000).toISOString();
 const inMinutes = (m) => new Date(Date.now() + m * 60_000).toISOString();
 

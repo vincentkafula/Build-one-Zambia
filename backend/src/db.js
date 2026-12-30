@@ -77,6 +77,16 @@ async function initPostgres() {
       )
     `);
 
+    // Pictures and videos live in their own table and are never held in memory.
+    await client.query(`
+      CREATE TABLE IF NOT EXISTS boz_media (
+        id         TEXT PRIMARY KEY,
+        mime       TEXT NOT NULL,
+        data       BYTEA NOT NULL,
+        created_at TIMESTAMPTZ DEFAULT NOW()
+      )
+    `);
+
     // Load all keys from DB into memory (Postgres is the source of truth —
     // overwrites anything with the same key loaded from the local file)
     const { rows } = await client.query('SELECT key, value FROM boz_kv');
@@ -216,6 +226,25 @@ export const kv = {
       pgSet(k, v).catch(() => {});
     }
     scheduleFlush();
+  },
+};
+
+// ── Files (pictures and videos for posts) ─────────────────────────────────────
+const MEDIA_DIR = path.join(DATA_DIR, 'media');
+const mediaPath = (id) => path.join(MEDIA_DIR, String(id).replace(/[^\w-]/g, ''));
+export const blobs = {
+  async put(id, mime, data) {
+    if (pgReady) return void await pgClient.query('INSERT INTO boz_media (id, mime, data) VALUES ($1, $2, $3) ON CONFLICT (id) DO UPDATE SET mime = $2, data = $3', [id, mime, data]);
+    fs.mkdirSync(MEDIA_DIR, { recursive: true });
+    fs.writeFileSync(mediaPath(id), data);
+  },
+  async get(id) {
+    if (pgReady) return (await pgClient.query('SELECT data FROM boz_media WHERE id = $1', [id])).rows[0]?.data || null;
+    try { return fs.readFileSync(mediaPath(id)); } catch { return null; }
+  },
+  async del(id) {
+    if (pgReady) return void await pgClient.query('DELETE FROM boz_media WHERE id = $1', [id]);
+    try { fs.unlinkSync(mediaPath(id)); } catch {}
   },
 };
 
