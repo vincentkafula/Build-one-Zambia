@@ -2,10 +2,11 @@ import { useState } from 'react';
 import { Link } from 'react-router';
 import { ArrowRight, Truck, Tractor, Home, Gem, Building, ChevronDown, ChevronUp } from 'lucide-react';
 import nationalAssemblyImg from '../../../assets/hero/national-assembly.webp';
+import transportImg from '../../../assets/hero/transport-infrastructure.webp';
 import { ImageWithFallback } from '../../components/figma/ImageWithFallback';
 import { EquipmentParade } from '../../components/EquipmentParade';
 
-const ROADS_IMG    = 'https://images.unsplash.com/photo-1545558014-8692077e9b5c?w=700&h=450&fit=crop&auto=format';
+const ROADS_IMG    = transportImg;
 const FARM_IMG     = 'https://images.unsplash.com/photo-1500937386664-56d1dfef3854?w=700&h=450&fit=crop&auto=format';
 const HOUSING_IMG  = 'https://images.unsplash.com/photo-1486325212027-8081e485255e?w=700&h=450&fit=crop&auto=format';
 const MINING_IMG   = 'https://images.unsplash.com/photo-1659174280011-0b9ec848c2d7?w=700&h=450&fit=crop&auto=format';
@@ -108,8 +109,8 @@ function TransportPanel() {
             Previous governments allowed foreign companies to dominate key infrastructure projects. These firms often performed minimal work while sharing returns with corrupt officials, leaving Zambian workers with low wages or none at all — and leaving our communities with no lasting skills or benefits.
           </BodyText>
         </div>
-        <div className="overflow-hidden" style={{ height: '380px' }}>
-          <ImageWithFallback src={ROADS_IMG} alt="Road construction" className="w-full h-full object-cover" />
+        <div className="overflow-hidden aspect-[16/9]">
+          <ImageWithFallback src={ROADS_IMG} alt="Modern transport network with roads, rail, an airport and a bus terminal" className="w-full h-full object-cover" />
         </div>
       </div>
 
