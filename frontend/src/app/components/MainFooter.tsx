@@ -92,7 +92,7 @@ function StoreBadge({ icon, topLine, bottomLine }: { icon: React.ReactNode; topL
 
 export function MainFooter() {
   return (
-    <footer style={{ backgroundColor: '#007F3D', fontFamily: 'Open Sans, sans-serif' }}>
+    <footer style={{ position: 'relative', zIndex: 1, /* above the fixed wave backdrop of the shop */ backgroundColor: '#007F3D', fontFamily: 'Open Sans, sans-serif' }}>
       {/* CTA Band */}
       <div style={{ background: 'linear-gradient(135deg, #b91c1c 0%, #dc2626 50%, #ef4444 100%)' }}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
