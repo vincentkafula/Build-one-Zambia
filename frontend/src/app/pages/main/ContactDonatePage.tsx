@@ -9,11 +9,6 @@ const INVOLVEMENT = [
   { label: 'Vote Build One Zambia', desc: 'On 14 August 2031, choose real progress.' },
 ];
 
-const TESTIMONIALS = [
-  { quote: 'As a farmer in Northern Province, the prospect of local fertiliser plants changes everything. No more prohibitive costs, just growth for my family and my community.', name: 'Mwansa K.', role: 'Farmer, Northern Province' },
-  { quote: 'This is the leadership Zambia has needed for generations. Equipping locals to build their own homes and run their own businesses is real, lasting progress.', name: 'Chanda M.', role: 'Community Leader' },
-];
-
 export function ContactDonatePage() {
   const [tab, setTab]           = useState<'contact' | 'volunteer'>('contact');
   const [formData, setFormData] = useState({ name: '', email: '', phone: '', subject: '', message: '' });
@@ -67,26 +62,6 @@ export function ContactDonatePage() {
                 </div>
                 <h3 style={{ fontFamily: 'Oswald, sans-serif', letterSpacing: '0.04em', fontSize: '1rem', color: '#000', marginBottom: '8px' }}>{item.label}</h3>
                 <p style={{ color: '#4b5563', fontSize: '13px', lineHeight: 1.75, margin: 0 }}>{item.desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Testimonials */}
-      <section style={{ padding: '72px 16px', backgroundColor: '#ffffff' }}>
-        <div style={{ maxWidth: '800px', margin: '0 auto' }}>
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '12px', marginBottom: '40px' }}>
-            <span style={{ display: 'block', width: '32px', height: '2px', backgroundColor: '#dc2626' }} />
-            <span style={{ fontSize: '11px', letterSpacing: '0.2em', color: '#dc2626', fontFamily: 'Oswald, sans-serif', fontWeight: 600 }}>WHAT OUR SUPPORTERS SAY</span>
-            <span style={{ display: 'block', width: '32px', height: '2px', backgroundColor: '#dc2626' }} />
-          </div>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '20px' }}>
-            {TESTIMONIALS.map(t => (
-              <div key={t.name} style={{ padding: '32px', backgroundColor: '#fff', border: '1px solid #e5e7eb', borderLeft: '3px solid #dc2626' }}>
-                <p style={{ color: '#111827', fontSize: '15px', lineHeight: 1.8, fontStyle: 'italic', marginBottom: '20px' }}>"{t.quote}"</p>
-                <p style={{ fontFamily: 'Oswald, sans-serif', letterSpacing: '0.04em', color: '#000', marginBottom: '4px' }}> {t.name}</p>
-                <p style={{ fontSize: '12px', color: '#6b7280', margin: 0 }}>{t.role}</p>
               </div>
             ))}
           </div>
