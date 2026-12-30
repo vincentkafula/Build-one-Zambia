@@ -7,9 +7,9 @@ import { ImageWithFallback } from '../../components/figma/ImageWithFallback';
 import { EquipmentParade } from '../../components/EquipmentParade';
 
 const ROADS_IMG    = transportImg;
-const FARM_IMG     = 'https://images.unsplash.com/photo-1500937386664-56d1dfef3854?w=700&h=450&fit=crop&auto=format';
-const HOUSING_IMG  = 'https://images.unsplash.com/photo-1486325212027-8081e485255e?w=700&h=450&fit=crop&auto=format';
-const MINING_IMG   = 'https://images.unsplash.com/photo-1659174280011-0b9ec848c2d7?w=700&h=450&fit=crop&auto=format';
+const FARM_IMG     = 'https://images.unsplash.com/photo-1500937386664-56d1dfef3854?w=1400&h=900&fit=crop&auto=format';
+const HOUSING_IMG  = 'https://images.unsplash.com/photo-1486325212027-8081e485255e?w=1400&h=900&fit=crop&auto=format';
+const MINING_IMG   = 'https://images.unsplash.com/photo-1659174280011-0b9ec848c2d7?w=1400&h=900&fit=crop&auto=format';
 const GOV_IMG      = nationalAssemblyImg;
 
 const TABS = [
@@ -30,15 +30,24 @@ function SectionLabel({ text }: { text: string }) {
 }
 
 function H2({ children }: { children: React.ReactNode }) {
-  return <h2 className="mb-5" style={{ fontFamily: 'Oswald, sans-serif', fontSize: 'clamp(1.6rem, 3vw, 2.4rem)', fontWeight: 700, color: '#1a1a1a', lineHeight: 1.1 }}>{children}</h2>;
+  return <h2 className="mb-5" style={{ fontFamily: 'Oswald, sans-serif', fontSize: 'clamp(1.8rem, 3.6vw, 2.9rem)', fontWeight: 700, color: '#1a1a1a', lineHeight: 1.1 }}>{children}</h2>;
 }
 
 function H3({ children }: { children: React.ReactNode }) {
   return <h3 className="mb-3" style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.15rem', letterSpacing: '0.04em', color: '#1f2937' }}>{children}</h3>;
 }
 
+// On large screens the picture is as tall as the text beside it. On phones it keeps its own shape.
+function IntroPicture({ src, alt, position = 'center' }: { src: string; alt: string; position?: string }) {
+  return (
+    <div className="relative aspect-[16/9] lg:aspect-auto lg:min-h-[420px] overflow-hidden rounded-2xl" style={{ boxShadow: '0 18px 40px rgba(0,127,61,0.18)' }}>
+      <ImageWithFallback src={src} alt={alt} className="absolute inset-0 w-full h-full object-cover" style={{ objectPosition: position }} />
+    </div>
+  );
+}
+
 function BodyText({ children, className = '' }: { children: React.ReactNode; className?: string }) {
-  return <p className={`leading-relaxed ${className}`} style={{ color: '#4b5563', fontSize: '15px', lineHeight: 1.85 }}>{children}</p>;
+  return <p className={`leading-relaxed ${className}`} style={{ color: '#4b5563', fontSize: '16px', lineHeight: 1.8 }}>{children}</p>;
 }
 
 function BulletList({ items }: { items: string[] }) {
@@ -47,7 +56,7 @@ function BulletList({ items }: { items: string[] }) {
       {items.map((item, i) => (
         <li key={i} className="flex items-start gap-3">
           <span className="w-2 h-2 rounded-full mt-2 shrink-0" style={{ backgroundColor: '#007F3D' }} />
-          <span style={{ color: '#374151', fontSize: '14px', lineHeight: 1.75 }}>{item}</span>
+          <span style={{ color: '#374151', fontSize: '15px', lineHeight: 1.75 }}>{item}</span>
         </li>
       ))}
     </ul>
@@ -92,8 +101,8 @@ function Accordion({ title, children }: { title: string; children: React.ReactNo
 function TransportPanel() {
   return (
     <div>
-      <div className="grid lg:grid-cols-2 gap-12 items-start mb-16">
-        <div>
+      <div className="grid lg:grid-cols-[44fr_56fr] gap-8 lg:gap-12 items-stretch mb-16">
+        <div className="lg:self-center">
           <SectionLabel text="ZAMBIA FIRST" />
           <H2>Transport Infrastructure</H2>
           <p className="text-xs mb-5 px-3 py-2 inline-block" style={{ backgroundColor: 'rgba(220,38,38,0.12)', color: '#b91c1c', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.06em' }}>
@@ -109,9 +118,7 @@ function TransportPanel() {
             Previous governments allowed foreign companies to dominate key infrastructure projects. These firms often performed minimal work while sharing returns with corrupt officials, leaving Zambian workers with low wages or none at all — and leaving our communities with no lasting skills or benefits.
           </BodyText>
         </div>
-        <div className="overflow-hidden aspect-[16/9]">
-          <ImageWithFallback src={ROADS_IMG} alt="Modern transport network with roads, rail, an airport and a bus terminal" className="w-full h-full object-cover" />
-        </div>
+        <IntroPicture position="0% 50%" src={ROADS_IMG} alt="Modern transport network with roads, rail, an airport and a bus terminal" />
       </div>
 
       <div className="mb-12 p-8" style={{ backgroundColor: '#f0fdf4', border: '2px solid #16a34a', borderRadius: '8px' }}>
@@ -190,17 +197,15 @@ function TransportPanel() {
 function AgriculturePanel() {
   return (
     <div>
-      <div className="grid lg:grid-cols-2 gap-12 items-start mb-12">
-        <div>
+      <div className="grid lg:grid-cols-[44fr_56fr] gap-8 lg:gap-12 items-stretch mb-12">
+        <div className="lg:self-center">
           <SectionLabel text="ZAMBIAN FARMERS FIRST" />
           <H2>Agricultural Mechanisation</H2>
           <BodyText className="mb-4">
             Zambia's fertile soil is one of our greatest national assets. Build One Zambia is committed to placing the tools of modern agriculture directly into the hands of Zambian farmers — through transparent, accountable, cooperative-based models that eliminate middlemen and corruption.
           </BodyText>
         </div>
-        <div className="overflow-hidden" style={{ height: '300px' }}>
-          <ImageWithFallback src={FARM_IMG} alt="Zambian farming" className="w-full h-full object-cover" />
-        </div>
+        <IntroPicture src={FARM_IMG} alt="Zambian farming" />
       </div>
 
       {[
@@ -283,8 +288,8 @@ function AgriculturePanel() {
 function HousingPanel() {
   return (
     <div>
-      <div className="grid lg:grid-cols-2 gap-12 items-start mb-12">
-        <div>
+      <div className="grid lg:grid-cols-[44fr_56fr] gap-8 lg:gap-12 items-stretch mb-12">
+        <div className="lg:self-center">
           <SectionLabel text="HOMES FOR ZAMBIANS" />
           <H2>Housing Revolution</H2>
           <BodyText className="mb-4">
@@ -295,9 +300,7 @@ function HousingPanel() {
             Under the Build One Zambia government, we will take direct responsibility for rebuilding our country. No more costly, corrupt contracting systems. Instead, we will own and deploy modern construction machinery in every municipality across Zambia. Zambian workers, youth, and communities will operate these machines to build safe, modern homes for themselves and their neighbours.
           </BodyText>
         </div>
-        <div className="overflow-hidden" style={{ height: '360px' }}>
-          <ImageWithFallback src={HOUSING_IMG} alt="Housing construction" className="w-full h-full object-cover" />
-        </div>
+        <IntroPicture src={HOUSING_IMG} alt="Housing construction" />
       </div>
 
       <div className="mb-8 p-7" style={{ backgroundColor: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '8px' }}>
@@ -349,8 +352,8 @@ function HousingPanel() {
 function MiningPanel() {
   return (
     <div>
-      <div className="grid lg:grid-cols-2 gap-12 items-start mb-12">
-        <div>
+      <div className="grid lg:grid-cols-[44fr_56fr] gap-8 lg:gap-12 items-stretch mb-12">
+        <div className="lg:self-center">
           <SectionLabel text="ZAMBIA'S WEALTH FOR ZAMBIANS" />
           <H2>Mining Strategy</H2>
           <BodyText className="mb-4">
@@ -360,9 +363,7 @@ function MiningPanel() {
             Our vision is clear and powerful: Zambians will develop Zambia's minerals for Zambians.
           </p>
         </div>
-        <div className="overflow-hidden" style={{ height: '340px' }}>
-          <ImageWithFallback src={MINING_IMG} alt="Zambian mining" className="w-full h-full object-cover" />
-        </div>
+        <IntroPicture src={MINING_IMG} alt="Zambian mining" />
       </div>
 
       <div className="mb-8 p-7" style={{ backgroundColor: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '8px' }}>
@@ -410,17 +411,15 @@ function MiningPanel() {
 function GovernancePanel() {
   return (
     <div>
-      <div className="grid lg:grid-cols-2 gap-12 items-start mb-12">
-        <div>
+      <div className="grid lg:grid-cols-[44fr_56fr] gap-8 lg:gap-12 items-stretch mb-12">
+        <div className="lg:self-center">
           <SectionLabel text="PEOPLE-CENTRED POWER" />
           <H2>Our Vision for Governance</H2>
           <BodyText className="mb-4">
             Build One Zambia is committed to decentralising power in order to make governance more responsive, inclusive, and accountable. We will establish a robust three-sphere system — national, provincial, and local — with clear and distinct mandates to ensure efficiency and genuine accountability at every level.
           </BodyText>
         </div>
-        <div className="overflow-hidden" style={{ height: '320px' }}>
-          <ImageWithFallback src={GOV_IMG} alt="National Assembly of Zambia, Lusaka" className="w-full h-full object-cover" />
-        </div>
+        <IntroPicture src={GOV_IMG} alt="National Assembly of Zambia, Lusaka" />
       </div>
 
       <div className="grid md:grid-cols-3 gap-6 mb-10">
@@ -532,7 +531,7 @@ export function CampaignPage() {
 
       {/* Panel content */}
       <section className="py-16 px-4">
-        <div className="max-w-5xl mx-auto">
+        <div className="max-w-7xl mx-auto lg:px-8">
           {panels[activeTab]}
         </div>
       </section>
