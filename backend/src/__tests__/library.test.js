@@ -153,3 +153,18 @@ test('promises are found in a new document with page and deadline', () => {
   const f = manifesto.findPromises(['Welcome to our plan.', 'We commit to:\n• Build 120 second-\nary schools by 2027;\n• Our values\n• Increase the health budget to 15 percent of spending.']);
   assert.deepEqual(f.map(x => [x.page, x.quote, x.topic, x.target]), [[2, 'Build 120 secondary schools by 2027', 'education', 'by 2027'], [2, 'Increase the health budget to 15 percent of spending', 'health', '15 percent']]);
 });
+
+test('a message for a special day goes out first on that day, and never on another', async () => {
+  await library.add([{ title: 'Christmas', body: 'Merry Christmas to every family in Zambia.', date: '2027-12-25', sources: src, status: 'ready' }, { title: 'Any day', body: 'A message that fits on any day of the year.', sources: src, status: 'ready' }], 'a');
+  const on = (t) => library.next({ kinds: ['message'], dated: true, at: Date.parse(t) }), t = async (x) => (await on(x))?.title;
+  assert.deepEqual([await t('2027-12-24T23:59:00+02:00'), await t('2027-12-25T00:00:00+02:00'), await t('2027-12-25T22:00:00+02:00'), await t('2027-12-26T00:00:00+02:00')], [undefined, 'Christmas', 'Christmas', undefined]);
+  assert.equal((await library.next({ kinds: ['message'] })).title, 'Any day');
+  assert.equal((await library.stats()).fresh, 1);
+  assert.throws(() => library.fromCsv('text,date\nHello Zambia,25/12/2027'), /2027-12-25/);
+});
+test('the shipped messages last a whole year at five posts a day', async () => {
+  await autopilot.prepare();
+  const all = JSON.parse(fs.readFileSync(new URL('../data/yearMessages.json', import.meta.url), 'utf8'));
+  assert.equal((await library.stats()).kinds.message, all.length, 'none is refused as a repeat');
+  assert.ok((await library.stats()).fresh >= 5 * library.REPEAT_DAYS);
+});

@@ -23,8 +23,8 @@ const KEY = 'boz:autopilot', STATE = 'boz:autopilot:state', BY = 'automatic post
 export const EVERY_TWO_HOURS = Array.from({ length: 12 }, (_, i) => `${String(i * 2).padStart(2, '0')}:00`);
 const DEFAULTS = { on: false, source: 'library', times: EVERY_TWO_HOURS, platforms: ['facebook'], kinds: Object.keys(library.KINDS), topics: [], categories: [], pictures: {}, withPictures: true };
 const AHEAD = 60 * 60_000, LATE = 60 * 60_000, MAX_A_DAY = 12;
-// The mix over a day: our plans, their promises, checks, figures, own messages.
-const TURNS = ['plan', 'promise', 'check', 'plan', 'data', 'promise', 'message', 'plan', 'news', 'promise', 'check', 'plan'];
+// The mix: every second post is one of our own messages, the others take turns.
+const TURNS = ['message', 'plan', 'message', 'promise', 'message', 'check', 'message', 'data', 'message', 'plan', 'message', 'news', 'message', 'promise'];
 const settings = () => ({ ...DEFAULTS, ...(kv.get(KEY) || {}) });
 const state = () => ({ done: [], used: {}, turns: {}, turn: 0, topics: [], ...(kv.get(STATE) || {}) });
 const setState = (part) => kv.set(STATE, { ...state(), ...part });
@@ -82,16 +82,18 @@ export function fit(text, max) {
   const cut = text.slice(0, max - 1), end = Math.max(cut.lastIndexOf('. '), cut.lastIndexOf('.\n'), cut.lastIndexOf('?'), cut.lastIndexOf('"\n'));
   return end > max * 0.4 ? cut.slice(0, end + 1).trim() : `${cut.slice(0, cut.lastIndexOf(' ')).trim()}...`;
 }
-async function choose() {
-  const { kinds, topics } = settings(), s = state(), ask = (k, avoid) => library.next({ kinds: k, avoidTopics: avoid, topics });
+async function choose(at) {
+  const { kinds, topics } = settings(), s = state(), ask = (k, avoid) => library.next({ kinds: k, avoidTopics: avoid, topics, at });
   if (kinds.includes('correction')) { const c = await library.next({ kinds: ['correction'] }); if (c) return c; }
+  // A message for today, such as Christmas, goes before everything else.
+  if (kinds.includes('message')) { const d = await library.next({ kinds: ['message'], dated: true, at }); if (d) return d; }
   const order = TURNS.map((_, i) => TURNS[(s.turn + i) % TURNS.length]).filter((k, i, l) => kinds.includes(k) && l.indexOf(k) === i);
   for (const avoid of [s.topics.slice(-4), s.topics.slice(-1), []]) for (const k of order) { const m = await ask([k], avoid); if (m) return m; }
   return null;
 }
-async function fromLibrary(nowMs) {
+async function fromLibrary(nowMs, at) {
   for (let i = 0; i < 10; i++) {
-    const item = await choose();
+    const item = await choose(at);
     if (!item) throw new Error(`The content library has no new messages. Nothing is repeated within ${library.REPEAT_DAYS} days. Add messages, or check more promises.`);
     const picture = settings().withPictures ? images.pick(item.topic, nowMs) : null;
     const targets = connected().filter(p => picture || !platforms.PLATFORMS[p].needsMedia);
@@ -139,7 +141,7 @@ export async function tick(nowMs = Date.now()) {
       try { made = await fromAssistant(nowMs); }
       catch (e) { note = ` The writing assistant could not be used: ${e.message}`; tell('The content library took over from the writing assistant', e.message); }
     }
-    made ||= await fromLibrary(nowMs);
+    made ||= await fromLibrary(nowMs, slot.at);
     if (!settings().on || posts.pausedState()) { if (made.post.library) posts.remove(made.post.id); throw new Error('Automatic posting was switched off.'); }
     posts.release(made.post.id, slot.at > Date.now() ? new Date(slot.at).toISOString() : null, BY, 'Planned by automatic posting. Nobody read it first.');
     await made.after();

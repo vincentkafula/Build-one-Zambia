@@ -11,6 +11,7 @@ interface Status {
 }
 interface SiteImage { id: string; name: string; topics: string[]; illustration: boolean }
 const TWO_HOURS = Array.from({ length: 12 }, (_, i) => `${String(i * 2).padStart(2, '0')}:00`);
+const FIVE = ['06:00', '10:00', '13:00', '17:00', '20:00'];
 const chip = (on: boolean) => ({ backgroundColor: on ? GREEN : '#fff', color: on ? '#fff' : '#374151', border: `1.5px solid ${on ? GREEN : '#d1d5db'}` });
 
 /** The control room: what goes out, when, and the emergency stop. */
@@ -32,7 +33,7 @@ export function AutoPosting({ overview: o }: { overview: Overview }) {
   });
   const flip = <T,>(list: T[], x: T) => (list.includes(x) ? list.filter(i => i !== x) : [...list, x]);
   const running = st.settings.on && !st.paused;
-  const tiles: [string, string | number, boolean?][] = [['Published today', st.today], ['Published automatically', st.published], ['Needs attention', st.problems, st.problems > 0], ['New messages left', st.library.fresh.toLocaleString('en-GB')], ['Lasts about', `${st.daysLeft} days`, st.daysLeft < 3], ['Held for you', st.library.held]];
+  const tiles: [string, string | number, boolean?][] = [['Published today', st.today], ['Published automatically', st.published], ['Needs attention', st.problems, st.problems > 0], ['New messages left', st.library.fresh.toLocaleString('en-GB')], ['Lasts', st.daysLeft >= 90 ? 'All year' : `${st.daysLeft} days`, st.daysLeft < 3], ['Held for you', st.library.held]];
   const setTopics = (id: string, topics: string[], illustration = true) => act('img', async () => { setImages((await social<{ images: SiteImage[] }>('PUT', `/site-images/${id}`, { topics, illustration })).images); });
   return (
     <div className="space-y-5">
@@ -58,7 +59,7 @@ export function AutoPosting({ overview: o }: { overview: Overview }) {
           <div>
             <p className="text-sm font-semibold text-gray-800 mb-1.5">Times each day (Zambian time)</p>
             <div className="flex flex-wrap gap-2">{m.times.map((t, i) => <span key={i} className="flex items-center gap-1"><input type="time" aria-label={`Time ${i + 1}`} className={`${field} !w-28 !px-2 !py-1.5`} value={t} onChange={e => setM({ ...m, times: m.times.map((x, j) => (j === i ? e.target.value : x)) })} />{m.times.length > 1 && <button type="button" aria-label={`Remove ${t}`} onClick={() => setM({ ...m, times: m.times.filter((_, j) => j !== i) })}><X className="w-4 h-4 text-gray-600" /></button>}</span>)}</div>
-            <div className="flex flex-wrap gap-2 mt-2">{m.times.length < 12 && <Btn small outline onClick={() => setM({ ...m, times: [...m.times, '12:00'] })}><Plus className="w-4 h-4" />Add a time</Btn>}{m.times.join() !== TWO_HOURS.join() && <Btn small outline onClick={() => setM({ ...m, times: TWO_HOURS })}>Every two hours, day and night</Btn>}</div>
+            <div className="flex flex-wrap gap-2 mt-2">{m.times.length < 12 && <Btn small outline onClick={() => setM({ ...m, times: [...m.times, '12:00'] })}><Plus className="w-4 h-4" />Add a time</Btn>}{m.times.join() !== TWO_HOURS.join() && <Btn small outline onClick={() => setM({ ...m, times: TWO_HOURS })}>Every two hours, day and night</Btn>}{m.times.join() !== FIVE.join() && <Btn small outline onClick={() => setM({ ...m, times: FIVE })}>Five times a day</Btn>}</div>
           </div>
           <div>
             <p className="text-sm font-semibold text-gray-800 mb-1.5">Platforms</p>

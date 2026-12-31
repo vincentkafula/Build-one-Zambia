@@ -29,7 +29,7 @@ Dashboard, Admin Panel, Social Media.
 If a check that was already posted gets another result, a correction goes out by itself.
 
 ## How long the messages last
-About 220 messages ship with the website: about 18 days at 12 a day. You get an email when less than 3 days are left. After that posting pauses, it does not repeat itself. Add more: check more promises, release news, or import a CSV file (up to 100,000 messages in one file; tested with 100,000 in PostgreSQL).
+About 490 messages ship with the website, plus 31 for special days in 2027 that go out only on their day. At five posts a day that is enough for the whole year, because a message may come back after 90 days. At 12 a day it is enough for about 40 days. You get an email when less than 3 days are left. After that posting pauses, it does not repeat itself. Add more: check more promises, release news, or import a CSV file (up to 100,000 messages in one file; tested with 100,000 in PostgreSQL).
 
 ## Settings on the server (all optional)
 `ANTHROPIC_API_KEY`, `ANTHROPIC_MODEL`, `AI_PROVIDER`, `AI_MONTHLY_BUDGET` (US dollars, default 10, also in the dashboard), `AI_PRICE_IN` and `AI_PRICE_OUT` (US dollars for one million tokens, used only for the estimate), `AI_DAILY_LIMIT`.
