@@ -19,6 +19,7 @@ const SECTIONS: LegalSection[] = [
       'Shop customers: your name, phone number, email address, delivery address, what you ordered and any return request.',
       'People who write to us: your message and contact details.',
       'People who use the assistant on this website: what you write in the conversation and, if you apply for membership there, your name, phone number, province, district, constituency and ward. The assistant is automatic. Please do not write your NRC number or other private details in it.',
+      'If you allow it when you apply, the party office may write to you on WhatsApp about your application. A person writes these messages. WhatsApp belongs to Meta, which handles them under its own privacy policy. Tell us at any time if you want us to stop.',
       'Every visitor: technical information such as your internet address and security records, which we use to protect the website and stop misuse.',
     ],
     'We never see or keep your full card number or mobile money PIN. Payments are handled by Flutterwave.',

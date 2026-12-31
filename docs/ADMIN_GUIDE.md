@@ -35,6 +35,14 @@ The red button on the website opens the assistant. It takes membership applicati
 
 Applications arrive under **Registrations**, like the ones from the form. After you approve one, the person can download the membership card through the assistant with the reference number and the phone number.
 
+### Registration through WhatsApp
+WhatsApp does not let political parties run an automatic service there. The registration is therefore a page of our own, https://www.bozplans.org/join, that people share on WhatsApp.
+1. **Website Messages** has the link, an invitation to share, and a QR code for posters.
+2. Applications arrive under **Registrations** with "Came through: WhatsApp link".
+3. If the person allowed it, "Write on WhatsApp" opens a ready message. You read it and send it yourself.
+4. The party's WhatsApp number is set on the same screen. Without a number the website shows no WhatsApp contact button.
+Never connect a robot to the number, and never send messages to people who did not agree.
+
 Never ask for an NRC number in the chat.
 
 ## Send Emails, Stock and Reports

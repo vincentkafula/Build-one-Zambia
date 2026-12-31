@@ -16,9 +16,9 @@ const mfa = await import('../mfa.js');
 beforeEach(() => { for (const k of kv.getKeysByPrefix('boz:')) kv.del(k); });
 const last = (c) => c.messages.at(-1);
 async function talk(token, ...lines) { let c; for (const l of lines) c = await a.visitorSays(token, l); return c; }
-async function apply(phone = '0971234567') {
+async function apply(phone = '0971234567', wa = 'No WhatsApp please') {
   const { token } = a.start();
-  let c = await talk(token, 'Join the party', 'Yes, I agree', 'Mary Banda', phone);
+  let c = await talk(token, 'Join the party', 'Yes, I agree', 'Mary Banda', phone, wa);
   for (let i = 0; i < 4; i++) c = await talk(token, last(c).options[0]);
   return { token, c };
 }
@@ -71,6 +71,30 @@ test('wrong answers are asked again, prices are real, a person can take over', a
 test('unknown questions are not guessed', async () => {
   const { token } = a.start();
   assert.match(last(await talk(token, 'Who will be minister of defence?')).text, /do not want to guess/);
+});
+
+test('the WhatsApp link opens the application, and permission to write is kept as given', async () => {
+  const { token, messages } = a.start({ join: true, from: 'whatsapp' });
+  assert.match(messages.at(-1).text, /To join you must be 18/);
+  let c = await talk(token, 'Yes, I agree', 'Mary Banda', '0971234567', 'maybe');
+  assert.match(last(c).text, /yes or no/);
+  c = await talk(token, 'Yes, on WhatsApp');
+  for (let i = 0; i < 4; i++) c = await talk(token, last(c).options[0]);
+  c = await talk(token, 'Yes, I confirm', 'Send my application');
+  const [m] = registrations.listMembers();
+  assert.equal(m.source, 'WhatsApp link'); assert.ok(m.whatsappConsentAt);
+  assert.match(last(c).link.url, /^https:\/\/wa\.me\/\?text=.*join/);
+  const other = await apply('0977654321'); await talk(other.token, 'Yes, I confirm', 'Send my application');
+  const n = registrations.listMembers().find(x => x.phone === '+260977654321');
+  assert.equal(n.whatsappConsentAt, null); assert.equal(n.source, 'website assistant');
+  const kit = await a.whatsappKit();
+  assert.equal(kit.applications, 1); assert.equal(kit.number, ''); assert.match(kit.qr, /^data:image\/png/);
+});
+
+test('the WhatsApp number of the office', () => {
+  assert.throws(() => a.setWhatsappNumber('hello'), /country code/);
+  assert.equal(a.setWhatsappNumber('0971 234 567'), '+260971234567');
+  assert.equal(a.setWhatsappNumber(''), ''); assert.equal(a.whatsappNumber(), '');
 });
 
 test('reports count totals only', async () => {

@@ -11,6 +11,7 @@ export const PAGES = {
   '/home/male': [`Vincent Kafula, Presidential Candidate | ${P}`, 'Meet Vincent Kafula, founder and presidential candidate of the Zambian political party Build One Zambia (BOZ).', 0.8],
   '/home/female': [`Female Candidates | ${P} Political Party`, 'Women who stand for Build One Zambia, a Zambian political party. Our female candidates will be announced on this page.', 0.5],
   '/home/opportunities': [`Join the Party: Membership and More | ${P}`, 'Become a member of the political party Build One Zambia, serve as a polling agent, register a cooperative or apply for an internship.', 0.8],
+  '/join': [`Join on Your Phone in Two Minutes | ${P}`, 'Apply for membership of the Zambian political party Build One Zambia by answering a few short questions. Easy to share on WhatsApp.', 0.8],
   '/register/member': [`Become a Member | ${P} Political Party`, 'Join Build One Zambia, a Zambian political party. Any Zambian aged 18 or older can apply for membership online.', 0.8],
   '/register/cooperative': [`Register a Cooperative | ${P}`, 'Register your cooperative of 20 members with the Zambian political party Build One Zambia.', 0.5],
   '/register/chamber': [`Register a Chamber of Commerce | ${P}`, 'Register your ward or district chamber of commerce with the Zambian political party Build One Zambia.', 0.5],

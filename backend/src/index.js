@@ -3526,8 +3526,12 @@ app.post(`${BASE}/visit`, (req, res) => { reports.countVisit(req.body?.path); re
 app.get(`${BASE}/reports`, ...mailAdmin, mailRoute(req => reports.build(String(req.query.from), String(req.query.to))));
 
 // ─── Website assistant ───────────────────────────────────────────────────────
-const chatLimiter = limiter(15, 400, 'Too many messages. Please wait a few minutes.');
-app.post(`${BASE}/assistant/start`, chatLimiter, (req, res) => res.json(assistant.start()));
+const chatLimiter = limiter(15, 3000, 'Too many messages. Please wait a few minutes.');
+// Mobile networks put many phones behind one internet address, so these limits are wide. One conversation has its own, narrower limit below.
+app.post(`${BASE}/assistant/start`, limiter(15, 300, 'Too many messages. Please wait a few minutes.'), (req, res) => res.json(assistant.start({ join: req.body?.join === true, from: req.body?.from })));
+app.get(`${BASE}/assistant/whatsapp`, (req, res) => res.json({ number: assistant.whatsappNumber() }));
+app.get(`${BASE}/assistant/whatsapp/kit`, ...mailAdmin, mailRoute(() => assistant.whatsappKit()));
+app.put(`${BASE}/assistant/whatsapp`, ...mailAdmin, mailRoute(req => { const number = assistant.setWhatsappNumber(req.body?.number); note(req, 'whatsapp_number_changed', number || 'removed'); return { number }; }));
 app.post(`${BASE}/assistant/read`, lookupLimiter, (req, res) => { const c = assistant.read(req.body?.token); return c ? res.json(c) : res.status(404).json({ error: 'This conversation has ended.' }); });
 app.post(`${BASE}/assistant/say`, chatLimiter, async (req, res) => {
   try {

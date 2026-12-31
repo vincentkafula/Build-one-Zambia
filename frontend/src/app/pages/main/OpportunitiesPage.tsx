@@ -355,6 +355,7 @@ export function OpportunitiesPage() {
           >
             GET STARTED TODAY <ArrowRight className="w-4 h-4" />
           </Link>
+          <p className="mt-5 text-sm" style={{ color: '#fff' }}>In a hurry? <Link to="/join" className="underline font-semibold" style={{ color: '#fff' }}>Join on your phone in two minutes</Link></p>
         </div>
       </section>
 
