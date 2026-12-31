@@ -114,6 +114,7 @@ export function MainNavigation() {
                 ZAMBIA
               </div>
             </div>
+            <span className="max-w-[92px] sm:max-w-none text-white text-[11px] sm:pl-3 sm:border-l border-white/40 leading-tight uppercase" style={{ fontFamily: 'Oswald, sans-serif', letterSpacing: '0.08em' }}>Zambian <br className="hidden sm:block" />Political Party</span>
           </Link>
 
           {/* Desktop Nav */}

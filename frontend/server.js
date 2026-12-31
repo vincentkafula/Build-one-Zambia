@@ -2,6 +2,7 @@ import express from 'express';
 import path from 'path';
 import fs from 'fs';
 import { fileURLToPath } from 'url';
+import { withSeo, seoFor, sitemap } from './seo.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const app = express();
@@ -118,16 +119,19 @@ function serveIndex(req, res) {
     res.setHeader('Content-Type', 'text/html; charset=utf-8');
     res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
     // Inject runtime config so the frontend can confirm the proxy is active
-    const injected = html.replace(
+    const injected = withSeo(html, req.path).replace(
       '</head>',
       `<script>window.__API_URL__='';window.__BACKEND_CONFIGURED__=${!!BACKEND};</script>\n</head>`
     );
-    res.send(injected);
+    // A page that does not exist must say so, or search engines keep it.
+    res.status(seoFor(req.path).found ? 200 : 404).send(injected);
   } catch (err) {
     console.error('[index]', err.message);
     res.status(500).send('<h1>The site is being updated</h1><p>Please try again in a minute.</p>');
   }
 }
+
+app.get('/sitemap.xml', (req, res) => res.type('application/xml').send(sitemap()));
 
 // ─── 5. Static assets (JS/CSS/images - long cache) ───────────────────────────
 app.use(express.static(DIST, {

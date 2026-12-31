@@ -13,7 +13,7 @@ import { PageLoader } from './components/PageLoader';
 import { MotionLayer } from './motion';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { NotificationProvider } from './context/NotificationContext';
-import { bootstrapProduction } from './lib/production';
+import { bootstrapProduction, setPageSeo } from './lib/production';
 import { getToken } from './lib/api';
 import MainHomePage from './pages/main/MainHomePage';
 import VerifyMembershipPage from './pages/VerifyMembershipPage';
@@ -203,9 +203,10 @@ const PortalLayout = memo(function PortalLayout() {
 
 // ── Root routes ─────────────────────────────────────────────────────────────
 
-/** Counts a page visit: the page only, nothing about the visitor. */
+/** Sets the page title, and counts a page visit: the page only, nothing about the visitor. */
 function VisitCounter() {
   const { pathname } = useLocation();
+  useEffect(() => { setPageSeo(pathname); }, [pathname]);
   useEffect(() => { fetch(`${API_BASE}/visit`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ path: pathname }), keepalive: true }).catch(() => {}); }, [pathname]);
   return null;
 }

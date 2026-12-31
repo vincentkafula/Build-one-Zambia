@@ -123,6 +123,7 @@ export function MainFooter() {
               <img src={bozLogo} alt="Build One Zambia" className="w-12 h-12 object-contain" />
               <div>
                 <div className="text-white font-bold" style={{ fontFamily: 'Oswald, sans-serif', letterSpacing: '0.06em' }}>BUILD ONE ZAMBIA</div>
+                <div className="text-white text-xs">Zambian Political Party</div>
               </div>
             </div>
             <p className="text-sm leading-relaxed mb-6" style={{ color: 'rgba(255,255,255,0.95)' }}>
