@@ -31,7 +31,7 @@ export function BackendStatus() {
 
   const testLogin = async () => {
     try {
-      await api.login('Bozplans', 'Wakuca55');
+      await api.login('Bozplans', 'YOUR_PASSWORD');
       setLoginStatus('success');
       setTimeout(() => setLoginStatus('idle'), 3000);
     } catch (error) {

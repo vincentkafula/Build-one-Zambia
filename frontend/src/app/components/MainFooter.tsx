@@ -257,6 +257,7 @@ export function MainFooter() {
             {[
               { to: '/terms', label: 'Terms of Use' },
               { to: '/privacy', label: 'Privacy Policy' },
+              { to: '/cookies', label: 'Cookies' },
               { to: '/returns', label: 'Returns' },
             ].map(l => (
               <Link key={l.to} to={l.to} className="hover:underline" style={{ color: 'rgba(255,255,255,0.95)' }}>{l.label}</Link>

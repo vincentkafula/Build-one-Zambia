@@ -96,7 +96,7 @@ export function PartyMusicPage() {
               >
                 {featuredActive ? (
                   <iframe
-                    src={`https://www.youtube.com/embed/${featured.youtubeVideoId}?autoplay=1&rel=0`}
+                    src={`https://www.youtube-nocookie.com/embed/${featured.youtubeVideoId}?autoplay=1&rel=0`}
                     title={featured.title}
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                     allowFullScreen
@@ -184,7 +184,7 @@ export function PartyMusicPage() {
                       {playingId === track.id && (
                         <div style={{ aspectRatio: '16/9', backgroundColor: '#007F3D' }}>
                           <iframe
-                            src={`https://www.youtube.com/embed/${track.youtubeVideoId}?autoplay=1&rel=0`}
+                            src={`https://www.youtube-nocookie.com/embed/${track.youtubeVideoId}?autoplay=1&rel=0`}
                             title={track.title}
                             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                             allowFullScreen

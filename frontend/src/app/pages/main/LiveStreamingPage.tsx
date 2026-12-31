@@ -1,3 +1,4 @@
+import { privateVideoUrl } from '../../components/VideoEmbed';
 import { RallyHero } from '../../components/RallyHero';
 import { plainDashes } from '../../lib/plainDashes';
 import { useState, useEffect } from 'react';
@@ -189,7 +190,7 @@ export function LiveStreamingPage() {
                 <div style={{ position: 'relative', aspectRatio: '16/9', overflow: 'hidden' }}>
                   {playingId === vid.id && (vid.embedUrl || vid.streamUrl) ? (
                     <iframe
-                      src={vid.embedUrl || vid.streamUrl}
+                      src={privateVideoUrl(vid.embedUrl || vid.streamUrl || '')}
                       title={vid.title}
                       allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                       allowFullScreen

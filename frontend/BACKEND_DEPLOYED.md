@@ -151,7 +151,7 @@ fetch('https://jpysoquanfnphgvwdzbf.supabase.co/functions/v1/make-server-8fca962
 fetch('https://jpysoquanfnphgvwdzbf.supabase.co/functions/v1/make-server-8fca9621/auth/login', {
   method: 'POST',
   headers: { 'Content-Type': 'application/json' },
-  body: JSON.stringify({ username: 'Bozplans', password: 'Wakuca55' })
+  body: JSON.stringify({ username: 'Bozplans', password: 'YOUR_PASSWORD' })
 })
   .then(r => r.json())
   .then(data => console.log('✅ Login Response:', data));
@@ -171,7 +171,7 @@ Choose one method above and verify the backend is responding.
 import api from './utils/api';
 
 // Login
-const { token, user } = await api.login('Bozplans', 'Wakuca55');
+const { token, user } = await api.login('Bozplans', 'YOUR_PASSWORD');
 console.log('Logged in as:', user.name);
 
 // Submit test result

@@ -71,28 +71,14 @@ class AuthService {
   async init(): Promise<void> {
     if (this.initialized) return;
     this.initialized = true;
-    await this.seedDefaultUsers();
+    await this.removeBuiltInUsers();
     await this.restoreSession();
   }
 
-  private async seedDefaultUsers(): Promise<void> {
-    // Clear all existing users and enforce the single authorised account
-    const existing = await db.getAll<User>('users');
-    for (const u of existing) {
-      await db.delete('users', u.id);
-    }
-
-    const user: User = {
-      id: 'usr-001',
-      username: 'Bozplans',
-      passwordHash: await hashPassword('Wakuca55'),
-      name: 'BOZ Administrator',
-      role: 'SUPER_ADMIN',
-      scope: { level: 'national', ids: [] },
-      active: true,
-      createdAt: new Date().toISOString(),
-    };
-    await db.put('users', user);
+  /** Earlier versions kept a built-in account on every device. It is removed here. Real accounts are checked by the server only. */
+  private async removeBuiltInUsers(): Promise<void> {
+    for (const u of await db.getAll<User>('users')) await db.delete('users', u.id);
+    localStorage.removeItem(SESSION_KEY);
   }
 
   private async restoreSession(): Promise<void> {

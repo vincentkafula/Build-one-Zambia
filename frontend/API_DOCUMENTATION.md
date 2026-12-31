@@ -22,7 +22,7 @@ Authorization: Bearer {your-token}
 
 ### Admin Credentials
 - Username: `Bozplans`
-- Password: `Wakuca55`
+- Password: `YOUR_PASSWORD`
 
 ## API Endpoints
 
@@ -838,7 +838,7 @@ Currently no rate limiting is implemented, but it's recommended for production d
 import api from './utils/api';
 
 // Login
-const { token, user } = await api.login('Bozplans', 'Wakuca55');
+const { token, user } = await api.login('Bozplans', 'YOUR_PASSWORD');
 console.log('Logged in as:', user.name);
 
 // Submit results

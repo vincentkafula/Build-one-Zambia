@@ -1,4 +1,4 @@
-import { Fragment } from 'react';
+import { Fragment, type ReactNode } from 'react';
 import { Link } from 'react-router';
 import { RallyHero } from './RallyHero';
 
@@ -8,6 +8,7 @@ export interface LegalSection { title: string; body: (string | string[])[] }
 const DOCS = [
   { to: '/terms', label: 'Terms of Use' },
   { to: '/privacy', label: 'Privacy Policy' },
+  { to: '/cookies', label: 'Cookie Policy' },
   { to: '/returns', label: 'Return and Refund Policy' },
 ];
 
@@ -16,7 +17,7 @@ const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(
 
 /** Turns our own page paths and email addresses in the text into links. */
 function withLinks(text: string) {
-  return text.split(/(\/(?:terms|privacy|returns|shop\/account)\b|[\w.]+@bozplans\.org)/g).map((part, i) => {
+  return text.split(/(\/(?:terms|privacy|cookies|returns|shop\/account)\b|[\w.]+@bozplans\.org)/g).map((part, i) => {
     if (i % 2 === 0) return <Fragment key={i}>{part}</Fragment>;
     if (part.includes('@')) return <a key={i} href={`mailto:${part}`} style={{ color: GREEN, textDecoration: 'underline' }}>{part}</a>;
     const label = part === '/shop/account' ? 'your shop account' : `our ${DOCS.find(d => d.to === part)?.label}`;
@@ -24,13 +25,14 @@ function withLinks(text: string) {
   });
 }
 
-/** Shared layout for the Terms of Use, Privacy Policy and Return and Refund Policy. */
-export function LegalPage({ path, title, updated, summary, sections }: {
+/** Shared layout for the legal pages. `children` stand between the summary and the text. */
+export function LegalPage({ path, title, updated, summary, sections, children }: {
   path: string;
   title: string;
   updated: string;
   summary: string[];
   sections: LegalSection[];
+  children?: ReactNode;
 }) {
   const text = { fontSize: '15px', color: '#1f2937', lineHeight: 1.85 } as const;
   return (
@@ -55,6 +57,8 @@ export function LegalPage({ path, title, updated, summary, sections }: {
           </ul>
           <p className="mt-3 text-sm" style={{ color: '#4b5563' }}>This summary is only a guide. The full text below is what applies.</p>
         </div>
+
+        {children}
 
         <details className="mb-10 rounded-xl border p-4 sm:p-5" style={{ borderColor: '#d7e3dc' }}>
           <summary className="cursor-pointer font-semibold" style={{ color: GREEN }}>Contents ({sections.length} sections)</summary>

@@ -67,7 +67,7 @@ import api from './utils/api';
 // Admin login
 const login = async () => {
   try {
-    const { token, user } = await api.login('Bozplans', 'Wakuca55');
+    const { token, user } = await api.login('Bozplans', 'YOUR_PASSWORD');
     console.log('Logged in as:', user.name);
     console.log('Role:', user.role);
     console.log('Token:', token);
@@ -317,7 +317,7 @@ testWithSampleData();
 
 ```typescript
 // 1. Login
-await api.login('Bozplans', 'Wakuca55');
+await api.login('Bozplans', 'YOUR_PASSWORD');
 
 // 2. Submit results for multiple stations
 const stations = [
@@ -461,7 +461,7 @@ setInterval(updateDashboard, 30000);
 
 ## 🔐 User Roles & Permissions
 
-### Admin (`Bozplans` / `Wakuca55`)
+### Admin (`Bozplans` / `YOUR_PASSWORD`)
 - ✅ Create users
 - ✅ Create/edit chambers
 - ✅ Create/edit internships
@@ -500,7 +500,7 @@ setInterval(updateDashboard, 30000);
 
 **Solution**: Make sure you're logged in first
 ```typescript
-await api.login('Bozplans', 'Wakuca55');
+await api.login('Bozplans', 'YOUR_PASSWORD');
 ```
 
 ### Issue: "Forbidden" error

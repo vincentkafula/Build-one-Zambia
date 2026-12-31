@@ -260,6 +260,8 @@ export default function PollingAgentRegistration() {
   const [newsConsent, setNewsConsent] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState('');
+  // Earlier versions kept applications that could not be sent on the device. They are removed here, and the person is told.
+  const [notSent] = useState(() => { try { const old = localStorage.getItem('boz_agent_applications'); localStorage.removeItem('boz_agent_applications'); return !!old && old !== '[]'; } catch { return false; } });
   // Security: honeypot + timing (bot detection)
   const [honeypot, setHoneypot] = useState('');
   const formStartTime = useState(() => Date.now())[0];
@@ -267,7 +269,6 @@ export default function PollingAgentRegistration() {
   // Step 1 — Phone
   const [phone, setPhone] = useState('');
   const [otpId, setOtpId] = useState('');
-  const [firebaseConfirmation, setFirebaseConfirmation] = useState<FirebaseConfirmation | null>(null);
   const [notifyWhenOpen, setNotifyWhenOpen] = useState(false);
 
   // Step 2 — Role & Area selection
@@ -494,11 +495,9 @@ export default function PollingAgentRegistration() {
         if (res.status === 409) throw new Error(data.error ?? 'Position already filled');
         if (!res.ok) throw new Error(data.error ?? 'Submission failed');
       } catch (e) {
-        if (e instanceof Error && e.message.includes('filled')) throw e;
-        // Backend not deployed — save to localStorage queue
-        const queue = JSON.parse(localStorage.getItem('boz_agent_applications') ?? '[]');
-        queue.push({ ...payload, submittedAt: new Date().toISOString(), synced: false });
-        localStorage.setItem('boz_agent_applications', JSON.stringify(queue));
+        // Never keep an application on the device: it holds identity documents and a password.
+        if (e instanceof TypeError) throw new Error('Your application was not sent, because there is no connection. Keep this page open, check your internet and try again.');
+        throw e;
       }
 
       setSubmitted(true);
@@ -560,6 +559,7 @@ export default function PollingAgentRegistration() {
         <h1 className="text-3xl font-bold mb-1" style={{ fontFamily: 'Oswald, sans-serif' }}>Polling Agent Application</h1>
         <p className="text-green-200 text-sm">Zambia 2031 General Election · 14 August 2031</p>
       </div>
+      {notSent && <p role="alert" className="max-w-2xl mx-auto mt-6 px-4 py-3 rounded-lg text-sm" style={{ backgroundColor: '#fff7ed', border: '1px solid #fdba74', color: '#7c2d12' }}>An application you filled in on this device earlier was not sent to us. We have deleted the copy on this device for your safety. Please apply again below.</p>}
 
       <div className="max-w-2xl mx-auto px-4 py-8">
         <StepIndicator step={step} />
@@ -567,7 +567,6 @@ export default function PollingAgentRegistration() {
         <div className="bg-white rounded-3xl shadow-lg p-6 sm:p-8">
 
           {/* reCAPTCHA container (invisible) */}
-          <div id="firebase-recaptcha" />
 
           {/* Honeypot field — hidden from humans, filled by bots */}
           <div aria-hidden="true" style={{ position: 'absolute', left: '-9999px', width: '1px', height: '1px', overflow: 'hidden' }}>
