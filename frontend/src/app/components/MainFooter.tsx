@@ -1,5 +1,6 @@
 import { Link } from 'react-router';
 import { Facebook, Twitter, Youtube, Instagram, Mail, Phone, MapPin, ArrowRight } from 'lucide-react';
+import { WHO } from '../../../seo.js';
 import bozLogo from '../../assets/photos/One_Zambia_Logo.png';
 
 const SOCIALS = [
@@ -127,7 +128,7 @@ export function MainFooter() {
               </div>
             </div>
             <p className="text-sm leading-relaxed mb-6" style={{ color: 'rgba(255,255,255,0.95)' }}>
-              We believe in openness and accountability, and in a better Zambia that every citizen helps to build.
+              {WHO} We believe in openness and accountability, and in a better Zambia that every citizen helps to build.
             </p>
             <div className="flex gap-3 mb-6">
               {SOCIALS.map(({ icon: Icon, label, href }) => (
