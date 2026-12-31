@@ -1,14 +1,17 @@
 {
-  "name": "Build One Zambia Election Results Portal",
-  "short_name": "BOZ Elections",
-  "description": "Real-time 2026 Zambian General Election results for President, Parliament, Mayors and Councillors",
+  "name": "Build One Zambia, Zambian Political Party",
+  "short_name": "BOZ",
+  "description": "Build One Zambia (BOZ) is a Zambian political party. Read our plans for roads, homes, farming, power and jobs, meet our leadership and become a member.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#007F3D",
-  "theme_color": "#198754",
+  "theme_color": "#007F3D",
   "orientation": "portrait-primary",
   "lang": "en-ZM",
-  "categories": ["news", "government", "politics"],
+  "categories": [
+    "politics",
+    "news"
+  ],
   "icons": [
     {
       "src": "/icons/icon-192.png",
@@ -30,21 +33,36 @@
       "short_name": "Presidential",
       "description": "View presidential election results",
       "url": "/presidential",
-      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }]
+      "icons": [
+        {
+          "src": "/icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
     },
     {
       "name": "Parliamentary Results",
       "short_name": "Parliament",
       "description": "View National Assembly results",
       "url": "/parliament",
-      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }]
+      "icons": [
+        {
+          "src": "/icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
     },
     {
       "name": "Data Entry",
       "short_name": "Entry",
       "description": "Submit polling station results",
       "url": "/data-entry",
-      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }]
+      "icons": [
+        {
+          "src": "/icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
     }
   ]
 }

@@ -558,7 +558,7 @@ export default function PollingAgentRegistration() {
           </span>
         </div>
         <h1 className="text-3xl font-bold mb-1" style={{ fontFamily: 'Oswald, sans-serif' }}>Polling Agent Application</h1>
-        <p className="text-green-200 text-sm">Zambia 2026 General Election · 14 August 2031</p>
+        <p className="text-green-200 text-sm">Zambia 2031 General Election · 14 August 2031</p>
       </div>
 
       <div className="max-w-2xl mx-auto px-4 py-8">
@@ -1081,7 +1081,7 @@ export default function PollingAgentRegistration() {
         </div>
 
         <p className="text-center text-xs text-gray-500 mt-6">
-          Build One Zambia · Polling Agent Registration · 2026 General Election
+          Build One Zambia · Polling Agent Registration · 2031 General Election
         </p>
       </div>
     </div>
