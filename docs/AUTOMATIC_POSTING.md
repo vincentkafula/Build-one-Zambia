@@ -8,10 +8,10 @@ Dashboard, Admin Panel, Social Media.
 3. **Automatic posting**: press "Turn on". It is off until you do.
 
 ## How it works
-- One post every two hours, day and night, Zambian time (12 a day). Each post is planned up to an hour ahead and shows on the calendar.
+- Five posts a day at 06:00, 10:00, 13:00, 17:00 and 20:00, Zambian time. You can choose up to 12 times. Each post is planned up to an hour ahead and shows on the calendar.
 - It runs on the server. No browser has to be open. After a restart it continues, and one time never gives two posts.
 - Messages come from the content library. No paid writing assistant is needed.
-- A message is not used again within 90 days. A picture rests for two days.
+- A message is not used again within a year. A picture rests for two days.
 - Facebook is tried again up to four times. If the answer was lost, a person must look, because a second try could post twice.
 - **Emergency stop** holds everything, also posts you planned by hand.
 
@@ -29,7 +29,7 @@ Dashboard, Admin Panel, Social Media.
 If a check that was already posted gets another result, a correction goes out by itself.
 
 ## How long the messages last
-About 490 messages ship with the website, plus 31 for special days in 2027 that go out only on their day. At five posts a day that is enough for the whole year, because a message may come back after 90 days. At 12 a day it is enough for about 40 days. You get an email when less than 3 days are left. After that posting pauses, it does not repeat itself. Add more: check more promises, release news, or import a CSV file (up to 100,000 messages in one file; tested with 100,000 in PostgreSQL).
+More than 1,825 different messages ship with the website: five a day for 365 days. They are 764 single messages, 31 for special days in 2027, the party's plans, the manifesto promises, 580 questions to the 116 districts, 226 to the constituencies (with figures from the 2026 voter register) and 45 for the shop. No message is used twice within a year. At 12 a day they last about five months. You get an email when less than 3 days are left. After that posting pauses, it does not repeat itself. Add more: check more promises, release news, or import a CSV file (up to 100,000 messages in one file; tested with 100,000 in PostgreSQL).
 
 ## Settings on the server (all optional)
 `ANTHROPIC_API_KEY`, `ANTHROPIC_MODEL`, `AI_PROVIDER`, `AI_MONTHLY_BUDGET` (US dollars, default 10, also in the dashboard), `AI_PRICE_IN` and `AI_PRICE_OUT` (US dollars for one million tokens, used only for the estimate), `AI_DAILY_LIMIT`.

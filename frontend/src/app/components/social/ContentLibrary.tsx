@@ -35,7 +35,7 @@ export function ContentLibrary() {
   return (
     <Card title="Content library" action={<span className="flex flex-wrap gap-2"><Btn small outline onClick={() => setFile(true)}><Upload className="w-4 h-4" />Add many</Btn><Btn small onClick={() => setEdit({ sources: [] })}><Plus className="w-4 h-4" />Add a message</Btn></span>}>
       {shown}
-      <p className="text-sm text-gray-700 mb-4">{s.total.toLocaleString('en-GB')} messages: {s.fresh.toLocaleString('en-GB')} new and allowed to go out, {s.held} held for you, {s.paused} paused. A message comes back after {data.repeatDays} days at the earliest. Text without a source never goes out.</p>
+      <p className="text-sm text-gray-700 mb-4">{s.total.toLocaleString('en-GB')} messages: {s.fresh.toLocaleString('en-GB')} new and allowed to go out, {s.held} held for you, {s.paused} paused. No message is used twice within {data.repeatDays} days. Text without a source never goes out.</p>
       <div className="flex flex-wrap gap-2 mb-4">
         <input aria-label="Search" placeholder="Search" className={`${field} !w-52`} value={f.search} onChange={e => setF({ ...f, search: e.target.value, page: 1 })} />
         <select aria-label="Kind" className={`${field} !w-auto`} value={f.kind} onChange={e => setF({ ...f, kind: e.target.value, page: 1 })}><option value="">Every kind</option>{Object.entries(data.kinds).map(([k, l]) => <option key={k} value={k}>{l} ({s.kinds[k] || 0})</option>)}</select>

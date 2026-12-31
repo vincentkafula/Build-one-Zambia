@@ -33,7 +33,7 @@ export function AutoPosting({ overview: o }: { overview: Overview }) {
   });
   const flip = <T,>(list: T[], x: T) => (list.includes(x) ? list.filter(i => i !== x) : [...list, x]);
   const running = st.settings.on && !st.paused;
-  const tiles: [string, string | number, boolean?][] = [['Published today', st.today], ['Published automatically', st.published], ['Needs attention', st.problems, st.problems > 0], ['New messages left', st.library.fresh.toLocaleString('en-GB')], ['Lasts', st.daysLeft >= 90 ? 'All year' : `${st.daysLeft} days`, st.daysLeft < 3], ['Held for you', st.library.held]];
+  const tiles: [string, string | number, boolean?][] = [['Published today', st.today], ['Published automatically', st.published], ['Needs attention', st.problems, st.problems > 0], ['New messages left', st.library.fresh.toLocaleString('en-GB')], ['Lasts', st.daysLeft >= 365 ? 'A whole year' : `${st.daysLeft} days`, st.daysLeft < 3], ['Held for you', st.library.held]];
   const setTopics = (id: string, topics: string[], illustration = true) => act('img', async () => { setImages((await social<{ images: SiteImage[] }>('PUT', `/site-images/${id}`, { topics, illustration })).images); });
   return (
     <div className="space-y-5">

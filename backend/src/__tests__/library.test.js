@@ -162,9 +162,17 @@ test('a message for a special day goes out first on that day, and never on anoth
   assert.equal((await library.stats()).fresh, 1);
   assert.throws(() => library.fromCsv('text,date\nHello Zambia,25/12/2027'), /2027-12-25/);
 });
-test('the shipped messages last a whole year at five posts a day', async () => {
+
+test('a whole year: 1,825 different messages at five a day, none twice', async () => {
   await autopilot.prepare();
-  const all = JSON.parse(fs.readFileSync(new URL('../data/yearMessages.json', import.meta.url), 'utf8'));
-  assert.equal((await library.stats()).kinds.message, all.length, 'none is refused as a repeat');
-  assert.ok((await library.stats()).fresh >= 5 * library.REPEAT_DAYS);
+  const n = await library.stats(), dated = JSON.parse(fs.readFileSync(new URL('../data/yearMessages.json', import.meta.url), 'utf8')).filter(m => m.date).length;
+  assert.equal(n.kinds.message, 795); assert.equal(n.kinds.local, 806); assert.equal(n.kinds.shop, 45);
+  assert.ok(n.fresh + dated >= 1825, `${n.fresh + dated}`);
+  const seen = new Set(), times = []; let topic = [];
+  for (let i = 0; i < 1825 - dated; i++) {
+    const m = await library.next({ kinds: ['plan', 'promise', 'message', 'local', 'shop'], avoidTopics: topic.slice(-1) }) || await library.next({ kinds: ['plan', 'promise', 'message', 'local', 'shop'] });
+    assert.ok(m, `empty after ${i}`); assert.ok(!seen.has(m.body)); seen.add(m.body); times.push(m.topic); topic = times;
+    await library.markUsed(m.id);
+  }
+  assert.equal(seen.size, 1825 - dated);
 });

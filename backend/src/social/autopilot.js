@@ -9,6 +9,7 @@
  * Because nobody looks, a message with any warning is held back and the next one
  * is tried. Each post is planned up to an hour ahead, so it can still be stopped.
  */
+import { createHash } from 'crypto';
 import { kv } from '../db.js';
 import * as posts from './posts.js';
 import * as facts from './facts.js';
@@ -21,12 +22,13 @@ import { alertOffice } from '../campaigns.js';
 
 const KEY = 'boz:autopilot', STATE = 'boz:autopilot:state', BY = 'automatic posting';
 export const EVERY_TWO_HOURS = Array.from({ length: 12 }, (_, i) => `${String(i * 2).padStart(2, '0')}:00`);
-const DEFAULTS = { on: false, source: 'library', times: EVERY_TWO_HOURS, platforms: ['facebook'], kinds: Object.keys(library.KINDS), topics: [], categories: [], pictures: {}, withPictures: true };
+const DEFAULTS = () => ({ on: false, source: 'library', times: FIVE, platforms: ['facebook'], kinds: Object.keys(library.KINDS), topics: [], categories: [], pictures: {}, withPictures: true });
 const AHEAD = 60 * 60_000, LATE = 60 * 60_000, MAX_A_DAY = 12;
-// The mix: every second post is one of our own messages, the others take turns.
-const TURNS = ['message', 'plan', 'message', 'promise', 'message', 'check', 'message', 'data', 'message', 'plan', 'message', 'news', 'message', 'promise'];
-const settings = () => ({ ...DEFAULTS, ...(kv.get(KEY) || {}) });
-const state = () => ({ done: [], used: {}, turns: {}, turn: 0, topics: [], ...(kv.get(STATE) || {}) });
+const FIVE = ['06:00', '10:00', '13:00', '17:00', '20:00'];
+// News and promise checks grow old, so they go out sooner than their number alone would say.
+const HURRY = { news: 40, check: 6 };
+const settings = () => ({ ...DEFAULTS(), ...(kv.get(KEY) || {}) });
+const state = () => ({ done: [], used: {}, turns: {}, topics: [], ...(kv.get(STATE) || {}) });
 const setState = (part) => kv.set(STATE, { ...state(), ...part });
 
 const usable = () => { const { categories } = settings(); return facts.list({ status: 'approved' }).filter(f => !categories.length || categories.includes(f.category)); };
@@ -60,7 +62,7 @@ export async function save(input) {
   if (!chosen.length) throw new Error('Please choose at least one platform.');
   const pictures = {};
   for (const [c, ids] of Object.entries(input.pictures || {})) if (facts.CATEGORIES[c]) pictures[c] = (Array.isArray(ids) ? ids : []).filter(id => media.get(id)?.mime === 'image/jpeg').slice(0, 30);
-  const kinds = (input.kinds || DEFAULTS.kinds).filter(k => library.KINDS[k]);
+  const kinds = (input.kinds || DEFAULTS().kinds).filter(k => library.KINDS[k]);
   if (!kinds.length) throw new Error('Please choose at least one kind of message.');
   kv.set(KEY, { on: !!input.on, source: input.source === 'ai' ? 'ai' : 'library', times, platforms: chosen, kinds, topics: (input.topics || []).filter(t => library.TOPICS[t]), categories: (input.categories || []).filter(c => facts.CATEGORIES[c]), pictures, withPictures: input.withPictures !== false });
   if (input.on) { const m = await missing(); if (m.length) { kv.set(KEY, { ...settings(), on: false }); throw new Error(`Saved, but not switched on. ${m.join(' ')}`); } }
@@ -87,7 +89,14 @@ async function choose(at) {
   if (kinds.includes('correction')) { const c = await library.next({ kinds: ['correction'] }); if (c) return c; }
   // A message for today, such as Christmas, goes before everything else.
   if (kinds.includes('message')) { const d = await library.next({ kinds: ['message'], dated: true, at }); if (d) return d; }
-  const order = TURNS.map((_, i) => TURNS[(s.turn + i) % TURNS.length]).filter((k, i, l) => kinds.includes(k) && l.indexOf(k) === i);
+  // Each kind gets its share by how many messages it has left, so all of them last until the end of the year.
+  const left = (await library.stats()).freshKinds, order = [];
+  const pool = kinds.map(k => [k, (left[k] || 0) * (HURRY[k] || 1)]).filter(([, n]) => n > 0);
+  for (let i = 0; pool.length; i++) {
+    let x = (createHash('md5').update(`${at}:${i}`).digest().readUInt32BE(0) / 2 ** 32) * pool.reduce((t, [, n]) => t + n, 0), j = 0;
+    while (j < pool.length - 1 && (x -= pool[j][1]) > 0) j++;
+    order.push(pool.splice(j, 1)[0][0]);
+  }
   for (const avoid of [s.topics.slice(-4), s.topics.slice(-1), []]) for (const k of order) { const m = await ask([k], avoid); if (m) return m; }
   return null;
 }
@@ -106,7 +115,7 @@ async function fromLibrary(nowMs, at) {
     return { post, after: async () => {
       await library.markUsed(item.id);
       if (picture) images.markUsed(picture.id, nowMs);
-      setState({ turn: (state().turn + 1) % TURNS.length, topics: [...state().topics, item.topic].slice(-6) });
+      setState({ topics: [...state().topics, item.topic].slice(-6) });
     } };
   }
   throw new Error('Ten messages in a row had a warning. They are now held in the content library. Please look at them.');
