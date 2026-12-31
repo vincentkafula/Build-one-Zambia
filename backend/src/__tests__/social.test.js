@@ -196,7 +196,7 @@ async function auto(text) {
   facts.approve([f.id], 'a');
   const m = await jpg();
   reply = (c) => (c.url.includes('/v1/messages') ? ok({ content: [{ type: 'text', text: JSON.stringify([{ title: 'T', facebook: text, instagram: text, threads: text, infoIds: [] }]) }] }) : ok({ id: '1' }));
-  autopilot.save({ on: true, times: ['08:00'], platforms: ['facebook', 'instagram', 'threads'], pictures: { agriculture: [m.id] } });
+  await autopilot.save({ on: true, source: 'ai', times: ['08:00'], platforms: ['facebook', 'instagram', 'threads'], pictures: { agriculture: [m.id] } });
   calls = [];
   const day = new Date(Date.now() + 86_400_000 + 7_200_000).toISOString().slice(0, 10), at = Date.parse(`${day}T08:00:00+02:00`);
   await autopilot.tick(at - 3 * 3_600_000);
@@ -213,9 +213,9 @@ test('automatic posting plans one clean post for its time', async () => {
 test('automatic posting keeps back anything with a warning', async () => {
   const { p } = await auto('Harvests will grow by 45% for cooperatives of 20 members.');
   assert.equal(p.length, 1); assert.equal(p[0].status, 'draft');
-  assert.match(autopilot.status().last.text, /45/);
+  assert.match(`${(await autopilot.status()).last.note}${(await autopilot.status()).last.text}`, /library/);
 });
-test('automatic posting cannot be switched on before everything is ready', () => {
-  assert.throws(() => autopilot.save({ on: true, times: ['08:00'], platforms: ['facebook'] }), /not switched on/);
-  assert.equal(autopilot.status().settings.on, false);
+test('automatic posting cannot be switched on before everything is ready', async () => {
+  await assert.rejects(autopilot.save({ on: true, times: ['08:00'], platforms: ['facebook'] }), /not switched on/);
+  assert.equal((await autopilot.status()).settings.on, false);
 });

@@ -49,7 +49,7 @@ export function check(p) {
   if (!p.platforms.length) stop.push('Choose at least one platform.');
   if (files.some(f => !f)) stop.push('A picture or video is no longer in the library.');
   const known = facts.byIds(p.factIds || []);
-  const support = new Set(numbers([...known.map(f => `${f.title} ${f.text}`), '2031 14 2026'].join(' ')));
+  const support = new Set(numbers([...known.map(f => `${f.title} ${f.text}`), p.library?.support || '', '2031 14 2026'].join(' ')));
   const unknown = new Set();
   for (const pl of p.platforms) {
     const rule = PLATFORMS[pl], text = p.texts[pl] || '', full = p.link && !text.includes(p.link) ? `${text}\n\n${p.link}` : text;
@@ -68,7 +68,7 @@ export function check(p) {
   if (files.length > 1 && files.some(media.isVideo) && p.platforms.includes('facebook')) stop.push('Facebook: use several pictures or one video, not both.');
   if (files.length > 10) stop.push('Use at most 10 pictures.');
   if (unknown.size) look.push(`Not in the approved information you linked: ${[...unknown].slice(0, 8).join(', ')}. Check ${unknown.size > 1 ? 'these numbers' : 'this number'}.`);
-  if (!known.length) look.push('No approved information is linked, so the facts could not be checked for you.');
+  if (!known.length && !p.library) look.push('No approved information is linked, so the facts could not be checked for you.');
   if (p.language !== 'en') look.push(`This is in ${ai.LANGUAGES[p.language]}. Someone who speaks it well must read it.`);
 
   // Repeats: the same text again within 30 days is refused, a similar one is pointed out.
@@ -80,7 +80,7 @@ export function check(p) {
     if (alike < 0.6) continue;
     const out = o.publishedAt && Date.parse(o.publishedAt) > Date.now() - 30 * 86_400_000;
     if (alike > 0.95 && (out || ['approved', 'scheduled', 'publishing'].includes(o.status))) stop.push(`The same text is already ${out ? 'published' : 'planned'}: "${o.title}".`);
-    else look.push(`Very similar to "${o.title}".`);
+    else if (!p.library) look.push(`Very similar to "${o.title}".`); // the library has its own search for repeats
     break;
   }
   return { stop, look };
@@ -222,6 +222,19 @@ export function counts() {
   return c;
 }
 
+// ─── Emergency stop ──────────────────────────────────────────────────────────
+const PAUSE = 'boz:social:paused';
+export const pausedState = () => kv.get(PAUSE);
+/** Stops everything that has not gone out yet, by hand or automatic. */
+export function pause(by, reason = '') { kv.set(PAUSE, { at: now(), by, reason: str(reason, 200) }); return pausedState(); }
+/** Starts again. Posts whose time passed meanwhile are taken off the calendar, so they do not all go out at once. */
+export function resume(by) {
+  kv.del(PAUSE);
+  let late = 0;
+  for (const id of index()) { const p = get(id); if (p?.status === 'scheduled' && p.scheduledAt <= now()) { unschedule(id, by); late++; } }
+  return late;
+}
+
 // ─── The publishing queue ────────────────────────────────────────────────────
 
 /** Works out the state of the whole post from its platforms. */
@@ -270,10 +283,11 @@ async function work(p, pl) {
 
 let busy = false;
 export async function tick() {
-  if (busy) return;
+  if (busy || pausedState()) return;
   busy = true;
   try {
     for (const id of index()) {
+      if (pausedState()) break;
       let p = get(id);
       if (p?.status === 'scheduled' && p.scheduledAt <= now()) {
         p = settle(p);

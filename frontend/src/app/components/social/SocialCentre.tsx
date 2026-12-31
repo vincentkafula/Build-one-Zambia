@@ -1,6 +1,9 @@
 import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
 import { ChevronLeft, ChevronRight, Plus, Search, Sparkles } from 'lucide-react';
 import { AutoPosting } from './AutoPosting';
+import { ContentLibrary } from './ContentLibrary';
+import { NewsWatch } from './NewsWatch';
+import { PromiseTracker } from './PromiseTracker';
 import { MediaLibrary } from './MediaLibrary';
 import { Badge, FactPicker, PostEditor } from './PostEditor';
 import { api, Btn, Card, Dialog, Empty, Field, field, GREEN, Loading, Notice, OSWALD, RED, social, useAct, when, type Account, type Fact, type Media, type Overview, type Platform, type Post } from './kit';
@@ -8,7 +11,7 @@ import { api, Btn, Card, Dialog, Empty, Field, field, GREEN, Loading, Notice, OS
 const DesignStudio = lazy(() => import('./DesignStudio').then(m => ({ default: m.DesignStudio })));
 const VideoMaker = lazy(() => import('./VideoMaker').then(m => ({ default: m.VideoMaker })));
 
-const TABS = [['home', 'Overview'], ['posts', 'Posts'], ['calendar', 'Calendar'], ['auto', 'Automatic posting'], ['design', 'Design studio'], ['video', 'Short videos'], ['media', 'Library'], ['facts', 'Approved information'], ['accounts', 'Accounts and setup']] as const;
+const TABS = [['home', 'Overview'], ['posts', 'Posts'], ['calendar', 'Calendar'], ['auto', 'Automatic posting'], ['library', 'Content library'], ['promises', 'Promise tracker'], ['news', 'News watch'], ['design', 'Design studio'], ['video', 'Short videos'], ['media', 'Pictures and videos'], ['facts', 'Approved information'], ['accounts', 'Accounts and setup']] as const;
 type Tab = (typeof TABS)[number][0];
 
 export function SocialCentre() {
@@ -35,9 +38,12 @@ export function SocialCentre() {
           : tab === 'posts' ? <Posts key={filter} overview={overview} first={filter} open={(id, start) => setOpen({ id, start })} />
           : tab === 'calendar' ? <Calendar overview={overview} open={id => setOpen({ id })} />
           : tab === 'auto' ? <AutoPosting overview={overview} />
+          : tab === 'library' ? <ContentLibrary />
+          : tab === 'promises' ? <PromiseTracker />
+          : tab === 'news' ? <NewsWatch />
           : tab === 'design' ? <DesignStudio onUse={useFile} />
           : tab === 'video' ? <VideoMaker onUse={useFile} />
-          : tab === 'media' ? <Card title="Library"><MediaLibrary /></Card>
+          : tab === 'media' ? <Card title="Pictures and videos"><MediaLibrary /></Card>
           : tab === 'facts' ? <Facts overview={overview} />
           : <Accounts overview={overview} reload={load} />}
       </Suspense>
@@ -48,7 +54,7 @@ export function SocialCentre() {
 function Home({ overview: o, go }: { overview: Overview; go: (t: Tab, status?: string) => void }) {
   const c = o.counts, broken = o.accounts.filter(a => a.problem);
   const tiles: [string, number, Tab, string][] = [['Drafts', (c.draft || 0) + (c.rejected || 0), 'posts', 'draft,rejected'], ...(o.settings.approval === 'none' ? [] : [['Waiting for approval', c.review || 0, 'posts', 'review'], ['Approved, not planned', c.approved || 0, 'posts', 'approved']] as [string, number, Tab, string][]), ['Planned', c.scheduled || 0, 'posts', 'scheduled'], ['Published', c.published || 0, 'posts', 'published'], ['Needs attention', (c.problem || 0) + (c.publishing || 0), 'posts', 'problem,publishing']];
-  const steps: [boolean, string, Tab][] = [[o.facts.approved > 0, 'Approve the information posts may use', 'facts'], [o.setup.ai, 'Connect the writing assistant', 'accounts'], [o.accounts.some(a => a.platform === 'facebook'), 'Connect the Facebook Page and Instagram', 'accounts'], [o.accounts.some(a => a.platform === 'threads'), 'Connect Threads', 'accounts']];
+  const steps: [boolean, string, Tab][] = [[o.accounts.some(a => a.platform === 'facebook'), 'Connect the Facebook Page', 'accounts'], [o.accounts.some(a => a.platform === 'facebook' && a.selected), 'Choose which Page posts go to', 'accounts'], [o.auto, 'Turn on automatic posting', 'auto'], [o.setup.ai, 'Connect the writing assistant (not needed, costs money)', 'accounts']];
   return (
     <div className="space-y-5">
       {broken.map(a => <Notice key={a.id}>{a.name}: {a.problem}</Notice>)}
@@ -197,7 +203,7 @@ function Accounts({ overview: o, reload }: { overview: Overview; reload: () => v
           {state(o.setup.threads, 'Threads', `Make a Threads app at developers.facebook.com, add THREADS_APP_ID and THREADS_APP_SECRET, and enter this return address: ${o.setup.threadsCallback}`)}
           {state(o.setup.ai, 'Writing assistant', 'Make a key at console.anthropic.com and add it as ANTHROPIC_API_KEY. It costs money for each text.')}
         </ul>
-        <div className="mt-4 p-4 rounded-lg text-sm" style={{ backgroundColor: '#fff7ed', color: '#7c2d12' }}><p><strong>WhatsApp:</strong> its rules do not let political parties use the WhatsApp Business Platform, so it cannot be connected. The assistant on your website does the same work: see Website Messages.</p><p className="mt-2"><strong>TikTok:</strong> it does not accept posting tools made for a team's own accounts. Posts are prepared here and you post them in the TikTok app.</p></div>
+        <div className="mt-4 p-4 rounded-lg text-sm" style={{ backgroundColor: '#fff7ed', color: '#7c2d12' }}><p><strong>WhatsApp:</strong> its rules do not let political parties use the WhatsApp Business Platform, so it cannot be connected. The assistant on your website does the same work: see Website Messages.</p><p className="mt-2"><strong>TikTok:</strong> it does not accept posting tools made for a team's own accounts. Posts are prepared here and you post them in the TikTok app.</p>{o.later && ['x', 'youtube'].map(k => <p key={k} className="mt-2"><strong>{o.later[k].label}:</strong> {o.later[k].why}</p>)}</div>
       </Card>
       <Card title="Who must approve a post?">
         <div className="space-y-2">{([['none', 'No approval', 'You can publish your own posts at once. Needed for automatic posting.'], ['one', 'One approval', 'Every post is read and approved before it goes out.'], ['two', 'A second person', 'The one who wrote a post cannot approve it. For two or more administrators.']] as const).map(([k, l, t]) => <label key={k} className="flex items-start gap-2 text-sm text-gray-900"><input type="radio" name="approval" className="mt-0.5 w-4 h-4 shrink-0" style={{ accentColor: GREEN }} checked={o.settings.approval === k} onChange={() => act('set', async () => { await social('PUT', '/settings', { approval: k }); reload(); return 'Saved.'; })} /><span><strong>{l}</strong><span className="block text-xs text-gray-700">{t}</span></span></label>)}</div>

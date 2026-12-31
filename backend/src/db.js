@@ -30,6 +30,7 @@ try {
 // ── PostgreSQL (optional) ─────────────────────────────────────────────────────
 let pgClient = null;
 let pgReady  = false;
+let pgLibrary = null; // a separate connection, so a long search never holds up a save
 // Writes the database did not accept (for example while it was restarting).
 // They are kept here and sent again until they are saved.
 const pendingPgWrites = new Map(); // key -> value | '__DELETE__'
@@ -87,6 +88,35 @@ async function initPostgres() {
       )
     `);
 
+    // The content library can hold 100,000 messages and more, so it is searched
+    // in the database and never held in memory.
+    await client.query(`
+      CREATE TABLE IF NOT EXISTS boz_library (
+        id          TEXT PRIMARY KEY,
+        kind        TEXT NOT NULL,
+        topic       TEXT NOT NULL,
+        status      TEXT NOT NULL,
+        title       TEXT NOT NULL,
+        body        TEXT NOT NULL,
+        link        TEXT NOT NULL DEFAULT '',
+        sources     JSONB NOT NULL DEFAULT '[]',
+        ref         TEXT NOT NULL DEFAULT '',
+        reason      TEXT NOT NULL DEFAULT '',
+        fingerprint TEXT NOT NULL UNIQUE,
+        b0 INT NOT NULL, b1 INT NOT NULL, b2 INT NOT NULL, b3 INT NOT NULL,
+        priority    INT NOT NULL DEFAULT 0,
+        valid_until TIMESTAMPTZ,
+        used        INT NOT NULL DEFAULT 0,
+        last_used   TIMESTAMPTZ,
+        created_at  TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+        created_by  TEXT NOT NULL DEFAULT ''
+      )
+    `);
+    await client.query('CREATE INDEX IF NOT EXISTS boz_library_next ON boz_library (status, kind, last_used)');
+    await client.query('CREATE INDEX IF NOT EXISTS boz_library_new ON boz_library (created_at DESC)');
+    await client.query('CREATE INDEX IF NOT EXISTS boz_library_ref ON boz_library (ref)');
+    for (const b of ['b0', 'b1', 'b2', 'b3']) await client.query(`CREATE INDEX IF NOT EXISTS boz_library_${b} ON boz_library (${b})`);
+
     // Load all keys from DB into memory (Postgres is the source of truth —
     // overwrites anything with the same key loaded from the local file)
     const { rows } = await client.query('SELECT key, value FROM boz_kv');
@@ -94,6 +124,8 @@ async function initPostgres() {
       try { store[row.key] = JSON.parse(row.value); } catch { store[row.key] = row.value; }
     }
 
+    pgLibrary = new pg.Pool({ connectionString: process.env.DATABASE_URL, ssl: isInternalHost ? false : { rejectUnauthorized: false }, max: 2, connectionTimeoutMillis: 10_000, idleTimeoutMillis: 60_000, statement_timeout: 30_000 });
+    pgLibrary.on('error', err => console.warn('[db] library connection lost, will reconnect:', err.message));
     pgClient = client;
     pgReady  = true;
     console.log(`[db] PostgreSQL connected: ${rows.length} keys loaded. All writes are now persisted durably.`);
@@ -229,6 +261,9 @@ export const kv = {
   },
 };
 
+/** Runs SQL on the content library, or null when there is no database (tests, local use). */
+export const librarySql = () => (pgReady ? (text, values) => pgLibrary.query(text, values) : null);
+
 // ── Files (pictures and videos for posts) ─────────────────────────────────────
 const MEDIA_DIR = path.join(DATA_DIR, 'media');
 const mediaPath = (id) => path.join(MEDIA_DIR, String(id).replace(/[^\w-]/g, ''));
@@ -250,7 +285,7 @@ export const blobs = {
 
 // Railway sends SIGTERM before replacing the server: finish saving first.
 process.once('SIGTERM', async () => {
-  try { if (pgClient) await Promise.race([pgClient.end(), new Promise(r => setTimeout(r, 8000))]); } catch {}
+  try { if (pgClient) await Promise.race([Promise.all([pgClient.end(), pgLibrary.end()]), new Promise(r => setTimeout(r, 8000))]); } catch {}
   process.exit(0);
 });
 
