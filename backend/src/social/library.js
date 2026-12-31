@@ -13,16 +13,17 @@ import { createHash, randomBytes } from 'crypto';
 import { readFileSync } from 'fs';
 import { kv, librarySql } from '../db.js';
 import { siteUrl } from './media.js';
+import { catalogue } from '../stock.js';
 
 export const TOPICS = {
   economy: 'Economic development', jobs: 'Employment and job creation', living: 'Cost of living', fuel: 'Fuel prices', power: 'Electricity and load shedding', agriculture: 'Agriculture and food security',
   mining: 'Mining and natural resources', education: 'Education', health: 'Healthcare', housing: 'Housing development', roads: 'Road and transport infrastructure', industry: 'Industrialisation', youth: 'Youth empowerment',
   debt: 'Public debt', spending: 'Government expenditure', corruption: 'Corruption prevention', services: 'Public service delivery', business: 'Business development', plans: 'National development plans',
 };
-export const KINDS = { plan: 'Our plans', promise: 'Manifesto promise', check: 'Promise check', correction: 'Correction', data: 'Official figure', news: 'News', message: 'Own message' };
+export const KINDS = { plan: 'Our plans', promise: 'Manifesto promise', check: 'Promise check', correction: 'Correction', data: 'Official figure', news: 'News', message: 'Own message', local: 'Question to a place', shop: 'Shop' };
 /** The kind of post each topic becomes in the existing post list. */
 export const POST_CATEGORY = { economy: 'economy', jobs: 'economy', living: 'economy', fuel: 'economy', power: 'infrastructure', agriculture: 'agriculture', mining: 'mining', education: 'education', health: 'policy', housing: 'housing', roads: 'infrastructure', industry: 'mining', youth: 'education', debt: 'economy', spending: 'economy', corruption: 'policy', services: 'policy', business: 'economy', plans: 'policy' };
-export const REPEAT_DAYS = 90;
+export const REPEAT_DAYS = 365;
 
 // ─── Sorting by subject (rules, no writing assistant) ────────────────────────
 const WORDS = {
@@ -73,8 +74,11 @@ const FILE = 'boz:library:file';
 let mem = null;
 const rowsInMemory = () => { mem ||= (kv.get(FILE) || []); return mem; };
 export const forget = () => { mem = null; }; // for tests
-const COLS = ['id', 'kind', 'topic', 'status', 'title', 'body', 'link', 'sources', 'ref', 'reason', 'fingerprint', 'b0', 'b1', 'b2', 'b3', 'priority', 'valid_until', 'used', 'last_used', 'created_at', 'created_by'];
-const out = (r) => r && ({ id: r.id, kind: r.kind, topic: r.topic, status: r.status, title: r.title, body: r.body, link: r.link, sources: r.sources, ref: r.ref, reason: r.reason, priority: r.priority, validUntil: r.valid_until && new Date(r.valid_until).toISOString(), used: r.used, lastUsed: r.last_used && new Date(r.last_used).toISOString(), createdAt: new Date(r.created_at).toISOString(), createdBy: r.created_by });
+const COLS = ['id', 'kind', 'topic', 'status', 'title', 'body', 'link', 'sources', 'ref', 'reason', 'fingerprint', 'b0', 'b1', 'b2', 'b3', 'priority', 'valid_from', 'valid_until', 'used', 'last_used', 'created_at', 'created_by'];
+/** A day in Zambian time (UTC+2, no summer time). */
+const dayOf = (d) => new Date(Date.parse(new Date(d)) + 2 * 3_600_000).toISOString().slice(0, 10);
+const isDay = (d) => /^\d{4}-\d\d-\d\d$/.test(d || '') && !Number.isNaN(Date.parse(d));
+const out = (r) => r && ({ id: r.id, kind: r.kind, topic: r.topic, status: r.status, title: r.title, body: r.body, link: r.link, sources: r.sources, ref: r.ref, reason: r.reason, priority: r.priority, date: r.valid_from ? dayOf(r.valid_from) : null, validUntil: r.valid_until && new Date(r.valid_until).toISOString(), used: r.used, lastUsed: r.last_used && new Date(r.last_used).toISOString(), createdAt: new Date(r.created_at).toISOString(), createdBy: r.created_by });
 
 const str = (v, n) => String(v ?? '').trim().slice(0, n);
 function prepare(x, by) {
@@ -84,7 +88,8 @@ function prepare(x, by) {
     id: x.id || `lib-${randomBytes(9).toString('hex')}`, kind: KINDS[x.kind] ? x.kind : 'message', topic: TOPICS[x.topic] ? x.topic : topicOf(x.title, body) || 'plans',
     status: x.status === 'ready' && sources.length ? 'ready' : x.status === 'paused' ? 'paused' : 'held', title: str(x.title, 160) || body.slice(0, 80), body, link: /^https?:\/\/\S+$/.test(str(x.link, 600)) ? str(x.link, 600) : '',
     sources, ref: str(x.ref, 120), reason: str(x.reason, 300), fingerprint: fingerprint(body), b0: b[0], b1: b[1], b2: b[2], b3: b[3],
-    priority: Number(x.priority) || 0, valid_until: x.validUntil || null, used: 0, last_used: null, created_at: new Date().toISOString(), created_by: by || '',
+    priority: Number(x.priority) || 0,
+    valid_from: isDay(x.date) ? new Date(`${x.date}T00:00:00+02:00`).toISOString() : null, valid_until: isDay(x.date) ? new Date(`${x.date}T23:59:59+02:00`).toISOString() : x.validUntil || null, used: 0, last_used: null, created_at: new Date().toISOString(), created_by: by || '',
   };
   if (row.status === 'held' && !row.reason) row.reason = sources.length ? 'Waits for a person to read it.' : 'No source is given.';
   return row;
@@ -112,7 +117,8 @@ export async function add(items, by) {
     for (const r of part) {
       if (known.has(r.fingerprint)) { res.same++; continue; }
       const me = [r.b0, r.b1, r.b2, r.b3], keys = me.map((n, k) => `${k}:${n}`);
-      if (keys.some(key => [...(byBand.get(key) || []), ...(inBatch.get(key) || [])].some(o => apart(me, [o.b0, o.b1, o.b2, o.b3]) <= 3))) { res.alike++; continue; }
+      // The same question to two places is not a repeat. The place makes the difference.
+      if (!['local', 'shop'].includes(r.kind) && keys.some(key => [...(byBand.get(key) || []), ...(inBatch.get(key) || [])].some(o => apart(me, [o.b0, o.b1, o.b2, o.b3]) <= 3))) { res.alike++; continue; }
       for (const key of keys) { if (!inBatch.has(key)) inBatch.set(key, []); inBatch.get(key).push(r); }
       fresh.push(r);
     }
@@ -195,20 +201,20 @@ export async function usedByRef(ref, kind) {
 }
 
 /** The next message: allowed kinds, a topic not used lately, never used first, and nothing again within 90 days. */
-export async function next({ kinds, avoidTopics = [], topics = [] }) {
-  const sql = librarySql(), limit = new Date(Date.now() - REPEAT_DAYS * 86_400_000).toISOString(), now = new Date().toISOString();
-  if (sql) return out((await sql(`SELECT * FROM boz_library WHERE status = 'ready' AND kind = ANY($1) AND NOT (topic = ANY($2)) AND (cardinality($3::text[]) = 0 OR topic = ANY($3)) AND (last_used IS NULL OR last_used < $4) AND (valid_until IS NULL OR valid_until > $5) ORDER BY priority DESC, last_used NULLS FIRST, fingerprint LIMIT 1`, [kinds, avoidTopics, topics, limit, now])).rows[0]);
-  return out(rowsInMemory().filter(r => r.status === 'ready' && kinds.includes(r.kind) && !avoidTopics.includes(r.topic) && (!topics.length || topics.includes(r.topic)) && (!r.last_used || r.last_used < limit) && (!r.valid_until || r.valid_until > now))
+export async function next({ kinds, avoidTopics = [], topics = [], dated = false, at = Date.now() }) {
+  const sql = librarySql(), limit = new Date(at - REPEAT_DAYS * 86_400_000).toISOString(), now = new Date(at).toISOString();
+  if (sql) return out((await sql(`SELECT * FROM boz_library WHERE status = 'ready' AND kind = ANY($1) AND NOT (topic = ANY($2)) AND (cardinality($3::text[]) = 0 OR topic = ANY($3)) AND (last_used IS NULL OR last_used < $4) AND (valid_until IS NULL OR valid_until > $5) AND ${dated ? 'valid_from <= $5' : 'valid_from IS NULL'} ORDER BY priority DESC, last_used NULLS FIRST, fingerprint LIMIT 1`, [kinds, avoidTopics, topics, limit, now])).rows[0]);
+  return out(rowsInMemory().filter(r => r.status === 'ready' && kinds.includes(r.kind) && !avoidTopics.includes(r.topic) && (!topics.length || topics.includes(r.topic)) && (!r.last_used || r.last_used < limit) && (!r.valid_until || r.valid_until > now) && (dated ? r.valid_from && r.valid_from <= now : !r.valid_from))
     .sort((a, b) => b.priority - a.priority || String(a.last_used || '').localeCompare(String(b.last_used || '')) || a.fingerprint.localeCompare(b.fingerprint))[0]);
 }
 export async function markUsed(id) { const r = await get(id); if (r) await patch([id], { used: r.used + 1, last_used: new Date().toISOString(), priority: 0 }); }
 
 export async function stats() {
   const sql = librarySql(), limit = new Date(Date.now() - REPEAT_DAYS * 86_400_000).toISOString(), now = new Date().toISOString();
-  const rows = sql ? (await sql(`SELECT kind, topic, status, COUNT(*)::int n, COUNT(*) FILTER (WHERE status = 'ready' AND (last_used IS NULL OR last_used < $1) AND (valid_until IS NULL OR valid_until > $2))::int fresh FROM boz_library GROUP BY 1, 2, 3`, [limit, now])).rows
-    : rowsInMemory().map(r => ({ kind: r.kind, topic: r.topic, status: r.status, n: 1, fresh: r.status === 'ready' && (!r.last_used || r.last_used < limit) && (!r.valid_until || r.valid_until > now) ? 1 : 0 }));
-  const s = { total: 0, fresh: 0, ready: 0, held: 0, paused: 0, kinds: {}, topics: {} };
-  for (const r of rows) { s.total += r.n; s.fresh += r.fresh; s[r.status] += r.n; s.kinds[r.kind] = (s.kinds[r.kind] || 0) + r.n; s.topics[r.topic] = (s.topics[r.topic] || 0) + r.n; }
+  const rows = sql ? (await sql(`SELECT kind, topic, status, COUNT(*)::int n, COUNT(*) FILTER (WHERE status = 'ready' AND (last_used IS NULL OR last_used < $1) AND (valid_until IS NULL OR valid_until > $2) AND valid_from IS NULL)::int fresh FROM boz_library GROUP BY 1, 2, 3`, [limit, now])).rows
+    : rowsInMemory().map(r => ({ kind: r.kind, topic: r.topic, status: r.status, n: 1, fresh: r.status === 'ready' && (!r.last_used || r.last_used < limit) && (!r.valid_until || r.valid_until > now) && !r.valid_from ? 1 : 0 }));
+  const s = { total: 0, fresh: 0, ready: 0, held: 0, paused: 0, kinds: {}, freshKinds: {}, topics: {} };
+  for (const r of rows) { s.total += r.n; s.fresh += r.fresh; s[r.status] += r.n; s.kinds[r.kind] = (s.kinds[r.kind] || 0) + r.n; s.freshKinds[r.kind] = (s.freshKinds[r.kind] || 0) + r.fresh; s.topics[r.topic] = (s.topics[r.topic] || 0) + r.n; }
   return s;
 }
 
@@ -226,14 +232,22 @@ export function fromCsv(text) {
   }
   if (cell || row.length) { row.push(cell); rows.push(row); }
   const head = (rows.shift() || []).map(h => h.trim().toLowerCase()), at = (n) => head.indexOf(n);
-  if (at('text') < 0) throw new Error('The first line must name the columns. At least "text" is needed. Also possible: title, topic, link, source, source_url.');
+  if (at('text') < 0) throw new Error('The first line must name the columns. At least "text" is needed. Also possible: title, topic, date, link, source, source_url.');
   const topics = Object.fromEntries(Object.entries(TOPICS).flatMap(([k, l]) => [[k, k], [l.toLowerCase(), k]]));
-  return rows.filter(r => r.some(c => c.trim())).map(r => { const v = (n) => (at(n) < 0 ? '' : (r[at(n)] || '').trim()); return { kind: 'message', title: v('title'), body: v('text'), topic: topics[v('topic').toLowerCase()], link: v('link'), sources: v('source') ? [{ name: v('source'), url: v('source_url') }] : [], status: 'ready' }; });
+  const wrong = at('date') < 0 ? null : rows.find(r => (r[at('date')] || '').trim() && !isDay(r[at('date')].trim()));
+  if (wrong) throw new Error(`Please write dates like 2027-12-25. This one is different: ${wrong[at('date')]}`);
+  return rows.filter(r => r.some(c => c.trim())).map(r => { const v = (n) => (at(n) < 0 ? '' : (r[at(n)] || '').trim()); return { kind: 'message', title: v('title'), body: v('text'), topic: topics[v('topic').toLowerCase()], date: v('date'), link: v('link'), sources: v('source') ? [{ name: v('source'), url: v('source_url') }] : [], status: 'ready' }; });
 }
 
 /** The party's own published plans, one message for each point. Runs once for each new text. */
 export async function seed() {
   const items = JSON.parse(readFileSync(new URL('../data/partyMessages.json', import.meta.url), 'utf8'));
   const link = `${siteUrl()}/campaign`;
+  const year = JSON.parse(readFileSync(new URL('../data/yearMessages.json', import.meta.url), 'utf8'));
+  await add(year.map(m => ({ kind: 'message', topic: m.topic, title: m.title, body: m.date ? m.text : `${m.title}\n\n${m.text}`, date: m.date, link: m.link ? siteUrl() + m.link : '', sources: m.sources, status: 'ready' })), 'website');
+  const local = JSON.parse(readFileSync(new URL('../data/localMessages.json', import.meta.url), 'utf8'));
+  await add(local.map(m => ({ kind: 'local', topic: m.topic, title: m.title, body: m.text, sources: m.sources, status: 'ready' })), 'website');
+  const SAY = [n => `In our official shop: ${n}.\n\nSee the picture and today's price on our website. We deliver in all ten provinces.`, n => `${n}\n\nShow your colours. You find it in the official Build One Zambia shop.`, n => `Looking for a gift for a friend who loves Zambia?\n\n${n}, in the official Build One Zambia shop.`];
+  await add(catalogue().map((p, i) => ({ kind: 'shop', topic: 'business', title: `Shop: ${p.name}`, body: SAY[i % 3](p.name), link: `${siteUrl()}/shop?product=${p.slug}`, sources: [{ name: 'Build One Zambia shop', url: `${siteUrl()}/shop` }], status: 'ready' })), 'website');
   return add(items.map(m => ({ kind: 'plan', topic: m.topic, title: m.title, body: `${m.title}\n\n${m.text}`, link: m.topic === 'plans' ? `${siteUrl()}/register/member` : link, sources: [{ name: 'Build One Zambia, published plans', url: link }], status: 'ready' })), 'website');
 }

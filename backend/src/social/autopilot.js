@@ -9,6 +9,7 @@
  * Because nobody looks, a message with any warning is held back and the next one
  * is tried. Each post is planned up to an hour ahead, so it can still be stopped.
  */
+import { createHash } from 'crypto';
 import { kv } from '../db.js';
 import * as posts from './posts.js';
 import * as facts from './facts.js';
@@ -21,12 +22,13 @@ import { alertOffice } from '../campaigns.js';
 
 const KEY = 'boz:autopilot', STATE = 'boz:autopilot:state', BY = 'automatic posting';
 export const EVERY_TWO_HOURS = Array.from({ length: 12 }, (_, i) => `${String(i * 2).padStart(2, '0')}:00`);
-const DEFAULTS = { on: false, source: 'library', times: EVERY_TWO_HOURS, platforms: ['facebook'], kinds: Object.keys(library.KINDS), topics: [], categories: [], pictures: {}, withPictures: true };
+const DEFAULTS = () => ({ on: false, source: 'library', times: FIVE, platforms: ['facebook'], kinds: Object.keys(library.KINDS), topics: [], categories: [], pictures: {}, withPictures: true });
 const AHEAD = 60 * 60_000, LATE = 60 * 60_000, MAX_A_DAY = 12;
-// The mix over a day: our plans, their promises, checks, figures, own messages.
-const TURNS = ['plan', 'promise', 'check', 'plan', 'data', 'promise', 'message', 'plan', 'news', 'promise', 'check', 'plan'];
-const settings = () => ({ ...DEFAULTS, ...(kv.get(KEY) || {}) });
-const state = () => ({ done: [], used: {}, turns: {}, turn: 0, topics: [], ...(kv.get(STATE) || {}) });
+const FIVE = ['06:00', '10:00', '13:00', '17:00', '20:00'];
+// News and promise checks grow old, so they go out sooner than their number alone would say.
+const HURRY = { news: 40, check: 6 };
+const settings = () => ({ ...DEFAULTS(), ...(kv.get(KEY) || {}) });
+const state = () => ({ done: [], used: {}, turns: {}, topics: [], ...(kv.get(STATE) || {}) });
 const setState = (part) => kv.set(STATE, { ...state(), ...part });
 
 const usable = () => { const { categories } = settings(); return facts.list({ status: 'approved' }).filter(f => !categories.length || categories.includes(f.category)); };
@@ -60,7 +62,7 @@ export async function save(input) {
   if (!chosen.length) throw new Error('Please choose at least one platform.');
   const pictures = {};
   for (const [c, ids] of Object.entries(input.pictures || {})) if (facts.CATEGORIES[c]) pictures[c] = (Array.isArray(ids) ? ids : []).filter(id => media.get(id)?.mime === 'image/jpeg').slice(0, 30);
-  const kinds = (input.kinds || DEFAULTS.kinds).filter(k => library.KINDS[k]);
+  const kinds = (input.kinds || DEFAULTS().kinds).filter(k => library.KINDS[k]);
   if (!kinds.length) throw new Error('Please choose at least one kind of message.');
   kv.set(KEY, { on: !!input.on, source: input.source === 'ai' ? 'ai' : 'library', times, platforms: chosen, kinds, topics: (input.topics || []).filter(t => library.TOPICS[t]), categories: (input.categories || []).filter(c => facts.CATEGORIES[c]), pictures, withPictures: input.withPictures !== false });
   if (input.on) { const m = await missing(); if (m.length) { kv.set(KEY, { ...settings(), on: false }); throw new Error(`Saved, but not switched on. ${m.join(' ')}`); } }
@@ -82,16 +84,25 @@ export function fit(text, max) {
   const cut = text.slice(0, max - 1), end = Math.max(cut.lastIndexOf('. '), cut.lastIndexOf('.\n'), cut.lastIndexOf('?'), cut.lastIndexOf('"\n'));
   return end > max * 0.4 ? cut.slice(0, end + 1).trim() : `${cut.slice(0, cut.lastIndexOf(' ')).trim()}...`;
 }
-async function choose() {
-  const { kinds, topics } = settings(), s = state(), ask = (k, avoid) => library.next({ kinds: k, avoidTopics: avoid, topics });
+async function choose(at) {
+  const { kinds, topics } = settings(), s = state(), ask = (k, avoid) => library.next({ kinds: k, avoidTopics: avoid, topics, at });
   if (kinds.includes('correction')) { const c = await library.next({ kinds: ['correction'] }); if (c) return c; }
-  const order = TURNS.map((_, i) => TURNS[(s.turn + i) % TURNS.length]).filter((k, i, l) => kinds.includes(k) && l.indexOf(k) === i);
+  // A message for today, such as Christmas, goes before everything else.
+  if (kinds.includes('message')) { const d = await library.next({ kinds: ['message'], dated: true, at }); if (d) return d; }
+  // Each kind gets its share by how many messages it has left, so all of them last until the end of the year.
+  const left = (await library.stats()).freshKinds, order = [];
+  const pool = kinds.map(k => [k, (left[k] || 0) * (HURRY[k] || 1)]).filter(([, n]) => n > 0);
+  for (let i = 0; pool.length; i++) {
+    let x = (createHash('md5').update(`${at}:${i}`).digest().readUInt32BE(0) / 2 ** 32) * pool.reduce((t, [, n]) => t + n, 0), j = 0;
+    while (j < pool.length - 1 && (x -= pool[j][1]) > 0) j++;
+    order.push(pool.splice(j, 1)[0][0]);
+  }
   for (const avoid of [s.topics.slice(-4), s.topics.slice(-1), []]) for (const k of order) { const m = await ask([k], avoid); if (m) return m; }
   return null;
 }
-async function fromLibrary(nowMs) {
+async function fromLibrary(nowMs, at) {
   for (let i = 0; i < 10; i++) {
-    const item = await choose();
+    const item = await choose(at);
     if (!item) throw new Error(`The content library has no new messages. Nothing is repeated within ${library.REPEAT_DAYS} days. Add messages, or check more promises.`);
     const picture = settings().withPictures ? images.pick(item.topic, nowMs) : null;
     const targets = connected().filter(p => picture || !platforms.PLATFORMS[p].needsMedia);
@@ -104,7 +115,7 @@ async function fromLibrary(nowMs) {
     return { post, after: async () => {
       await library.markUsed(item.id);
       if (picture) images.markUsed(picture.id, nowMs);
-      setState({ turn: (state().turn + 1) % TURNS.length, topics: [...state().topics, item.topic].slice(-6) });
+      setState({ topics: [...state().topics, item.topic].slice(-6) });
     } };
   }
   throw new Error('Ten messages in a row had a warning. They are now held in the content library. Please look at them.');
@@ -139,7 +150,7 @@ export async function tick(nowMs = Date.now()) {
       try { made = await fromAssistant(nowMs); }
       catch (e) { note = ` The writing assistant could not be used: ${e.message}`; tell('The content library took over from the writing assistant', e.message); }
     }
-    made ||= await fromLibrary(nowMs);
+    made ||= await fromLibrary(nowMs, slot.at);
     if (!settings().on || posts.pausedState()) { if (made.post.library) posts.remove(made.post.id); throw new Error('Automatic posting was switched off.'); }
     posts.release(made.post.id, slot.at > Date.now() ? new Date(slot.at).toISOString() : null, BY, 'Planned by automatic posting. Nobody read it first.');
     await made.after();

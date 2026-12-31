@@ -4,7 +4,7 @@ import { API_BASE } from '../../lib/apiBase';
 import { Btn, Card, Dialog, Empty, Field, field, GREEN, Loading, RED, social, useAct, when } from './kit';
 
 export interface Source { name: string; url: string }
-interface Item { id: string; kind: string; topic: string; status: 'ready' | 'held' | 'paused'; title: string; body: string; link: string; sources: Source[]; reason: string; used: number; lastUsed: string | null }
+interface Item { id: string; kind: string; topic: string; status: 'ready' | 'held' | 'paused'; title: string; body: string; link: string; sources: Source[]; reason: string; date: string | null; used: number; lastUsed: string | null }
 interface Data { total: number; pages: number; items: Item[]; stats: { total: number; fresh: number; ready: number; held: number; paused: number; kinds: Record<string, number>; topics: Record<string, number> }; kinds: Record<string, string>; topics: Record<string, string>; repeatDays: number }
 const LOOK = { ready: ['May go out', GREEN], held: ['Held', '#b45309'], paused: ['Paused', '#6b7280'] } as const;
 
@@ -35,7 +35,7 @@ export function ContentLibrary() {
   return (
     <Card title="Content library" action={<span className="flex flex-wrap gap-2"><Btn small outline onClick={() => setFile(true)}><Upload className="w-4 h-4" />Add many</Btn><Btn small onClick={() => setEdit({ sources: [] })}><Plus className="w-4 h-4" />Add a message</Btn></span>}>
       {shown}
-      <p className="text-sm text-gray-700 mb-4">{s.total.toLocaleString('en-GB')} messages: {s.fresh.toLocaleString('en-GB')} new and allowed to go out, {s.held} held for you, {s.paused} paused. A message comes back after {data.repeatDays} days at the earliest. Text without a source never goes out.</p>
+      <p className="text-sm text-gray-700 mb-4">{s.total.toLocaleString('en-GB')} messages: {s.fresh.toLocaleString('en-GB')} new and allowed to go out, {s.held} held for you, {s.paused} paused. No message is used twice within {data.repeatDays} days. Text without a source never goes out.</p>
       <div className="flex flex-wrap gap-2 mb-4">
         <input aria-label="Search" placeholder="Search" className={`${field} !w-52`} value={f.search} onChange={e => setF({ ...f, search: e.target.value, page: 1 })} />
         <select aria-label="Kind" className={`${field} !w-auto`} value={f.kind} onChange={e => setF({ ...f, kind: e.target.value, page: 1 })}><option value="">Every kind</option>{Object.entries(data.kinds).map(([k, l]) => <option key={k} value={k}>{l} ({s.kinds[k] || 0})</option>)}</select>
@@ -48,7 +48,7 @@ export function ContentLibrary() {
             <details className="min-w-0 flex-1 basis-72"><summary className="cursor-pointer font-semibold break-words">{i.title}</summary><p className="whitespace-pre-line mt-2 text-gray-800">{i.body}</p>{i.link && <p className="text-xs break-all mt-1 text-gray-600">{i.link}</p>}<p className="text-xs text-gray-700 mt-2">Source: {i.sources.map((x, n) => <span key={n}>{n > 0 && '; '}{x.url ? <a href={x.url} target="_blank" rel="noreferrer" className="underline" style={{ color: GREEN }}>{x.name}</a> : x.name}</span>)}{!i.sources.length && 'none'}</p></details>
             <span className="flex flex-wrap gap-1.5">{i.status !== 'ready' && <Btn small busy={busy === i.id} onClick={() => change(i, 'ready')}>Allow</Btn>}{i.status === 'ready' && <Btn small outline busy={busy === i.id} onClick={() => change(i, 'paused')}>Pause</Btn>}<Btn small outline onClick={() => setEdit(i)}>Change</Btn></span>
           </div>
-          <p className="text-xs mt-1 text-gray-600"><strong style={{ color: LOOK[i.status][1] }}>{LOOK[i.status][0]}</strong> · {data.kinds[i.kind]} · {data.topics[i.topic]}{i.used > 0 && ` · used ${i.used} times, last ${when(i.lastUsed)}`}{i.status === 'held' && i.reason && ` · ${i.reason}`}</p>
+          <p className="text-xs mt-1 text-gray-600"><strong style={{ color: LOOK[i.status][1] }}>{LOOK[i.status][0]}</strong> · {data.kinds[i.kind]} · {data.topics[i.topic]}{i.date && ` · only on ${i.date}`}{i.used > 0 && ` · used ${i.used} times, last ${when(i.lastUsed)}`}{i.status === 'held' && i.reason && ` · ${i.reason}`}</p>
         </li>
       ))}</ul>}
       {data.pages > 1 && <div className="flex items-center justify-between mt-4 text-sm text-gray-800"><Btn small outline disabled={f.page < 2} onClick={() => setF({ ...f, page: f.page - 1 })}>Back</Btn>Page {f.page.toLocaleString('en-GB')} of {data.pages.toLocaleString('en-GB')}<Btn small outline disabled={f.page >= data.pages} onClick={() => setF({ ...f, page: f.page + 1 })}>Next</Btn></div>}
@@ -60,8 +60,8 @@ export function ContentLibrary() {
         <SourcesField value={edit.sources || []} onChange={sources => setEdit({ ...edit, sources })} />
         <div className="flex flex-wrap justify-between gap-2">{edit.id ? <Btn outline color={RED} onClick={() => { if (window.confirm('Delete this message?')) act('del', async () => { await social('DELETE', `/library/${edit.id}`); setEdit(null); await load(); return 'Deleted.'; }); }}>Delete</Btn> : <span />}<Btn busy={busy === 'save'} onClick={() => act('save', async () => { await social(edit.id ? 'PUT' : 'POST', edit.id ? `/library/${edit.id}` : '/library', edit); setEdit(null); await load(); return 'Saved.'; })}>Save</Btn></div>
       </div></Dialog>}
-      {file && <Dialog title="Add many messages" onClose={() => setFile(false)}><div className="space-y-3 text-sm text-gray-800">{shown}<p>Save your list in Excel or Google Sheets as a CSV file. The first line names the columns: <strong>title, text, topic, link, source, source_url</strong>. Only "text" is needed, but a message without a source stays held.</p><p>Up to 100,000 messages in one file. Repeats and near repeats are left out.</p>
-        <a className="underline font-semibold inline-flex items-center gap-1" style={{ color: GREEN }} download="messages-example.csv" href={`data:text/csv;charset=utf-8,${encodeURIComponent('title,text,topic,link,source,source_url\nMaize harvest,"Write your message here. Use only facts you can prove.",Agriculture and food security,https://www.bozplans.org/campaign,Name of the source,https://\n')}`}>Download an example<ExternalLink className="w-3 h-3" /></a>
+      {file && <Dialog title="Add many messages" onClose={() => setFile(false)}><div className="space-y-3 text-sm text-gray-800">{shown}<p>Save your list in Excel or Google Sheets as a CSV file. The first line names the columns: <strong>title, text, topic, date, link, source, source_url</strong>. A date like 2027-12-25 means: only on that day. Only "text" is needed, but a message without a source stays held.</p><p>Up to 100,000 messages in one file. Repeats and near repeats are left out.</p>
+        <a className="underline font-semibold inline-flex items-center gap-1" style={{ color: GREEN }} download="messages-example.csv" href={`data:text/csv;charset=utf-8,${encodeURIComponent('title,text,topic,date,link,source,source_url\nMaize harvest,"Write your message here. Use only facts you can prove.",Agriculture and food security,,https://www.bozplans.org/campaign,Name of the source,https://\n')}`}>Download an example<ExternalLink className="w-3 h-3" /></a>
         <input ref={input} type="file" accept=".csv,text/csv" className="hidden" onChange={e => { const x = e.target.files?.[0]; e.target.value = ''; if (x) read(x); }} /><div className="flex justify-end"><Btn busy={busy === 'csv'} onClick={() => input.current?.click()}>Choose the CSV file</Btn></div></div></Dialog>}
     </Card>
   );

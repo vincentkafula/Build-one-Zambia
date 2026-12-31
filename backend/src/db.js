@@ -112,6 +112,7 @@ async function initPostgres() {
         created_by  TEXT NOT NULL DEFAULT ''
       )
     `);
+    await client.query('ALTER TABLE boz_library ADD COLUMN IF NOT EXISTS valid_from TIMESTAMPTZ'); // messages for one day only
     await client.query('CREATE INDEX IF NOT EXISTS boz_library_next ON boz_library (status, kind, last_used)');
     await client.query('CREATE INDEX IF NOT EXISTS boz_library_new ON boz_library (created_at DESC)');
     await client.query('CREATE INDEX IF NOT EXISTS boz_library_ref ON boz_library (ref)');
