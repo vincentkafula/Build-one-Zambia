@@ -24,6 +24,13 @@ export const PLATFORMS = {
   tiktok: { label: 'TikTok', max: 2200, daily: 0, auto: false, needsMedia: true },
 };
 
+/** Platforms that are not connected, with their limits and the reason. To add one: put it in PLATFORMS and write its step in advance(). */
+export const LATER = {
+  x: { label: 'X', max: 280, why: 'X charges money for posting through its service. It needs a paid developer account in the party\'s name.' },
+  youtube: { label: 'YouTube', max: 5000, why: 'YouTube takes videos only, and Google must first review the website. Until then, upload your short videos in YouTube Studio.' },
+  whatsapp: { label: 'WhatsApp Business', max: 4096, why: 'Its rules do not let political parties use the WhatsApp Business Platform.' },
+};
+
 const app = (provider) => (provider === 'meta'
   ? { id: process.env.META_APP_ID, secret: process.env.META_APP_SECRET }
   : { id: process.env.THREADS_APP_ID, secret: process.env.THREADS_APP_SECRET });
@@ -70,7 +77,9 @@ function put(found, by) {
   for (const a of found) {
     const old = list.find(x => x.id === a.id);
     const taken = list.some(x => x.platform === a.platform && x.selected && x.id !== a.id);
-    list = [...list.filter(x => x.id !== a.id), { ...a, token: encrypt(a.token), selected: old?.selected ?? !taken, connectedAt: new Date().toISOString(), connectedBy: by, problem: null }];
+    // With several accounts at once a person has to choose, or posts could go to the wrong Page.
+    const only = found.filter(x => x.platform === a.platform).length === 1;
+    list = [...list.filter(x => x.id !== a.id), { ...a, token: encrypt(a.token), selected: old?.selected ?? (only && !taken), connectedAt: new Date().toISOString(), connectedBy: by, problem: null }];
   }
   save(list);
 }

@@ -19,7 +19,7 @@ export interface Post {
 export interface Fact { id: string; title: string; text: string; category?: string; status?: string; source?: string; url?: string; approvedBy?: string }
 export interface Account { id: string; platform: Platform; name: string; selected: boolean; problem?: string | null; connectedAt: string }
 export interface Overview {
-  counts: Record<string, number>; settings: { approval: 'none' | 'one' | 'two' }; accounts: Account[]; platforms: Record<Platform, { label: string; max: number; auto: boolean }>; categories: Record<string, string>; languages: Record<string, string>;
+  counts: Record<string, number>; settings: { approval: 'none' | 'one' | 'two' }; accounts: Account[]; auto: boolean; later: Record<string, { label: string; why: string }>; platforms: Record<Platform, { label: string; max: number; auto: boolean }>; categories: Record<string, string>; languages: Record<string, string>;
   setup: { meta: boolean; threads: boolean; ai: boolean; vault: boolean; metaCallback: string; threadsCallback: string }; ai: { used: number; limit: number }; facts: { approved: number; waiting: number };
 }
 

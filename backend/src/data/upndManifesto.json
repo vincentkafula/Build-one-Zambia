@@ -1,0 +1,908 @@
+{
+ "document": {
+  "id": "upnd21",
+  "name": "UPND Manifesto 2021 to 2026",
+  "party": "United Party for National Development (UPND)",
+  "pages": 20
+ },
+ "commitments": [
+  {
+   "id": "upnd21-p03-a-targeted-economic-growth-rate",
+   "page": 3,
+   "topic": "economy",
+   "quote": "a targeted economic growth rate of 10.0 percent per year",
+   "target": "10 percent a year",
+   "assessment": {
+    "status": "outstanding",
+    "found": "The economy grew every year, but not by 10 percent. World Bank figures: 6.2 percent in 2021, 5.2 in 2022, 5.4 in 2023, 3.8 in 2024 and 5.4 in 2025. A severe drought hit farming and electricity in 2024.",
+    "sources": [
+     {
+      "name": "World Bank, GDP growth, Zambia",
+      "url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG?locations=ZM"
+     },
+     {
+      "name": "IMF country report, January 2026",
+      "url": "https://www.imf.org/-/media/files/publications/cr/2026/english/1zmbea2026001-source-pdf.pdf"
+     }
+    ],
+    "date": "2026-12-31"
+   }
+  },
+  {
+   "id": "upnd21-p03-achieve-overall-poverty-reduction-within",
+   "page": 3,
+   "topic": "economy",
+   "quote": "achieve overall poverty reduction within a decade",
+   "target": "within a decade"
+  },
+  {
+   "id": "upnd21-p03-create-quality-jobs-particularly-for",
+   "page": 3,
+   "topic": "jobs",
+   "quote": "Create quality jobs particularly for the youths and women"
+  },
+  {
+   "id": "upnd21-p03-provide-universal-access-to-high",
+   "page": 3,
+   "topic": "health",
+   "quote": "Provide universal access to high quality healthcare"
+  },
+  {
+   "id": "upnd21-p03-eradicate-zesco-blackouts-through-better",
+   "page": 3,
+   "topic": "power",
+   "quote": "Eradicate ZESCO blackouts through better management of existing facilities, increased investment and diversifying of our energy portfolio",
+   "assessment": {
+    "status": "partial",
+    "found": "During the 2024 drought some homes had no power for up to 21 hours a day, and in November 2025 ZESCO cut supply to homes to three hours a day. In June 2026 ZESCO said it did not expect nationwide load shedding to return, because generation had improved.",
+    "sources": [
+     {
+      "name": "News Diggers",
+      "url": "https://diggers.news/?p=322053"
+     },
+     {
+      "name": "Lusaka Times, 4 November 2025",
+      "url": "https://www.lusakatimes.com/2025/11/04/zesco-cuts-power-supply-to-three-hours-daily-as-generation-crisis-deepens/"
+     },
+     {
+      "name": "Lusaka Times, 10 June 2026",
+      "url": "https://www.lusakatimes.com/2026/06/10/zesco-rules-out-return-to-nationwide-load-shedding/"
+     }
+    ],
+    "date": "2026-12-31"
+   }
+  },
+  {
+   "id": "upnd21-p03-eradicate-government-waste-corruption-and",
+   "page": 3,
+   "topic": "spending",
+   "quote": "Eradicate government waste, corruption and strengthen governance"
+  },
+  {
+   "id": "upnd21-p03-transform-and-diversify-the-economy",
+   "page": 3,
+   "topic": "economy",
+   "quote": "Transform and diversify the economy to meet the aspiration of our people"
+  },
+  {
+   "id": "upnd21-p04-ensure-debt-management-and-sustainability",
+   "page": 4,
+   "topic": "debt",
+   "quote": "Ensure debt management and sustainability"
+  },
+  {
+   "id": "upnd21-p04-lower-the-fiscal-deficit",
+   "page": 4,
+   "topic": "spending",
+   "quote": "Lower the fiscal deficit"
+  },
+  {
+   "id": "upnd21-p05-improve-budget-credibility-through-better",
+   "page": 5,
+   "topic": "spending",
+   "quote": "Improve budget credibility through better planning and adherence to expenditure plans"
+  },
+  {
+   "id": "upnd21-p05-ensure-fiscal-expenditure-rationalization-prudence",
+   "page": 5,
+   "topic": "spending",
+   "quote": "Ensure fiscal expenditure rationalization, prudence and discipline"
+  },
+  {
+   "id": "upnd21-p05-increase-international-reserves-to-create",
+   "page": 5,
+   "topic": "economy",
+   "quote": "Increase international reserves to create a buffer to cushion the economy against external shocks"
+  },
+  {
+   "id": "upnd21-p05-reduce-the-individual-tax-burden",
+   "page": 5,
+   "topic": "living",
+   "quote": "reduce the individual tax burden on families and companies"
+  },
+  {
+   "id": "upnd21-p05-improve-the-business-environment-and",
+   "page": 5,
+   "topic": "business",
+   "quote": "Improve the business environment and reduce the cost of doing business for the private sector"
+  },
+  {
+   "id": "upnd21-p05-improve-regulatory-frameworks-and-remove",
+   "page": 5,
+   "topic": "business",
+   "quote": "Improve regulatory frameworks and remove administrative barriers to business entry and operations"
+  },
+  {
+   "id": "upnd21-p05-formation-of-msme-community-savings",
+   "page": 5,
+   "topic": "business",
+   "quote": "Formation of MSME Community Savings and Loans Associations"
+  },
+  {
+   "id": "upnd21-p05-establishment-of-the-zambia-enterprise",
+   "page": 5,
+   "topic": "business",
+   "quote": "Establishment of the Zambia Enterprise Development (ZED) Initiative"
+  },
+  {
+   "id": "upnd21-p05-the-formation-of-functional-employment",
+   "page": 5,
+   "topic": "youth",
+   "quote": "the formation of functional employment services centres (ESC) that will focus on improving access to employment opportunities"
+  },
+  {
+   "id": "upnd21-p05-delivery-of-targeted-tax-incentives",
+   "page": 5,
+   "topic": "business",
+   "quote": "Delivery of targeted tax incentives for start-ups"
+  },
+  {
+   "id": "upnd21-p05-educate-motivate-the-youth-and",
+   "page": 5,
+   "topic": "youth",
+   "quote": "Educate, motivate the youth and encourage them to become successful entrepreneurs"
+  },
+  {
+   "id": "upnd21-p06-broaden-the-formal-employment-base",
+   "page": 6,
+   "topic": "jobs",
+   "quote": "Broaden the formal employment base to ensure workers are protected by the law and have access to pension and health systems"
+  },
+  {
+   "id": "upnd21-p06-implement-an-economic-diversification-programme",
+   "page": 6,
+   "topic": "jobs",
+   "quote": "Implement an economic diversification programme that prioritizes jobs-rich sectors"
+  },
+  {
+   "id": "upnd21-p06-put-in-place-a-strategy",
+   "page": 6,
+   "topic": "services",
+   "quote": "Put in place a strategy and action plan to transform the public service"
+  },
+  {
+   "id": "upnd21-p06-ensure-that-monitoring-the-implementation",
+   "page": 6,
+   "topic": "services",
+   "quote": "Ensure that monitoring the implementation and impact of various policies and projects is strengthened"
+  },
+  {
+   "id": "upnd21-p06-ensuring-that-decentralization-by-devolution",
+   "page": 6,
+   "topic": "services",
+   "quote": "ensuring that decentralization by devolution is implemented"
+  },
+  {
+   "id": "upnd21-p06-improve-the-capacities-of-local",
+   "page": 6,
+   "topic": "services",
+   "quote": "Improve the capacities of local authorities to make decisions and deliver services to the people at the local level"
+  },
+  {
+   "id": "upnd21-p06-ensure-the-equality-of-citizens",
+   "page": 6,
+   "topic": "housing",
+   "quote": "Ensure the equality of citizens to access to land wherever they may be in Zambia"
+  },
+  {
+   "id": "upnd21-p06-review-the-laws-governing-land",
+   "page": 6,
+   "topic": "housing",
+   "quote": "Review the laws governing land, and the way land is allocated to Zambians and non-Zambians"
+  },
+  {
+   "id": "upnd21-p06-ensure-future-urban-developments-fit",
+   "page": 6,
+   "topic": "housing",
+   "quote": "Ensure future urban developments fit with the ethos and image of the town or city, whilst reserving land for recreational facilities and activities"
+  },
+  {
+   "id": "upnd21-p07-ensuring-that-the-president-has",
+   "page": 7,
+   "topic": "services",
+   "quote": "Ensuring that the President has regular question and answer sessions with media, parliament and opposition leaders"
+  },
+  {
+   "id": "upnd21-p07-subject-all-senior-public-officials",
+   "page": 7,
+   "topic": "services",
+   "quote": "Subject all senior public officials to performance-based contracts"
+  },
+  {
+   "id": "upnd21-p07-guarantee-the-independence-of-the",
+   "page": 7,
+   "topic": "services",
+   "quote": "Guarantee the independence of the judiciary"
+  },
+  {
+   "id": "upnd21-p07-separate-the-offices-of-the",
+   "page": 7,
+   "topic": "services",
+   "quote": "Separate the offices of the Attorney General and Minister of Justice"
+  },
+  {
+   "id": "upnd21-p07-modernize-the-operations-of-the",
+   "page": 7,
+   "topic": "services",
+   "quote": "Modernize the operations of the judiciary to speed up the dispensation of justice"
+  },
+  {
+   "id": "upnd21-p07-widen-access-to-justice-to",
+   "page": 7,
+   "topic": "services",
+   "quote": "Widen access to justice to all, especially the disadvantaged in society"
+  },
+  {
+   "id": "upnd21-p07-promote-climateresilient-public-infrastructure-while",
+   "page": 7,
+   "topic": "plans",
+   "quote": "Promote climate-resilient public infrastructure, while strengthening the framework of disaster risk management"
+  },
+  {
+   "id": "upnd21-p07-invest-in-actions-such-as",
+   "page": 7,
+   "topic": "plans",
+   "quote": "Invest in actions such as afforestation, catchment area conservation and improved landscape management"
+  },
+  {
+   "id": "upnd21-p08-build-the-capacity-of-local",
+   "page": 8,
+   "topic": "plans",
+   "quote": "Build the capacity of local governments to manage the impacts of climate change"
+  },
+  {
+   "id": "upnd21-p08-establish-special-fast-track-anticorruption",
+   "page": 8,
+   "topic": "corruption",
+   "quote": "Establish special fast track Anti-Corruption Courts to clear the backlog of outstanding corruption cases",
+   "assessment": {
+    "status": "fulfilled",
+    "found": "The Judiciary set up the Economic and Financial Crimes Court in 2022 as a specialised fast-track court for corruption cases. We have not measured how much of the backlog it has cleared.",
+    "sources": [
+     {
+      "name": "Judiciary of Zambia, Annual Report 2022",
+      "url": "https://judiciaryzambia.com/wp-content/uploads/2025/02/The-Judiciary-of-Zambia-Annual-Report2022.pdf"
+     }
+    ],
+    "date": "2026-12-31"
+   }
+  },
+  {
+   "id": "upnd21-p08-ensure-that-all-unclassified-public",
+   "page": 8,
+   "topic": "corruption",
+   "quote": "Ensure that all unclassified public records are readily available and open to the public for scrutiny"
+  },
+  {
+   "id": "upnd21-p08-ensure-selfreported-annual-declaration-of",
+   "page": 8,
+   "topic": "corruption",
+   "quote": "Ensure self-reported annual declaration of the new wealth of government officials"
+  },
+  {
+   "id": "upnd21-p08-conduct-lifestyle-audits-with-any",
+   "page": 8,
+   "topic": "corruption",
+   "quote": "Conduct lifestyle audits with any civil servant found wanting"
+  },
+  {
+   "id": "upnd21-p09-ensure-access-to-affordable-agricultural",
+   "page": 9,
+   "topic": "agriculture",
+   "quote": "Ensure access to affordable agricultural inputs such as fertilizers, chemicals and pesticides, and machinery"
+  },
+  {
+   "id": "upnd21-p09-partner-with-the-private-sector",
+   "page": 9,
+   "topic": "agriculture",
+   "quote": "Partner with the private sector to ease access to, and ensure availability of low-cost finance to farmers"
+  },
+  {
+   "id": "upnd21-p09-establish-agroinput-manufacturing-industries-in",
+   "page": 9,
+   "topic": "agriculture",
+   "quote": "Establish agro-input manufacturing industries in partnership with the private sector to produce seed, fertilizer and implements"
+  },
+  {
+   "id": "upnd21-p09-promote-the-establishment-of-permanent",
+   "page": 9,
+   "topic": "agriculture",
+   "quote": "Promote the establishment of permanent agro-dealer networks across the country"
+  },
+  {
+   "id": "upnd21-p09-enhance-agricultural-diversification-away-from",
+   "page": 9,
+   "topic": "agriculture",
+   "quote": "Enhance agricultural diversification away from maize to mitigate natural shocks such as drought by growing drought-resistant crops"
+  },
+  {
+   "id": "upnd21-p10-promote-farmer-clubs-and-agricultural",
+   "page": 10,
+   "topic": "agriculture",
+   "quote": "Promote farmer clubs and agricultural cooperatives to increase economies of scale as well as enhance bargaining power"
+  },
+  {
+   "id": "upnd21-p10-prioritize-the-grading-of-rural",
+   "page": 10,
+   "topic": "roads",
+   "quote": "Prioritize the grading of rural roads to open up rural areas for enhanced agricultural production"
+  },
+  {
+   "id": "upnd21-p10-the-establishment-of-an-agrarian",
+   "page": 10,
+   "topic": "agriculture",
+   "quote": "the establishment of an agrarian financing bank targeting only agricultural-related business",
+   "assessment": {
+    "status": "unverifiable",
+    "found": "The government started a credit facility for farmers in 2023, paid through existing banks such as Natsave, Indo Zambia Bank and Zanaco. We found no confirmation that a separate bank for farming was opened. If you have official information, please send it to us.",
+    "sources": [
+     {
+      "name": "Minister of Agriculture in Parliament, 13 February 2025",
+      "url": "https://www.parliament.gov.zm/sites/default/files/images/publication_docs/Ministerial%20Statement%20on%20the%20Status%20of%20Sustainable%20Agriculture%20Financing%20Facility.pdf"
+     }
+    ],
+    "date": "2026-12-31"
+   }
+  },
+  {
+   "id": "upnd21-p10-encourage-value-chain-addition-and",
+   "page": 10,
+   "topic": "agriculture",
+   "quote": "Encourage value chain addition and agro-processing to improve the gross margins for farmers"
+  },
+  {
+   "id": "upnd21-p10-increase-the-youth-and-womens",
+   "page": 10,
+   "topic": "agriculture",
+   "quote": "Increase the youth and women's access to farm inputs and agricultural technology, such as machinery to increase productivity"
+  },
+  {
+   "id": "upnd21-p10-revive-and-strengthen-all-farmer",
+   "page": 10,
+   "topic": "agriculture",
+   "quote": "Revive and strengthen all farmer training and research institutes across the country"
+  },
+  {
+   "id": "upnd21-p10-increase-funding-for-agricultural-extension",
+   "page": 10,
+   "topic": "agriculture",
+   "quote": "Increase funding for agricultural extension services"
+  },
+  {
+   "id": "upnd21-p10-promote-mechanization-of-agriculture-with",
+   "page": 10,
+   "topic": "agriculture",
+   "quote": "Promote mechanization of agriculture with appropriate technology to enhance growth and productivity"
+  },
+  {
+   "id": "upnd21-p10-pilot-communityowned-commercial-farming-enterprises",
+   "page": 10,
+   "topic": "agriculture",
+   "quote": "Pilot community-owned commercial farming enterprises in each district"
+  },
+  {
+   "id": "upnd21-p10-develop-and-rehabilitate-communal-infrastructure",
+   "page": 10,
+   "topic": "agriculture",
+   "quote": "Develop and rehabilitate communal infrastructure such as dip-tanks and agricultural camps"
+  },
+  {
+   "id": "upnd21-p10-ensure-an-end-to-load",
+   "page": 10,
+   "topic": "power",
+   "quote": "ensure an end to load shedding whilst ensuring sufficient capacity to power our economic growth ambition"
+  },
+  {
+   "id": "upnd21-p10-the-implementation-of-an-ambitious",
+   "page": 10,
+   "topic": "power",
+   "quote": "the implementation of an ambitious Renewable Energy Investment Plan that will improve the energy mix"
+  },
+  {
+   "id": "upnd21-p10-ensure-sufficient-generation-in-each",
+   "page": 10,
+   "topic": "power",
+   "quote": "ensure sufficient generation in each province"
+  },
+  {
+   "id": "upnd21-p10-minimize-transmission-and-distribution-losses",
+   "page": 10,
+   "topic": "power",
+   "quote": "Minimize transmission and distribution losses and enhance the overall reliability of the electricity network"
+  },
+  {
+   "id": "upnd21-p10-scaleup-the-program-of-rural",
+   "page": 10,
+   "topic": "power",
+   "quote": "Scale-up the program of rural electrification through the extension of the grid network and deployment of off-grid electrification solutions"
+  },
+  {
+   "id": "upnd21-p11-restructure-zesco-to-improve-its",
+   "page": 11,
+   "topic": "power",
+   "quote": "Restructure ZESCO to improve its operations, autonomy and efficiency"
+  },
+  {
+   "id": "upnd21-p11-restructure-the-fuel-supply-model",
+   "page": 11,
+   "topic": "fuel",
+   "quote": "Restructure the fuel supply model to ensure fuel security and removal of middle men from the supply chain",
+   "assessment": {
+    "status": "partial",
+    "found": "In April 2025 the TAZAMA pipeline was opened to several fuel companies, which bid against each other to bring in diesel. In June 2026 it was reported that one supplier had been given exclusive use of the pipeline until September, as an emergency measure.",
+    "sources": [
+     {
+      "name": "Energy Regulation Board, 24 December 2025",
+      "url": "https://www.erb.org.zm/wp-content/uploads/PressStatements/END-OF-YEAR-PRESS-STATEMENT-BY-THE-ERB-DG-24-DECEMBER-2025.pdf"
+     },
+     {
+      "name": "Rigzone, 19 June 2026",
+      "url": "https://www.rigzone.com/news/wire/vitol_supplies_emergency_fuel_to_zambia_in_imfopposed_deal-19-jun-2026-183957-article/"
+     }
+    ],
+    "date": "2026-12-31"
+   }
+  },
+  {
+   "id": "upnd21-p11-undertake-a-major-mining-sector",
+   "page": 11,
+   "topic": "mining",
+   "quote": "Undertake a major mining sector policy reform including tax and administration policies reforms"
+  },
+  {
+   "id": "upnd21-p11-enhance-monitoring-and-oversight-mechanisms",
+   "page": 11,
+   "topic": "mining",
+   "quote": "Enhance monitoring and oversight mechanisms and technologies to reliably ascertain the volume and content of mining output for taxation purposes"
+  },
+  {
+   "id": "upnd21-p11-promote-smallscale-mining",
+   "page": 11,
+   "topic": "mining",
+   "quote": "Promote small-scale mining"
+  },
+  {
+   "id": "upnd21-p11-put-in-place-a-policy",
+   "page": 11,
+   "topic": "mining",
+   "quote": "Put in place a policy and plan to facilitate local ownership and increased participation of Zambian players in the industry"
+  },
+  {
+   "id": "upnd21-p11-put-in-place-a-national",
+   "page": 11,
+   "topic": "mining",
+   "quote": "Put in place a national supplier development policy for the mining industry"
+  },
+  {
+   "id": "upnd21-p11-put-in-place-a-robust",
+   "page": 11,
+   "topic": "economy",
+   "quote": "Put in place a robust tourism marketing"
+  },
+  {
+   "id": "upnd21-p11-ensuring-each-province-has-an",
+   "page": 11,
+   "topic": "roads",
+   "quote": "Ensuring each province has an international airport for improved accessibility"
+  },
+  {
+   "id": "upnd21-p11-open-up-the-northern-tourism",
+   "page": 11,
+   "topic": "economy",
+   "quote": "Open up the northern tourism circuit to enhance tourist flows in that area of great potential"
+  },
+  {
+   "id": "upnd21-p11-enhance-involvement-of-communities-in",
+   "page": 11,
+   "topic": "economy",
+   "quote": "Enhance involvement of communities in the management of Game Management Areas"
+  },
+  {
+   "id": "upnd21-p12-bringing-advanced-technology-to-border",
+   "page": 12,
+   "topic": "roads",
+   "quote": "Bringing advanced technology to border post management to ensure efficiency and transparency in the movement of goods and people"
+  },
+  {
+   "id": "upnd21-p12-higher-prioritization-of-public-investments",
+   "page": 12,
+   "topic": "roads",
+   "quote": "higher prioritization of public investments in the maintenance, repair, rehabilitation and upgrading of rural transportation networks"
+  },
+  {
+   "id": "upnd21-p12-a-steady-rise-in-manufacturing",
+   "page": 12,
+   "topic": "industry",
+   "quote": "a steady rise in manufacturing output to at least 15 percent by 2026 and 25 percent by 2031",
+   "target": "15 percent by 2026 and 25 percent by 2031",
+   "assessment": {
+    "status": "unverifiable",
+    "found": "The manifesto does not say whether 15 percent means the share of the economy or yearly growth. Manufacturing was 9.0 percent of the economy in early 2025, and it grew by about 7.1 percent in 2025. Full figures for 2026 are not published yet.",
+    "sources": [
+     {
+      "name": "Zambia Monitor, quoting ZamStats",
+      "url": "https://www.zambiamonitor.com/?p=66379"
+     },
+     {
+      "name": "The Star, 27 March 2026",
+      "url": "https://www.thestar.com.my/news/world/2026/03/27/zambia039s-economy-expands-by-38-pct-in-2025"
+     }
+    ],
+    "date": "2026-12-31"
+   }
+  },
+  {
+   "id": "upnd21-p12-ensure-policy-linkages-with-education",
+   "page": 12,
+   "topic": "industry",
+   "quote": "Ensure policy linkages with education to build a skilled Labour market which attracts capital into target industries"
+  },
+  {
+   "id": "upnd21-p12-ensure-fiscal-discipline-and-minimize",
+   "page": 12,
+   "topic": "debt",
+   "quote": "Ensure fiscal discipline and minimize government borrowing in the local market so as not to crowd out the private sector"
+  },
+  {
+   "id": "upnd21-p13-increase-the-share-of-education",
+   "page": 13,
+   "topic": "education",
+   "quote": "Increase the share of education in the national budget in line with the country's commitment at the international level",
+   "assessment": {
+    "status": "partial",
+    "found": "Education received 11.5 percent of the national budget in 2021, 10.4 percent in 2022, 15.4 percent in 2024, 14.5 percent in 2025 and 13.1 percent in 2026. The share is higher than in 2021, but it has fallen since 2024.",
+    "sources": [
+     {
+      "name": "ZIPAR, Social Sector Brief 2025",
+      "url": "https://zipar.org.zm/wp-content/uploads/2025/09/Social-Sector-Brief-2025.pdf"
+     },
+     {
+      "name": "United Nations in Zambia, 2026 budget",
+      "url": "https://zambia.un.org/en/302642-zambia%E2%80%99s-2026-national-budget-balancing-economic-stability-social-investment"
+     }
+    ],
+    "date": "2026-12-31"
+   }
+  },
+  {
+   "id": "upnd21-p13-reform-the-bursary-and-student",
+   "page": 13,
+   "topic": "education",
+   "quote": "Reform the bursary and student loan system so that students who cannot afford to pay school or university fees can take up their places"
+  },
+  {
+   "id": "upnd21-p13-every-student-who-wants-to",
+   "page": 13,
+   "topic": "education",
+   "quote": "every student who wants to study will be able to study regardless of financial status"
+  },
+  {
+   "id": "upnd21-p13-developing-incentives-for-industry-players",
+   "page": 13,
+   "topic": "youth",
+   "quote": "Developing incentives for industry players to take on students and graduates allowing them to gain practical experience"
+  },
+  {
+   "id": "upnd21-p13-respect-support-empower-and-reward",
+   "page": 13,
+   "topic": "education",
+   "quote": "Respect, support, empower and reward our teachers, tutors and lecturers for their noble cause"
+  },
+  {
+   "id": "upnd21-p13-elearning-and-use-of-ict",
+   "page": 13,
+   "topic": "education",
+   "quote": "e-learning and use of ICT in all schools"
+  },
+  {
+   "id": "upnd21-p13-ensure-girl-children-have-equal",
+   "page": 13,
+   "topic": "education",
+   "quote": "Ensure girl children have equal access to education as boy children"
+  },
+  {
+   "id": "upnd21-p14-improve-the-quality-and-availability",
+   "page": 14,
+   "topic": "health",
+   "quote": "Improve the quality and availability of micro-community level care and health services"
+  },
+  {
+   "id": "upnd21-p14-reformation-of-the-national-health",
+   "page": 14,
+   "topic": "health",
+   "quote": "Reformation of the national health insurance system to ensure realization of benefits of the systems accrue to all citizens"
+  },
+  {
+   "id": "upnd21-p14-partner-with-the-private-sector",
+   "page": 14,
+   "topic": "health",
+   "quote": "Partner with the private sector to create centres of specialization so that Zambians can access specialized health care locally"
+  },
+  {
+   "id": "upnd21-p14-ensure-training-of-health-personnel",
+   "page": 14,
+   "topic": "health",
+   "quote": "Ensure training of health personnel meets international standards"
+  },
+  {
+   "id": "upnd21-p14-strive-to-achieve-equality-in",
+   "page": 14,
+   "topic": "youth",
+   "quote": "Strive to achieve equality in representation of gender in all position of government"
+  },
+  {
+   "id": "upnd21-p14-free-education",
+   "page": 14,
+   "topic": "education",
+   "quote": "Free education",
+   "assessment": {
+    "status": "fulfilled",
+    "found": "Since January 2022, public schools have been free from early childhood education to Grade 12. The Ministry of Education says that more than 2.3 million more learners entered school. UNICEF says the higher numbers have put schools under pressure.",
+    "sources": [
+     {
+      "name": "UNICEF, Education Budget Brief 2025",
+      "url": "https://www.unicef.org/zambia/media/7661/file/Education%20Budget%20Brief%202025.pdf.pdf"
+     },
+     {
+      "name": "Mail & Guardian, 10 February 2026",
+      "url": "https://mg.co.za/news/africa/2026-02-10-free-education-becomes-zambia-s-election-battleground/"
+     }
+    ],
+    "date": "2026-12-31"
+   }
+  },
+  {
+   "id": "upnd21-p14-a-culture-of-meritocracy-will",
+   "page": 14,
+   "topic": "services",
+   "quote": "A culture of Meritocracy will become the norm rather than the exception in making appointments to national positions"
+  },
+  {
+   "id": "upnd21-p15-providing-secure-access-to-safe",
+   "page": 15,
+   "topic": "services",
+   "quote": "providing secure access to safe potable water sources and improved sanitation facilities to 100 percent of the population in both urban and rural areas",
+   "target": "100 percent of the population"
+  },
+  {
+   "id": "upnd21-p15-revive-the-sector-advisory-group",
+   "page": 15,
+   "topic": "services",
+   "quote": "Revive the Sector Advisory Group for the WASH"
+  },
+  {
+   "id": "upnd21-p15-reform-the-public-order-act",
+   "page": 15,
+   "topic": "services",
+   "quote": "Reform the Public Order Act and prevent its abuse",
+   "assessment": {
+    "status": "outstanding",
+    "found": "Parliament passed a Public Gatherings Bill on 12 May 2026 to replace the Public Order Act. In June 2026 the President did not sign it and sent it back to Parliament. In August 2026 Amnesty International reported that the old Act was still in use.",
+    "sources": [
+     {
+      "name": "CIVICUS Monitor",
+      "url": "https://monitor.civicus.org/explore/civic-space-faces-constraints-ahead-of-2026-elections/"
+     },
+     {
+      "name": "Amnesty International, August 2026",
+      "url": "https://www.amnesty.org/en/latest/news/2026/08/zambia-stalled-reforms-risk-reversing-human-rights-gains/"
+     }
+    ],
+    "date": "2026-12-31"
+   }
+  },
+  {
+   "id": "upnd21-p15-give-autonomy-to-the-police",
+   "page": 15,
+   "topic": "services",
+   "quote": "Give autonomy to the police in the enforcement of the Act"
+  },
+  {
+   "id": "upnd21-p15-establish-an-independent-electoral-commission",
+   "page": 15,
+   "topic": "services",
+   "quote": "Establish an independent Electoral Commission where the selection of commissioners will no longer be at the discretion of the sitting Republican President"
+  },
+  {
+   "id": "upnd21-p16-complete-the-constitutional-reform-agenda",
+   "page": 16,
+   "topic": "services",
+   "quote": "Complete the constitutional reform agenda, anchored on broad-based consensus among all Zambians"
+  },
+  {
+   "id": "upnd21-p16-revive-the-process-of-expanding",
+   "page": 16,
+   "topic": "services",
+   "quote": "Revive the process of expanding the Bill of Rights to integrate Economic, Social and Cultural Rights"
+  },
+  {
+   "id": "upnd21-p16-depoliticize-the-public-service",
+   "page": 16,
+   "topic": "services",
+   "quote": "Depoliticize the public service"
+  },
+  {
+   "id": "upnd21-p16-a-significantly-increased-cdf-to",
+   "page": 16,
+   "topic": "services",
+   "quote": "a significantly increased CDF to a million dollars per constituency",
+   "target": "1 million dollars per constituency",
+   "assessment": {
+    "status": "fulfilled",
+    "found": "The Constituency Development Fund went up from K1.6 million per constituency in 2021 to K40 million in 2026. At any exchange rate below K40 to the dollar, that is more than one million dollars. In October 2026 the Finance Minister said the 2027 amount would be lower than first planned.",
+    "sources": [
+     {
+      "name": "UNDP and ZIPAR on the 2026 budget",
+      "url": "https://www.undp.org/zambia/press-releases/zambias-2026-national-budget-balancing-economic-stability-social-investment"
+     },
+     {
+      "name": "Lusaka Times, 12 October 2026",
+      "url": "https://www.lusakatimes.com/2026/10/12/government-to-cut-next-years-cdf-as-maize-overspend-squeezes-treasury/"
+     }
+    ],
+    "date": "2026-12-31"
+   }
+  },
+  {
+   "id": "upnd21-p16-immediately-stopping-excessive-public-expenditure",
+   "page": 16,
+   "topic": "debt",
+   "quote": "immediately stopping excessive public expenditure and borrowing upon the formation of the government",
+   "target": "immediately"
+  },
+  {
+   "id": "upnd21-p16-allow-the-national-assembly-to",
+   "page": 16,
+   "topic": "debt",
+   "quote": "allow the National Assembly to approve all loans and guarantees to be contracted by the State",
+   "assessment": {
+    "status": "partial",
+    "found": "The Public Debt Management Act, No. 15 of 2022, gives the National Assembly a role in approving borrowing. A 2025 paper by a budget analyst of the Parliamentary Budget Office says that Parliament approves yearly borrowing plans and has limited power over single loans.",
+    "sources": [
+     {
+      "name": "National Assembly of Zambia",
+      "url": "https://www.parliament.gov.zm/node/10236"
+     },
+     {
+      "name": "Westminster Foundation for Democracy, 2025",
+      "url": "https://www.wfd.org/sites/default/files/2025-04/WFD_AF~2.PDF"
+     }
+    ],
+    "date": "2026-12-31"
+   }
+  },
+  {
+   "id": "upnd21-p16-streamline-the-reporting-of-public",
+   "page": 16,
+   "topic": "debt",
+   "quote": "Streamline the reporting of public debt and ensure full disclosure"
+  },
+  {
+   "id": "upnd21-p16-creating-a-national-debt-management",
+   "page": 16,
+   "topic": "debt",
+   "quote": "creating a national debt management office as an autonomous agency",
+   "assessment": {
+    "status": "partial",
+    "found": "The Public Debt Management Act, No. 15 of 2022, created a Debt Management Office. The law places it inside the finance ministry, while the manifesto promised an autonomous agency.",
+    "sources": [
+     {
+      "name": "Public Debt Management Act, section 5",
+      "url": "https://www.zambialaws.com/p/3702-public-debt-management-act"
+     }
+    ],
+    "date": "2026-12-31"
+   }
+  },
+  {
+   "id": "upnd21-p16-establish-a-robust-and-independent",
+   "page": 16,
+   "topic": "spending",
+   "quote": "Establish a robust and independent complaints review mechanism"
+  },
+  {
+   "id": "upnd21-p16-enforce-the-publication-on-a",
+   "page": 16,
+   "topic": "spending",
+   "quote": "Enforce the publication on a e-platform of contract awards notices along with details of all bids and rational for selection to ensure transparency in contract awards"
+  },
+  {
+   "id": "upnd21-p17-to-allow-the-option-of",
+   "page": 17,
+   "topic": "living",
+   "quote": "To allow the option of partial withdraw of pension contribution for the specific purpose of investment",
+   "assessment": {
+    "status": "fulfilled",
+    "found": "A law signed in April 2023 lets members of NAPSA take out 20 percent of their pension savings once, before they retire. NAPSA reported that it had paid K10.1 billion to 487,389 members.",
+    "sources": [
+     {
+      "name": "NAPSA",
+      "url": "https://napsa.co.zm/?p=9278"
+     },
+     {
+      "name": "Lusaka Times, April 2023",
+      "url": "https://www.lusakatimes.com/?p=414221"
+     }
+    ],
+    "date": "2026-12-31"
+   }
+  },
+  {
+   "id": "upnd21-p17-adequacy-of-retirement-benefits",
+   "page": 17,
+   "topic": "living",
+   "quote": "Adequacy of retirement benefits"
+  },
+  {
+   "id": "upnd21-p17-reform-the-personal-income-tax",
+   "page": 17,
+   "topic": "living",
+   "quote": "Reform the personal income tax regime by removing several regressive elements that favour high income taxpayers at the expense of low-income households"
+  },
+  {
+   "id": "upnd21-p17-address-the-proliferation-of-regulatory",
+   "page": 17,
+   "topic": "business",
+   "quote": "Address the proliferation of regulatory and licensing fees at all levels of government that increase compliance costs and corruption"
+  },
+  {
+   "id": "upnd21-p17-enacting-a-consultatively-established-freedom",
+   "page": 17,
+   "topic": "services",
+   "quote": "enacting a consultatively established Freedom of Information Act",
+   "assessment": {
+    "status": "fulfilled",
+    "found": "Parliament passed the Access to Information Act, No. 24 of 2023. It came into force on 25 June 2024, with a grace period for public bodies until 25 June 2026.",
+    "sources": [
+     {
+      "name": "Human Rights Commission of Zambia",
+      "url": "https://hrc.org.zm/wp-content/uploads/2026/05/Access_to_nformation_-Brochure.pdf"
+     },
+     {
+      "name": "National Assembly of Zambia",
+      "url": "https://www.parliament.gov.zm/node/11547"
+     }
+    ],
+    "date": "2026-12-31"
+   }
+  },
+  {
+   "id": "upnd21-p18-put-in-place-export-financing",
+   "page": 18,
+   "topic": "business",
+   "quote": "Put in place export financing support instruments to support Zambian businesses"
+  },
+  {
+   "id": "upnd21-p18-develop-national-export-trade-strategies",
+   "page": 18,
+   "topic": "industry",
+   "quote": "Develop national export trade strategies"
+  },
+  {
+   "id": "upnd21-p18-ensure-that-professional-personnel-some",
+   "page": 18,
+   "topic": "plans",
+   "quote": "Ensure that professional personnel, some of whom the country has trained at a high cost, are allowed to represent the country in our foreign missions"
+  }
+ ]
+}

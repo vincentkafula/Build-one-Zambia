@@ -8,27 +8,52 @@ import * as facts from './facts.js';
 import { PLATFORMS } from './platforms.js';
 
 export const LANGUAGES = { en: 'English', bem: 'Bemba', nya: 'Nyanja', toi: 'Tonga', loz: 'Lozi', kqn: 'Kaonde', lun: 'Lunda', lue: 'Luvale' };
-export const ready = () => !!process.env.ANTHROPIC_API_KEY;
+export const ready = () => !!provider().key();
 const LIMIT = () => Number(process.env.AI_DAILY_LIMIT) || 300;
 const today = () => new Date().toISOString().slice(0, 10);
 export const usedToday = () => { const d = kv.get('boz:ai:day'); return d?.date === today() ? d.count : 0; };
 export const dailyLimit = LIMIT;
 
+// ─── Money ───────────────────────────────────────────────────────────────────
+const MONTH = 'boz:ai:month', BUDGET = 'boz:ai:budget';
+const month = () => new Date().toISOString().slice(0, 7);
+// Prices in US dollars for one million tokens. An estimate: the bill of the provider counts.
+const PRICE = () => ({ in: Number(process.env.AI_PRICE_IN) || 3, out: Number(process.env.AI_PRICE_OUT) || 15 });
+export function spending() { const m = kv.get(MONTH), b = kv.get(BUDGET); return { ready: ready(), provider: ready() ? provider().name : null, month: month(), spent: m?.month === month() ? m.usd : 0, texts: m?.month === month() ? m.texts : 0, budget: b ?? (Number(process.env.AI_MONTHLY_BUDGET) || 10) }; }
+export function setBudget(usd) { const n = Number(usd); if (!(n >= 0 && n <= 1000)) throw new Error('Please enter an amount from 0 to 1000 dollars.'); kv.set(BUDGET, n); return spending(); }
+function count(usage) { const s = spending(), p = PRICE(); kv.set(MONTH, { month: month(), texts: s.texts + 1, usd: s.spent + ((Number(usage?.input_tokens) || 0) * p.in + (Number(usage?.output_tokens) || 0) * p.out) / 1e6 }); }
+
+// ─── Providers ───────────────────────────────────────────────────────────────
+// A provider answers { text, usage }. To add another one, write it here and set AI_PROVIDER.
+const PROVIDERS = {
+  anthropic: {
+    name: 'Claude by Anthropic', key: () => process.env.ANTHROPIC_API_KEY,
+    async ask(system, prompt, maxTokens) {
+      let r, data;
+      try {
+        r = await fetch(`${process.env.ANTHROPIC_API_URL || 'https://api.anthropic.com'}/v1/messages`, {
+          method: 'POST', headers: { 'x-api-key': process.env.ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' },
+          body: JSON.stringify({ model: process.env.ANTHROPIC_MODEL || 'claude-sonnet-5-6', max_tokens: maxTokens, system, messages: [{ role: 'user', content: prompt }] }),
+          signal: AbortSignal.timeout(110_000),
+        });
+        data = await r.json();
+      } catch { throw new Error('The writing assistant did not answer. Please try again.'); }
+      if (!r.ok) { console.error('[ai]', r.status, data?.error?.message); throw new Error(r.status === 401 ? 'The writing assistant key is not accepted. Please check ANTHROPIC_API_KEY.' : 'The writing assistant is not available right now. Please try again.'); }
+      return { text: (data.content || []).filter(b => b.type === 'text').map(b => b.text).join(''), usage: data.usage };
+    },
+  },
+};
+const provider = () => PROVIDERS[process.env.AI_PROVIDER || 'anthropic'] || PROVIDERS.anthropic;
+
 async function ask(system, prompt, maxTokens = 8000) {
   if (!ready()) throw new Error('The writing assistant is not connected yet. Add ANTHROPIC_API_KEY on the server (see the setup guide).');
   if (usedToday() >= LIMIT()) throw new Error('The writing assistant has reached its limit for today. Please try again tomorrow.');
+  const m = spending();
+  if (m.spent >= m.budget) throw new Error(`The writing assistant has used its budget of $${m.budget} for this month.`);
   kv.set('boz:ai:day', { date: today(), count: usedToday() + 1 });
-  let r, data;
-  try {
-    r = await fetch(`${process.env.ANTHROPIC_API_URL || 'https://api.anthropic.com'}/v1/messages`, {
-      method: 'POST', headers: { 'x-api-key': process.env.ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' },
-      body: JSON.stringify({ model: process.env.ANTHROPIC_MODEL || 'claude-sonnet-5-6', max_tokens: maxTokens, system, messages: [{ role: 'user', content: prompt }] }),
-      signal: AbortSignal.timeout(110_000),
-    });
-    data = await r.json();
-  } catch { throw new Error('The writing assistant did not answer. Please try again.'); }
-  if (!r.ok) { console.error('[ai]', r.status, data?.error?.message); throw new Error(r.status === 401 ? 'The writing assistant key is not accepted. Please check ANTHROPIC_API_KEY.' : 'The writing assistant is not available right now. Please try again.'); }
-  return (data.content || []).filter(b => b.type === 'text').map(b => b.text).join('');
+  const { text, usage } = await provider().ask(system, prompt, maxTokens);
+  count(usage);
+  return text;
 }
 function json(text) {
   const from = text.search(/[[{]/), to = Math.max(text.lastIndexOf(']'), text.lastIndexOf('}'));

@@ -1,0 +1,150 @@
+[
+ {
+  "file": "agriculture-mechanisation.jpg",
+  "name": "Modern farm machines",
+  "topics": [
+   "agriculture"
+  ],
+  "width": 1600,
+  "height": 900
+ },
+ {
+  "file": "harvester.jpg",
+  "name": "Combine harvester",
+  "topics": [
+   "agriculture"
+  ],
+  "width": 1600,
+  "height": 901
+ },
+ {
+  "file": "planter.jpg",
+  "name": "Tractor and planter",
+  "topics": [
+   "agriculture"
+  ],
+  "width": 1600,
+  "height": 901
+ },
+ {
+  "file": "plow.jpg",
+  "name": "Tractor ploughing a field",
+  "topics": [
+   "agriculture"
+  ],
+  "width": 1600,
+  "height": 901
+ },
+ {
+  "file": "housing.jpg",
+  "name": "Modern homes",
+  "topics": [
+   "housing"
+  ],
+  "width": 1600,
+  "height": 900
+ },
+ {
+  "file": "tower-crane.jpg",
+  "name": "Building site with a crane",
+  "topics": [
+   "housing",
+   "jobs",
+   "plans"
+  ],
+  "width": 1600,
+  "height": 901
+ },
+ {
+  "file": "mining.jpg",
+  "name": "Mine and copper",
+  "topics": [
+   "mining"
+  ],
+  "width": 1600,
+  "height": 900
+ },
+ {
+  "file": "stone-crusher.jpg",
+  "name": "Stone crusher",
+  "topics": [
+   "mining",
+   "industry",
+   "roads"
+  ],
+  "width": 1600,
+  "height": 901
+ },
+ {
+  "file": "road-building.jpg",
+  "name": "Road building",
+  "topics": [
+   "roads",
+   "jobs",
+   "plans"
+  ],
+  "width": 1600,
+  "height": 901
+ },
+ {
+  "file": "transport-infrastructure.jpg",
+  "name": "Roads, rail and an airport",
+  "topics": [
+   "roads",
+   "plans"
+  ],
+  "width": 1600,
+  "height": 900
+ },
+ {
+  "file": "power-plant.jpg",
+  "name": "Power plant",
+  "topics": [
+   "power"
+  ],
+  "width": 1200,
+  "height": 643
+ },
+ {
+  "file": "processing-plant.jpg",
+  "name": "Processing plant",
+  "topics": [
+   "industry",
+   "jobs"
+  ],
+  "width": 1200,
+  "height": 751
+ },
+ {
+  "file": "youth-classroom.jpg",
+  "name": "Teacher and learners",
+  "topics": [
+   "education",
+   "youth"
+  ],
+  "width": 1536,
+  "height": 1024
+ },
+ {
+  "file": "national-assembly.jpg",
+  "name": "National Assembly of Zambia",
+  "topics": [
+   "debt",
+   "spending",
+   "services",
+   "corruption"
+  ],
+  "width": 1600,
+  "height": 900
+ },
+ {
+  "file": "state-house.jpg",
+  "name": "State House",
+  "topics": [
+   "services",
+   "spending"
+  ],
+  "width": 1600,
+  "height": 900
+ }
+]

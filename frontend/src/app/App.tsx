@@ -42,6 +42,7 @@ const AboutEventsPage      = lazy(() => import('./pages/main/AboutEventsPage'));
 const ChatAssistant        = lazy(() => import('./components/ChatAssistant').then(m => ({ default: m.ChatAssistant })));
 const PrivacyPolicyPage    = lazy(() => import('./pages/main/PrivacyPolicyPage'));
 const EmailNewsPage    = lazy(() => import('./pages/main/EmailNewsPage'));
+const PromisesPage     = lazy(() => import('./pages/main/PromisesPage'));
 const ReturnPolicyPage     = lazy(() => import('./pages/main/ReturnPolicyPage'));
 const TermsOfServicePage   = lazy(() => import('./pages/main/TermsOfServicePage'));
 const PressStatementsPage  = lazy(() => import('./pages/main/PressStatementsPage'));
@@ -135,6 +136,7 @@ const MainLayout = memo(function MainLayout() {
               <Route path="/terms"              element={<TermsOfServicePage />} />
               <Route path="/privacy"            element={<PrivacyPolicyPage />} />
               <Route path="/email"              element={<EmailNewsPage />} />
+              <Route path="/promises"           element={<PromisesPage />} />
               <Route path="/returns"            element={<ReturnPolicyPage />} />
               <Route path="/campaign"            element={<CampaignPage />} />
               <Route path="/pages"               element={<PagesPage />} />

@@ -33,6 +33,10 @@ import * as campaigns from './campaigns.js';
 import * as posts from './social/posts.js';
 import * as platforms from './social/platforms.js';
 import * as autopilot from './social/autopilot.js';
+import * as library from './social/library.js';
+import * as manifesto from './social/manifesto.js';
+import * as monitor from './social/monitor.js';
+import * as images from './social/images.js';
 import * as media from './social/media.js';
 import * as facts from './social/facts.js';
 import * as ai from './social/ai.js';
@@ -3422,13 +3426,45 @@ const who = (req) => req.user.username;
 const note = (req, type, target, detail) => security.recordEvent(req, type, { target, detail });
 app.get(`${BASE}/media/:file`, (req, res) => media.serve(req, res).catch(() => res.status(500).end()));
 social('get', '/overview', () => ({
-  counts: posts.counts(), settings: posts.settings(), accounts: platforms.listAccounts(), platforms: platforms.PLATFORMS, categories: facts.CATEGORIES, languages: ai.LANGUAGES,
+  counts: posts.counts(), settings: posts.settings(), accounts: platforms.listAccounts(), platforms: platforms.PLATFORMS, later: platforms.LATER, auto: !!kv.get('boz:autopilot')?.on, categories: facts.CATEGORIES, languages: ai.LANGUAGES,
   setup: { meta: platforms.configured('meta'), threads: platforms.configured('threads'), ai: ai.ready(), vault: vault.ready(), metaCallback: platforms.callbackUrl('meta'), threadsCallback: platforms.callbackUrl('threads') },
   ai: { used: ai.usedToday(), limit: ai.dailyLimit() }, facts: { approved: facts.list({ status: 'approved' }).length, waiting: facts.list({ status: 'waiting' }).length },
 }));
 social('put', '/settings', req => { posts.saveSettings(req.body || {}); note(req, 'social_settings_changed'); return { settings: posts.settings() }; });
 social('get', '/autopilot', () => autopilot.status());
-social('put', '/autopilot', req => { const s = autopilot.save(req.body || {}); note(req, s.settings.on ? 'autopilot_on' : 'autopilot_off', '', s.settings.times.join(', ')); return s; });
+social('put', '/autopilot', async req => { const s = await autopilot.save(req.body || {}); note(req, s.settings.on ? 'autopilot_on' : 'autopilot_off', '', s.settings.times.join(', ')); return s; });
+social('post', '/pause', req => { const p = posts.pause(who(req), req.body?.reason); note(req, 'publishing_paused', '', p.reason); return autopilot.status(); });
+social('post', '/resume', async req => { const late = posts.resume(who(req)); note(req, 'publishing_resumed', '', `${late} late posts taken off the calendar`); return { ...(await autopilot.status()), late }; });
+social('put', '/ai-budget', req => { const s = ai.setBudget(req.body?.budget); note(req, 'ai_budget_changed', '', `$${s.budget}`); return s; });
+
+// Content library
+social('get', '/library', async req => ({ ...(await library.list(req.query)), stats: await library.stats(), kinds: library.KINDS, topics: library.TOPICS, repeatDays: library.REPEAT_DAYS }));
+social('post', '/library', async req => { const r = await library.add([{ ...req.body, kind: 'message', status: 'ready' }], who(req)); if (!r.added) throw new Error(r.short ? 'Please write a longer message.' : 'The same or nearly the same message is already in the library.'); return r; });
+app.post(`${BASE}/social/library/import`, ...mailAdmin, express.text({ type: '*/*', limit: '60mb' }), mailRoute(async req => { const items = library.fromCsv(req.body); if (items.length > 100_000) throw new Error('At most 100,000 messages in one file.'); const r = await library.add(items, who(req)); note(req, 'library_import', '', `${r.added} of ${items.length}`); return { ...r, total: items.length }; }));
+social('post', '/library/status', async req => { const n = await library.setStatus([].concat(req.body?.ids || []), req.body?.status, who(req)); note(req, 'library_status', '', `${n} ${req.body?.status}`); return { changed: n }; });
+social('put', '/library/:id', async req => { const item = await library.save(req.params.id, req.body || {}, who(req)); note(req, 'library_changed', item.title); return { item }; });
+social('delete', '/library/:id', async req => { await library.remove([req.params.id]); note(req, 'library_removed', req.params.id); return { success: true }; });
+social('get', '/site-images', () => ({ images: images.all() }));
+social('put', '/site-images/:id', req => { images.setTopics(req.params.id, req.body || {}, library.TOPICS); return { images: images.all() }; });
+
+// Promise tracker
+social('get', '/promises', req => ({ promises: manifesto.list(req.query), counts: manifesto.counts(), documents: manifesto.documents(), statuses: manifesto.STATUS, topics: library.TOPICS }));
+social('post', '/promises', async req => ({ promise: await manifesto.save(null, req.body || {}) }));
+social('post', '/promises/confirm', async req => { const n = await manifesto.confirm([].concat(req.body?.ids || []), who(req)); note(req, 'promise_checks_confirmed', '', `${n}`); return { confirmed: n }; });
+app.post(`${BASE}/social/promises/read`, ...mailAdmin, express.raw({ type: 'application/pdf', limit: '30mb' }), mailRoute(req => manifesto.readPdf(req.body)));
+social('post', '/promises/import', async req => { const r = await manifesto.importFound(req.body || {}, who(req)); note(req, 'manifesto_added', req.body?.name, `${r.added} promises`); return r; });
+social('put', '/promises/:id', async req => ({ promise: await manifesto.save(req.params.id, req.body || {}) }));
+social('post', '/promises/:id/assess', async req => { const promise = await manifesto.assess(req.params.id, req.body || {}, who(req)); note(req, 'promise_checked', promise.quote.slice(0, 80), promise.assessment?.status || 'unchecked'); return { promise }; });
+social('delete', '/promises/:id', async req => { await manifesto.remove(req.params.id); note(req, 'promise_removed', req.params.id); return { success: true }; });
+app.get(`${BASE}/promises`, lookupLimiter, (req, res) => res.set('Cache-Control', 'public, max-age=300').json(manifesto.forPublic()));
+
+// News watch
+social('get', '/news', req => ({ ...monitor.list(req.query), status: monitor.status(), topics: library.TOPICS }));
+social('post', '/news/refresh', () => monitor.refresh());
+social('post', '/news/figures', async () => ({ changed: await monitor.refreshFigures(), status: monitor.status() }));
+social('post', '/news/sources', async req => { const s = await monitor.saveSource(req.body || {}); note(req, 'news_source_saved', req.body?.name, req.body?.official ? 'official' : ''); return s; });
+social('delete', '/news/sources/:id', req => { note(req, 'news_source_removed', req.params.id); return monitor.removeSource(req.params.id); });
+social('post', '/news/:id/release', async req => { await monitor.release(req.params.id, who(req)); note(req, 'news_released', req.params.id); return { success: true }; });
 social('post', '/connect/:provider', req => ({ url: platforms.connectUrl(['meta', 'threads'].includes(req.params.provider) ? req.params.provider : '', who(req)) }));
 social('post', '/accounts/select', req => { platforms.selectAccount(req.body?.id); return { accounts: platforms.listAccounts() }; });
 social('post', '/accounts/disconnect', req => { const a = platforms.getAccount(req.body?.id); platforms.disconnect(req.body?.id); note(req, 'social_account_disconnected', a?.name); return { accounts: platforms.listAccounts() }; });
@@ -3733,6 +3769,7 @@ app.listen(PORT, '0.0.0.0', () => {
   campaigns.startMailer();
   posts.start();
   autopilot.start();
+  monitor.start();
   setInterval(reports.saveVisits, 60_000).unref();
   assistant.cleanUp();
   setInterval(assistant.cleanUp, 12 * 3_600_000).unref();
