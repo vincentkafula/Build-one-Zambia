@@ -6,6 +6,21 @@ import { withSeo, seoFor, sitemap, SITE, PAGES, INDEXNOW_KEY } from './seo.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const app = express();
+app.disable('x-powered-by');
+// Browser protections for every page: no other website may show ours inside a
+// frame, files are never guessed to be scripts, and only https is used.
+app.use((req, res, next) => {
+  res.set({
+    'X-Frame-Options': 'SAMEORIGIN',
+    'Content-Security-Policy': "frame-ancestors 'self'; object-src 'self' blob:; base-uri 'self'",
+    'X-Content-Type-Options': 'nosniff',
+    'Referrer-Policy': 'strict-origin-when-cross-origin',
+    'Strict-Transport-Security': 'max-age=31536000',
+    'Permissions-Policy': 'camera=(self), microphone=(self), geolocation=(), usb=()',
+  });
+  next();
+});
+const MAX_BODY = 65 * 1024 * 1024; // a little over the biggest upload the backend accepts
 const PORT = process.env.PORT || 3000;
 const DIST = path.join(__dirname, 'dist');
 
@@ -56,7 +71,12 @@ async function proxyToBackend(req, res, targetPath) {
     if (!['GET', 'HEAD'].includes(req.method)) {
       body = await new Promise((resolve, reject) => {
         const chunks = [];
-        req.on('data', c => chunks.push(c));
+        let size = 0;
+        req.on('data', c => {
+          size += c.length;
+          if (size > MAX_BODY) return reject(Object.assign(new Error('too big'), { name: 'TooBig' }));
+          chunks.push(c);
+        });
         req.on('end', () => resolve(Buffer.concat(chunks)));
         req.on('error', reject);
       });
@@ -83,7 +103,10 @@ async function proxyToBackend(req, res, targetPath) {
     res.end(buffer);
   } catch (err) {
     console.error(`[proxy] ${req.method} ${url} → ERROR: ${err.name}: ${err.message}`);
-    if (err.name === 'TimeoutError') {
+    if (err.name === 'TooBig') {
+      res.status(413).set('Connection', 'close').json({ error: 'This file is too big.' });
+      res.on('finish', () => req.destroy());
+    } else if (err.name === 'TimeoutError') {
       res.status(504).json({ error: 'The server took too long to answer. Please try again.' });
     } else {
       res.status(502).json({ error: 'The server cannot be reached right now. Please try again in a moment.' });

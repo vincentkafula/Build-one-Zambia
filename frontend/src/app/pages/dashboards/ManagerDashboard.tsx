@@ -32,6 +32,7 @@ const WebsiteMessages = lazy(() => import('../../components/WebsiteMessages').th
 const ReportsAdmin = lazy(() => import('../../components/ReportsAdmin').then(m => ({ default: m.ReportsAdmin })));
 const StockAdmin = lazy(() => import('../../components/StockAdmin').then(m => ({ default: m.StockAdmin })));
 const TwoStepLogin = lazy(() => import('../../components/TwoStepLogin').then(m => ({ default: m.TwoStepLogin })));
+const ExposedPassword = lazy(() => import('../../components/TwoStepLogin').then(m => ({ default: m.ExposedPassword })));
 const EmailCampaigns          = lazy(() => import('../../components/EmailCampaigns').then(m => ({ default: m.EmailCampaigns })));
 const AdoptionCertAdmin       = lazy(() => import('../../components/AdoptionCertAdmin').then(m => ({ default: m.AdoptionCertAdmin })));
 const AppointmentCertAdmin    = lazy(() => import('../../components/AppointmentCertAdmin').then(m => ({ default: m.AppointmentCertAdmin })));
@@ -632,6 +633,7 @@ export default function ManagerDashboard() {
       notifications={2}
     >
       <PersistenceStatusBanner />
+      <Suspense fallback={null}><ExposedPassword /></Suspense>
       {LIGHT_SECTIONS.has(active)
         ? <div className="rounded-2xl p-4 sm:p-6" style={{ backgroundColor: '#F4F8F5', color: '#14251b' }}>{renderSection()}</div>
         : renderSection()}

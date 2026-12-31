@@ -1,6 +1,14 @@
 import { useEffect, useState } from 'react';
 import { api, Btn, Field, field, GREEN, RED, useAct } from './social/kit';
 
+/** Shown until the owner of the account has replaced a password that stood in public code. */
+export function ExposedPassword() {
+  const [show, setShow] = useState(false);
+  useEffect(() => { api<{ passwordExposed?: boolean }>('GET', '/auth/two-step').then(r => setShow(!!r.passwordExposed)).catch(() => {}); }, []);
+  if (!show) return null;
+  return <div role="alert" className="mb-6 p-4 rounded-xl text-sm" style={{ backgroundColor: '#fef2f2', border: '2px solid #dc2626', color: '#7f1d1d' }}><p className="font-bold text-base">Change your password today</p><p className="mt-1">The password you signed in with was published in the website's code, so other people may know it. The main administrator changes it in Railway: open the backend service, then Variables, then ADMIN_PASSWORD. Everyone else can use "Change password" in the dashboard. This message goes away after you sign in with the new password.</p></div>;
+}
+
 /** Turns the second login step (a code from an authenticator app) on and off for the signed-in account. */
 export function TwoStepLogin() {
   const [state, setState] = useState<{ on: boolean; spareLeft: number } | null>(null);

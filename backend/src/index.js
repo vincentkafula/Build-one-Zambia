@@ -69,20 +69,22 @@ const EXTRA_ORIGINS = (process.env.ALLOWED_ORIGINS || '').split(',').map(s => s.
 app.use(cors({
   origin: (origin, cb) => {
     const allowed = ['https://bozplans.org','https://www.bozplans.org','https://glorious-sparkle-production-b0a3.up.railway.app',...EXTRA_ORIGINS];
-    // SECURITY: origin.includes('railway.app') used to match ANY Railway-hosted
-    // app (not just this project's), since Railway domains are always
-    // *.up.railway.app — combined with credentials:true, that let any other
-    // developer's Railway app make authenticated cross-origin requests here.
-    // Use endsWith on the real Railway domain suffixes instead.
-    const isRailwayOrigin = origin && (origin.endsWith('.up.railway.app') || origin.endsWith('.railway.internal'));
-    if (!origin || allowed.includes(origin) || origin.startsWith('http://localhost') || origin.startsWith('http://127.0.0.1') || isRailwayOrigin) cb(null, true);
+    // Anyone can host a website on *.up.railway.app, so only the addresses in
+    // this list are trusted. Add others with ALLOWED_ORIGINS.
+    if (!origin || allowed.includes(origin) || /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin)) cb(null, true);
     else { console.warn(`[CORS] Blocked: ${origin}`); cb(null, false); }
   },
   credentials: true,
   allowedHeaders: ['Content-Type','Authorization','X-Requested-With'],
 }));
-app.use(express.json({ limit: '25mb' }));
-app.use(express.urlencoded({ extended: true, limit: '25mb' }));
+// Only the application forms (they carry documents) and signed-in people may
+// send big requests: everybody else could fill the server's memory with them.
+const bigJson = express.json({ limit: '25mb' }), smallJson = express.json({ limit: '1mb' });
+app.use((req, res, next) => {
+  const form = /^\/make-server-8fca9621\/(register|registrations|membership\/register)(\/|$)/.test(req.path);
+  (form || auth.verifyToken(String(req.headers.authorization || '').replace(/^Bearer /, '')) ? bigJson : smallJson)(req, res, next);
+});
+app.use(express.urlencoded({ extended: true, limit: '1mb' }));
 // express.json() throws a SyntaxError, handled by Express's own error
 // pipeline, when the request body isn't valid JSON — this happens BEFORE
 // any route handler runs, so a per-route try/catch never sees it. That's
@@ -97,6 +99,7 @@ app.use((err, req, res, next) => {
     console.error(`[body-parse] ${req.method} ${req.path}: malformed JSON body:`, err.message, '| raw body received:', err.body);
     return res.status(400).json({ error: 'Request body was not valid JSON', message: err.message });
   }
+  if (err.type === 'entity.too.large') return res.status(413).json({ error: 'This is too big to send. Please make it shorter, or use a smaller file.' });
   next(err);
 });
 app.set('trust proxy', 1);
@@ -120,6 +123,11 @@ app.use(rateLimit({
 }));
 
 const adminOnly = auth.requireRole(...access.ADMIN_ROLES);
+/** Switches on the account that was made with this application, and no other. */
+function activateApplicant(reg) {
+  if (auth.getUser(reg.username)?.registrationId !== reg.id) throw new Error('This username belongs to another account.');
+  auth.activateUser(reg.username);
+}
 const staffOnly = auth.requireRole(...access.STAFF_ROLES);
 const notAllowed = (res, message) => res.status(403).json({ error: message });
 /** The full account behind a request (the Railway admin login has no record). */
@@ -354,6 +362,7 @@ app.post(`${BASE}/auth/login`, loginLimiter, async (req, res) => {
       }
     }
     const token = auth.createToken(user.username, user.role);
+    auth.noteExposedPassword(user.username, password);
     security.recordEvent(req, 'login_success', { actor: user.username, detail: user.role });
     security.recordSession(req, user, 24 * 60 * 60 * 1000);
     const { id, username: uname, role, name, email, phone, scopeId, scopeName, scopeType, pollingStationId, pollingStationName, active, createdAt, lastLogin } = user;
@@ -706,7 +715,7 @@ function ensureSeeded(req) { if (!seeded) { leadership.seedLeaders(`${req.protoc
 
 app.get(`${BASE}/leadership`, (req, res) => { ensureSeeded(req); res.json({ leaders: leadership.listLeaders({ tier: req.query.tier, province: req.query.province }) }); });
 app.get(`${BASE}/leadership/:id`, (req, res) => { const l = leadership.getLeader(req.params.id); if (!l) return res.status(404).json({ error: 'Not found' }); res.json({ leader: l }); });
-app.get(`${BASE}/leadership/:id/image`, (req, res) => { const img = leadership.getLeaderImage(req.params.id); if (!img) return res.status(404).json({ error: 'No image' }); const [meta, b64] = img.split(','); res.setHeader('Content-Type', meta.replace('data:', '').replace(';base64', '')); res.send(Buffer.from(b64, 'base64')); });
+app.get(`${BASE}/leadership/:id/image`, (req, res) => { const img = leadership.getLeaderImage(req.params.id); if (!img) return res.status(404).json({ error: 'No image' }); const [meta, b64] = img.split(','); res.setHeader('Content-Type', access.safeFileType(meta)); res.send(Buffer.from(b64, 'base64')); });
 app.post(`${BASE}/leadership`, auth.requireAuth, auth.requireRole('admin', 'super_admin'), (req, res) => { try { res.json({ leader: leadership.createLeader(req.body) }); } catch (err) { res.status(400).json({ error: err.message }); } });
 app.patch(`${BASE}/leadership/:id`, auth.requireAuth, auth.requireRole('admin', 'super_admin'), (req, res) => { const l = leadership.updateLeader(req.params.id, req.body); if (!l) return res.status(404).json({ error: 'Not found' }); res.json({ leader: l }); });
 app.patch(`${BASE}/leadership/:id/image`, auth.requireAuth, auth.requireRole('admin', 'super_admin'), (req, res) => { const l = leadership.updateLeaderImage(req.params.id, req.body.imageDataUrl); if (!l) return res.status(404).json({ error: 'Not found' }); res.json({ leader: l }); });
@@ -735,7 +744,7 @@ app.get(`${BASE}/news/posts`, (req, res) => {
 });
 app.get(`${BASE}/news/posts/stats`, auth.requireAuth, auth.requireRole('admin', 'super_admin'), (req, res) => res.json(news.getStats()));
 app.get(`${BASE}/news/posts/:id`, (req, res) => { const p = news.getPost(req.params.id); if (!p || (p.status && p.status !== 'published' && !access.ADMIN_ROLES.includes(signedInRole(req)))) return res.status(404).json({ error: 'Not found' }); res.json({ post: p }); });
-app.get(`${BASE}/news/posts/:id/image`, (req, res) => { const img = news.getPostImage(req.params.id); if (!img) return res.status(404).json({ error: 'No image' }); const [meta, b64] = img.split(','); res.setHeader('Content-Type', meta.replace('data:', '').replace(';base64', '')); res.send(Buffer.from(b64, 'base64')); });
+app.get(`${BASE}/news/posts/:id/image`, (req, res) => { const img = news.getPostImage(req.params.id); if (!img) return res.status(404).json({ error: 'No image' }); const [meta, b64] = img.split(','); res.setHeader('Content-Type', access.safeFileType(meta)); res.send(Buffer.from(b64, 'base64')); });
 app.post(`${BASE}/news/posts`, auth.requireAuth, auth.requireRole('admin', 'super_admin'), (req, res) => res.json({ post: news.createPost(req.body, req.user.username) }));
 app.patch(`${BASE}/news/posts/:id`, auth.requireAuth, auth.requireRole('admin', 'super_admin'), (req, res) => { const p = news.updatePost(req.params.id, req.body); if (!p) return res.status(404).json({ error: 'Not found' }); res.json({ post: p }); });
 app.patch(`${BASE}/news/posts/:id/image`, auth.requireAuth, auth.requireRole('admin', 'super_admin'), (req, res) => { const p = news.getPost(req.params.id); if (!p) return res.status(404).json({ error: 'Not found' }); res.json({ post: news.updatePost(req.params.id, { hasCustomImage: true, imageDataUrl: req.body.imageDataUrl }) }); });
@@ -755,7 +764,7 @@ app.get(`${BASE}/candidates/seed`, auth.requireAuth, auth.requireRole('super_adm
 app.post(`${BASE}/candidates/seed`, auth.requireAuth, auth.requireRole('super_admin', 'admin'), async (req, res) => { try { res.json({ success: true, seeded: await candidates.seedDefault() }); } catch (e) { res.status(500).json({ error: e.message }); } });
 app.get(`${BASE}/candidates/audit`, auth.requireAuth, auth.requireRole('super_admin', 'admin'), (req, res) => res.json({ log: [], count: 0 }));
 app.get(`${BASE}/candidates/:id`, (req, res) => { const c = candidates.getCandidate(req.params.id); if (!c) return res.status(404).json({ error: 'Not found' }); res.json({ candidate: c }); });
-app.get(`${BASE}/candidates/:id/photo`, (req, res) => { const photo = candidates.getCandidatePhoto(req.params.id); if (!photo) return res.status(404).json({ error: 'No photo' }); const [meta, b64] = photo.split(','); res.setHeader('Content-Type', meta.replace('data:', '').replace(';base64', '')); res.send(Buffer.from(b64, 'base64')); });
+app.get(`${BASE}/candidates/:id/photo`, (req, res) => { const photo = candidates.getCandidatePhoto(req.params.id); if (!photo) return res.status(404).json({ error: 'No photo' }); const [meta, b64] = photo.split(','); res.setHeader('Content-Type', access.safeFileType(meta)); res.send(Buffer.from(b64, 'base64')); });
 app.post(`${BASE}/candidates`, auth.requireAuth, auth.requireRole('admin', 'super_admin'), (req, res) => res.json({ candidate: candidates.createCandidate(req.body, req.user.username) }));
 app.patch(`${BASE}/candidates/:id`, auth.requireAuth, auth.requireRole('admin', 'super_admin'), (req, res) => { const c = candidates.updateCandidate(req.params.id, req.body); if (!c) return res.status(404).json({ error: 'Not found' }); res.json({ candidate: c }); });
 app.patch(`${BASE}/candidates/:id/photo`, auth.requireAuth, auth.requireRole('admin', 'super_admin'), (req, res) => { const c = candidates.updateCandidatePhoto(req.params.id, req.body.photoDataUrl); if (!c) return res.status(404).json({ error: 'Not found' }); res.json({ candidate: c }); });
@@ -773,14 +782,14 @@ app.post(`${BASE}/shop/cj/products/:pid/hide`, auth.requireAuth, auth.requireRol
 app.post(`${BASE}/shop/cj/products/:pid/unhide`, auth.requireAuth, auth.requireRole('admin', 'super_admin'), (req, res) => res.json({ success: true, ...cj.setCjHidden(req.params.pid, false) }));
 app.get(`${BASE}/shop/products`, (req, res) => { const products = shop.listProducts({ category: req.query.category, search: req.query.search, featured: req.query.featured === 'true', includeInactive: req.query.includeInactive === 'true' }); res.json({ products, count: products.length }); });
 app.get(`${BASE}/shop/products/:id`, (req, res) => { const p = shop.getProduct(req.params.id); if (!p) return res.status(404).json({ error: 'Not found' }); res.json({ product: p }); });
-app.get(`${BASE}/shop/products/:id/image`, (req, res) => { const img = shop.getProductImage(req.params.id); if (!img) return res.status(404).json({ error: 'No image' }); const [meta, b64] = img.split(','); res.setHeader('Content-Type', meta.replace('data:', '').replace(';base64', '')); res.send(Buffer.from(b64, 'base64')); });
+app.get(`${BASE}/shop/products/:id/image`, (req, res) => { const img = shop.getProductImage(req.params.id); if (!img) return res.status(404).json({ error: 'No image' }); const [meta, b64] = img.split(','); res.setHeader('Content-Type', access.safeFileType(meta)); res.send(Buffer.from(b64, 'base64')); });
 app.post(`${BASE}/shop/products`, auth.requireAuth, auth.requireRole('admin', 'super_admin'), (req, res) => { try { res.json({ success: true, product: shop.createProduct(req.body) }); } catch (err) { res.status(400).json({ error: err.message }); } });
 app.patch(`${BASE}/shop/products/:id`, auth.requireAuth, auth.requireRole('admin', 'super_admin'), (req, res) => { const p = shop.updateProduct(req.params.id, req.body); if (!p) return res.status(404).json({ error: 'Not found' }); res.json({ success: true, product: p }); });
 app.patch(`${BASE}/shop/products/:id/image`, auth.requireAuth, auth.requireRole('admin', 'super_admin'), (req, res) => { const p = shop.updateProduct(req.params.id, { imageDataUrl: req.body.imageDataUrl }); if (!p) return res.status(404).json({ error: 'Not found' }); res.json({ success: true, product: p }); });
 app.delete(`${BASE}/shop/products/:id`, auth.requireAuth, auth.requireRole('admin', 'super_admin'), (req, res) => { shop.deleteProduct(req.params.id); res.json({ success: true }); });
 app.post(`${BASE}/shop/products/:id/restore`, auth.requireAuth, auth.requireRole('admin', 'super_admin'), (req, res) => { const p = shop.restoreProduct(req.params.id); if (!p) return res.status(404).json({ error: 'Not found' }); res.json({ success: true, product: p }); });
 app.post(`${BASE}/shop/products/seed`, auth.requireAuth, auth.requireRole('admin', 'super_admin'), (req, res) => res.json({ success: true, ...shop.seedProducts() }));
-app.post(`${BASE}/shop/payments/initiate`, (req, res) => { try { res.json({ success: true, payment: shop.initiatePayment(req.body) }); } catch (err) { res.status(400).json({ error: err.message }); } });
+app.post(`${BASE}/shop/payments/initiate`, formLimiter, (req, res) => { try { res.json({ success: true, payment: shop.initiatePayment(req.body) }); } catch (err) { res.status(400).json({ error: err.message }); } });
 app.get(`${BASE}/shop/payments/:ref`, (req, res) => { const p = shop.getPayment(req.params.ref); if (!p) return res.status(404).json({ error: 'Not found' }); res.json({ payment: p }); });
 // Admin only: this marks an order as paid without checking with Flutterwave.
 app.post(`${BASE}/shop/payments/:ref/confirm`, auth.requireAuth, auth.requireRole('admin', 'super_admin'), (req, res) => { const p = shop.confirmPayment(req.params.ref, req.body.gatewayRef); if (!p) return res.status(404).json({ error: 'Not found' }); res.json({ success: true, payment: p }); });
@@ -797,15 +806,21 @@ function signedInUsername(req) {
 }
 function signedInRole(req) {
   const header = req.headers.authorization || '';
-  return header.startsWith('Bearer ') ? auth.verifyToken(header.slice(7))?.role : null;
+  const payload = header.startsWith('Bearer ') ? auth.verifyToken(header.slice(7)) : null;
+  if (!payload) return null;
+  // The account as it is now: a token can outlive a demotion or a block.
+  const user = auth.getUser(payload.username);
+  return user ? (user.active === false ? null : user.role) : payload.role;
 }
 function ownsOrder(user, order) {
   if (!user || !order) return false;
-  if (order.placedBy) return order.placedBy === user.username;
+  // Null means ordered without signing in. Nobody has proved that an email
+  // address is theirs, so such an order is never shown to an account.
+  if (order.placedBy !== undefined) return order.placedBy === user.username;
   return !!user.email && String(order.customerEmail || '').toLowerCase() === user.email.toLowerCase()
     && Date.parse(order.submittedAt) >= Date.parse(user.createdAt || 0);
 }
-app.post(`${BASE}/orders`, formLimiter, (req, res) => { try { const order = shop.createOrder(stock.checkStock(priceOrder(req.body))); const placedBy = signedInUsername(req); res.json({ success: true, message: 'Order received', order: placedBy ? shop.updateOrder(order.id, { placedBy }) : order }); } catch (err) { res.status(400).json({ error: err.message }); } });
+app.post(`${BASE}/orders`, formLimiter, (req, res) => { try { const order = shop.createOrder(stock.checkStock(priceOrder(req.body))); const placedBy = signedInUsername(req); res.json({ success: true, message: 'Order received', order: shop.updateOrder(order.id, { placedBy }) }); } catch (err) { res.status(400).json({ error: err.message }); } });
 app.get(`${BASE}/orders`, auth.requireAuth, auth.requireRole('admin', 'super_admin'), (req, res) => { const orders = shop.listOrders({ status: req.query.status }); res.json({ orders, count: orders.length }); });
 app.patch(`${BASE}/orders/:id/status`, auth.requireAuth, auth.requireRole('admin', 'super_admin'), (req, res) => { const o = shop.updateOrderStatus(req.params.id, req.body.status, req.body.paymentRef); if (!o) return res.status(404).json({ error: 'Not found' }); res.json({ success: true, order: o }); });
 // Admin-only, and deliberately did not exist before — the only way to
@@ -960,7 +975,7 @@ app.patch(`${BASE}/registrations/agent/:id/status`, auth.requireAuth, auth.requi
     // email. Nothing here ever displays a password to an admin.
     if (reg.username && !reg.loginGranted) {
       try {
-        auth.activateUser(reg.username);
+        activateApplicant(reg);
         reg = registrations.updateAgent(req.params.id, { loginGranted: true, loginActivatedAt: new Date().toISOString() });
         activated = true;
         console.log(`[activate] Enabled login for agent/${reg.id}: ${reg.username}`);
@@ -998,6 +1013,7 @@ app.post(`${BASE}/registrations/agent/:id/grant-login`, auth.requireAuth, auth.r
     const password = req.body.password || generatePassword();
     const role = registrations.AGENT_FORM_TIER_TO_ROLE[reg.role] || TYPE_ROLES.agent;
     const existingUser = auth.getUser(username);
+    if (existingUser && existingUser.registrationId !== reg.id) return res.status(409).json({ error: 'That username belongs to another account. Please choose a different one.' });
     if (existingUser) { await auth.resetPassword(existingUser.id, password); await auth.activateUser(username); }
     else { await auth.registerUser({ username, role, name, email: reg.email || '', phone: reg.phone || reg.cellNumber || '', scopeId: reg.scopeId || '', scopeName: reg.scopeName || reg.pollingStationName || reg.ward || reg.constituency || reg.district || reg.province || 'National', active: true, registrationId: reg.id, registrationType: 'agent' }, password); }
     registrations.updateAgent(id, { status: reg.status === 'pending' ? 'approved' : reg.status, username, loginGranted: true, loginCreatedAt: new Date().toISOString(), loginGrantedBy: req.user?.username, pendingPassword: password });
@@ -1056,7 +1072,7 @@ app.get(`${BASE}/press`, (req, res) => res.json({ statements: press.listStatemen
 app.get(`${BASE}/press/years`, (req, res) => res.json({ years: press.getYears() }));
 app.get(`${BASE}/press/admin`, auth.requireAuth, auth.requireRole('admin', 'super_admin'), (req, res) => res.json({ statements: press.listStatements({ includeUnpublished: true }) }));
 app.get(`${BASE}/press/:id`, (req, res) => { const s = press.getStatement(req.params.id); if (!s) return res.status(404).json({ error: 'Not found' }); res.json({ statement: s }); });
-app.get(`${BASE}/press/:id/download`, (req, res) => { const s = press.getStatement(req.params.id); if (!s) return res.status(404).json({ error: 'Not found' }); const file = press.getStatementFile(req.params.id); if (!file) return res.status(404).json({ error: 'No file' }); press.updateStatement(req.params.id, { downloadCount: ((s.downloadCount) || 0) + 1 }); const [meta, b64] = file.split(','); res.setHeader('Content-Type', meta.replace('data:', '').replace(';base64', '')); res.setHeader('Content-Disposition', `attachment; filename="${s.title || 'statement'}.pdf"`); res.send(Buffer.from(b64, 'base64')); });
+app.get(`${BASE}/press/:id/download`, (req, res) => { const s = press.getStatement(req.params.id); if (!s) return res.status(404).json({ error: 'Not found' }); const file = press.getStatementFile(req.params.id); if (!file) return res.status(404).json({ error: 'No file' }); press.updateStatement(req.params.id, { downloadCount: ((s.downloadCount) || 0) + 1 }); const [meta, b64] = file.split(','); res.setHeader('Content-Type', access.safeFileType(meta)); res.setHeader('Content-Disposition', `attachment; filename="${s.title || 'statement'}.pdf"`); res.send(Buffer.from(b64, 'base64')); });
 app.post(`${BASE}/press`, auth.requireAuth, auth.requireRole('admin', 'super_admin'), (req, res) => res.json({ statement: press.createStatement(req.body, req.user.username) }));
 app.patch(`${BASE}/press/:id`, auth.requireAuth, auth.requireRole('admin', 'super_admin'), (req, res) => { const s = press.updateStatement(req.params.id, req.body); if (!s) return res.status(404).json({ error: 'Not found' }); res.json({ statement: s }); });
 app.delete(`${BASE}/press/:id`, auth.requireAuth, auth.requireRole('admin', 'super_admin'), (req, res) => { press.deleteStatement(req.params.id); res.json({ success: true }); });
@@ -1066,7 +1082,7 @@ app.get(`${BASE}/documents`, (req, res) => res.json({ documents: docs.listDocume
 app.get(`${BASE}/documents/stats`, auth.requireAuth, adminOnly, (req, res) => { try { const list = docs.list ? docs.list() : []; res.json({ total: list.length, byType: {} }); } catch (e) { res.json({ total: 0, byType: {} }); } });
 app.get(`${BASE}/documents/:id/meta`, auth.requireAuth, (req, res) => res.json({ meta: { id: req.params.id, size: 0, pages: 1, mimeType: 'application/pdf' } }));
 app.get(`${BASE}/documents/:id`, (req, res) => { const d = docs.getDocument(req.params.id); if (!d || d.published === false) return res.status(404).json({ error: 'Not found' }); res.json({ document: d }); });
-app.get(`${BASE}/documents/:id/download`, (req, res) => { const d = docs.getDocument(req.params.id); if (!d || d.published === false) return res.status(404).json({ error: 'Not found' }); const file = docs.getDocumentFile(req.params.id); if (!file) return res.status(404).json({ error: 'No file' }); docs.incrementDownload(req.params.id); const [meta, b64] = file.split(','); res.setHeader('Content-Type', meta.replace('data:', '').replace(';base64', '')); res.setHeader('Content-Disposition', `attachment; filename="${d.fileName || d.title}.${d.fileType || 'pdf'}"`); res.send(Buffer.from(b64, 'base64')); });
+app.get(`${BASE}/documents/:id/download`, (req, res) => { const d = docs.getDocument(req.params.id); if (!d || d.published === false) return res.status(404).json({ error: 'Not found' }); const file = docs.getDocumentFile(req.params.id); if (!file) return res.status(404).json({ error: 'No file' }); docs.incrementDownload(req.params.id); const [meta, b64] = file.split(','); res.setHeader('Content-Type', access.safeFileType(meta)); res.setHeader('Content-Disposition', `attachment; filename="${d.fileName || d.title}.${d.fileType || 'pdf'}"`); res.send(Buffer.from(b64, 'base64')); });
 app.post(`${BASE}/documents`, auth.requireAuth, auth.requireRole('admin', 'super_admin'), (req, res) => res.json({ document: docs.createDocument(req.body, req.user.username) }));
 app.patch(`${BASE}/documents/:id`, auth.requireAuth, auth.requireRole('admin', 'super_admin'), (req, res) => { const d = docs.updateDocument(req.params.id, req.body); if (!d) return res.status(404).json({ error: 'Not found' }); res.json({ document: d }); });
 app.delete(`${BASE}/documents/:id`, auth.requireAuth, auth.requireRole('admin', 'super_admin'), (req, res) => { docs.deleteDocument(req.params.id); res.json({ success: true }); });
@@ -2227,7 +2243,7 @@ app.delete(`${BASE}/music/:id`, auth.requireAuth, auth.requireRole('admin', 'sup
 });
 app.get(`${BASE}/events`, (req, res) => { let evts = [...eventsStore.events]; if (req.query.status) evts = evts.filter(e => e.status === req.query.status); res.json({ events: evts, count: evts.length }); });
 app.get(`${BASE}/events/:id`, (req, res) => { const evt = eventsStore.events.find(e => e.id === req.params.id); if (!evt) return res.status(404).json({ error: 'Not found' }); res.json({ event: evt }); });
-app.get(`${BASE}/events/:id/photo`, (req, res) => { const photo = kv.get(`events:photo:${req.params.id}`); if (!photo) return res.status(404).json({ error: 'No photo' }); const [meta, b64] = photo.split(','); res.setHeader('Content-Type', meta.replace('data:', '').replace(';base64', '')); res.send(Buffer.from(b64, 'base64')); });
+app.get(`${BASE}/events/:id/photo`, (req, res) => { const photo = kv.get(`events:photo:${req.params.id}`); if (!photo) return res.status(404).json({ error: 'No photo' }); const [meta, b64] = photo.split(','); res.setHeader('Content-Type', access.safeFileType(meta)); res.send(Buffer.from(b64, 'base64')); });
 app.post(`${BASE}/events`, auth.requireAuth, adminOnly, (req, res) => { const { imageDataUrl, ...rest } = req.body; const id = `evt-${Date.now()}`; const evt = { ...rest, id, createdAt: new Date().toISOString(), status: rest.status || 'upcoming', hasPhoto: !!imageDataUrl }; if (imageDataUrl) kv.set(`events:photo:${id}`, imageDataUrl); eventsStore.events.push(evt); saveEvents(); res.json({ event: evt }); });
 app.patch(`${BASE}/events/:id`, auth.requireAuth, adminOnly, (req, res) => { const idx = eventsStore.events.findIndex(e => e.id === req.params.id); if (idx < 0) return res.status(404).json({ error: 'Not found' }); const { imageDataUrl, ...rest } = req.body; if (imageDataUrl) kv.set(`events:photo:${req.params.id}`, imageDataUrl); eventsStore.events[idx] = { ...eventsStore.events[idx], ...rest, ...(imageDataUrl ? { hasPhoto: true } : {}), updatedAt: new Date().toISOString() }; saveEvents(); res.json({ event: eventsStore.events[idx] }); });
 app.delete(`${BASE}/events/:id`, auth.requireAuth, adminOnly, (req, res) => { eventsStore.events = eventsStore.events.filter(e => e.id !== req.params.id); kv.del && kv.del(`events:photo:${req.params.id}`); saveEvents(); res.json({ success: true }); });
@@ -2432,7 +2448,7 @@ function consolidatedRegRoutes(type, noun, api) {
         if (reg.username && !reg.loginGranted) {
           // Applicant already chose their own password + PIN at
           // registration time — just switch their account on.
-          auth.activateUser(reg.username);
+          activateApplicant(reg);
           reg = api.update(req.params.id, { loginGranted: true, loginActivatedAt: new Date().toISOString() });
           activated = true;
           console.log(`[activate] Enabled login for ${type}/${reg.id}: ${reg.username}`);
@@ -2469,6 +2485,7 @@ function consolidatedRegRoutes(type, noun, api) {
       const password = req.body.password || generatePassword();
       const role = TYPE_ROLES[type] || 'polling_agent';
       const existingUser = auth.getUser(username);
+      if (existingUser && existingUser.registrationId !== reg.id) return res.status(409).json({ error: 'That username belongs to another account. Please choose a different one.' });
       if (existingUser) { await auth.resetPassword(existingUser.id, password); }
       else { await auth.registerUser({ username, role, name, email: reg.email || '', phone: reg.phone || reg.cellNumber || '', scopeName: reg.pollingStation || reg.ward || reg.constituency || reg.district || reg.province || 'National', active: true, registrationId: reg.id, registrationType: type }, password); }
       api.update(id, { status: reg.status === 'pending' ? 'approved' : reg.status, username, loginGranted: true, loginCreatedAt: new Date().toISOString(), loginGrantedBy: req.user?.username, pendingPassword: password });
@@ -2580,7 +2597,7 @@ app.patch(`${BASE}/registrations/member/:id/status`, auth.requireAuth, auth.requ
       if (reg.username && !reg.loginGranted) {
         // Applicant already chose their own password + PIN at registration
         // time — just switch their account on.
-        auth.activateUser(reg.username);
+        activateApplicant(reg);
         reg = registrations.updateMember(req.params.id, { loginGranted: true, loginActivatedAt: new Date().toISOString() });
         activated = true;
         console.log(`[activate] Enabled login for member/${reg.id}: ${reg.username}`);
@@ -2618,12 +2635,27 @@ app.post(`${BASE}/registrations/member/:id/grant-login`, auth.requireAuth, auth.
     const password = req.body.password || generatePassword();
     const role = TYPE_ROLES.member;
     const existingUser = auth.getUser(username);
+    if (existingUser && existingUser.registrationId !== reg.id) return res.status(409).json({ error: 'That username belongs to another account. Please choose a different one.' });
     if (existingUser) { await auth.resetPassword(existingUser.id, password); }
     else { await auth.registerUser({ username, role, name, email: reg.email || '', phone: reg.phone || reg.cellNumber || '', scopeName: reg.pollingStation || reg.ward || reg.constituency || reg.district || reg.province || 'National', active: true, registrationId: reg.id, registrationType: 'member' }, password); }
     registrations.updateMember(id, { status: reg.status === 'pending' ? 'approved' : reg.status, username, loginGranted: true, loginCreatedAt: new Date().toISOString(), loginGrantedBy: req.user?.username, pendingPassword: password });
     registrations.assignMembershipNumberIfNeeded(id);
     res.json({ success: true, credentials: { username, password, role, generatedAt: new Date().toISOString(), name, alreadyExists: !!existingUser }, message: `Login granted for ${name}` });
   } catch (e) { res.status(500).json({ error: e.message }); }
+});
+
+app.get(`${BASE}/registrations/agent/:id/selfie`, auth.requireAuth, auth.requireRole('super_admin', 'admin'), (req, res) => {
+  const reg = registrations.getAgent(req.params.id);
+  if (!reg) return res.status(404).json({ error: 'Not found' });
+  res.json({ dataUrl: reg.selfieDataUrl || reg.selfie || null, hasSelfie: !!(reg.selfieDataUrl || reg.selfie) });
+});
+
+app.get(`${BASE}/registrations/agent/:id/documents`, auth.requireAuth, auth.requireRole('super_admin', 'admin'), (req, res) => {
+  const reg = registrations.getAgent(req.params.id);
+  if (!reg) return res.status(404).json({ error: `Registration ${req.params.id} not found` });
+  const documents = { ...(reg.documents || reg.uploads || reg.docs || {}) };
+  if (reg.selfieDataUrl && !documents.selfie) documents.selfie = reg.selfieDataUrl;
+  res.json({ documents, documentsMeta: reg.documentsMeta || {}, hasDocuments: Object.keys(documents).length > 0 });
 });
 
 app.get(`${BASE}/registrations/member/:id/selfie`, auth.requireAuth, auth.requireRole('super_admin', 'admin'), (req, res) => {
@@ -2690,13 +2722,13 @@ app.post(`${BASE}/donations`, formLimiter, (req, res) => { const amount = Number
 // server is a PCI-DSS violation regardless of whether it's currently
 // used). Card entry now goes through Flutterwave's own secure inline
 // widget instead, same as the shop.
-app.post(`${BASE}/gateway/donation/verify-card`, async (req, res) => {
+app.post(`${BASE}/gateway/donation/verify-card`, lookupLimiter, async (req, res) => {
   if (!process.env.FLUTTERWAVE_SECRET_KEY) {
     return res.status(503).json({ success: false, verified: false, error: 'Payment gateway is not configured yet.' });
   }
   try {
     const { transactionId, donationId } = req.body;
-    if (!transactionId || !donationId) return res.status(400).json({ success: false, verified: false, error: 'transactionId and donationId are required.' });
+    if (!isTransactionId(transactionId) || !donationId) return res.status(400).json({ success: false, verified: false, error: 'transactionId and donationId are required.' });
     const donation = donationStore.donations.find(d => d.id === donationId);
     if (!donation) return res.status(404).json({ success: false, verified: false, error: 'Donation not found.' });
 
@@ -2901,7 +2933,7 @@ const shadowStore = { male: kv.get('shadow:male') || [], female: kv.get('shadow:
 function saveShadow(g) { kv.set(`shadow:${g}`, shadowStore[g]); }
 app.get(`${BASE}/shadow-cabinet/:gender`, (req, res) => { const g = req.params.gender; if (!['male','female'].includes(g)) return res.status(400).json({ error: 'gender must be male or female' }); res.json({ members: shadowStore[g], count: shadowStore[g].length }); });
 app.get(`${BASE}/shadow-cabinet/:gender/:id`, (req, res) => { const g = req.params.gender; if (!['male','female'].includes(g)) return res.status(400).json({ error: 'invalid gender' }); const m = shadowStore[g].find(x => x.id === req.params.id); if (!m) return res.status(404).json({ error: 'Not found' }); res.json({ member: m }); });
-app.get(`${BASE}/shadow-cabinet/:gender/:id/photo`, (req, res) => { const photo = kv.get(`shadow:photo:${req.params.id}`); if (!photo) return res.status(404).json({ error: 'No photo' }); const [meta, b64] = photo.split(','); res.setHeader('Content-Type', meta.replace('data:', '').replace(';base64', '')); res.send(Buffer.from(b64, 'base64')); });
+app.get(`${BASE}/shadow-cabinet/:gender/:id/photo`, (req, res) => { const photo = kv.get(`shadow:photo:${req.params.id}`); if (!photo) return res.status(404).json({ error: 'No photo' }); const [meta, b64] = photo.split(','); res.setHeader('Content-Type', access.safeFileType(meta)); res.send(Buffer.from(b64, 'base64')); });
 app.post(`${BASE}/shadow-cabinet/:gender`, auth.requireAuth, auth.requireRole('super_admin', 'admin'), (req, res) => { const g = req.params.gender; if (!['male','female'].includes(g)) return res.status(400).json({ error: 'invalid gender' }); const { photoDataUrl, ...rest } = req.body; const id = `sc-${Date.now()}-${Math.random().toString(36).slice(2,6)}`; const m = { ...rest, id, gender: g, hasPhoto: !!photoDataUrl, createdAt: new Date().toISOString(), updatedAt: new Date().toISOString() }; if (photoDataUrl) kv.set(`shadow:photo:${id}`, photoDataUrl); shadowStore[g].push(m); saveShadow(g); res.json({ member: m }); });
 app.patch(`${BASE}/shadow-cabinet/:gender/reorder`, auth.requireAuth, auth.requireRole('super_admin', 'admin'), (req, res) => { const g = req.params.gender; if (!['male','female'].includes(g)) return res.status(400).json({ error: 'invalid gender' }); if (!Array.isArray(req.body.ids)) return res.status(400).json({ error: 'ids must be array' }); const map = Object.fromEntries(shadowStore[g].map(m => [m.id, m])); shadowStore[g] = req.body.ids.map(id => map[id]).filter(Boolean); saveShadow(g); res.json({ success: true }); });
 app.patch(`${BASE}/shadow-cabinet/:gender/:id`, auth.requireAuth, auth.requireRole('super_admin', 'admin'), (req, res) => { const g = req.params.gender; if (!['male','female'].includes(g)) return res.status(400).json({ error: 'invalid gender' }); const idx = shadowStore[g].findIndex(m => m.id === req.params.id); if (idx < 0) return res.status(404).json({ error: 'Not found' }); const { photoDataUrl, ...rest } = req.body; if (photoDataUrl) { kv.set(`shadow:photo:${req.params.id}`, photoDataUrl); rest.hasPhoto = true; } shadowStore[g][idx] = { ...shadowStore[g][idx], ...rest, updatedAt: new Date().toISOString() }; saveShadow(g); res.json({ member: shadowStore[g][idx] }); });
@@ -2942,6 +2974,9 @@ app.post(`${BASE}/otp/send`, codeLimiter, async (req, res) => {
     if (overLimit(`code:${String(phone || email).trim().toLowerCase()}`, 5, 15)) return res.status(429).json({ error: 'Too many codes requested. Please wait 15 minutes and try again.' });
 
     if (phone) {
+      if (!/^\+?\d{9,15}$/.test(String(phone).replace(/[\s()-]/g, ''))) return res.status(400).json({ error: 'Please enter a valid phone number.' });
+      // A ceiling for the whole website, so that nobody can run up the SMS bill.
+      if (overLimit('code:all-phones', 300, 60)) return res.status(429).json({ error: 'We are sending too many codes right now. Please try again in an hour.' });
       if (!twilioVerifyConfigured()) {
         console.warn('[OTP] Phone requested but Twilio Verify is not fully configured (need TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN, TWILIO_VERIFY_SERVICE_SID)');
         return res.json({ success: true, sent: false, channel: null, message: 'OTP generated' });
@@ -3074,12 +3109,15 @@ function flwHeaders() {
 // Flutterwave's own notification both report it, in any order, and the
 // notification can be repeated. Only the first call changes the order and
 // sends the receipt, so an order already shipped never goes back to "paid".
+/** The payment must have been made for this very order or donation, not for one of the same price. */
+const paysFor = (type, id, tx) => { const t = paymentTarget(tx); return t?.type === type && t.id === id; };
+const isTransactionId = (v) => /^\d{1,20}$/.test(String(v ?? ''));
 function confirmOrderPaid(order, flwData) {
   if (!order) return false;
   const amountOk = Math.abs(Number(flwData.amount) - Number(order.total)) < 0.01;
   const currencyOk = flwData.currency === 'ZMW';
   const statusOk = flwData.status === 'successful';
-  if (!amountOk || !currencyOk || !statusOk || !flwData.tx_ref) return false;
+  if (!amountOk || !currencyOk || !statusOk || !flwData.tx_ref || !paysFor('order', order.id, flwData)) return false;
   // One payment pays for one order: refuse a payment already used on another.
   const usedElsewhere = shop.listOrders().some(o => o.id !== order.id && (o.paymentRef === flwData.tx_ref || o.paidTxRef === flwData.tx_ref));
   if (usedElsewhere) return false;
@@ -3097,7 +3135,7 @@ function confirmOrderPaid(order, flwData) {
 function confirmDonationPaid(donation, flwData) {
   if (!donation) return false;
   const ok = Math.abs(Number(flwData.amount) - Number(donation.amount)) < 0.01
-    && flwData.currency === 'ZMW' && flwData.status === 'successful' && !!flwData.tx_ref;
+    && flwData.currency === 'ZMW' && flwData.status === 'successful' && !!flwData.tx_ref && paysFor('donation', donation.id, flwData);
   if (!ok) return false;
   if (donationStore.donations.some(d => d.id !== donation.id && d.paymentRef === flwData.tx_ref)) return false;
   if (donation.status === 'completed') return true;
@@ -3202,7 +3240,7 @@ async function sendReceiptEmail(kind, record) {
   }
 }
 
-app.post(`${BASE}/gateway/mobile-money`, async (req, res) => {
+app.post(`${BASE}/gateway/mobile-money`, formLimiter, async (req, res) => {
   if (!process.env.FLUTTERWAVE_SECRET_KEY) {
     return res.status(503).json({ success: false, error: 'Payment gateway is not configured yet.' });
   }
@@ -3211,6 +3249,9 @@ app.post(`${BASE}/gateway/mobile-money`, async (req, res) => {
     if (!orderId || !phone || !network) return res.status(400).json({ success: false, error: 'orderId, phone, and network are required.' });
     const order = shop.getOrder(orderId);
     if (!order) return res.status(404).json({ success: false, error: 'Order not found.' });
+
+    // Each request makes a payment message appear on that phone.
+    if (overLimit(`momo:${String(phone).replace(/\D/g, '').slice(-9)}`, 5, 15)) return res.status(429).json({ success: false, error: 'Too many payment requests for this number. Please wait 15 minutes and try again.' });
 
     const txRef = `boz-${orderId}-${Date.now()}`;
     const r = await fetch(`${FLW_BASE}/charges?type=mobile_money_zambia`, {
@@ -3252,7 +3293,7 @@ app.post(`${BASE}/gateway/mobile-money`, async (req, res) => {
   }
 });
 
-app.get(`${BASE}/gateway/verify/:txRef`, async (req, res) => {
+app.get(`${BASE}/gateway/verify/:txRef`, lookupLimiter, async (req, res) => {
   if (!process.env.FLUTTERWAVE_SECRET_KEY) {
     return res.json({ result: { verified: false, status: 'error', error: 'Payment gateway is not configured.' } });
   }
@@ -3267,7 +3308,7 @@ app.get(`${BASE}/gateway/verify/:txRef`, async (req, res) => {
     // The reference holds the order id, to cross-check against.
     const target = paymentTarget(d);
     const order = target?.type === 'order' ? shop.getOrder(target.id) : null;
-    const verified = confirmOrderPaid(order, { amount: d.amount, currency: d.currency, status: d.status, tx_ref: d.tx_ref });
+    const verified = confirmOrderPaid(order, d);
     res.json({
       result: {
         verified,
@@ -3289,7 +3330,7 @@ app.get(`${BASE}/gateway/verify/:txRef`, async (req, res) => {
 // for a hosted payment page URL and does a full-page redirect there, then
 // Flutterwave redirects back once payment completes. No third-party
 // script runs on this site at any point in this flow.
-app.post(`${BASE}/gateway/checkout-link`, async (req, res) => {
+app.post(`${BASE}/gateway/checkout-link`, formLimiter, async (req, res) => {
   if (!process.env.FLUTTERWAVE_SECRET_KEY) {
     return res.status(503).json({ success: false, error: 'Payment gateway is not configured yet.' });
   }
@@ -3340,21 +3381,21 @@ app.post(`${BASE}/gateway/checkout-link`, async (req, res) => {
   }
 });
 
-app.post(`${BASE}/gateway/verify-card`, async (req, res) => {
+app.post(`${BASE}/gateway/verify-card`, lookupLimiter, async (req, res) => {
   if (!process.env.FLUTTERWAVE_SECRET_KEY) {
     return res.status(503).json({ success: false, verified: false, error: 'Payment gateway is not configured yet.' });
   }
   try {
     const { transactionId, orderId } = req.body;
-    if (!transactionId) return res.status(400).json({ success: false, verified: false, error: 'transactionId is required.' });
     const order = shop.getOrder(orderId);
+    if (!isTransactionId(transactionId) || !order) return res.status(400).json({ success: false, verified: false, error: 'transactionId and orderId are required.' });
     const r = await fetch(`${FLW_BASE}/transactions/${transactionId}/verify`, { headers: flwHeaders() });
     const data = await r.json();
     if (data.status !== 'success' || !data.data) {
       return res.json({ success: true, verified: false, result: { verified: false, status: 'failed' } });
     }
     const d = data.data;
-    const verified = confirmOrderPaid(order, { amount: d.amount, currency: d.currency, status: d.status, tx_ref: d.tx_ref });
+    const verified = confirmOrderPaid(order, d);
     res.json({
       success: true,
       verified,
@@ -3410,7 +3451,7 @@ app.post(`${BASE}/mail/confirm/:token`, lookupLimiter, (req, res) => res.status(
 app.post(`${BASE}/mail/unsubscribe/:token`, lookupLimiter, (req, res) => res.status(campaigns.unsubscribe(req.params.token) ? 200 : 404).json({}));
 
 // ─── Two-step login ──────────────────────────────────────────────────────────
-app.get(`${BASE}/auth/two-step`, auth.requireAuth, (req, res) => res.json({ on: mfa.enabled(req.user.username), spareLeft: mfa.left(req.user.username) }));
+app.get(`${BASE}/auth/two-step`, auth.requireAuth, (req, res) => res.json({ on: mfa.enabled(req.user.username), spareLeft: mfa.left(req.user.username), passwordExposed: auth.passwordExposed(req.user.username) }));
 app.post(`${BASE}/auth/two-step/begin`, auth.requireAuth, mailRoute(req => mfa.begin(req.user.username)));
 app.post(`${BASE}/auth/two-step/finish`, auth.requireAuth, loginLimiter, mailRoute(req => { const spare = mfa.finish(req.user.username, req.body?.code); security.recordEvent(req, 'two_step_on'); return { spare }; }));
 app.post(`${BASE}/auth/two-step/off`, auth.requireAuth, loginLimiter, mailRoute(req => {
