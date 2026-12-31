@@ -7,6 +7,7 @@ import nationalAssemblyImg from '../../../assets/hero/national-assembly.webp';
 import { ImageWithFallback } from '../../components/figma/ImageWithFallback';
 import vincentKafulaLeaderPhoto from '../../../assets/photos/vincent_kafula_leadership.png';
 import { leadershipApi, Leader } from '../../lib/api';
+import { REGISTRATION } from '../../data/party';
 import { WaveBackground } from '../../components/WaveBackground';
 const COMMUNITY_IMG = nationalAssemblyImg;
 const YOUTH_IMG     = youthClassroomImg;
@@ -284,7 +285,7 @@ export function AboutPage() {
       {/* Hero */}
       <RallyHero label="WHO WE ARE"
         title={<>ABOUT <span style={{ color: 'var(--boz-gold)' }}>BUILD ONE ZAMBIA</span></>}
-        text="We are a national movement. We believe Zambians already have what it takes to change this country."
+        text="We are a registered political party and a national movement. We believe Zambians already have what it takes to change this country."
       />
 
       {/* Building a Better Future Together */}
@@ -361,6 +362,33 @@ export function AboutPage() {
             </BodyText>
             <Blockquote>Join us. The future of Zambia starts now.</Blockquote>
           </div>
+        </div>
+      </section>
+
+      {/* Legal status */}
+      <section id="registration" className="pb-24 px-4">
+        <div className="max-w-4xl mx-auto rounded-2xl p-8 sm:p-12" style={{ backgroundColor: '#ffffff', boxShadow: '0 20px 50px -12px rgba(0,0,0,0.35)' }}>
+          <SectionLabel text="OUR LEGAL STATUS" onLight />
+          <H2 onLight>A Registered Political Party</H2>
+          <BodyText className="mb-5" onLight>
+            Build One Zambia is a registered political party in the Republic of Zambia. We work openly, within the Constitution and the laws of our country, and we answer to our members.
+          </BodyText>
+          <BodyText onLight>
+            The Constitution protects the right of citizens to form, join and take part in political parties. If you are Zambian and aged 18 or older, this party is yours to join and to shape.
+          </BodyText>
+          {(REGISTRATION.number || REGISTRATION.date || REGISTRATION.registeredBy) && (
+            <dl className="mt-6 grid sm:grid-cols-3 gap-4">
+              {[['Registration number', REGISTRATION.number], ['Date of registration', REGISTRATION.date], ['Registered by', REGISTRATION.registeredBy]].filter(([, v]) => v).map(([k, v]) => (
+                <div key={k} className="p-4 rounded-lg" style={{ backgroundColor: '#eef7f1' }}>
+                  <dt className="text-xs" style={{ color: '#4b5563' }}>{k}</dt>
+                  <dd className="font-semibold mt-1" style={{ color: '#005c2c' }}>{v}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
+          <Link to="/register/member" className="boz-cta inline-flex items-center gap-2 mt-8 px-7 py-4 rounded font-bold text-white" style={{ backgroundColor: '#dc2626', fontFamily: 'Oswald, sans-serif', fontSize: '14px', letterSpacing: '0.08em' }}>
+            BECOME A MEMBER <ArrowRight className="w-4 h-4" />
+          </Link>
         </div>
       </section>
 

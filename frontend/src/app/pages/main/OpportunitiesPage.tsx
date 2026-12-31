@@ -12,7 +12,7 @@ const OPPORTUNITIES = [
   {
     icon: Users,
     title: 'Polling Agent',
-    subtitle: 'Serve as an official observer at your polling station',
+    subtitle: 'Represent the party at your polling station',
     color: '#007F3D',
     features: [
       'Phone number verification',
@@ -21,10 +21,10 @@ const OPPORTUNITIES = [
       'Document upload',
     ],
     benefits: [
-      'Be part of history and observe the 2026 election',
+      'Be part of history at the 2031 election',
       'Ensure votes are counted fairly',
-      'Submit verified results in real time',
-      'Receive official BOZ observer credentials',
+      'Send in the announced results on the day',
+      'Receive an official BOZ agent card',
       'Contribute to transparent democracy',
     ],
     cta: 'Become a Polling Agent',
@@ -138,9 +138,9 @@ const OPPORTUNITIES = [
 ];
 
 const PARTNERSHIP_STATS = [
-  { value: '1,858',  label: 'Zambian Wards Connected', icon: Globe },
+  { value: '1,858',  label: 'Zambian Wards to Connect', icon: Globe },
   { value: '7,000+', label: 'U.S. Chambers of Commerce', icon: TrendingUp },
-  { value: '3',      label: 'Continents Linked', icon: Users },
+  { value: '3',      label: 'Continents to Link', icon: Users },
   { value: '100%',   label: 'Ward Coverage Target', icon: CheckCircle },
 ];
 
@@ -270,10 +270,10 @@ export function OpportunitiesPage() {
 
           <div className="max-w-4xl mx-auto mb-16">
             <p className="text-center leading-relaxed mb-6" style={{ color: '#4b5563', fontSize: '1.05rem', lineHeight: 1.9 }}>
-              We connect Zambia's 1,858 wards with over 7,000 U.S. local chambers of commerce, a growing network of Chinese business associations and trade partners from around the world. Together they help our economy grow, open new opportunities and give Zambia a stronger place in the world.
+              We want to connect Zambia's 1,858 wards with over 7,000 U.S. local chambers of commerce, a growing network of Chinese business associations and trade partners from around the world. Together they will help our economy grow, open new opportunities and give Zambia a stronger place in the world.
             </p>
             <p className="text-center leading-relaxed" style={{ color: '#4b5563', fontSize: '1.05rem', lineHeight: 1.9 }}>
-              Through these partnerships, every Zambian ward gains a direct link to the United States, China and beyond. It opens export markets, brings in investment and helps local entrepreneurs compete around the world.
+              Through these partnerships, every Zambian ward will gain a direct link to the United States, China and beyond. It will open export markets, bring in investment and help local entrepreneurs compete around the world.
             </p>
           </div>
 

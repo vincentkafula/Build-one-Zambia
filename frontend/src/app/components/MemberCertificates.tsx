@@ -116,7 +116,7 @@ function MembershipCertVisual({ cert }: { cert: MembershipCert }) {
           <div style={{ textAlign: 'center' }}>
             <p style={{ fontFamily: 'Oswald, sans-serif', fontSize: '9px', letterSpacing: '0.08em', color: '#4a5568' }}>
               ISSUED: {issued} · VALID: ACTIVE MEMBERSHIP ONLY<br />
-              buildonezambia.com · Lusaka, Zambia
+              www.bozplans.org · Lusaka, Zambia
             </p>
           </div>
           <div style={{ textAlign: 'right' }}>

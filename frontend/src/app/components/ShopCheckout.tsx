@@ -312,7 +312,7 @@ export function ShopCheckout({ cart, onClose, onUpdateQty, onRemove, buyer }: Pr
       currency: cfg.currency,
       payment_options: 'card',
       customer: {
-        email: email || `order+${oId}@buildonezambia.com`,
+        email: email || `order+${oId}@bozplans.org`,
         phone_number: phone,
         name,
       },
@@ -320,7 +320,7 @@ export function ShopCheckout({ cart, onClose, onUpdateQty, onRemove, buyer }: Pr
       customizations: {
         title: 'BOZ Campaign Shop',
         description: `Order #${oId.slice(-8).toUpperCase()}: ${cart.length} item${cart.length !== 1 ? 's' : ''}`,
-        logo: 'https://buildonezambia.com/logo.png',
+        logo: 'https://www.bozplans.org/icons/icon-192.png',
       },
       callback: async (response: { status: string; transaction_id: number; tx_ref: string; flw_ref: string }) => {
         paidInWidget.current = response.status === 'successful' || response.status === 'completed';

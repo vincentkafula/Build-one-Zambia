@@ -24,8 +24,8 @@ interface StreamItem {
 
 const STATS = [
   { value: '13.5K', label: 'Registered Polling Stations', sub: 'across Zambia' },
-  { value: '226',   label: 'Constituencies', sub: 'fully covered' },
-  { value: '10',    label: 'Provinces', sub: 'monitored nationwide' },
+  { value: '226',   label: 'Constituencies', sub: 'across Zambia' },
+  { value: '10',    label: 'Provinces', sub: 'nationwide' },
   { value: '14 Aug', label: 'Election Day', sub: '2031 General Election' },
 ];
 

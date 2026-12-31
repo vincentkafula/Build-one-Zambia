@@ -36,7 +36,7 @@ const NAV: { group: string; items: { key: SectionKey; label: string; icon: React
   {
     group: 'PROFILE',
     items: [
-      { key: 'documents', label: 'Registration Certificate', icon: <FileText size={16} /> },
+      { key: 'documents', label: 'Partner Certificate', icon: <FileText size={16} /> },
       { key: 'personal-details', label: 'Organisation Details', icon: <UserCircle size={16} /> },
       { key: 'security', label: 'Security Settings', icon: <Lock size={16} /> },
       { key: 'address-book', label: 'Address Book', icon: <MapPin size={16} /> },
@@ -102,23 +102,23 @@ function CertificateVisual({ cert }: { cert: CoopCertificate }) {
       )}
       <div style={{ textAlign: 'center', marginBottom: '20px' }}>
         <img src="/logo-boz.png" alt="Build One Zambia" style={{ width: '56px', height: '56px', objectFit: 'contain', margin: '0 auto 8px' }} />
-        <p style={{ fontFamily: 'Oswald, sans-serif', fontSize: '11px', letterSpacing: '0.2em', color: A }}>REPUBLIC OF ZAMBIA</p>
-        <p style={{ fontSize: '11px', color: '#555' }}>Registered under the Cooperatives Act, Chapter 119 of the Laws of Zambia</p>
+        <p style={{ fontFamily: 'Oswald, sans-serif', fontSize: '11px', letterSpacing: '0.2em', color: A }}>BUILD ONE ZAMBIA</p>
+        <p style={{ fontSize: '11px', color: '#555' }}>A registered political party in the Republic of Zambia</p>
         <h1 style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.6rem', letterSpacing: '0.08em', color: A, margin: '14px 0 4px', textTransform: 'uppercase' }}>
-          Cooperative Registration Certificate
+          Certificate of Partnership
         </h1>
       </div>
 
       <p style={{ textAlign: 'center', fontStyle: 'italic', color: '#555', marginBottom: '8px' }}>This is to certify that</p>
       <p style={{ textAlign: 'center', fontFamily: 'Oswald, sans-serif', fontSize: '1.8rem', color: '#14402A', margin: '0 0 6px', textTransform: 'uppercase' }}>{cert.cooperativeName}</p>
       <p style={{ textAlign: 'center', color: '#555', marginBottom: '20px', fontSize: '0.9rem' }}>
-        has been duly registered as a {cert.legalStatus} and is entitled to all rights, privileges and obligations conferred by law.
+        is a partner cooperative of Build One Zambia and may take part in the cooperative programmes of the party.
       </p>
 
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px 24px', fontSize: '0.85rem', marginBottom: '20px', borderTop: '1px solid #ddd', borderBottom: '1px solid #ddd', padding: '16px 0' }}>
         <p><strong>Certificate No:</strong> {cert.certificateNo}</p>
-        <p><strong>Registration No:</strong> {cert.registrationNumber}</p>
-        <p><strong>Date of Registration:</strong> {issued}</p>
+        <p><strong>Partner No:</strong> {cert.registrationNumber}</p>
+        <p><strong>Partner since:</strong> {issued}</p>
         <p><strong>Type of Cooperative:</strong> {cert.typeOfCooperative}</p>
         <p style={{ gridColumn: '1 / -1' }}><strong>Registered Office:</strong> {cert.registeredOffice}</p>
         <p style={{ gridColumn: '1 / -1' }}><strong>Group Chairperson / Contact:</strong> {cert.contactPerson} · {cert.contactPhone}</p>
@@ -139,10 +139,10 @@ function CertificateVisual({ cert }: { cert: CoopCertificate }) {
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', borderTop: '1px solid #ddd', paddingTop: '16px' }}>
         <div>
           <div style={{ width: '140px', height: '1px', backgroundColor: '#ffffff', marginBottom: '6px' }} />
-          <p style={{ fontSize: '0.7rem', color: '#555' }}>Registrar of Cooperatives</p>
+          <p style={{ fontSize: '0.7rem', color: '#555' }}>For Build One Zambia</p>
         </div>
         <p style={{ fontSize: '0.68rem', color: '#888', textAlign: 'right' }}>
-          Issued {issued} · bozplans.org<br />This certificate is the property of the Registrar of Cooperatives.
+          Issued {issued} · bozplans.org<br />This is not a registration under the Co-operative Societies Act.
         </p>
       </div>
     </div>
@@ -440,8 +440,8 @@ function CertificateSection() {
 
   return (
     <div>
-      <h2 className="text-xl mb-6" style={{ color: '#14402A' }}>Registration Certificate</h2>
-      <DashCard title="Cooperative Registration Certificate">
+      <h2 className="text-xl mb-6" style={{ color: '#14402A' }}>Partner Certificate</h2>
+      <DashCard title="Certificate of Partnership">
         {loading ? (
           <div className="flex items-center gap-2 py-10 justify-center text-[#45604F]">
             <Loader2 size={18} className="animate-spin" /> Loading your certificate…

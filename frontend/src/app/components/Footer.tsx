@@ -13,7 +13,7 @@ export function Footer() {
               <h3 className="font-bold text-foreground">Build One Zambia</h3>
             </div>
             <p className="text-sm text-muted-foreground">
-              Independent election observation platform providing transparent, real-time results
+              The election results platform of the political party Build One Zambia, with real-time results
               from the 2026 Zambian General Elections.
             </p>
           </div>
@@ -37,7 +37,7 @@ export function Footer() {
             <ul className="space-y-2 text-sm text-muted-foreground">
               <li className="flex items-center gap-2">
                 <div className="w-2 h-2 bg-[#007F3D] rounded-full"></div>
-                Independent Verification
+                Checked at Every Level
               </li>
               <li className="flex items-center gap-2">
                 <div className="w-2 h-2 bg-[#DC2626] rounded-full"></div>
@@ -68,7 +68,7 @@ export function Footer() {
 
         <div className="mt-4 pt-4 border-t border-border text-center">
           <p className="text-xs text-muted-foreground">
-            This is an independent citizen observation platform. Official results are published by
+            This platform is run by the political party Build One Zambia. Official results are published by
             the Electoral Commission of Zambia (ECZ).
           </p>
         </div>
