@@ -133,16 +133,17 @@ export function seedProducts() {
 
 // ─── Payments ────────────────────────────────────────────────────────────────
 
+const short = (v) => (v == null ? undefined : String(v).slice(0, 100));
 export function initiatePayment(input) {
   const ref = payId();
   const now = new Date().toISOString();
   const payment = {
     id: ref,
-    orderId: input.orderId,
-    method: input.method,
+    orderId: short(input.orderId),
+    method: short(input.method),
     amount: Number(input.amount) || 0,
-    phone: input.phone,
-    cardLast4: input.cardLast4,
+    phone: short(input.phone),
+    cardLast4: short(input.cardLast4)?.slice(-4),
     paymentRef: ref,
     status: 'pending',
     initiatedAt: now,

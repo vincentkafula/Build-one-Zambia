@@ -181,8 +181,21 @@ if (!ADMIN_PIN) {
 export async function verifyStepUp(username, password) {
   if (!password) return false;
   if (!ADMIN_PASSWORD) return false;
-  return username === ADMIN_USERNAME && password === ADMIN_PASSWORD;
+  return username === ADMIN_USERNAME && same(password, ADMIN_PASSWORD);
 }
+
+const sha = (v) => crypto.createHash('sha256').update(String(v)).digest();
+/** Compares without giving away, by its timing, how much of a guess was right. */
+const same = (a, b) => crypto.timingSafeEqual(sha(a), sha(b));
+
+// A password that stood in this public code until 31 December 2026. It still
+// works, so that nobody is locked out, but the dashboard asks for a new one.
+const EXPOSED = 'c78762dc8fea9f1b0f5b6105e23e182ce40eef757f0eebadeae75e4db02655bb';
+export function noteExposedPassword(username, password) {
+  const key = `boz:exposed-password:${username}`;
+  if (sha(password).toString('hex') === EXPOSED) kv.set(key, true); else if (kv.get(key)) kv.del(key);
+}
+export const passwordExposed = (username) => !!kv.get(`boz:exposed-password:${username}`);
 
 const PUBLISHED_DEFAULT_PASSWORD = 'TempPass@123';
 const TEMP_PASSWORD_TTL = 60 * 60 * 1000;
@@ -208,7 +221,7 @@ export async function loginUser(username, password) {
   // Super-admin shortcut (env-based) — only active when ADMIN_PASSWORD is
   // explicitly configured; see warning above.
   if (ADMIN_PASSWORD && username === ADMIN_USERNAME) {
-    if (password !== ADMIN_PASSWORD) return null;
+    if (!same(password, ADMIN_PASSWORD)) return null;
     return {
       username: ADMIN_USERNAME,
       role: 'super_admin',
@@ -343,6 +356,7 @@ export async function changePassword(username, newPassword) {
   const hash = await hashPassword(newPassword);
   kv.set(`password:${username}`, hash);
   kv.del(`temp-password:${username}`);
+  noteExposedPassword(username, newPassword);
   kv.set(`user:${username}`, { ...user, passwordChangedAt: new Date().toISOString() });
 }
 

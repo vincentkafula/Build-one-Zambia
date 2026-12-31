@@ -348,7 +348,7 @@ export function ChambersPage() {
                           </a>
                         </div>
 
-                        {chamber.website && (
+                        {/^https?:\/\//i.test(chamber.website || '') && (
                           <div className="flex items-center gap-2">
                             <Globe size={14} style={{ color: '#6b7280' }} />
                             <a href={chamber.website} target="_blank" rel="noopener noreferrer" className="text-sm hover:underline" style={{ color: '#9ca3af' }}>

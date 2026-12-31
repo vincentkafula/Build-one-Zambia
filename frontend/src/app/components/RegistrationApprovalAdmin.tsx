@@ -230,6 +230,22 @@ const DOC_LABELS: Record<string, string> = {
   selfie:      'Selfie Photo',
 };
 
+/**
+ * What an applicant sent is never opened as it is: only real pictures and PDFs
+ * are shown. Anything else (a web page, a script, a link) could act with the
+ * administrator's rights.
+ */
+type SafeFile = { kind: 'image' | 'pdf'; url: string };
+function safeFile(value: unknown): SafeFile | null {
+  const m = typeof value === 'string' ? /^data:(image\/(?:jpe?g|png|webp|gif)|application\/pdf)(?:;[^,]*)?;base64,/i.exec(value) : null;
+  if (!m) return null;
+  if (m[1].toLowerCase() !== 'application/pdf') return { kind: 'image', url: value as string };
+  try {
+    const bytes = Uint8Array.from(atob((value as string).slice(m[0].length)), c => c.charCodeAt(0));
+    return { kind: 'pdf', url: URL.createObjectURL(new Blob([bytes], { type: 'application/pdf' })) };
+  } catch { return null; }
+}
+
 function DocumentViewer({ regId, type }: { regId: string; type: TabKey }) {
   const [docs, setDocs] = useState<Record<string, string>>({});
   const [meta, setMeta] = useState<Record<string, { name: string; size: number } | null>>({});
@@ -237,7 +253,8 @@ function DocumentViewer({ regId, type }: { regId: string; type: TabKey }) {
   const [loaded, setLoaded] = useState(false);
   const [error, setError] = useState('');
   const [open, setOpen] = useState(false);
-  const [preview, setPreview] = useState<{ key: string; url: string } | null>(null);
+  const [preview, setPreview] = useState<{ key: string; file: SafeFile | null } | null>(null);
+  const closePreview = () => { if (preview?.file?.kind === 'pdf') URL.revokeObjectURL(preview.file.url); setPreview(null); };
 
   async function load() {
     if (loaded || loading) return;
@@ -252,7 +269,7 @@ function DocumentViewer({ regId, type }: { regId: string; type: TabKey }) {
         // Show "no documents" instead of error
         if (res.status === 404) {
           setDocs({});
-          setLoaded(true);
+          setLoaded(true); setLoading(false);
           return;
         }
         throw new Error(data.error || 'Could not load documents');
@@ -293,20 +310,20 @@ function DocumentViewer({ regId, type }: { regId: string; type: TabKey }) {
               {docKeys.map(key => {
                 const url = docs[key];
                 const label = DOC_LABELS[key] || key;
-                const isPdf = url.startsWith('data:application/pdf') || url.includes(';base64,JVBERi');
-                const isImage = url.startsWith('data:image');
+                const isPdf = /^data:application\/pdf[;,]/i.test(String(url));
+                const isImage = /^data:image\/(jpe?g|png|webp|gif)[;,]/i.test(String(url));
                 return (
                   <div
                     key={key}
                     className="relative rounded-xl border border-gray-200 overflow-hidden bg-gray-50 cursor-pointer hover:border-purple-400 transition-colors"
-                    onClick={() => setPreview({ key, url })}
+                    onClick={() => setPreview({ key, file: safeFile(url) })}
                   >
                     {isImage ? (
                       <img src={url} alt={label} className="w-full h-24 object-cover" />
                     ) : (
                       <div className="w-full h-24 flex flex-col items-center justify-center gap-1">
                         <FileText size={24} style={{ color: '#7c3aed' }} />
-                        <span className="text-xs text-gray-500">PDF</span>
+                        <span className="text-xs text-gray-500">{isPdf ? 'PDF' : 'Not a picture or PDF'}</span>
                       </div>
                     )}
                     <div className="absolute bottom-0 left-0 right-0 bg-black/60 px-2 py-1">
@@ -327,7 +344,7 @@ function DocumentViewer({ regId, type }: { regId: string; type: TabKey }) {
       {preview && (
         <div
           className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/80"
-          onClick={() => setPreview(null)}
+          onClick={closePreview}
         >
           <div
             className="relative max-w-3xl max-h-[90vh] bg-white rounded-2xl overflow-hidden shadow-2xl"
@@ -336,26 +353,28 @@ function DocumentViewer({ regId, type }: { regId: string; type: TabKey }) {
             <div className="flex items-center justify-between px-4 py-3 border-b">
               <p className="font-semibold text-gray-800">{DOC_LABELS[preview.key] || preview.key}</p>
               <div className="flex items-center gap-2">
-                <a
-                  href={preview.url}
-                  download={`${preview.key}.${preview.url.startsWith('data:application/pdf') ? 'pdf' : 'jpg'}`}
+                {preview.file && <a
+                  href={preview.file.url}
+                  download={`${preview.key}.${preview.file.kind === 'pdf' ? 'pdf' : 'jpg'}`}
                   className="text-xs px-3 py-1.5 rounded-lg bg-purple-50 text-purple-700 border border-purple-200 hover:bg-purple-100"
                   onClick={e => e.stopPropagation()}
                 >
                   Download
-                </a>
+                </a>}
                 <button
-                  onClick={() => setPreview(null)}
+                  onClick={closePreview}
                   className="text-xs px-3 py-1.5 rounded-lg bg-gray-100 text-gray-600 hover:bg-gray-200"
                 >
                   Close ✕
                 </button>
               </div>
             </div>
-            {preview.url.startsWith('data:image') ? (
-              <img src={preview.url} alt={preview.key} className="w-full max-h-[75vh] object-contain" />
+            {!preview.file ? (
+              <p className="p-8 text-sm text-gray-700">This file is not a picture or a PDF, so it was not opened for your safety. Ask the applicant to send it again as a photo or a PDF.</p>
+            ) : preview.file.kind === 'image' ? (
+              <img src={preview.file.url} alt={preview.key} className="w-full max-h-[75vh] object-contain" />
             ) : (
-              <iframe src={preview.url} className="w-full h-[75vh]" title={preview.key} />
+              <iframe src={preview.file.url} className="w-[90vw] max-w-3xl h-[75vh]" title={preview.key} />
             )}
           </div>
         </div>

@@ -6,7 +6,7 @@ import { kv } from './db.js';
 import { randomUUID } from 'crypto';
 import * as auth from './auth.js';
 
-function uid(prefix) { return `${prefix}_${Date.now().toString(36)}_${randomUUID().slice(0, 6)}`; }
+function uid(prefix) { return `${prefix}_${Date.now().toString(36)}_${randomUUID().replace(/-/g, '').slice(0, 16)}`; }
 
 const TYPE_ROLE = { member: 'member', agent: 'polling_agent', cooperative: 'cooperative', chamber: 'chamber', intlparty: 'intl_party', internship: 'internship' };
 

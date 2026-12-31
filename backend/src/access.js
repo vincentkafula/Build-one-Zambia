@@ -68,7 +68,25 @@ export const isCount = (v) => v === undefined || v === null || v === '' || (Numb
  */
 const OFFICE_ONLY = /^(id|status|statusNote|membershipNumber|joinDate|createdAt|updatedAt|approved.*|review.*|login.*|pendingPassword|account(Pending|Creation.*)|adoption.*|appointment.*|certificateIssuedAt|election(Position|Year)|registration(Id|Type)|orderId)$/;
 export function applicantFields(input, { keep = [] } = {}) {
+  refuseHarmful(input);
   return Object.fromEntries(Object.entries(input || {}).filter(([k]) => keep.includes(k) || !OFFICE_ONLY.test(k)));
+}
+
+// Administrators open what applicants send, so it may only be a picture or a
+// PDF: a web page or a script would run with the administrator's rights.
+const FILE_TYPES = /^data:(image\/(jpe?g|png|webp|gif|heic|heif)|application\/pdf)[;,]/i;
+function refuseHarmful(value, depth = 0) {
+  if (depth > 8) throw new Error('This application could not be read. Please try again.');
+  if (typeof value === 'string') {
+    const start = value.slice(0, 200).replace(/[\s\u0000-\u001f]/g, '');
+    if (/^(javascript|vbscript|blob|file):/i.test(start) || (/^data:([\w.+-]+\/[\w.+-]+)?[;,]/i.test(start) && !FILE_TYPES.test(value.trim()))) throw new Error('Please send documents as a photo (JPG or PNG) or a PDF.');
+  } else if (value && typeof value === 'object') for (const v of Object.values(value)) refuseHarmful(v, depth + 1);
+}
+
+/** The type to serve a stored file with. Anything a browser could run is offered as a plain download. */
+export function safeFileType(meta) {
+  const type = String(meta || '').replace(/^data:/, '').split(';')[0].toLowerCase();
+  return /^(image\/(jpeg|jpg|png|webp|gif|avif)|application\/(pdf|msword|vnd\.[\w.+-]+)|audio\/[\w.+-]+|video\/[\w.+-]+)$/.test(type) ? type : 'application/octet-stream';
 }
 
 /** A cooperative or chamber as other partners may see it. */
