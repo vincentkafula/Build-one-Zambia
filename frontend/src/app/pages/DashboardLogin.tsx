@@ -14,8 +14,10 @@
 
 import { useState, useEffect } from 'react';
 import { useNavigate, Link } from 'react-router';
-import { Mail, Lock, Eye, EyeOff, ArrowRight, ShieldCheck, Users, BarChart3, Loader2, AlertCircle } from 'lucide-react';
+import { Mail, Lock, LockOpen, Eye, EyeOff, ArrowRight, ShieldCheck, Users, BarChart3, Loader2, AlertCircle } from 'lucide-react';
 import { authApi, setToken } from '../lib/api';
+import { PortalLogo, PortalSky, PortalTown } from '../components/PortalScene';
+import '../../styles/portal.css';
 
 const GREEN = '#007F3D';
 const GREEN_DARK = '#007F3D';
@@ -53,7 +55,12 @@ const FEATURES = [
   { icon: BarChart3, title: 'All in One Platform', text: 'Membership, elections, cooperatives, and more in one secure place.' },
 ];
 
+const WORDS = ['membership', 'elections', 'cooperatives', 'your party'];
+
 export default function DashboardLogin() {
+  // One clock for the promises on the left and the changing word.
+  const [turn, setTurn] = useState(0);
+  useEffect(() => { const t = setInterval(() => setTurn(n => n + 1), 3200); return () => clearInterval(t); }, []);
   const navigate = useNavigate();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -114,15 +121,16 @@ export default function DashboardLogin() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center p-4" style={{ background: `linear-gradient(160deg, ${ORANGE} 0%, ${ORANGE_DARK} 100%)` }}>
+    <div className="pt min-h-screen flex items-center justify-center p-4" style={{ background: `linear-gradient(160deg, ${ORANGE} 0%, ${ORANGE_DARK} 100%)` }}>
+      <PortalSky />
       <div
-        className="w-full max-w-5xl grid grid-cols-1 lg:grid-cols-2 overflow-hidden"
+        className="pt-card w-full max-w-5xl grid grid-cols-1 lg:grid-cols-2 overflow-hidden"
         style={{ borderRadius: '24px', boxShadow: '0 30px 80px -20px rgba(0,0,0,0.6)', minHeight: '640px' }}
       >
         {/* Left — brand panel */}
         <div className="relative hidden lg:flex flex-col p-10 overflow-hidden" style={{ background: `linear-gradient(160deg, ${GREEN} 0%, ${GREEN_DARK} 100%)` }}>
           {/* dotted world-map texture */}
-          <svg className="absolute inset-0 w-full h-full opacity-[0.12] pointer-events-none" preserveAspectRatio="xMidYMid slice">
+          <svg aria-hidden="true" className="pt-dots absolute -inset-7 opacity-[0.16] pointer-events-none" style={{ width: 'calc(100% + 56px)', height: 'calc(100% + 56px)' }} preserveAspectRatio="xMidYMid slice">
             <pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse">
               <circle cx="2" cy="2" r="1.4" fill="#ffffff" />
             </pattern>
@@ -130,43 +138,35 @@ export default function DashboardLogin() {
           </svg>
 
           <div className="relative z-10 flex flex-col h-full">
-            <div className="flex flex-col items-center text-center mb-8">
-              <img src="/logo-boz.png" alt="Build One Zambia" className="w-24 h-24 object-contain mb-6" style={{ filter: 'drop-shadow(0 8px 20px rgba(0,0,0,0.35))' }} />
+            <div className="flex flex-col items-center text-center mb-6">
+              <div className="pt-in mb-3"><PortalLogo /></div>
               <h1 style={{ fontFamily: 'Oswald, sans-serif', fontSize: '2.2rem', letterSpacing: '0.02em', color: '#ffffff' }}>
-                BOZ <span style={{ color: 'var(--boz-gold)' }}>PORTAL</span>
+                <span className="sr-only">BOZ PORTAL</span>
+                <span className="pt-title" aria-hidden="true">{[...'BOZ PORTAL'].map((c, i) => <span key={i} style={{ '--i': i, color: i > 3 ? 'var(--boz-gold)' : undefined } as React.CSSProperties}>{c}</span>)}</span>
               </h1>
               <p className="text-sm mt-2 max-w-xs" style={{ color: 'rgba(255,255,255,0.95)' }}>
-                Your gateway to membership, elections, cooperative data &amp; more.
+                <span className="sr-only">Your gateway to membership, elections and cooperatives.</span>
+                <span aria-hidden="true">Your gateway to <span key={turn} className="pt-word">{WORDS[turn % WORDS.length]}</span></span>
               </p>
             </div>
 
-            <div className="h-px w-full mb-8" style={{ backgroundColor: 'rgba(255,255,255,0.2)' }} />
+            <div className="h-px w-full mb-5" style={{ backgroundColor: 'rgba(255,255,255,0.2)' }} />
 
-            <div className="flex flex-col gap-6">
-              {FEATURES.map(f => (
-                <div key={f.title} className="flex items-start gap-4">
-                  <div className="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0" style={{ backgroundColor: 'rgba(255,255,255,0.14)' }}>
-                    <f.icon className="w-5 h-5" style={{ color: '#ffffff' }} />
-                  </div>
+            <div className="flex flex-col gap-2">
+              {FEATURES.map((f, i) => (
+                <div key={f.title} className="pt-in" style={{ '--i': i + 5 } as React.CSSProperties}><div className="pt-feature flex items-start gap-4" data-on={turn % FEATURES.length === i}>
+                  <span className="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0" style={{ backgroundColor: 'rgba(255,255,255,0.14)', color: '#ffffff' }}>
+                    <f.icon className="w-5 h-5" />
+                  </span>
                   <div>
                     <p className="text-sm font-semibold mb-0.5" style={{ color: '#ffffff' }}>{f.title}</p>
                     <p className="text-xs leading-relaxed" style={{ color: 'rgba(255,255,255,0.95)' }}>{f.text}</p>
                   </div>
-                </div>
+                </div></div>
               ))}
             </div>
 
-            <div className="mt-auto pt-8 flex justify-center opacity-70">
-              <svg viewBox="0 0 260 100" className="w-56" fill="none" stroke="#ffffff" strokeWidth="1.2">
-                <rect x="30" y="30" width="80" height="60" />
-                <rect x="115" y="15" width="55" height="75" />
-                <rect x="175" y="40" width="60" height="50" />
-                <line x1="30" y1="90" x2="235" y2="90" />
-                {[42, 62, 82].map(x => <rect key={x} x={x} y="45" width="10" height="12" />)}
-                {[130, 148].map(x => <rect key={x} x={x} y="30" width="9" height="11" />)}
-                {[187, 203, 219].map(x => <rect key={x} x={x} y="55" width="9" height="11" />)}
-              </svg>
-            </div>
+            <div className="mt-auto pt-6 -mx-4"><PortalTown /></div>
           </div>
         </div>
 
@@ -174,15 +174,17 @@ export default function DashboardLogin() {
         <div className="flex flex-col justify-center px-6 py-12 sm:px-14" style={{ background: `linear-gradient(200deg, ${ORANGE} 0%, ${ORANGE_DARK} 100%)` }}>
           <div className="w-full max-w-sm mx-auto">
             <div className="flex flex-col items-center text-center mb-8">
-              <div className="w-14 h-14 rounded-full flex items-center justify-center mb-4" style={{ backgroundColor: 'rgba(0,0,0,0.2)' }}>
-                <Lock className="w-6 h-6" style={{ color: '#fff' }} />
+              <div className="lg:hidden pt-in mb-1"><PortalLogo small /></div>
+              <p className="lg:hidden pt-in mb-5" style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.7rem', color: '#fff' }}>BOZ <span style={{ color: 'var(--boz-gold)' }}>PORTAL</span></p>
+              <div className="pt-in pt-lock hidden lg:flex w-14 h-14 rounded-full items-center justify-center mb-4" data-ready={!!email.trim() && !!password} style={{ backgroundColor: 'rgba(0,0,0,0.2)' }}>
+                {email.trim() && password ? <LockOpen className="w-6 h-6" style={{ color: '#fff' }} /> : <Lock className="w-6 h-6" style={{ color: '#fff' }} />}
               </div>
               <h2 style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.5rem', color: '#fff' }}>Welcome Back</h2>
               <p className="text-sm mt-1" style={{ color: 'rgba(255,255,255,0.95)' }}>Sign in to access your dashboard</p>
             </div>
 
             <form onSubmit={handleSubmit} className="space-y-5">
-              <div>
+              <div className="pt-in pt-field" style={{ '--i': 2 } as React.CSSProperties}>
                 <label className="block text-xs font-medium mb-1.5" style={{ color: 'rgba(255,255,255,0.95)' }}>Email or Username</label>
                 <div className="relative">
                   <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4" style={{ color: 'rgba(255,255,255,0.95)' }} />
@@ -200,7 +202,7 @@ export default function DashboardLogin() {
                 </div>
               </div>
 
-              <div>
+              <div className="pt-in pt-field" style={{ '--i': 3 } as React.CSSProperties}>
                 <label className="block text-xs font-medium mb-1.5" style={{ color: 'rgba(255,255,255,0.95)' }}>Password</label>
                 <div className="relative">
                   <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4" style={{ color: 'rgba(255,255,255,0.95)' }} />
@@ -215,7 +217,7 @@ export default function DashboardLogin() {
                     onFocus={e => { e.currentTarget.style.borderColor = '#ffffff'; e.currentTarget.style.boxShadow = '0 0 0 3px rgba(255,255,255,0.25)'; }}
                     onBlur={e => { e.currentTarget.style.borderColor = 'rgba(255,255,255,0.35)'; e.currentTarget.style.boxShadow = 'none'; }}
                   />
-                  <button type="button" onClick={() => setShowPassword(s => !s)} className="absolute right-3.5 top-1/2 -translate-y-1/2" style={{ color: 'rgba(255,255,255,0.95)' }}>
+                  <button type="button" aria-label={showPassword ? 'Hide password' : 'Show password'} onClick={() => setShowPassword(s => !s)} className="absolute right-3.5 top-1/2 -translate-y-1/2" style={{ color: 'rgba(255,255,255,0.95)' }}>
                     {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                   </button>
                 </div>
@@ -228,7 +230,7 @@ export default function DashboardLogin() {
                 </div>
               )}
 
-              <div className="flex items-center justify-between text-xs">
+              <div className="pt-in flex items-center justify-between text-xs" style={{ '--i': 4 } as React.CSSProperties}>
                 <label className="flex items-center gap-2" style={{ color: 'rgba(255,255,255,0.95)' }}>
                   <input type="checkbox" checked={remember} onChange={e => setRemember(e.target.checked)} style={{ accentColor: GREEN }} />
                   Remember me
@@ -237,7 +239,7 @@ export default function DashboardLogin() {
               </div>
 
               {error && (
-                <div className="flex items-start gap-2 px-3 py-2.5 rounded-lg text-xs" role="alert" style={{ backgroundColor: '#ffffff', border: '1px solid #fecaca', color: '#991b1b' }}>
+                <div className="pt-shake flex items-start gap-2 px-3 py-2.5 rounded-lg text-xs" role="alert" style={{ backgroundColor: '#ffffff', border: '1px solid #fecaca', color: '#991b1b' }}>
                   <AlertCircle className="w-3.5 h-3.5 flex-shrink-0 mt-0.5" />
                   <span>{error}</span>
                 </div>
@@ -246,7 +248,7 @@ export default function DashboardLogin() {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full flex items-center justify-center gap-2 py-3.5 rounded-lg font-semibold text-sm disabled:opacity-60"
+                className="pt-go w-full flex items-center justify-center gap-2 py-3.5 rounded-lg font-semibold text-sm disabled:opacity-60"
                 style={{ background: `linear-gradient(135deg, ${GREEN} 0%, ${GREEN_DARK} 100%)`, color: '#fff' }}
               >
                 {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <>Sign In <ArrowRight className="w-4 h-4" /></>}
@@ -261,6 +263,7 @@ export default function DashboardLogin() {
               Trouble signing in?{' '}
               <Link to="/contact" className="font-medium hover:underline" style={{ color: '#ffffff' }}>Contact Administrator</Link>
             </div>
+            <div className="lg:hidden mt-8"><PortalTown /></div>
           </div>
         </div>
       </div>

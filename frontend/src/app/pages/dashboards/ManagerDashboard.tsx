@@ -504,7 +504,7 @@ export default function ManagerDashboard() {
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                 {[
-                  { key: 'social',            label: 'Social Media',          desc: 'Write, design, approve, plan and publish posts and short videos.',   icon: <Megaphone size={18} />,   color: '#dc2626' },
+                  { key: 'social',            label: 'Social Media',          desc: 'Write, design, plan and publish posts, also automatically.',   icon: <Megaphone size={18} />,   color: '#dc2626' },
                   { key: 'messages',          label: 'Website Messages',      desc: 'Answer people who use the assistant on the website.',               icon: <MessageCircle size={18} />, color: '#dc2626' },
                   { key: 'reports',           label: 'Reports',               desc: 'Visits, sales, membership and posts. Download Excel, CSV or PDF.',  icon: <BarChart3 size={18} />,   color: '#dc2626' },
                   { key: 'stock',             label: 'Stock',                 desc: 'How many of each party product you have left.',                     icon: <Package size={18} />,     color: '#dc2626' },

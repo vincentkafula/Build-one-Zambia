@@ -14,7 +14,7 @@ Return addresses to enter in the Meta apps:
 - `https://www.bozplans.org/make-server-8fca9621/social/callback/meta`
 - `https://www.bozplans.org/make-server-8fca9621/social/callback/threads`
 
-Permissions to ask for: `pages_show_list`, `pages_manage_posts`, `pages_read_engagement`, `read_insights`, `instagram_basic`, `instagram_content_publish`, `instagram_manage_insights`, and for Threads `threads_basic`, `threads_content_publish`, `threads_manage_insights`. Meta reviews the app and verifies the organisation. Until then only people with a role in the app can use the connection.
+Permissions to ask for: `pages_show_list`, `pages_manage_posts`, `pages_read_engagement`, `read_insights`, `instagram_basic`, `instagram_content_publish`, `instagram_manage_insights`, and for Threads `threads_basic`, `threads_content_publish`, `threads_manage_insights`. An app that is used only by its own administrators, for accounts the party owns, needs Standard Access, which Meta gives without a review. The app must be switched to Live: posts made in Development mode are seen only by people with a role in the app. If Meta still asks for App Review or Business Verification, the party has to send its documents.
 
 ## Not possible, because of the platforms' rules
 - **WhatsApp Business Platform**: political parties, politicians, candidates and campaigns may not use it (whatsappbusiness.com/policy, "Policy on Government and Political Use"). The website assistant does the same work.

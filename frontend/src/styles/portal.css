@@ -1,0 +1,91 @@
+/* BOZ Portal sign-in: the page builds itself, then keeps quietly working.
+   Timings come from motion.css, which also stops all of it for people who
+   have asked their device for less motion. */
+
+.pt { position: relative; overflow: hidden; isolation: isolate; }
+.pt-sky { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.pt-sky i { position: absolute; border-radius: 50%; will-change: transform; }
+.pt-sky i:nth-child(1) { width: 70vmax; height: 70vmax; left: -28vmax; top: -34vmax; background: radial-gradient(closest-side, rgb(0 127 61 / 0.75), transparent); animation: pt-roam-a 17s var(--ease-in-out) infinite alternate; }
+.pt-sky i:nth-child(2) { width: 60vmax; height: 60vmax; right: -22vmax; bottom: -30vmax; background: radial-gradient(closest-side, rgb(255 220 102 / 0.5), transparent); animation: pt-roam-b 21s var(--ease-in-out) infinite alternate; }
+.pt-sky i:nth-child(3) { width: 44vmax; height: 44vmax; right: 4vmax; top: -24vmax; background: radial-gradient(closest-side, rgb(220 38 38 / 0.6), transparent); animation: pt-roam-a 25s var(--ease-in-out) infinite alternate-reverse; }
+@keyframes pt-roam-a { to { transform: translate(26vmax, 18vmax) scale(1.2); } }
+@keyframes pt-roam-b { to { transform: translate(-24vmax, -16vmax) scale(1.25); } }
+.pt-sky b { position: absolute; bottom: -40px; width: var(--s); height: var(--s); left: var(--x); border-radius: 3px; background: rgb(255 255 255 / 0.28); animation: pt-rise var(--d) linear var(--w) infinite; }
+@keyframes pt-rise { from { transform: translateY(0) rotate(0); opacity: 0; } 12% { opacity: 1; } 80% { opacity: 0.7; } to { transform: translateY(-112vh) rotate(220deg); opacity: 0; } }
+
+.pt-card { animation: pt-card 1000ms var(--ease-out) both; }
+@keyframes pt-card { from { opacity: 0; transform: translateY(60px) scale(0.94); } }
+.pt-in { animation: pt-in 800ms var(--ease-out) calc(var(--i, 0) * 90ms + 300ms) both; }
+@keyframes pt-in { from { opacity: 0; transform: translateY(26px); } }
+
+.pt-dots { animation: pt-dots 9s linear infinite; }
+@keyframes pt-dots { to { transform: translate(-28px, -28px); } }
+
+/* Logo with two turning rings and a pulse */
+.pt-logo { position: relative; display: grid; place-items: center; width: 148px; height: 148px; }
+.pt-logo img { width: 96px; height: 96px; object-fit: contain; animation: pt-float 5s var(--ease-in-out) infinite alternate; }
+.pt-logo svg { position: absolute; inset: 0; animation: pt-spin 22s linear infinite; }
+.pt-logo svg + svg { animation: pt-spin 14s linear infinite reverse; }
+.pt-logo::before, .pt-logo::after { content: ''; position: absolute; inset: 22px; border-radius: 50%; border: 2px solid var(--boz-gold); animation: pt-pulse 3.6s ease-out infinite; }
+.pt-logo::after { animation-delay: 1.8s; }
+.pt-logo-sm { width: 112px; height: 112px; }
+.pt-logo-sm img { width: 72px; height: 72px; }
+@keyframes pt-spin { to { transform: rotate(360deg); } }
+@keyframes pt-float { from { transform: translateY(4px); } to { transform: translateY(-6px); } }
+@keyframes pt-pulse { from { transform: scale(0.9); opacity: 0.8; } to { transform: scale(1.6); opacity: 0; } }
+
+.pt-title { display: inline-flex; overflow: hidden; padding-bottom: 0.08em; }
+.pt-title span { animation: pt-letter 900ms var(--ease-out) calc(var(--i) * 55ms + 450ms) both; white-space: pre; }
+@keyframes pt-letter { from { transform: translateY(110%) rotate(8deg); } }
+.pt-word { display: inline-block; color: var(--boz-gold); font-weight: 700; animation: pt-word 620ms var(--ease-out) both; }
+@keyframes pt-word { from { opacity: 0; transform: translateY(14px); } }
+
+/* The three promises take turns */
+.pt-feature { position: relative; border-radius: 14px; padding: 10px 12px; margin: 0 -12px; transition: background-color var(--t-base), translate 600ms var(--ease-out); }
+.pt-feature > span { transition: background-color var(--t-base), scale 600ms var(--ease-out), color var(--t-base); }
+.pt-feature[data-on='true'] { background-color: rgb(255 255 255 / 0.14); translate: 8px 0; }
+.pt-feature[data-on='true'] > span { background-color: #ffffff !important; color: #007F3D !important; scale: 1.08; }
+.pt-feature::after { content: ''; position: absolute; left: 12px; right: 12px; bottom: 3px; height: 2px; border-radius: 2px; background: var(--boz-gold); transform: scaleX(0); transform-origin: 0 50%; }
+.pt-feature[data-on='true']::after { animation: pt-fill 3200ms linear both; }
+@keyframes pt-fill { to { transform: scaleX(1); } }
+
+/* The town that builds itself */
+.pt-town * { transform-box: fill-box; }
+.pt-block { transform-origin: 50% 100%; animation: pt-build 1300ms var(--ease-out) calc(var(--i) * 260ms + 900ms) both; }
+@keyframes pt-build { from { transform: scaleY(0); } }
+.pt-win { animation: pt-win 5s steps(1) calc(var(--i) * 430ms + 2400ms) infinite both; }
+@keyframes pt-win { 0% { fill: rgb(255 255 255 / 0.28); } 25%, 85% { fill: #ffdc66; } }
+.pt-jib { transform-box: view-box !important; transform-origin: 232px 22px; animation: pt-jib 9s var(--ease-in-out) infinite alternate; }
+@keyframes pt-jib { from { transform: scaleX(1); } to { transform: scaleX(0.72); } }
+.pt-hook { animation: pt-hook 4.5s var(--ease-in-out) infinite alternate; }
+@keyframes pt-hook { from { transform: translateY(-6px); } to { transform: translateY(16px); } }
+.pt-flag { transform-origin: 0 50%; animation: pt-flag 1.6s var(--ease-in-out) infinite alternate; }
+@keyframes pt-flag { from { transform: skewY(-9deg) scaleX(1); } to { transform: skewY(9deg) scaleX(0.86); } }
+.pt-truck { animation: pt-truck 13s linear 2s infinite both; }
+@keyframes pt-truck { from { transform: translateX(-60px); } to { transform: translateX(350px); } }
+
+/* The form answers what you do */
+.pt-lock { position: relative; }
+.pt-lock::before { content: ''; position: absolute; inset: -6px; border-radius: 50%; border: 2px dashed rgb(255 255 255 / 0.6); animation: pt-spin 16s linear infinite; }
+.pt-lock svg { transition: scale 500ms var(--ease-out), rotate 500ms var(--ease-out); }
+.pt-lock[data-ready='true'] { background-color: #007F3D !important; transition: background-color 400ms; }
+.pt-lock[data-ready='true'] svg { scale: 1.15; rotate: -10deg; }
+.pt-field { transition: translate 400ms var(--ease-out); }
+.pt-field:focus-within { translate: 0 -3px; }
+.pt-field:focus-within svg:first-of-type { animation: pt-nod 500ms var(--ease-out); }
+@keyframes pt-nod { 40% { transform: translateY(-3px) scale(1.25); } }
+.pt-go { position: relative; overflow: hidden; transition: translate 300ms var(--ease-out), box-shadow 300ms; }
+.pt-go::after { content: ''; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 38%, rgb(255 255 255 / 0.45) 50%, transparent 62%); transform: translateX(-100%); animation: pt-shine 4.2s var(--ease-in-out) 2s infinite; }
+@keyframes pt-shine { 45%, 100% { transform: translateX(100%); } }
+.pt-go svg { transition: translate 300ms var(--ease-out); }
+@media (hover: hover) { .pt-go:not(:disabled):hover { translate: 0 -2px; box-shadow: 0 14px 28px -10px rgb(0 40 18 / 0.7); } .pt-go:hover svg { translate: 5px 0; } }
+.pt-shake { animation: pt-shake 420ms ease both; }
+@keyframes pt-shake { 20%, 60% { transform: translateX(-7px); } 40%, 80% { transform: translateX(7px); } }
+
+/* Countdown digits on the election dashboard */
+.pt-tick { display: inline-block; animation: pt-tick 420ms var(--ease-out) both; }
+@keyframes pt-tick { from { opacity: 0; transform: translateY(-45%); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .pt-sky b, .pt-logo::before, .pt-logo::after, .pt-go::after, .pt-truck { display: none; }
+}

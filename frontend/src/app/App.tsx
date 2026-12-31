@@ -148,6 +148,7 @@ const MainLayout = memo(function MainLayout() {
               <Route path="/news/gallery"           element={<EventsGalleryPage />} />
               <Route path="/news/press-statements"  element={<PressStatementsPage />} />
               <Route path="/shop"               element={<ShopPage />} />
+              <Route path="/shop/account"       element={<BuyerDashboard />} />
               <Route path="/verify/:membershipNumber" element={<VerifyMembershipPage />} />
               <Route path="/home/male"           element={<MaleCandidatesPage />} />
               <Route path="/home/female"         element={<FemaleCandidatesPage />} />
@@ -223,7 +224,6 @@ function AppRoutes() {
         <Route path="/dashboard/agent"      element={<DashboardProtectedRoute allowedRoles={['polling_agent', 'agent', 'election_agent', 'ward_manager', 'constituency_manager', 'district_manager', 'provincial_manager', 'province_manager', 'national_manager']}><ElectionAgentDashboard /></DashboardProtectedRoute>} />
         <Route path="/dashboard/manager"    element={<DashboardProtectedRoute allowedRoles={['super_admin', 'admin', 'manager']}><ManagerDashboard /></DashboardProtectedRoute>} />
         <Route path="/dashboard/election"   element={<DashboardProtectedRoute allowedRoles={['polling_agent', 'agent', 'election_agent', 'ward_manager', 'constituency_manager', 'district_manager', 'provincial_manager', 'province_manager', 'national_manager']}><ElectionDashboard /></DashboardProtectedRoute>} />
-        <Route path="/shop/account"         element={<BuyerDashboard />} />
 
         <Route
           path="/admin/*"

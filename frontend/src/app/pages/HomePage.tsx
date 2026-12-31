@@ -1,3 +1,4 @@
+import '../../styles/portal.css';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router';
 import { MovingStars } from '../components/MovingStars';
@@ -52,7 +53,7 @@ function ElectionCountdown() {
           <div className="grid grid-cols-4 gap-2 sm:gap-3" role="timer" aria-label={`${parts[0].value} days left until 14 August 2031`}>
             {parts.map(({ label, value }) => (
               <div key={label} className="rounded-xl bg-white text-center px-2 py-3 sm:px-5 sm:py-4 sm:min-w-[104px]">
-                <div className="tabular-nums" style={{ fontFamily: 'Oswald, sans-serif', fontSize: 'clamp(1.5rem, 4vw, 2.6rem)', fontWeight: 700, lineHeight: 1.1, color: '#DC2626' }}>{value}</div>
+                <div className="tabular-nums" style={{ fontFamily: 'Oswald, sans-serif', fontSize: 'clamp(1.5rem, 4vw, 2.6rem)', fontWeight: 700, lineHeight: 1.1, color: '#DC2626', overflow: 'hidden' }}><span key={value} className="pt-tick">{value}</span></div>
                 <div className="text-xs sm:text-sm mt-1" style={{ color: '#1f2937' }}>{label}</div>
               </div>
             ))}

@@ -12,15 +12,15 @@ Log in at www.bozplans.org/dashboard-login, open **Admin Panel**, and log in onc
 **Make a post**
 1. **Posts**: press "New post", "Write drafts for me" (up to 10 at a time) or "Advertise a shop product".
 2. Choose the platforms, write the text and add pictures. The preview is on the right.
-3. "Send for approval". Red messages must be fixed first. Orange ones, such as a number that is not in your approved information, must be checked by the person who approves.
-4. "Read and decide": approve, or send back with a note.
-5. "Publish now" or "Plan for later". Planned posts are on the **Calendar**.
+3. "Publish now" or "Plan for later". Red messages must be fixed first. Read the orange ones, such as a number that is not in your approved information. Planned posts are on the **Calendar**.
 
-A post that is changed after approval needs approval again. The same text cannot go out twice within 30 days.
+If you want every post to be approved first, choose that under **Accounts and setup**. Then "Send for approval" and "Read and decide" appear. The same text cannot go out twice within 30 days.
 
 **When something goes wrong** you get an email and the post shows "Needs attention".
 - *Not published*: read the reason, then "Try again".
 - *Please check*: the platform did not answer. Look at the account first. If the post is there, press "I posted it".
+
+**Automatic posting** writes and publishes posts at the times you choose, and nobody reads them first. Choose pictures for each subject, because Instagram needs one. A post with any warning is kept as a draft and you get an email. Each post appears on the Calendar up to an hour before its time, so you can still take it off. Look at your pages every day.
 
 **TikTok** is posted by hand. When it is time you get a reminder. Copy the text, download the file, post it in the TikTok app, then press "I posted it".
 

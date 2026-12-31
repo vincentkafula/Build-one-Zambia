@@ -32,6 +32,7 @@ import * as pastElections from './pastElections.js';
 import * as campaigns from './campaigns.js';
 import * as posts from './social/posts.js';
 import * as platforms from './social/platforms.js';
+import * as autopilot from './social/autopilot.js';
 import * as media from './social/media.js';
 import * as facts from './social/facts.js';
 import * as ai from './social/ai.js';
@@ -3426,6 +3427,8 @@ social('get', '/overview', () => ({
   ai: { used: ai.usedToday(), limit: ai.dailyLimit() }, facts: { approved: facts.list({ status: 'approved' }).length, waiting: facts.list({ status: 'waiting' }).length },
 }));
 social('put', '/settings', req => { posts.saveSettings(req.body || {}); note(req, 'social_settings_changed'); return { settings: posts.settings() }; });
+social('get', '/autopilot', () => autopilot.status());
+social('put', '/autopilot', req => { const s = autopilot.save(req.body || {}); note(req, s.settings.on ? 'autopilot_on' : 'autopilot_off', '', s.settings.times.join(', ')); return s; });
 social('post', '/connect/:provider', req => ({ url: platforms.connectUrl(['meta', 'threads'].includes(req.params.provider) ? req.params.provider : '', who(req)) }));
 social('post', '/accounts/select', req => { platforms.selectAccount(req.body?.id); return { accounts: platforms.listAccounts() }; });
 social('post', '/accounts/disconnect', req => { const a = platforms.getAccount(req.body?.id); platforms.disconnect(req.body?.id); note(req, 'social_account_disconnected', a?.name); return { accounts: platforms.listAccounts() }; });
@@ -3473,6 +3476,7 @@ social('delete', '/posts/:id', req => { posts.remove(req.params.id); return { su
 social('post', '/posts/:id/translate', async req => ({ post: await posts.translated(req.params.id, req.body?.language, who(req)) }));
 social('post', '/posts/:id/submit', req => ({ post: posts.submit(req.params.id, who(req)) }));
 social('post', '/posts/:id/decide', req => { const post = posts.decide(req.params.id, req.body || {}, who(req)); note(req, req.body.approve ? 'post_approved' : 'post_sent_back', post.title); return { post }; });
+social('post', '/posts/:id/release', req => { const post = posts.release(req.params.id, req.body?.at, who(req)); note(req, 'post_released', post.title, req.body?.at || 'now'); return { post }; });
 social('post', '/posts/:id/schedule', req => { const post = posts.schedule(req.params.id, req.body?.at, who(req)); note(req, 'post_scheduled', post.title, req.body?.at || 'now'); return { post }; });
 social('post', '/posts/:id/unschedule', req => ({ post: posts.unschedule(req.params.id, who(req)) }));
 social('post', '/posts/:id/mark', req => ({ post: posts.markTarget(req.params.id, req.body?.platform, req.body || {}, who(req)) }));
@@ -3728,6 +3732,7 @@ app.listen(PORT, '0.0.0.0', () => {
   cj.startCjSync();
   campaigns.startMailer();
   posts.start();
+  autopilot.start();
   setInterval(reports.saveVisits, 60_000).unref();
   assistant.cleanUp();
   setInterval(assistant.cleanUp, 12 * 3_600_000).unref();
