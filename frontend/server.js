@@ -2,7 +2,7 @@ import express from 'express';
 import path from 'path';
 import fs from 'fs';
 import { fileURLToPath } from 'url';
-import { withSeo, seoFor, sitemap } from './seo.js';
+import { withSeo, seoFor, sitemap, SITE, PAGES, INDEXNOW_KEY } from './seo.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const app = express();
@@ -133,6 +133,8 @@ function serveIndex(req, res) {
 
 app.get('/sitemap.xml', (req, res) => res.type('application/xml').send(sitemap()));
 
+app.get(`/${INDEXNOW_KEY}.txt`, (req, res) => res.type('text/plain').send(INDEXNOW_KEY));
+
 // ─── 5. Static assets (JS/CSS/images - long cache) ───────────────────────────
 app.use(express.static(DIST, {
   maxAge: '1y',
@@ -145,6 +147,19 @@ app.use(express.static(DIST, {
 app.get('*', serveIndex);
 
 // ─── Start ────────────────────────────────────────────────────────────────────
+/** Tells Bing and the search engines that share its list which public pages there are. Google does not take part. */
+async function tellSearchEngines() {
+  try {
+    const r = await fetch('https://api.indexnow.org/indexnow', {
+      method: 'POST', headers: { 'Content-Type': 'application/json; charset=utf-8' }, signal: AbortSignal.timeout(20_000),
+      body: JSON.stringify({ host: new URL(SITE).host, key: INDEXNOW_KEY, keyLocation: `${SITE}/${INDEXNOW_KEY}.txt`, urlList: Object.keys(PAGES).map(p => SITE + p) }),
+    });
+    console.log(`[indexnow] answer ${r.status}`);
+  } catch (err) { console.warn('[indexnow]', err.message); }
+}
+
 app.listen(PORT, '0.0.0.0', () => {
   console.log(`   ✅  Listening on http://0.0.0.0:${PORT}\n`);
+  // Only on the live website, and late enough for the new version to be the one that answers.
+  if (process.env.RAILWAY_ENVIRONMENT_NAME === 'production') setTimeout(tellSearchEngines, 180_000).unref();
 });

@@ -59,6 +59,15 @@ export function seoFor(pathname) {
   return { found: false, index: false, title: `Page Not Found | ${P} Political Party`, description: about, url: SITE + path };
 }
 
+/** The names people search for. Also shown in the footer. */
+export const WHO = 'Build One Zambia, also called BOZ, is a Zambian political party. Our official website is www.bozplans.org.';
+/** Key for IndexNow (Bing and the search engines that share its list). It is public by design: the same text stands in /<key>.txt. */
+export const INDEXNOW_KEY = '7c1f0e5b9a3d4e62b8d1c4f7a0e93b56';
+
+const LINKS = [['/', 'Home'], ['/about', 'About Us'], ['/campaign', 'Our Plans'], ['/home/male', 'Vincent Kafula'], ['/register/member', 'Become a Member'], ['/news/latest', 'Party News'], ['/promises', 'Promise Tracker'], ['/shop', 'Shop'], ['/donate', 'Donate'], ['/contact', 'Contact']];
+/** Plain text and links that stand on the page until the app has loaded. Search engines that do not run the app read this. */
+const firstView = s => `<div style="min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;box-sizing:border-box;background:#007F3D;color:#fff;text-align:center;font-family:'Open Sans',Arial,sans-serif"><img src="/icons/icon-192.png" alt="Build One Zambia (BOZ) logo" width="96" height="96"><h1 style="margin:0;font-size:26px">${esc(s.title.split(' | ')[0])}</h1><p style="margin:0;max-width:560px;line-height:1.6">${esc(s.description)}</p><p style="margin:0;max-width:560px;line-height:1.6">${esc(WHO)}</p><nav style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px 16px">${LINKS.map(([p, l]) => `<a href="${p}" style="color:#fff">${l}</a>`).join('')}</nav></div>`;
+
 const esc = s => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 /** Puts the texts of one page into index.html. */
@@ -69,6 +78,7 @@ export function withSeo(html, pathname) {
   meta('name', 'description', d); meta('name', 'robots', s.index ? 'index, follow' : 'noindex');
   meta('property', 'og:title', t); meta('property', 'og:description', d); meta('property', 'og:url', u);
   meta('name', 'twitter:title', t); meta('name', 'twitter:description', d);
+  if (s.index) html = html.replace('<div id="root"></div>', () => `<div id="root">${firstView(s)}</div>`);
   return html;
 }
 
