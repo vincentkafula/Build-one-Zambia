@@ -376,7 +376,7 @@ export function SystemSetupDashboard() {
                       <CodeBlock code={`POST ${BASE}/security/change-password
 Authorization: Bearer <your-token>
 {
-  "currentPassword": "Wakuca55",
+  "currentPassword": "YOUR_PASSWORD",
   "newPassword": "<strong-new-password>"
 }`} />
                     </div>

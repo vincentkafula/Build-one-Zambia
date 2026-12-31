@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from 'react';
 import { Phone, ArrowRight, RefreshCw, CheckCircle, Loader, ShieldCheck } from 'lucide-react';
-import { sendBackendOTP, verifyBackendOTP } from '../../lib/firebase';
+import { sendBackendOTP, verifyBackendOTP } from '../../lib/otp';
 
 interface PhoneVerificationProps {
   onVerified: (phoneNumber: string) => void;

@@ -8,7 +8,7 @@ const SECTIONS: LegalSection[] = [
   ] },
   { title: 'Accepting these Terms', body: [
     'These Terms of Use are an agreement between you and BOZ. They apply when you visit the website, open an account, register with us, make a donation or buy from our shop. If you do not agree with them, please do not use the website.',
-    'You should read them together with /privacy and /returns, which form part of this agreement.',
+    'You should read them together with /privacy, /cookies and /returns, which form part of this agreement.',
   ] },
   { title: 'Who may use the website', body: [
     'Anyone may read the public pages. To become a member, open an account, donate or buy from the shop you must be at least 18 years old and able to enter into a binding agreement under the laws of Zambia.',

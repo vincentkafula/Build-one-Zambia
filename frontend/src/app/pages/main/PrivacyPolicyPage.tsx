@@ -86,9 +86,9 @@ const SECTIONS: LegalSection[] = [
     'Membership, donations and the shop are for people aged 18 or older. We do not knowingly collect information from children without the consent of a parent or guardian, as section 17 of the Data Protection Act requires. If you think a child has given us information, write to privacy@bozplans.org and we will delete it.',
   ] },
   { title: 'Cookies and storage on your device', body: [
-    'We do not use advertising or tracking cookies. The website keeps a few small items on your device so that it works properly, for example to keep you signed in, to remember that you closed a notice, or to save a form you have not finished. You can delete them in your browser settings at any time, but you may then have to sign in again.',
+    'We do not use advertising or tracking cookies. The website keeps a few small items on your device so that it works properly, for example to keep you signed in, to remember that you closed a notice, or to keep a conversation with the assistant open. You can delete them in your browser settings at any time, but you may then have to sign in again.',
     'We count how often each page is opened. We store only the page and the day, nothing about who opened it.',
-    'Payment windows and videos from other companies, such as Flutterwave and YouTube, may use their own cookies under their own policies.',
+    'Payment windows and videos from other companies, such as Flutterwave and YouTube, may use their own cookies under their own policies. The full list, and a button to delete what is saved, are in /cookies.',
   ] },
   { title: 'Complaints, regulator and courts', body: [
     'If you are unhappy with how we handle your information, please write to privacy@bozplans.org first, so that we can try to put it right.',
@@ -105,7 +105,7 @@ export default function PrivacyPolicyPage() {
     <LegalPage
       path="/privacy"
       title="PRIVACY POLICY"
-      updated="30 December 2026"
+      updated="31 December 2026"
       summary={[
         'We collect only what we need for membership, elections work, donations, orders and messages.',
         'Belonging to a party is sensitive information. We do not sell it, and we do not publish a list of our members.',

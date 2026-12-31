@@ -33,6 +33,7 @@ export function DevDisclaimer() {
           <p style={{ fontFamily: 'Oswald, sans-serif', fontSize: '13px', letterSpacing: '0.1em', color: '#92400e' }}>
             DISCLAIMER: Build One Zambia Political Party
           </p>
+          <p className="hidden md:block text-xs ml-2" style={{ color: '#475569' }}>We save only what this website needs to work. <a href="/cookies" className="underline font-semibold" style={{ color: '#007F3D' }}>Cookie Policy</a></p>
           <button
             onClick={() => setExpanded(v => !v)}
             className="ml-2 flex items-center gap-1 text-xs px-2 py-1 rounded transition-colors hover:bg-white/10"

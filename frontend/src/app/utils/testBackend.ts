@@ -64,7 +64,7 @@ export async function testBackendDeployment(): Promise<{
   console.log('Test 2: Admin Login...');
   const loginStart = Date.now();
   try {
-    const { token, user } = await api.login('Bozplans', 'Wakuca55');
+    const { token, user } = await api.login('Bozplans', 'YOUR_PASSWORD');
     const responseTime = Date.now() - loginStart;
 
     if (token && user.username === 'Bozplans') {
@@ -250,7 +250,7 @@ export async function testWithSampleData(): Promise<void> {
   try {
     // Login
     console.log('1. Logging in as admin...');
-    await api.login('Bozplans', 'Wakuca55');
+    await api.login('Bozplans', 'YOUR_PASSWORD');
     console.log('   ✅ Logged in\n');
 
     // Create a test chamber

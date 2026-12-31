@@ -51,7 +51,7 @@ const SITE_SECTIONS = [
       {
         icon: FileText, title: 'Terms and Policies', path: '/terms',
         desc: 'The rules for using this website, how we protect your information, and how shop returns work.',
-        sub: [{ label: 'Privacy Policy', path: '/privacy' }, { label: 'Return and Refund Policy', path: '/returns' }],
+        sub: [{ label: 'Privacy Policy', path: '/privacy' }, { label: 'Cookie Policy', path: '/cookies' }, { label: 'Return and Refund Policy', path: '/returns' }],
       },
     ],
   },

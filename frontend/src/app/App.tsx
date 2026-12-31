@@ -11,7 +11,7 @@ import { ErrorBoundary } from './components/ErrorBoundary';
 import { DevDisclaimer } from './components/DevDisclaimer';
 import { PageLoader } from './components/PageLoader';
 import { MotionLayer } from './motion';
-import { AuthProvider, useAuth } from './context/AuthContext';
+import { AuthProvider } from './context/AuthContext';
 import { NotificationProvider } from './context/NotificationContext';
 import { bootstrapProduction, setPageSeo } from './lib/production';
 import { getToken } from './lib/api';
@@ -41,6 +41,7 @@ const EventsGalleryPage    = lazy(() => import('./pages/main/EventsGalleryPage')
 const AboutEventsPage      = lazy(() => import('./pages/main/AboutEventsPage'));
 const ChatAssistant        = lazy(() => import('./components/ChatAssistant').then(m => ({ default: m.ChatAssistant })));
 const PrivacyPolicyPage    = lazy(() => import('./pages/main/PrivacyPolicyPage'));
+const CookiePolicyPage     = lazy(() => import('./pages/main/CookiePolicyPage'));
 const EmailNewsPage    = lazy(() => import('./pages/main/EmailNewsPage'));
 const PromisesPage     = lazy(() => import('./pages/main/PromisesPage'));
 const ReturnPolicyPage     = lazy(() => import('./pages/main/ReturnPolicyPage'));
@@ -76,18 +77,9 @@ const CouncillorPage   = lazy(() => import('./pages/CouncillorPage'));
 const PastElectionPage = lazy(() => import('./pages/PastElectionPage'));
 const DataEntryPage    = lazy(() => import('./pages/DataEntryPage'));
 const ECZEntryPage     = lazy(() => import('./pages/ECZEntryPage'));
-const LoginPage        = lazy(() => import('./pages/LoginPage'));
-const AdminPage        = lazy(() => import('./pages/AdminPage'));
 const NotFoundPage     = lazy(() => import('./pages/NotFoundPage'));
 
 // ── Route guard ─────────────────────────────────────────────────────────────
-
-function ProtectedRoute({ children }: { children: React.ReactNode }) {
-  const { isAuthenticated, isLoading } = useAuth();
-  if (isLoading) return <PageLoader variant="dark" message="Verifying session…" />;
-  if (!isAuthenticated) return <Navigate to="/login" replace />;
-  return <>{children}</>;
-}
 
 // A second, separate auth system: DashboardLogin (the /dashboard-login
 // flow used by members, cooperatives, election agents/managers, and the
@@ -135,6 +127,7 @@ const MainLayout = memo(function MainLayout() {
               <Route path="/about/events"       element={<AboutEventsPage />} />
               <Route path="/terms"              element={<TermsOfServicePage />} />
               <Route path="/privacy"            element={<PrivacyPolicyPage />} />
+              <Route path="/cookies"            element={<CookiePolicyPage />} />
               <Route path="/email"              element={<EmailNewsPage />} />
               <Route path="/promises"           element={<PromisesPage />} />
               <Route path="/returns"            element={<ReturnPolicyPage />} />
@@ -215,7 +208,8 @@ function AppRoutes() {
   return (
     <Suspense fallback={<PageLoader variant="dark" />}>
       <Routes>
-        <Route path="/login" element={<LoginPage />} />
+        {/* The old admin area checked passwords on the device only. There is one sign-in now, checked by the server. */}
+        <Route path="/login" element={<Navigate to="/dashboard-login" replace />} />
 
         {/* Dashboard Login and Dashboards */}
         <Route path="/dashboard-login" element={<DashboardLogin />} />
@@ -230,13 +224,7 @@ function AppRoutes() {
 
         <Route
           path="/admin/*"
-          element={
-            <ProtectedRoute>
-              <ErrorBoundary>
-                <AdminPage />
-              </ErrorBoundary>
-            </ProtectedRoute>
-          }
+          element={<Navigate to="/dashboard-login" replace />}
         />
 
         {/* Election results portal lives under /results */}

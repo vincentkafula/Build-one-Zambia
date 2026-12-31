@@ -52,7 +52,7 @@ fetch('https://jpysoquanfnphgvwdzbf.supabase.co/functions/v1/make-server-8fca962
 ```typescript
 import api from './utils/api';
 
-const { token, user } = await api.login('Bozplans', 'Wakuca55');
+const { token, user } = await api.login('Bozplans', 'YOUR_PASSWORD');
 console.log('✅ Logged in as:', user.name);
 ```
 
@@ -168,7 +168,7 @@ await testBackendDeployment();
 
 ```
 Username: Bozplans
-Password: Wakuca55
+Password: YOUR_PASSWORD
 ```
 
 ---
@@ -271,7 +271,7 @@ await testWithSampleData();
 ## 🐛 Troubleshooting
 
 ### "Unauthorized" Error
-→ Login first: `await api.login('Bozplans', 'Wakuca55')`
+→ Login first: `await api.login('Bozplans', 'YOUR_PASSWORD')`
 
 ### "Forbidden" Error
 → Check user role. Some endpoints require admin access.

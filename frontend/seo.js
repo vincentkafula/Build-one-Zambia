@@ -36,6 +36,7 @@ export const PAGES = {
   '/results/councillor': [`Ward Councillor Election Results in Zambia | ${P}`, 'Ward councillor election results in Zambia, shown by the political party Build One Zambia.', 0.5],
   '/privacy': [`Privacy Policy | ${P} Political Party`, 'How the Zambian political party Build One Zambia collects, uses and protects your personal information.', 0.3],
   '/terms': [`Terms of Use | ${P} Political Party`, 'The rules for using the official website of Build One Zambia, a Zambian political party.', 0.3],
+  '/cookies': [`Cookie Policy | ${P} Political Party`, 'What the website of the Zambian political party Build One Zambia saves on your device, why, and how to delete it.', 0.3],
   '/returns': [`Return Policy | ${P} Shop`, 'How to return goods bought from the shop of the Zambian political party Build One Zambia.', 0.3],
 };
 

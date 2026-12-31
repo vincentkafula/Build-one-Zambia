@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
+import { VideoEmbed } from './VideoEmbed';
 import { Radio, Send, Users, Clock, Calendar, ChevronRight, Wifi, WifiOff } from 'lucide-react';
 import { streamApi } from '../lib/api';
 
@@ -293,13 +294,7 @@ export function LiveStreamViewer() {
                     )}
                   </div>
                 ) : selected.embedUrl ? (
-                  <iframe
-                    src={selected.embedUrl}
-                    title={selected.title}
-                    style={{ width: '100%', height: '100%', border: 'none' }}
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                    allowFullScreen
-                  />
+                  <VideoEmbed src={selected.embedUrl} title={selected.title} />
                 ) : (
                   <div style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '8px', background: '#007F3D' }}>
                     <Radio size={40} color="#dc2626" />

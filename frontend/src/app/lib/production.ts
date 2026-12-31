@@ -146,14 +146,15 @@ function injectCSP(): void {
   meta.httpEquiv = 'Content-Security-Policy';
   meta.content = [
     "default-src 'self'",
-    "script-src 'self' 'unsafe-inline' https://www.gstatic.com https://www.google.com https://apis.google.com",
+    "script-src 'self' 'unsafe-inline' https://checkout.flutterwave.com",
     "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
     "font-src 'self' https://fonts.gstatic.com data:",
     "img-src 'self' data: blob: https:",
-    "connect-src 'self' https://*.railway.app https://*.up.railway.app https://*.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://api.resend.com https://images.unsplash.com wss://*.railway.app https://www.google.com https://recaptcha.google.com https://*.twilio.com",
+    "connect-src 'self' https://*.up.railway.app wss://*.up.railway.app https://*.flutterwave.com https://api.ravepay.co https://api.sgmpayment.com https://flw-events-ge.myflutterwave.com",
     "worker-src 'self' blob:",
-    "frame-src https://www.google.com https://build-one-zambia.firebaseapp.com",
-        "base-uri 'self'",
+    // 'self' and blob: are the document previews. The others are payments and videos.
+    "frame-src 'self' blob: https://*.up.railway.app https://*.flutterwave.com https://www.youtube-nocookie.com https://www.facebook.com",
+    "base-uri 'self'",
     "form-action 'self'",
     "upgrade-insecure-requests",
     "block-all-mixed-content",
