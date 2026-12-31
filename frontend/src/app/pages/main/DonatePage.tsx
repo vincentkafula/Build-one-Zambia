@@ -2,6 +2,7 @@ import { RallyHero } from '../../components/RallyHero';
 import { useEffect, useRef, useState } from 'react';
 import { Lock, CheckCircle2, Loader2, AlertCircle, ShieldCheck } from 'lucide-react';
 import { donationApi, gatewayApi } from '../../lib/api';
+import { BANK_ACCOUNTS } from '../../data/party';
 
 declare global {
   interface Window {
@@ -12,26 +13,21 @@ declare global {
 // ── Content — matches the approved reference design exactly ────────────────
 
 const TIERS = [
-  { name: 'Supporter', amount: 100, desc: 'Membership card, supporter listing, and regular monitoring updates.' },
-  { name: 'Bronze', amount: 250, desc: 'AGM voting rights, a free branded t-shirt, and early access to monitoring reports.' },
-  { name: 'Silver', amount: 1000, desc: 'Named as sponsor of a monitoring agent, with a certificate of appreciation.' },
-  { name: 'Gold', amount: 5000, desc: 'Listed as a Gold Patron, funding multiple agents across constituencies.' },
-  { name: 'Platinum', amount: 15000, desc: 'Priority input on monitoring regions, VIP invite to our annual launch event.' },
-  { name: 'Diamond', amount: 25000, desc: 'Founding-level recognition on our permanent Founding Donors page.' },
+  { name: 'Supporter', amount: 100, desc: 'Our thanks, and regular updates about our work.' },
+  { name: 'Bronze', amount: 250, desc: 'A party T-shirt, and our election reports by email.' },
+  { name: 'Silver', amount: 1000, desc: 'A certificate of appreciation. Helps to train and equip one polling agent.' },
+  { name: 'Gold', amount: 5000, desc: 'Listed as a Gold Patron, if you agree. Helps to place several agents.' },
+  { name: 'Platinum', amount: 15000, desc: 'Listed as a Platinum Patron, if you agree, with an invitation to a party event.' },
+  { name: 'Diamond', amount: 25000, desc: 'Listed as a Founding Donor, if you agree.' },
 ];
 
 const FUNDS_LIST = [
-  'Stipends for trained, independent election monitoring agents',
-  'Deployment logistics to constituencies across Zambia',
-  'Reporting tools and data verification for real-time results tracking',
-  'Public transparency reports published after every election',
+  'Training and allowances for our polling agents',
+  'Transport to constituencies across Zambia',
+  'The tools our agents use to report and check results',
+  'Reports to the public after every election',
 ];
 
-const BANKS = [
-  { label: 'ABSA Bank Zambia', account: '0012-345678-91', branch: 'Cairo Road, Lusaka', swift: 'BARCZMLU' },
-  { label: 'FNB Zambia', account: '6234-5678-9012', branch: 'Kabulonga, Lusaka', swift: 'FIRSZMLX' },
-  { label: 'Zanaco Bank', account: '3900-1234-5678', branch: 'Head Office, Lusaka', swift: 'ZNCOZMLU' },
-];
 
 const CREAM = '#F5F0E3';
 const GREEN_DARK = '#007F3D';
@@ -218,7 +214,7 @@ export function DonatePage() {
       {/* ── Hero ── */}
       <RallyHero
         title={<>Fund the watch. <span style={{ color: 'var(--boz-gold)' }}>Protect the vote.</span></>}
-        text="Every donation puts a trained, independent monitor at a polling station. Help us keep Zambia's elections open, counted and accountable, now, through 2031 and in every election after it."
+        text="Your donation helps us to train polling agents and place them at polling stations, so that every vote is counted in the open, in 2031 and in every election after it."
       />
 
       {/* ── Form + Sidebar ── */}
@@ -229,7 +225,7 @@ export function DonatePage() {
           <div style={{ backgroundColor: '#fff', borderRadius: '16px', padding: '40px 32px', boxShadow: '0 20px 50px rgba(14,42,27,0.12)' }}>
             <p style={{ fontFamily: MONO, fontSize: '11px', letterSpacing: '0.2em', color: '#84610f', marginBottom: '8px' }}>MAKE A DONATION</p>
             <h2 style={{ fontFamily: SERIF, fontSize: '1.6rem', fontWeight: 700, color: '#1a1a1a', marginBottom: '8px' }}>Donate now</h2>
-            <p style={{ color: '#7a7566', fontSize: '13px', marginBottom: '24px' }}>Your contribution funds election monitoring agents on the ground.</p>
+            <p style={{ color: '#7a7566', fontSize: '13px', marginBottom: '24px' }}>Your gift supports the work of the party and its polling agents.</p>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', marginBottom: '20px' }}>
               <div>
@@ -260,7 +256,7 @@ export function DonatePage() {
 
               <div style={{ backgroundColor: '#F5F0E3', border: '1px solid #e6dfc9', borderRadius: '10px', padding: '16px', fontSize: '12.5px', color: '#5a5648', lineHeight: 1.7 }}>
                 By ticking this box I declare that the information I have provided is true and correct, that I am
-                making this donation in support of Build One Zambia's election monitoring mission, and that these
+                making this donation in support of the political party Build One Zambia, and that these
                 funds are not the proceeds of a crime.
               </div>
               <label style={{ display: 'flex', alignItems: 'center', gap: '10px', cursor: 'pointer', fontFamily: MONO, fontSize: '11.5px', letterSpacing: '0.03em', color: '#3a3628' }}>
@@ -360,15 +356,15 @@ export function DonatePage() {
           <div style={{ paddingTop: '40px' }}>
             <h3 style={{ fontFamily: SERIF, fontSize: '1.4rem', fontWeight: 700, color: '#1a1a1a', marginBottom: '16px' }}>Why your donation matters</h3>
             <p style={{ color: '#5a5648', fontSize: '14px', lineHeight: 1.85, marginBottom: '16px' }}>
-              Build One Zambia trains independent monitoring agents and sends them to polling stations across the country. We are still being formed as a political party and are not affiliated with any other party. Our monitoring work stands on its own. Its only aim is an open count that every Zambian can check and trust.
+              Build One Zambia is a registered political party. We train polling agents and place them at polling stations across the country. They represent the party, watch the voting and the count, and write down what is announced, so that every Zambian can check the result.
             </p>
             <p style={{ color: '#5a5648', fontSize: '14px', lineHeight: 1.85, marginBottom: '32px' }}>
-              Election periods are short, but they decide a lot. Your donation, however small, puts real people at real polling stations to watch, record and report. That way the results reflect the will of the people and not the convenience of the powerful.
+              Election periods are short, but they decide a lot. Your donation, however small, helps to put people at polling stations who watch, record and report, so that the results show the will of the people.
             </p>
 
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '16px' }}>
               <span style={{ width: '16px', height: '2px', backgroundColor: GOLD }} />
-              <h4 style={{ fontFamily: SERIF, fontSize: '1.05rem', fontWeight: 700, color: '#1a1a1a', margin: 0 }}>Donation tiers &amp; recognition</h4>
+              <h4 style={{ fontFamily: SERIF, fontSize: '1.05rem', fontWeight: 700, color: '#1a1a1a', margin: 0 }}>How we thank our donors</h4>
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', marginBottom: '36px' }}>
               {TIERS.map((t, i) => (
@@ -410,15 +406,17 @@ export function DonatePage() {
             </button>
             {showBank && (
               <div style={{ marginTop: '18px', display: 'flex', flexDirection: 'column', gap: '10px' }}>
-                {BANKS.map(b => (
+                {BANK_ACCOUNTS.length === 0 && <p style={{ fontSize: '13.5px', color: '#3a3628', lineHeight: 1.7, margin: 0 }}>To give by bank transfer or in cash, write to <a href="mailto:donations@bozplans.org" style={{ color: GREEN_DARK, fontWeight: 600 }}>donations@bozplans.org</a>. We will send you the official account details of the party. Please do not use account details from any other source.</p>}
+                {BANK_ACCOUNTS.map(b => (
                   <div key={b.label} style={{ backgroundColor: '#fff', borderRadius: '10px', padding: '14px 16px', fontSize: '12.5px', color: '#3a3628', boxShadow: '0 2px 8px rgba(14,42,27,0.06)' }}>
                     <p style={{ fontWeight: 700, marginBottom: '4px' }}>{b.label}</p>
-                    <p style={{ margin: '2px 0', color: '#7a7566' }}>Account: {b.account}</p>
+                    <p style={{ margin: '2px 0', color: '#5a5648' }}>Account name: {b.name}</p>
+                    <p style={{ margin: '2px 0', color: '#5a5648' }}>Account: {b.account}</p>
                     <p style={{ margin: '2px 0', color: '#7a7566' }}>Branch: {b.branch} · SWIFT: {b.swift}</p>
                   </div>
                 ))}
                 <p style={{ fontSize: '12px', color: '#655f4a', display: 'flex', alignItems: 'center', gap: '6px' }}>
-                  <ShieldCheck size={13} /> Please email your deposit slip to info@bozplans.org for a receipt.
+                  <ShieldCheck size={13} /> Please email your deposit slip to donations@bozplans.org for a receipt.
                 </p>
               </div>
             )}

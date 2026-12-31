@@ -5,8 +5,8 @@ export const SITE = 'https://www.bozplans.org';
 const P = 'Build One Zambia';
 
 export const PAGES = {
-  '/': ['Build One Zambia (BOZ) | Zambian Political Party', 'Build One Zambia (BOZ) is a Zambian political party. Read our plans for roads, homes, farming, power and jobs, meet our leadership and become a member.', 1.0],
-  '/about': ['About Us | Build One Zambia, a Zambian Political Party', 'Who we are, what we believe and who leads us. Build One Zambia is a Zambian political party that wants Zambians to build their own country.', 0.9],
+  '/': ['Build One Zambia (BOZ) | Zambian Political Party', 'Build One Zambia (BOZ) is a registered Zambian political party. Read our plans for roads, homes, farming, power and jobs, and become a member.', 1.0],
+  '/about': ['About Us | Build One Zambia, a Zambian Political Party', 'Who we are, what we believe and who leads us. Build One Zambia is a registered political party that wants Zambians to build their own country.', 0.9],
   '/campaign': [`Our Plans for Zambia, 2031 Campaign | ${P}`, 'The campaign platform of the political party Build One Zambia: roads, rail, housing, farming, power, mining and jobs for Zambians.', 0.9],
   '/home/male': [`Vincent Kafula, Presidential Candidate | ${P}`, 'Meet Vincent Kafula, founder and presidential candidate of the Zambian political party Build One Zambia (BOZ).', 0.8],
   '/home/female': [`Female Candidates | ${P} Political Party`, 'Women who stand for Build One Zambia, a Zambian political party. Our female candidates will be announced on this page.', 0.5],
@@ -26,7 +26,7 @@ export const PAGES = {
   '/news/music': [`Party Music | ${P}`, 'Listen to the campaign songs of Build One Zambia, a Zambian political party.', 0.4],
   '/news/gallery': [`Photos and Videos | ${P} Political Party`, 'Photos and videos from the events of Build One Zambia, a Zambian political party.', 0.5],
   '/shop': [`BOZ Shop: Official Party Clothing and Gifts | ${P}`, 'Buy official T-shirts, caps, flags and more from the Zambian political party Build One Zambia.', 0.7],
-  '/donate': [`Donate | ${P} Political Party`, 'Support Build One Zambia, a Zambian political party. Your donation helps to put election monitors at polling stations.', 0.6],
+  '/donate': [`Donate | ${P} Political Party`, 'Support Build One Zambia, a Zambian political party. Your donation helps to train and place our polling agents at polling stations.', 0.6],
   '/contact': [`Contact and Volunteer | ${P} Political Party`, 'Contact the Zambian political party Build One Zambia, send us a message or join as a volunteer.', 0.7],
   '/pages': [`All Pages | ${P} Political Party`, 'Find every page on the official website of Build One Zambia, a Zambian political party.', 0.3],
   '/results': [`Zambia Election Results and 2031 Election | ${P}`, 'Countdown to the 2031 General Election and results of earlier elections in Zambia, shown by the political party Build One Zambia.', 0.6],
@@ -61,7 +61,7 @@ export function seoFor(pathname) {
 }
 
 /** The names people search for. Also shown in the footer. */
-export const WHO = 'Build One Zambia, also called BOZ, is a Zambian political party. Our official website is www.bozplans.org.';
+export const WHO = 'Build One Zambia, also called BOZ, is a registered Zambian political party. Our official website is www.bozplans.org.';
 /** Key for IndexNow (Bing and the search engines that share its list). It is public by design: the same text stands in /<key>.txt. */
 export const INDEXNOW_KEY = '7c1f0e5b9a3d4e62b8d1c4f7a0e93b56';
 

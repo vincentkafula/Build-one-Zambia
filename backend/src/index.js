@@ -3261,7 +3261,7 @@ app.post(`${BASE}/gateway/mobile-money`, formLimiter, async (req, res) => {
         tx_ref: txRef,
         amount: String(order.total), // real order total, not whatever the client sent
         currency: 'ZMW',
-        email: customerEmail || order.customerEmail || 'no-reply@buildonezambia.com',
+        email: customerEmail || order.customerEmail || 'no-reply@bozplans.org',
         phone_number: phone,
         fullname: customerName || order.customerName || 'Customer',
         network: String(network).toUpperCase(),
@@ -3367,7 +3367,7 @@ app.post(`${BASE}/gateway/checkout-link`, formLimiter, async (req, res) => {
         amount: String(amount),
         currency: 'ZMW',
         redirect_url: redirectUrl,
-        customer: { email: email || 'no-reply@buildonezambia.com', name: name || 'Customer', phonenumber: phone || '' },
+        customer: { email: email || 'no-reply@bozplans.org', name: name || 'Customer', phonenumber: phone || '' },
         customizations: { title: 'Build One Zambia', description: type === 'order' ? 'BOZ Shop Order' : 'BOZ Donation' },
       }),
     });

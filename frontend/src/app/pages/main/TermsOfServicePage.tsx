@@ -2,8 +2,8 @@ import { LegalPage, type LegalSection } from '../../components/LegalPage';
 
 const SECTIONS: LegalSection[] = [
   { title: 'Who we are', body: [
-    'This website, www.bozplans.org, is run by Build One Zambia ("BOZ", "we", "us" or "our"). BOZ is a political party currently undergoing formal registration in the Republic of Zambia, under the leadership of Vincent Kafula.',
-    'Political parties in Zambia are governed by Article 60 of the Constitution of Zambia and, until Parliament passes a law made specially for political parties, they are registered under the Societies Act, Chapter 119 of the Laws of Zambia.',
+    'This website, www.bozplans.org, is run by Build One Zambia ("BOZ", "we", "us" or "our"). BOZ is a registered political party in the Republic of Zambia, under the leadership of Vincent Kafula.',
+    'Political parties in Zambia are governed by Article 60 of the Constitution of Zambia and, until Parliament passes a law made specially for political parties, they register under the Societies Act, Chapter 119 of the Laws of Zambia.',
     'Our address is Plot 3456, Independence Avenue, Lusaka, Zambia. You can also reach us at info@bozplans.org or on +260 571 224 074.',
   ] },
   { title: 'Accepting these Terms', body: [
@@ -92,7 +92,7 @@ export function TermsOfServicePage() {
     <LegalPage
       path="/terms"
       title="TERMS OF USE"
-      updated="30 December 2026"
+      updated="31 December 2026"
       summary={[
         'Use this website lawfully and respectfully, and give us true information.',
         'Only the Electoral Commission of Zambia can officially declare election results.',

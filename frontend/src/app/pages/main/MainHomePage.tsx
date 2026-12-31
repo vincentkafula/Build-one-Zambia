@@ -252,7 +252,7 @@ export default function MainHomePage() {
                 More Than a Campaign.<br /><span style={{ color: '#dc2626' }}>A National Movement.</span>
               </h2>
               <p className="mb-5 leading-relaxed" style={{ color: '#374151', fontSize: '15px' }}>
-                Build One Zambia is more than a political campaign. It is a national movement. We believe that Zambians, our farmers, builders, teachers, entrepreneurs and young people, already have what it takes to change this country. No more secret tenders. No more foreign contractors walking away with our wealth. No more empty promises.
+                Build One Zambia is a registered political party, and more than a political campaign. It is a national movement. We believe that Zambians, our farmers, builders, teachers, entrepreneurs and young people, already have what it takes to change this country. No more secret tenders. No more foreign contractors walking away with our wealth. No more empty promises.
               </p>
               <p className="mb-8 leading-relaxed" style={{ color: '#374151', fontSize: '15px' }}>
                 From the busy streets of Lusaka to the fields of Eastern Province, from the Copperbelt mines to the villages of Western Province, we will build one Zambia. Every family will have a roof over its head, every farmer will have what they need to succeed, and every province will have power and opportunity.
@@ -333,7 +333,7 @@ export default function MainHomePage() {
               A ZAMBIA FULLY CONNECTED<br />TO THE WORLD
             </h2>
             <p className="max-w-3xl mx-auto leading-relaxed" style={{ color: 'rgba(255,255,255,0.95)', fontSize: '16px', lineHeight: 1.85 }}>
-              We will connect Zambia's <strong style={{ color: '#ffffff' }}>1,858 wards</strong> with over <strong style={{ color: '#ffffff' }}>7,000 U.S. local chambers of commerce</strong>, a growing network of Chinese business associations and trade partners from around the world. Together they help our economy grow, open new opportunities and give Zambia a stronger place in the world.
+              We will connect Zambia's <strong style={{ color: '#ffffff' }}>1,858 wards</strong> with over <strong style={{ color: '#ffffff' }}>7,000 U.S. local chambers of commerce</strong>, a growing network of Chinese business associations and trade partners from around the world. Together they will help our economy grow, open new opportunities and give Zambia a stronger place in the world.
             </p>
           </div>
 
@@ -349,7 +349,7 @@ export default function MainHomePage() {
                 </div>
               </div>
               <p className="text-sm leading-relaxed" style={{ color: 'rgba(255,255,255,0.95)' }}>
-                Every Zambian ward is paired with a U.S. chamber of commerce, which opens doors to American markets, investors and business networks.
+                We plan to pair every Zambian ward with a U.S. chamber of commerce, to open doors to American markets, investors and business networks.
               </p>
             </div>
 
@@ -363,7 +363,7 @@ export default function MainHomePage() {
                 </div>
               </div>
               <p className="text-sm leading-relaxed" style={{ color: 'rgba(255,255,255,0.95)' }}>
-                A growing network of Chinese business associations brings manufacturing partners, infrastructure finance and trade to Zambia's local economy.
+                We want to work with Chinese business associations to bring manufacturing partners, investment and trade to our local economy.
               </p>
             </div>
 
@@ -373,11 +373,11 @@ export default function MainHomePage() {
                 <div className="w-12 h-12 rounded-full flex items-center justify-center text-2xl" style={{ backgroundColor: 'rgba(25,135,84,0.15)', border: '1px solid rgba(25,135,84,0.3)' }}>🌍</div>
                 <div>
                   <p className="font-bold text-white" style={{ fontFamily: 'Oswald, sans-serif', fontSize: '18px' }}>Global Partners</p>
-                  <p className="text-xs" style={{ color: 'rgba(255,255,255,0.95)' }}>Every Corner of the Globe</p>
+                  <p className="text-xs" style={{ color: 'rgba(255,255,255,0.95)' }}>Africa, Europe and Asia</p>
                 </div>
               </div>
               <p className="text-sm leading-relaxed" style={{ color: 'rgba(255,255,255,0.95)' }}>
-                Trade partners from Europe, Asia and beyond give every local entrepreneur a bigger market to sell to, grow in and compete in.
+                We will look for trade partners in Africa, Europe and Asia, so that local entrepreneurs have a bigger market to sell to.
               </p>
             </div>
           </div>
@@ -387,15 +387,15 @@ export default function MainHomePage() {
             <div className="grid md:grid-cols-2 gap-10 items-center">
               <div>
                 <p className="leading-relaxed" style={{ color: '#ffffff', fontSize: '16px', lineHeight: 1.85 }}>
-                  Through these partnerships, every Zambian ward gains a <strong style={{ color: '#ffffff' }}>direct link to the United States, China, and beyond</strong>. It opens export markets, brings in investment and helps local entrepreneurs compete around the world.
+                  Through these partnerships, every Zambian ward will gain a <strong style={{ color: '#ffffff' }}>direct link to the United States, China, and beyond</strong>. It will open export markets, bring in investment and help local entrepreneurs compete around the world.
                 </p>
               </div>
               <div className="grid grid-cols-2 gap-4">
                 {[
-                  { num: '1,858', label: 'Wards Connected' },
+                  { num: '1,858', label: 'Wards to Connect' },
                   { num: '7,000+', label: 'U.S. Chambers' },
-                  { num: '3', label: 'Major Blocs' },
-                  { num: '∞', label: 'Opportunities' },
+                  { num: '10', label: 'Provinces' },
+                  { num: '116', label: 'Districts' },
                 ].map(({ num, label }) => (
                   <div key={label} className="text-center p-4 rounded-lg" style={{ backgroundColor: 'rgba(255,255,255,0.06)' }}>
                     <p className="font-bold" style={{ fontFamily: 'Oswald, sans-serif', fontSize: '2rem', color: 'var(--boz-gold)', lineHeight: 1 }}><CountUp value={num} /></p>
@@ -429,7 +429,7 @@ export default function MainHomePage() {
                 Real-Time Results.<br />Station by Station.
               </h2>
               <p className="mb-8" style={{ color: '#ffffff', fontSize: '15px', lineHeight: 1.75, maxWidth: '460px' }}>
-                Our trained agents cover all 13,529 polling stations in Zambia's 10 provinces on 14 August 2031. Every result is recorded, checked and published as it comes in.
+                Our goal is a trained agent at all 13,529 polling stations in Zambia's 10 provinces on 14 August 2031. We will record, check and publish every result as it comes in.
               </p>
               <Link
                 to="/results"

@@ -160,6 +160,7 @@ async function respond(c, text, notify) {
     return say(topic(c, 'events'), list.length ? list.map(f => f.text).join('\n\n') : 'There are no new public events on the calendar right now. New events are announced on our website.', { ...MORE, link: { label: 'Events page', url: `${siteUrl()}/about/events` } });
   }
   if (/^our policies$/.test(t)) return say(topic(c, 'policies'), 'Ask me about our plans for transport, agriculture, housing, mining or government. For example: "What is your plan for farmers?"', { link: { label: 'Read our plans', url: `${siteUrl()}/campaign` }, options: ['Main menu'] });
+  if (/\bregistered\b.*\bparty\b|\bparty\b.*\bregistered\b|\b(boz|build one zambia)\b.*\bregistered\b|registered.*\b(boz|build one zambia)\b/.test(t)) return say(topic(c, 'party'), 'Yes. Build One Zambia (BOZ) is a registered political party in the Republic of Zambia. Any Zambian aged 18 or older can apply to join.', { ...MORE, link: { label: 'About the party', url: `${siteUrl()}/about` } });
   if (/^contact details$|phone number|email address|where is your office/.test(t)) return say(topic(c, 'contact'), facts.live().find(f => f.id === 'live-contact').text, MORE);
 
   const words = t.replace(/[^a-z0-9 ]/g, ' ').split(/\s+/).filter(w => w.length > 2 && !['boz', 'the', 'and', 'how', 'much', 'price', 'campaign', 'have', 'you', 'for', 'are', 'what', 'your', 'set', 'pack'].includes(w)).map(w => w.replace(/s$/, ''));

@@ -142,14 +142,14 @@ export function HomePage() {
         <div className="mt-8 bg-muted border border-border rounded-lg p-6">
           <h3 className="font-semibold text-foreground mb-2">About This Platform</h3>
           <p className="text-sm text-muted-foreground mb-4">
-            Build One Zambia's independent election observation platform provides real-time,
+            This results platform is run by the political party Build One Zambia. It provides real-time,
             station-by-station results from trained polling agents across every polling station in Zambia.
             Provisional results are shown as they are submitted and are not yet verified. Official results
             have been approved by our ward, constituency, district, provincial and national managers, or
             entered from figures announced by the Electoral Commission of Zambia (ECZ).
           </p>
           <div className="flex flex-wrap gap-4 text-xs text-muted-foreground">
-            <div className="flex items-center gap-2"><div className="w-2 h-2 bg-[#007F3D] rounded-full" />Independent Verification</div>
+            <div className="flex items-center gap-2"><div className="w-2 h-2 bg-[#007F3D] rounded-full" />Checked at every level</div>
             <div className="flex items-center gap-2"><div className="w-2 h-2 bg-[#DC2626] rounded-full" />Real-time Updates</div>
             <div className="flex items-center gap-2"><div className="w-2 h-2 bg-[#F59E0B] rounded-full" />Full Transparency</div>
           </div>

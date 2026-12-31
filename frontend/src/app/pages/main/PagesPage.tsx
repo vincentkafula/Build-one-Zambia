@@ -35,7 +35,7 @@ const SITE_SECTIONS = [
       },
       {
         icon: FileText, title: 'Campaign Platform', path: '/campaign',
-        desc: 'The full BOZ 2026 policy platform: homes, power, fertiliser, cement, global connections, small business support, water, education, health and minerals.',
+        desc: 'The full BOZ policy platform for 2031: homes, power, fertiliser, cement, global connections, small business support, water, education, health and minerals.',
         sub: [],
       },
       {
@@ -95,7 +95,7 @@ const SITE_SECTIONS = [
       },
       {
         icon: Music, title: 'Party Music', path: '/news/music',
-        desc: 'Listen to the official BOZ campaign songs and anthems for the 2026 election.',
+        desc: 'Listen to the official BOZ campaign songs and anthems for the 2031 election.',
         sub: [],
       },
       {
@@ -188,7 +188,7 @@ const SITE_SECTIONS = [
 // ── Supporting content ────────────────────────────────────────────────────────
 
 const TRANSPARENCY_PRINCIPLES = [
-  { title: 'Independent Verification', desc: 'Results are sent in by observers on the ground who are independent of government and ECZ systems.' },
+  { title: 'Our Own Count', desc: 'Our polling agents send in the results announced at their stations. This is separate from the systems of the government and ECZ.' },
   { title: 'Real-Time Reporting', desc: 'We publish figures as they come in, so Zambians can follow the count live.' },
   { title: 'Full Data Transparency', desc: 'Everyone can see all submitted results, including the figures for each station.' },
   { title: 'Auditable Trail', desc: 'Every submission is recorded and can be traced, so there is accountability at every stage.' },
@@ -327,8 +327,8 @@ export function PagesPage() {
         <div style={{ maxWidth: '860px', margin: '0 auto' }}>
           <SectionHeader label="ELECTION PORTAL" title={<>BUILD ONE ZAMBIA <span style={{ color: 'var(--boz-gold)' }}>ELECTION PORTAL</span></>} />
           <div style={{ fontSize: '15px', lineHeight: 1.9, color: 'rgba(255,255,255,0.95)', display: 'flex', flexDirection: 'column', gap: '20px' }}>
-            <p style={{ margin: 0 }}>The Build One Zambia Election Portal is an independent civic platform that works alongside the official Electoral Commission of Zambia process. It is a second check on the count. It gives ordinary Zambians the figures and evidence they need to hold the electoral process to account.</p>
-            <p style={{ margin: 0 }}>Registered polling agents use it to send in verified results straight from the polling stations. If our figures differ from the official ECZ count, Build One Zambia will raise those concerns through the proper legal and constitutional channels.</p>
+            <p style={{ margin: 0 }}>The Build One Zambia Election Portal is run by Build One Zambia, a registered political party. It is separate from the official process of the Electoral Commission of Zambia (ECZ), which alone declares results, and it serves as a second check on the count. It gives ordinary Zambians the figures and evidence they need to hold the electoral process to account.</p>
+            <p style={{ margin: 0 }}>Our polling agents use it to send in verified results straight from the polling stations. If our figures differ from the official ECZ count, Build One Zambia will raise those concerns through the proper legal and constitutional channels.</p>
           </div>
           <div style={{ marginTop: '40px' }}>
             <Link to="/results" className="boz-cta" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', backgroundColor: R, color: '#ffffff', padding: '14px 28px', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.08em', fontSize: '13px', textDecoration: 'none', borderRadius: '4px' }}>
@@ -343,9 +343,9 @@ export function PagesPage() {
       {/* Polling Agents */}
       <section id="agents" style={{ padding: '96px 16px', backgroundColor: '#007F3D', scrollMarginTop: '80px' }}>
         <div style={{ maxWidth: '860px', margin: '0 auto' }}>
-          <SectionHeader label="CIVIC OBSERVERS" title={<>OUR <span style={{ color: 'var(--boz-gold)' }}>POLLING AGENTS</span></>} />
+          <SectionHeader label="ON ELECTION DAY" title={<>OUR <span style={{ color: 'var(--boz-gold)' }}>POLLING AGENTS</span></>} />
           <div style={{ fontSize: '15px', lineHeight: 1.9, color: 'rgba(255,255,255,0.95)', display: 'flex', flexDirection: 'column', gap: '20px' }}>
-            <p style={{ margin: 0 }}>Our polling agents are volunteers. They are members of the public and party members who are registered to vote at their own polling stations. On election day they cast their own vote first, then stay at the station to watch the voting and make sure it goes ahead without intimidation or irregularities.</p>
+            <p style={{ margin: 0 }}>Our polling agents are volunteers. They are party members and supporters who represent Build One Zambia at the polling station where they are registered to vote. On election day they cast their own vote first, then stay at the station to watch the voting and make sure it goes ahead without intimidation or irregularities.</p>
             <p style={{ margin: 0 }}>When voting ends, agents watch the official count. When the results are announced at the polling station, they write down the figures accepted by all the parties present and ask the presiding ECZ official to confirm that they are correct and final. They then send the results through this platform, which adds up the national total automatically.</p>
           </div>
           <div style={{ marginTop: '40px' }}>
@@ -363,7 +363,7 @@ export function PagesPage() {
         <div style={{ maxWidth: '860px', margin: '0 auto' }}>
           <SectionHeader label="HOW IT WORKS" title={<>OUR <span style={{ color: 'var(--boz-gold)' }}>METHODOLOGY</span></>} />
           <p style={{ fontSize: '15px', lineHeight: 1.9, color: 'rgba(255,255,255,0.95)', margin: '0 0 40px' }}>
-            Accredited polling agents at each of Zambia's 13,529 registered polling stations enter and upload the results. Each submission shows the officially announced results for that station, and is sent only after the presiding ECZ official has confirmed them.
+            We aim to have an accredited polling agent at each of Zambia's 13,529 polling stations. The agent enters the results announced at that station, and sends them only after the presiding ECZ official has confirmed them.
           </p>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(180px, 1fr))', gap: '16px' }}>
             {[
