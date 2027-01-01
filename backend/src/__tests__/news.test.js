@@ -23,6 +23,7 @@ test('every article has sources, a picture and the same title in the search text
   for (const a of shipped) { assert.ok(a.sources.length, a.id); assert.ok(a.body.split(/\s+/).length > 300, a.id); assert.doesNotMatch(a.title + a.summary + a.body, /[–—]/, a.id); }
   if (!fs.existsSync(site)) return t.skip('the website files are not here');
   const { ARTICLES } = await import(new URL('news-articles.js', site));
-  assert.deepEqual(ARTICLES, shipped.map(({ id, title, summary }) => ({ id, title, summary })));
+  assert.deepEqual(ARTICLES.map(({ id, title, summary }) => ({ id, title, summary })), shipped.map(({ id, title, summary }) => ({ id, title, summary })));
+  for (const a of ARTICLES) { assert.match(a.photo.src, /^https:\/\/(upload|thumb)\.wikimedia\.org\//); assert.ok(a.photo.by && a.photo.licence && a.photo.caption, a.id); }
   for (const a of shipped) assert.ok(fs.existsSync(new URL(`public/images/news/${a.id}.jpg`, site)), a.id);
 });

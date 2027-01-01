@@ -2,6 +2,7 @@ import express from 'express';
 import path from 'path';
 import fs from 'fs';
 import { fileURLToPath } from 'url';
+import { ARTICLES } from './news-articles.js';
 import { withSeo, seoFor, sitemap, SITE, PAGES, INDEXNOW_KEY } from './seo.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -157,6 +158,28 @@ function serveIndex(req, res) {
 app.get('/sitemap.xml', (req, res) => res.type('application/xml').send(sitemap()));
 
 app.get(`/${INDEXNOW_KEY}.txt`, (req, res) => res.type('text/plain').send(INDEXNOW_KEY));
+
+// Photos of the news articles. They are fetched once from Wikimedia Commons and then served from here, so visitors
+// do not contact another website. If a photo cannot be fetched, the cover picture of the article is shown.
+const photos = new Map();
+async function loadPhoto(a) {
+  const r = await fetch(a.photo.src, { headers: { 'User-Agent': `BuildOneZambia/1.0 (${SITE}; info@bozplans.org)` }, signal: AbortSignal.timeout(20_000) });
+  const type = r.headers.get('content-type') || '';
+  if (!r.ok || !type.startsWith('image/')) throw new Error(`${r.status} ${type}`);
+  return { type, body: Buffer.from(await r.arrayBuffer()) };
+}
+app.get('/images/news/photo/:id.jpg', async (req, res) => {
+  const a = ARTICLES.find(x => x.id === req.params.id);
+  if (!a) return res.status(404).end();
+  let p = photos.get(a.id);
+  if (!p) {
+    p = loadPhoto(a);
+    photos.set(a.id, p); // visitors who come at the same time share one download
+    p.catch(e => { console.error(`[photo] ${a.id}: ${e.message}`); setTimeout(() => photos.delete(a.id), 60_000).unref(); });
+  }
+  try { const { type, body } = await p; res.set({ 'Content-Type': type, 'Cache-Control': 'public, max-age=2592000' }).send(body); }
+  catch { res.set('Cache-Control', 'no-store').redirect(302, `/images/news/${a.id}.jpg`); }
+});
 
 // ─── 5. Static assets (JS/CSS/images - long cache) ───────────────────────────
 app.use(express.static(DIST, {

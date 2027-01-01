@@ -3,6 +3,7 @@ import { plainDashes } from '../../lib/plainDashes';
 import { useState, useEffect } from 'react';
 import { useNavigate, useParams } from 'react-router';
 import { ArrowLeft, Calendar, ExternalLink, User, Tag, Search, ArrowRight, Clock } from 'lucide-react';
+import { ARTICLES, photoPath } from '../../../../news-articles.js';
 import { newsApi, Post, PostListItem, PostCategory } from '../../lib/api';
 
 const CATEGORIES: (PostCategory | 'ALL')[] = ['ALL', 'NEWS', 'PRESS_RELEASE', 'CAMPAIGN_UPDATE', 'ANNOUNCEMENT', 'MEDIA'];
@@ -15,11 +16,17 @@ function formatDate(iso?: string) {
   return new Date(iso).toLocaleDateString('en-ZM', { day: 'numeric', month: 'short', year: 'numeric' });
 }
 
+interface Photo { page: string; by: string; licence: string; licenceUrl: string; caption: string; position: string }
+/** The real photo of an article that came with the website, unless an admin chose another picture. */
+const photoOf = (p: PostListItem | Post): Photo | undefined => (!p.hasCustomImage && p.coverImageUrl === `/images/news/${p.id}.jpg` ? ARTICLES.find(a => a.id === p.id)?.photo : undefined);
+
 function imgSrc(p: PostListItem | Post) {
+  if (photoOf(p)) return photoPath(p.id);
   return p.hasCustomImage ? newsApi.postImageUrl(p.id) : p.coverImageUrl || 'https://images.unsplash.com/photo-1495020689067-958852a7765e?w=900&h=500&fit=crop&auto=format';
 }
 
 function ArticleView({ article, onBack }: { article: Post; onBack: () => void }) {
+  const photo = photoOf(article);
   return (
     <div style={{ maxWidth: '820px', margin: '0 auto', padding: '64px 16px 96px' }}>
       <button
@@ -46,7 +53,8 @@ function ArticleView({ article, onBack }: { article: Post; onBack: () => void })
       </h1>
 
       <div style={{ marginBottom: '40px', overflow: 'hidden' }}>
-        <img src={imgSrc(article)} alt={article.title} style={{ width: '100%', aspectRatio: '16/9', objectFit: 'cover', display: 'block' }} />
+        <img src={imgSrc(article)} alt={article.title} style={{ width: '100%', aspectRatio: '16/9', objectFit: 'cover', objectPosition: photo?.position, display: 'block' }} />
+        {photo && <p style={{ fontSize: '13px', lineHeight: 1.6, margin: '10px 0 0', color: '#ffffff' }}>{photo.caption}. Photo: <a href={photo.page} target="_blank" rel="noreferrer" style={{ textDecoration: 'underline' }}>{photo.by}, Wikimedia Commons</a>, {photo.licenceUrl ? <a href={photo.licenceUrl} target="_blank" rel="noreferrer" style={{ textDecoration: 'underline' }}>{photo.licence}</a> : photo.licence} (cropped)</p>}
       </div>
 
       {article.summary && (
@@ -100,8 +108,8 @@ function ArticleCard({ article, onRead, featured }: { article: PostListItem; onR
         className="grid grid-cols-1 md:grid-cols-2 rounded-xl"
         style={{ cursor: 'pointer', backgroundColor: '#ffffff', border: `1px solid ${hovered ? '#dc2626' : '#e5e7eb'}`, overflow: 'hidden', transition: 'border-color 0.2s' }}
       >
-        <div className="max-h-[260px] md:max-h-none" style={{ overflow: 'hidden' }}>
-          <img src={imgSrc(article)} alt={article.title} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block', transform: hovered ? 'scale(1.04)' : 'scale(1)', transition: 'transform 0.5s' }} />
+        <div className="aspect-video self-center w-full" style={{ overflow: 'hidden' }}>
+          <img src={imgSrc(article)} alt={article.title} style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: photoOf(article)?.position, display: 'block', transform: hovered ? 'scale(1.04)' : 'scale(1)', transition: 'transform 0.5s' }} />
         </div>
         <div className="p-6 md:px-9 md:py-10" style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '16px', flexWrap: 'wrap' }}>
@@ -128,8 +136,8 @@ function ArticleCard({ article, onRead, featured }: { article: PostListItem; onR
       onMouseLeave={() => setHovered(false)}
       style={{ cursor: 'pointer', backgroundColor: '#ffffff', border: `1px solid ${hovered ? '#dc2626' : '#e5e7eb'}`, overflow: 'hidden', transition: 'border-color 0.2s', display: 'flex', flexDirection: 'column' }}
     >
-      <div style={{ overflow: 'hidden', height: '210px' }}>
-        <img src={imgSrc(article)} alt={article.title} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block', transform: hovered ? 'scale(1.05)' : 'scale(1)', transition: 'transform 0.5s' }} />
+      <div style={{ overflow: 'hidden', aspectRatio: '16/9' }}>
+        <img src={imgSrc(article)} alt={article.title} style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: photoOf(article)?.position, display: 'block', transform: hovered ? 'scale(1.05)' : 'scale(1)', transition: 'transform 0.5s' }} />
       </div>
       <div style={{ padding: '24px', flex: 1, display: 'flex', flexDirection: 'column' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '12px', flexWrap: 'wrap' }}>
