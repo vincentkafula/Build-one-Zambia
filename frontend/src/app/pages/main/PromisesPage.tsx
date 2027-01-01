@@ -7,7 +7,7 @@ interface Item { id: string; docId: string; page: number; topic: string; quote: 
 interface Data { documents: { id: string; name: string; party?: string }[]; statuses: Record<string, string>; topics: Record<string, string>; promises: Item[] }
 const OSWALD = { fontFamily: 'Oswald, sans-serif' };
 const COLOUR: Record<string, string> = { unchecked: '#4b5563', fulfilled: '#007F3D', partial: '#b45309', outstanding: '#b91c1c', unverifiable: '#1d4ed8' };
-const ORDER = ['fulfilled', 'partial', 'outstanding', 'unverifiable', 'unchecked'];
+const ORDER = ['outstanding', 'partial', 'unverifiable', 'fulfilled', 'unchecked'];
 const day = (d: string) => new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 const input = 'px-4 py-2.5 rounded-lg border border-gray-300 bg-white text-gray-900 text-sm';
 
@@ -27,10 +27,10 @@ export default function PromisesPage() {
   }, [data, f, one]);
   return (
     <div style={{ backgroundColor: '#eef7f1', fontFamily: 'Open Sans, sans-serif' }}>
-      <div className="px-4 py-14 text-white" style={{ backgroundColor: '#007F3D' }}><div className="max-w-5xl mx-auto"><h1 className="text-4xl sm:text-5xl font-bold" style={OSWALD}>Promise tracker</h1><p className="mt-3 max-w-2xl">What was promised to Zambians, and what can be shown today. Every promise keeps its exact words and page. Every check shows its sources and its date.</p></div></div>
+      <div className="px-4 py-14 text-white" style={{ backgroundColor: '#007F3D' }}><div className="max-w-5xl mx-auto"><h1 className="text-4xl sm:text-5xl font-bold" style={OSWALD}>Promise tracker</h1><p className="mt-3 max-w-2xl">They asked for five years. They got them. Here is what the UPND wrote, word for word, and what became of it. Every failure comes with its proof.</p></div></div>
       <div className="max-w-5xl mx-auto px-4 py-10">
         <div className="bg-white rounded-xl p-5 text-sm text-gray-800 mb-8 border" style={{ borderColor: '#cfe5d8' }}>
-          <strong>Who writes this?</strong> Build One Zambia, a political party that competes with the UPND. So please open the sources and judge for yourself. Where we find no information, we say "cannot be verified yet". We do not say that a promise was broken. Did we get something wrong? Write to <a className="underline" style={{ color: '#007F3D' }} href="mailto:info@bozplans.org">info@bozplans.org</a> and we will correct it here.
+          <strong>Who writes this?</strong> Build One Zambia, a political party that competes with the UPND. We say "failed" when the five years are over and the promise was not kept, and we show the proof. We also say what was kept, so that nobody can call this page a lie. Open the sources and judge for yourself. Did we get something wrong? Write to <a className="underline" style={{ color: '#007F3D' }} href="mailto:info@bozplans.org">info@bozplans.org</a> and we will correct it here.
         </div>
         {error && <p className="text-gray-800" role="alert">The list could not be loaded. Please try again later.</p>}
         {!data && !error && <Loader2 className="w-8 h-8 animate-spin mx-auto" style={{ color: '#007F3D' }} aria-label="Loading" />}

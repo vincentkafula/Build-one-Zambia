@@ -53,16 +53,21 @@ test('subjects are recognised by rules', () => {
   for (const [t, k] of [['ZESCO announces new load shedding hours', 'power'], ['ERB cuts petrol price', 'fuel'], ['Government recruits 4,000 teachers for schools', 'education'], ['Copper production rises at Mopani mine', 'mining'], ['Council repairs road to Chongwe', 'roads'], ['Nice weather today', null]]) assert.equal(library.topicOf(t), k, t);
 });
 
-test('every shipped promise has its page, and no prepared judgement counts before a person confirms it', async () => {
+test('every shipped promise has its page, and every approved check has its proof', async () => {
+  // The live site holds checks from an earlier version that nobody confirmed, and one that a person judged.
+  const shipped = JSON.parse(fs.readFileSync(new URL('../data/upndManifesto.json', import.meta.url), 'utf8')).commitments, judged = shipped.filter(c => c.assessment), [old, own] = judged;
+  kv.set('boz:promise:index', [old.id, own.id]);
+  kv.set(`boz:promise:${old.id}`, { ...old, docId: 'upnd21', assessment: { ...old.assessment, found: 'An old text with an old figure.', confirmedBy: null }, history: [] });
+  kv.set(`boz:promise:${own.id}`, { ...own, docId: 'upnd21', assessment: { ...own.assessment, status: 'partial', found: 'The office decided this by itself.', confirmedBy: 'admin' }, history: [] });
   await autopilot.prepare();
   const c = manifesto.counts();
-  assert.equal(c.total, 144); assert.equal(c.toConfirm, 14); assert.equal(c.unchecked, 144);
+  assert.equal(c.total, 144); assert.equal(c.toConfirm, 0); assert.equal(c.outstanding + c.partial + c.fulfilled + c.unverifiable, judged.length);
   assert.ok(manifesto.list({ docId: 'upnd21' }).every(p => p.page >= 1 && p.page <= 20 && p.quote));
-  assert.ok(manifesto.forPublic().promises.every(p => p.status === 'unchecked' && !p.found));
-  assert.equal((await library.list({ kind: 'check' })).total, 0);
-  assert.equal(await manifesto.confirm(manifesto.list({ status: 'toconfirm' }).map(p => p.id), 'admin'), 14);
+  assert.equal(manifesto.get(old.id).assessment.found, old.assessment.found);
+  assert.equal(manifesto.get(own.id).assessment.found, 'The office decided this by itself.');
+  for (const x of judged) { assert.ok(x.assessment.sources.length && x.assessment.sources.every(q => q.url.startsWith('https://')), x.id); }
   const checks = (await library.list({ kind: 'check' })).items;
-  assert.equal(checks.length, 14);
+  assert.equal(checks.length, judged.length - 1);
   for (const x of checks) { assert.match(x.body, /page \d+/); assert.match(x.body, /assessment on \d+ \w+ \d{4}/); assert.match(x.body, /Sources: /); assert.ok(x.sources.length >= 2); }
   const n = (await library.stats()).total; await autopilot.prepare();
   assert.equal((await library.stats()).total, n, 'a restart adds nothing twice');
@@ -73,13 +78,13 @@ test('a judgement needs evidence, an old one stops counting, and a changed one i
   const id = manifesto.list({ search: 'lifestyle audits' })[0].id;
   await assert.rejects(manifesto.assess(id, { status: 'outstanding', found: 'We heard that nothing happened here.' }, 'a'), /source/);
   await manifesto.assess(id, { status: 'outstanding', found: 'We found no published audit in the annual report.', sources: src, date: '2020-01-01' }, 'a');
-  assert.equal((await library.list({ kind: 'check' })).total, 0, 'older than 180 days');
+  assert.equal((await library.list({ kind: 'check', search: 'lifestyle audits' })).total, 0, 'older than 180 days');
   const today = new Date().toISOString().slice(0, 10);
   await manifesto.assess(id, { status: 'outstanding', found: 'We found no published audit in the annual report.', sources: src, date: today }, 'a');
-  await library.markUsed((await library.list({ kind: 'check' })).items[0].id);
+  await library.markUsed((await library.list({ kind: 'check', search: 'lifestyle audits' })).items[0].id);
   await manifesto.assess(id, { status: 'partial', found: 'A first report about ten audits was published this week.', sources: src, date: today }, 'a');
   const fix = await library.next({ kinds: ['correction'] });
-  assert.match(fix.body, /not fulfilled so far/); assert.match(fix.body, /now: partly fulfilled/);
+  assert.match(fix.body, /we said about this promise: failed/); assert.match(fix.body, /now: only partly kept/);
   assert.equal(manifesto.forPublic().promises.find(p => p.id === id).earlier.length, 2);
 });
 
