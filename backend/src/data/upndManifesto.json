@@ -45,7 +45,22 @@
    "id": "upnd21-p03-provide-universal-access-to-high",
    "page": 3,
    "topic": "health",
-   "quote": "Provide universal access to high quality healthcare"
+   "quote": "Provide universal access to high quality healthcare",
+   "assessment": {
+    "status": "outstanding",
+    "found": "Patients still go without staff and medicine. In May 2025 the United States cut 50 million dollars of health aid a year, because free medicines were stolen and sold. In February 2026 health facilities were reported to be short of nurses, clinical officers and other staff.",
+    "sources": [
+     {
+      "name": "Reuters, 9 May 2025",
+      "url": "https://www.aol.com/news/us-cut-health-aid-zambia-134335962.html"
+     },
+     {
+      "name": "Lusaka Times, 19 February 2026",
+      "url": "https://www.lusakatimes.com/2026/02/19/the-4500-health-jobs-remain-on-track-after-muchimas-exit/"
+     }
+    ],
+    "date": "2027-01-01"
+   }
   },
   {
    "id": "upnd21-p03-eradicate-zesco-blackouts-through-better",
@@ -76,7 +91,22 @@
    "id": "upnd21-p03-eradicate-government-waste-corruption-and",
    "page": 3,
    "topic": "spending",
-   "quote": "Eradicate government waste, corruption and strengthen governance"
+   "quote": "Eradicate government waste, corruption and strengthen governance",
+   "assessment": {
+    "status": "outstanding",
+    "found": "Waste and corruption were not eradicated. In May 2025 the United States cut 50 million dollars of health aid a year because of systemic theft of medicines. The procurement authority found that 41 of 50 contracts of the Constituency Development Fund were late, had expired or had no proper approval for an extension.",
+    "sources": [
+     {
+      "name": "Reuters, 9 May 2025",
+      "url": "https://www.aol.com/news/us-cut-health-aid-zambia-134335962.html"
+     },
+     {
+      "name": "Lusaka Times, 8 December 2026",
+      "url": "https://www.lusakatimes.com/2026/12/08/who-takes-responsibility-when-public-money-builds-dangerous-infrastructure/"
+     }
+    ],
+    "date": "2027-01-01"
+   }
   },
   {
    "id": "upnd21-p03-transform-and-diversify-the-economy",
@@ -199,7 +229,22 @@
    "id": "upnd21-p06-ensure-that-monitoring-the-implementation",
    "page": 6,
    "topic": "services",
-   "quote": "Ensure that monitoring the implementation and impact of various policies and projects is strengthened"
+   "quote": "Ensure that monitoring the implementation and impact of various policies and projects is strengthened",
+   "assessment": {
+    "status": "outstanding",
+    "found": "The Auditor General found that 1,657 groups received K53.8 million from the Constituency Development Fund in 2023 and nobody monitored them. By October 2024 councils had collected less than K27 million of the K254 million in loans that was due. In 2026 the loans were stopped.",
+    "sources": [
+     {
+      "name": "Auditor General, report on the Constituency Development Fund for 2023",
+      "url": "https://acazambia.org/wp-content/uploads/2025/01/2023-CDF-Report.pdf"
+     },
+     {
+      "name": "Lusaka Times, 29 September 2026",
+      "url": "https://www.lusakatimes.com/2026/09/29/cdf-empowerment-loans-frozen-after-borrowers-repay-only-35-percent/"
+     }
+    ],
+    "date": "2027-01-01"
+   }
   },
   {
    "id": "upnd21-p06-ensuring-that-decentralization-by-devolution",
@@ -717,7 +762,7 @@
    "quote": "Free education",
    "assessment": {
     "status": "fulfilled",
-    "found": "Since January 2022, public schools have been free from early childhood education to Grade 12. The Ministry of Education says that more than 2.3 million more learners entered school. UNICEF says the higher numbers have put schools under pressure.",
+    "found": "The fees are gone since January 2022. Quality did not follow. The Ministry says more than 2.3 million more learners came, and 96 percent of head teachers told researchers that classrooms became more crowded. The education policy of 2025 still speaks of low results in reading and numbers.",
     "sources": [
      {
       "name": "UNICEF, Education Budget Brief 2025",
@@ -726,9 +771,17 @@
      {
       "name": "Mail & Guardian, 10 February 2026",
       "url": "https://mg.co.za/news/africa/2026-02-10-free-education-becomes-zambia-s-election-battleground/"
+     },
+     {
+      "name": "Global Education Monitoring Report, Zambia",
+      "url": "https://sts-international.org/wp-content/uploads/2026/01/work_GEMZambiaReport.pdf"
+     },
+     {
+      "name": "Ministry of Education, National Education Policy 2025",
+      "url": "https://www.edu.gov.zm/wp-content/uploads/2026/05/NATIONAL-EDUCATION-POLICY-2025.pdf"
      }
     ],
-    "date": "2026-12-31"
+    "date": "2027-01-01"
    }
   },
   {
@@ -831,7 +884,7 @@
    "target": "1 million dollars per constituency",
    "assessment": {
     "status": "fulfilled",
-    "found": "The Constituency Development Fund went up from K1.6 million per constituency in 2021 to K40 million in 2026. At any exchange rate below K40 to the dollar, that is more than one million dollars. In October 2026 the Finance Minister said the 2027 amount would be lower than first planned.",
+    "found": "The amount was raised, from K1.6 million per constituency in 2021 to K40 million in 2026. The management failed. In 2023 more than half of the fund was not spent, and only about K35 of every K100 lent to businesses since 2021 came back.",
     "sources": [
      {
       "name": "UNDP and ZIPAR on the 2026 budget",
@@ -840,9 +893,17 @@
      {
       "name": "Lusaka Times, 12 October 2026",
       "url": "https://www.lusakatimes.com/2026/10/12/government-to-cut-next-years-cdf-as-maize-overspend-squeezes-treasury/"
+     },
+     {
+      "name": "Transparency International Zambia, March 2025",
+      "url": "https://tizambia.org.zm/2025/03/ti-z-reaffirms-its-call-for-accountability-in-the-utilization-of-the-constituency-development-fund-cdf/"
+     },
+     {
+      "name": "Lusaka Times, 29 September 2026",
+      "url": "https://www.lusakatimes.com/2026/09/29/cdf-empowerment-loans-frozen-after-borrowers-repay-only-35-percent/"
      }
     ],
-    "date": "2026-12-31"
+    "date": "2027-01-01"
    }
   },
   {
