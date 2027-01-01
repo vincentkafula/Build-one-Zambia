@@ -258,7 +258,7 @@ export function PagesPage() {
                 <div
                   key={page.title}
                   style={{ backgroundColor: '#ffffff', border: '2px solid #ffffff', borderRadius: '12px', overflow: 'hidden', display: 'flex', flexDirection: 'column', transition: 'border-color 0.2s' }}
-                  onMouseEnter={e => (e.currentTarget as HTMLElement).style.borderColor = '#FFC72C'}
+                  onMouseEnter={e => (e.currentTarget as HTMLElement).style.borderColor = '#EF7D00'}
                   onMouseLeave={e => (e.currentTarget as HTMLElement).style.borderColor = '#ffffff'}
                 >
                   {/* Card header */}
