@@ -20,7 +20,7 @@ function formatDate(iso?: string) {
   return new Date(iso).toLocaleDateString('en-ZM', { day: 'numeric', month: 'short', year: 'numeric' });
 }
 
-interface Photo { page: string; by: string; licence: string; licenceUrl: string; caption: string; position: string }
+interface Photo { src?: string; page: string; by: string; licence: string; licenceUrl: string; caption: string; position: string }
 /** The real photo of an article that came with the website, unless an admin chose another picture. */
 const photoOf = (p: PostListItem | Post): Photo | undefined => (!p.hasCustomImage && p.coverImageUrl === `/images/news/${p.id}.jpg` ? ARTICLES.find(a => a.id === p.id)?.photo : undefined);
 
@@ -59,7 +59,7 @@ function ArticleView({ article, onBack }: { article: Post; onBack: () => void })
 
       <div style={{ marginBottom: '40px', overflow: 'hidden' }}>
         <img src={imgSrc(article)} alt={article.title} style={{ width: '100%', aspectRatio: '16/9', objectFit: 'cover', objectPosition: photo?.position, display: 'block' }} />
-        {photo && <p style={{ fontSize: '13px', lineHeight: 1.6, margin: '10px 0 0', color: '#ffffff' }}>{photo.caption}. Photo: <a href={photo.page} target="_blank" rel="noreferrer" style={{ textDecoration: 'underline' }}>{photo.by}, Wikimedia Commons</a>, {photo.licenceUrl ? <a href={photo.licenceUrl} target="_blank" rel="noreferrer" style={{ textDecoration: 'underline' }}>{photo.licence}</a> : photo.licence} (cropped)</p>}
+        {photo && <p style={{ fontSize: '13px', lineHeight: 1.6, margin: '10px 0 0', color: '#ffffff' }}>{photo.caption}. Photo: <a href={photo.page} target="_blank" rel="noreferrer" style={{ textDecoration: 'underline' }}>{photo.by}, Wikimedia Commons</a>, {photo.licenceUrl ? <a href={photo.licenceUrl} target="_blank" rel="noreferrer" style={{ textDecoration: 'underline' }}>{photo.licence}</a> : photo.licence} (cropped).{article.category === 'PROBLEMS' && ' The picture is an illustration. It does not show the people or the events in this article.'}</p>}
       </div>
 
       {article.summary && (
@@ -142,7 +142,7 @@ function ArticleCard({ article, onRead, featured }: { article: PostListItem; onR
       style={{ cursor: 'pointer', backgroundColor: '#ffffff', border: `1px solid ${hovered ? '#dc2626' : '#e5e7eb'}`, overflow: 'hidden', transition: 'border-color 0.2s', display: 'flex', flexDirection: 'column' }}
     >
       <div style={{ overflow: 'hidden', aspectRatio: '16/9' }}>
-        <img src={imgSrc(article)} alt={article.title} style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: photoOf(article)?.position, display: 'block', transform: hovered ? 'scale(1.05)' : 'scale(1)', transition: 'transform 0.5s' }} />
+        <img loading="lazy" src={imgSrc(article)} alt={article.title} style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: photoOf(article)?.position, display: 'block', transform: hovered ? 'scale(1.05)' : 'scale(1)', transition: 'transform 0.5s' }} />
       </div>
       <div style={{ padding: '24px', flex: 1, display: 'flex', flexDirection: 'column' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '12px', flexWrap: 'wrap' }}>
