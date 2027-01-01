@@ -100,7 +100,7 @@ function ArticleCard({ article, onRead, featured }: { article: PostListItem; onR
         className="grid grid-cols-1 md:grid-cols-2 rounded-xl"
         style={{ cursor: 'pointer', backgroundColor: '#ffffff', border: `1px solid ${hovered ? '#dc2626' : '#e5e7eb'}`, overflow: 'hidden', transition: 'border-color 0.2s' }}
       >
-        <div className="max-h-[260px] md:max-h-none" style={{ overflow: 'hidden' }}>
+        <div className="aspect-video self-center w-full" style={{ overflow: 'hidden' }}>
           <img src={imgSrc(article)} alt={article.title} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block', transform: hovered ? 'scale(1.04)' : 'scale(1)', transition: 'transform 0.5s' }} />
         </div>
         <div className="p-6 md:px-9 md:py-10" style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
@@ -128,7 +128,7 @@ function ArticleCard({ article, onRead, featured }: { article: PostListItem; onR
       onMouseLeave={() => setHovered(false)}
       style={{ cursor: 'pointer', backgroundColor: '#ffffff', border: `1px solid ${hovered ? '#dc2626' : '#e5e7eb'}`, overflow: 'hidden', transition: 'border-color 0.2s', display: 'flex', flexDirection: 'column' }}
     >
-      <div style={{ overflow: 'hidden', height: '210px' }}>
+      <div style={{ overflow: 'hidden', aspectRatio: '16/9' }}>
         <img src={imgSrc(article)} alt={article.title} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block', transform: hovered ? 'scale(1.05)' : 'scale(1)', transition: 'transform 0.5s' }} />
       </div>
       <div style={{ padding: '24px', flex: 1, display: 'flex', flexDirection: 'column' }}>

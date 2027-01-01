@@ -249,7 +249,7 @@ export function MainFooter() {
       <div className="border-t" style={{ borderColor: '#007F3D' }}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-2">
           <p className="text-xs" style={{ color: 'rgba(255,255,255,0.95)' }}>
-            © 2026 Build One Zambia. All rights reserved.
+            © {new Date().getFullYear()} Build One Zambia. All rights reserved.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs" style={{ color: 'rgba(255,255,255,0.95)' }}>
             <span>Transparency · Accountability · Democracy</span>
