@@ -6,10 +6,14 @@ import { ArrowLeft, Calendar, ExternalLink, User, Tag, Search, ArrowRight, Clock
 import { ARTICLES, photoPath } from '../../../../news-articles.js';
 import { newsApi, Post, PostListItem, PostCategory } from '../../lib/api';
 
-const CATEGORIES: (PostCategory | 'ALL')[] = ['ALL', 'NEWS', 'PRESS_RELEASE', 'CAMPAIGN_UPDATE', 'ANNOUNCEMENT', 'MEDIA'];
+const CATEGORIES: (PostCategory | 'ALL')[] = ['ALL', 'PROBLEMS', 'NEWS', 'PRESS_RELEASE', 'CAMPAIGN_UPDATE', 'ANNOUNCEMENT', 'MEDIA'];
 const CATEGORY_LABEL: Record<string, string> = {
-  ALL: 'ALL', NEWS: 'NEWS', PRESS_RELEASE: 'PRESS RELEASE', CAMPAIGN_UPDATE: 'CAMPAIGN', ANNOUNCEMENT: 'ANNOUNCEMENT', MEDIA: 'MEDIA',
+  ALL: 'ALL', PROBLEMS: 'PROBLEMS AND SOLUTIONS', NEWS: 'NEWS', PRESS_RELEASE: 'PRESS RELEASE', CAMPAIGN_UPDATE: 'CAMPAIGN', ANNOUNCEMENT: 'ANNOUNCEMENT', MEDIA: 'MEDIA',
 };
+
+/** Subjects of the articles about problems and solutions. */
+const TOPICS: [string, string][] = [['HEALTH', 'Health'], ['EDUCATION', 'Schools'], ['MONEY', 'Cost of living and money'], ['CORRUPTION', 'Corruption'], ['WORK', 'Work and pensions'], ['FARMING', 'Farming'], ['ROADS', 'Roads and power'], ['LAND', 'Land, homes and water'], ['MINING', 'Mines and nature'], ['JUSTICE', 'Justice and freedom'], ['GOVERNMENT', 'Government']];
+const STEP = 24;
 
 function formatDate(iso?: string) {
   if (!iso) return '';
@@ -46,6 +50,7 @@ function ArticleView({ article, onBack }: { article: Post; onBack: () => void })
         <span style={{ display: 'flex', alignItems: 'center', gap: '5px', fontSize: '12px', color: 'rgba(255,255,255,0.95)' }}>
           <User style={{ width: '12px', height: '12px' }} /> {article.author}
         </span>
+        {article.era && <span style={{ fontSize: '12px', color: '#ffffff' }}>In government: {article.era}</span>}
       </div>
 
       <h1 style={{ fontFamily: 'Oswald, sans-serif', fontSize: 'clamp(1.8rem, 4vw, 3rem)', lineHeight: 1.15, letterSpacing: '0.03em', color: '#ffffff', marginBottom: '32px' }}>
@@ -115,7 +120,7 @@ function ArticleCard({ article, onRead, featured }: { article: PostListItem; onR
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '16px', flexWrap: 'wrap' }}>
             <span style={{ backgroundColor: '#dc2626', color: '#fff', fontSize: '10px', padding: '3px 10px', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.12em' }}>FEATURED</span>
             <span style={{ backgroundColor: 'rgba(220,38,38,0.12)', color: '#b91c1c', fontSize: '10px', padding: '3px 10px', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.12em' }}>{CATEGORY_LABEL[article.category] || article.category}</span>
-            <span style={{ fontSize: '11px', color: '#4b5563', display: 'flex', alignItems: 'center', gap: '4px' }}><Clock style={{ width: '10px', height: '10px' }} />{formatDate(article.publishedAt || article.createdAt)}</span>
+            <span style={{ fontSize: '11px', color: '#4b5563', display: 'flex', alignItems: 'center', gap: '4px' }}>{article.era ? article.era : <><Clock style={{ width: '10px', height: '10px' }} />{formatDate(article.publishedAt || article.createdAt)}</>}</span>
           </div>
           <h2 style={{ fontFamily: 'Oswald, sans-serif', fontSize: 'clamp(1.3rem, 2.5vw, 1.8rem)', letterSpacing: '0.03em', color: '#14210f', lineHeight: 1.2, marginBottom: '16px' }}>
             {article.title}
@@ -142,7 +147,7 @@ function ArticleCard({ article, onRead, featured }: { article: PostListItem; onR
       <div style={{ padding: '24px', flex: 1, display: 'flex', flexDirection: 'column' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '12px', flexWrap: 'wrap' }}>
           <span style={{ backgroundColor: 'rgba(220,38,38,0.12)', color: '#b91c1c', fontSize: '10px', padding: '3px 9px', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.1em' }}>{CATEGORY_LABEL[article.category] || article.category}</span>
-          <span style={{ fontSize: '11px', color: '#4b5563', display: 'flex', alignItems: 'center', gap: '4px' }}><Clock style={{ width: '10px', height: '10px' }} />{formatDate(article.publishedAt || article.createdAt)}</span>
+          <span style={{ fontSize: '11px', color: '#4b5563', display: 'flex', alignItems: 'center', gap: '4px' }}>{article.era ? article.era : <><Clock style={{ width: '10px', height: '10px' }} />{formatDate(article.publishedAt || article.createdAt)}</>}</span>
         </div>
         <h3 style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.05rem', letterSpacing: '0.04em', color: '#14210f', lineHeight: 1.3, marginBottom: '12px', flex: 1 }}>
           {article.title}
@@ -158,7 +163,10 @@ function ArticleCard({ article, onRead, featured }: { article: PostListItem; onR
 
 export function NewsPage() {
   const [activeCategory, setActiveCategory] = useState<PostCategory | 'ALL'>('ALL');
+  const [topic, setTopic] = useState('');
+  const [shown, setShown] = useState(STEP);
   const [search, setSearch] = useState('');
+  useEffect(() => setShown(STEP), [activeCategory, topic, search]);
   // Every article has its own address, so it can be shared and found.
   const openArticleId = useParams().id || null, navigate = useNavigate();
   const setOpenArticleId = (id: string | null) => { navigate(id ? `/news/latest/${id}` : '/news/latest'); window.scrollTo(0, 0); };
@@ -170,7 +178,7 @@ export function NewsPage() {
 
   useEffect(() => {
     setLoading(true);
-    newsApi.listPosts({ status: 'published', limit: 100 })
+    newsApi.listPosts({ status: 'published', limit: 500 })
       .then(res => setPosts(plainDashes(res.posts)))
       .catch(() => setLoadError('Could not load news right now. Please try again shortly.'))
       .finally(() => setLoading(false));
@@ -185,7 +193,7 @@ export function NewsPage() {
   const filtered = posts.filter(a => {
     const matchCat = activeCategory === 'ALL' || a.category === activeCategory;
     const matchSearch = !search || a.title.toLowerCase().includes(search.toLowerCase()) || a.summary.toLowerCase().includes(search.toLowerCase());
-    return matchCat && matchSearch;
+    return matchCat && matchSearch && (!topic || activeCategory !== 'PROBLEMS' || a.topic === topic);
   });
 
   const featured = filtered.find(a => a.featured) || filtered[0];
@@ -236,7 +244,7 @@ export function NewsPage() {
           {CATEGORIES.map(cat => (
             <button
               key={cat}
-              onClick={() => setActiveCategory(cat)}
+              onClick={() => { setActiveCategory(cat); setTopic(''); }}
               style={{
                 background: 'none', border: 'none', borderBottom: `2px solid ${activeCategory === cat ? 'var(--boz-gold)' : 'transparent'}`,
                 color: activeCategory === cat ? '#ffffff' : 'rgba(255,255,255,0.88)',
@@ -249,6 +257,17 @@ export function NewsPage() {
           ))}
         </div>
       </div>
+
+      {activeCategory === 'PROBLEMS' && (
+        <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '32px 16px 0' }}>
+          <p style={{ fontSize: '16px', lineHeight: 1.75, maxWidth: '760px', margin: '0 0 20px' }}>What Zambians have complained about under the MMD, the PF and the UPND, where we read it, and what Build One Zambia would do about it. Did we get a fact wrong? Write to info@bozplans.org and we will correct it.</p>
+          <div role="group" aria-label="Choose a subject" style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
+            {([['', 'All subjects'], ...TOPICS] as [string, string][]).map(([id, label]) => (
+              <button key={id} type="button" aria-pressed={topic === id} onClick={() => setTopic(id)} style={{ cursor: 'pointer', padding: '11px 16px', borderRadius: '999px', border: '1px solid #ffffff', fontSize: '14px', fontWeight: 600, backgroundColor: topic === id ? '#ffffff' : 'transparent', color: topic === id ? '#007F3D' : '#ffffff' }}>{label}</button>
+            ))}
+          </div>
+        </div>
+      )}
 
       {/* Articles */}
       <section style={{ padding: '56px 16px 96px' }}>
@@ -280,9 +299,17 @@ export function NewsPage() {
 
           {!loading && !loadError && rest.length > 0 && (
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: '24px' }}>
-              {rest.map(article => (
+              {rest.slice(0, shown).map(article => (
                 <ArticleCard key={article.id} article={article} onRead={() => setOpenArticleId(article.id)} />
               ))}
+            </div>
+          )}
+
+          {!loading && rest.length > shown && (
+            <div style={{ textAlign: 'center', marginTop: '40px' }}>
+              <button type="button" onClick={() => setShown(n => n + STEP)} style={{ backgroundColor: '#ffffff', color: '#007F3D', border: 'none', cursor: 'pointer', padding: '15px 32px', borderRadius: '8px', fontFamily: 'Oswald, sans-serif', fontWeight: 600, fontSize: '14px', letterSpacing: '0.08em' }}>
+                SHOW MORE ({rest.length - shown} LEFT)
+              </button>
             </div>
           )}
         </div>

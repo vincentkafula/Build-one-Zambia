@@ -9,13 +9,14 @@ import { newsApi, Post, PostListItem, PostCategory, PostStatus, NewsStats } from
 
 // ─── Constants ────────────────────────────────────────────────────────────────
 
-const CATEGORIES: PostCategory[] = ['NEWS', 'ANNOUNCEMENT', 'PRESS_RELEASE', 'CAMPAIGN_UPDATE', 'MEDIA'];
+const CATEGORIES: PostCategory[] = ['NEWS', 'ANNOUNCEMENT', 'PRESS_RELEASE', 'CAMPAIGN_UPDATE', 'PROBLEMS', 'MEDIA'];
 
 const CAT_COLORS: Record<PostCategory, string> = {
   NEWS: '#3b82f6',
   ANNOUNCEMENT: '#f59e0b',
   PRESS_RELEASE: '#8b5cf6',
   CAMPAIGN_UPDATE: '#dc2626',
+  PROBLEMS: '#A84708',
   MEDIA: '#10b981',
 };
 
@@ -24,6 +25,7 @@ const CAT_LABELS: Record<PostCategory, string> = {
   ANNOUNCEMENT: 'Announcement',
   PRESS_RELEASE: 'Press Release',
   CAMPAIGN_UPDATE: 'Campaign Update',
+  PROBLEMS: 'Problems and Solutions',
   MEDIA: 'Media',
 };
 
@@ -495,7 +497,7 @@ export function NewsManager() {
     setLoading(true);
     try {
       const [postsRes, statsRes] = await Promise.all([
-        newsApi.listPosts({ status: 'all', limit: 100 }),
+        newsApi.listPosts({ status: 'all', limit: 500 }),
         newsApi.getStats(),
       ]);
       setPosts(postsRes.posts);

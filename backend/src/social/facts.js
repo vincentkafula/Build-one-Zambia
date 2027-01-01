@@ -63,7 +63,8 @@ export function importFromWebsite() {
   const page = JSON.parse(readFileSync(new URL('../data/campaignFacts.json', import.meta.url), 'utf8'));
   for (const f of page) add(`campaign:${f.title}`, { ...f, source: 'Campaign page', url: `${siteUrl()}/campaign` });
   const plain = (html) => String(html || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
-  for (const p of news.listPosts()) add(`news:${p.id}`, { title: p.title, category: 'statement', text: plain(p.body || p.summary), source: 'News page', url: `${siteUrl()}/news/latest` });
+  // The articles about problems and solutions stay on the website. They are not material for automatic posts.
+  for (const p of news.listPosts().filter(x => x.category !== 'PROBLEMS')) add(`news:${p.id}`, { title: p.title, category: 'statement', text: plain(p.body || p.summary), source: 'News page', url: `${siteUrl()}/news/latest` });
   for (const s of press.listStatements()) add(`press:${s.id}`, { title: s.title, category: 'statement', text: plain(s.summary), source: 'Press statement', url: `${siteUrl()}/news/press-statements` });
   for (const d of documents.listDocuments()) if (d.published !== false) add(`doc:${d.id}`, { title: d.title, category: 'policy', text: plain(d.description), source: 'Party document', url: `${siteUrl()}/news/documents` });
   return added;

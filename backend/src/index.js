@@ -740,7 +740,9 @@ app.get(`${BASE}/news/posts`, (req, res) => {
   } else if (requestedStatus === 'published') {
     status = 'published';
   }
-  res.json({ posts: news.listPosts({ status, category: req.query.category, limit: parseInt(req.query.limit || '50', 10) }) });
+  const posts = news.listPosts({ status, category: req.query.category, limit: parseInt(req.query.limit || '50', 10) });
+  // The list on the public page does not need the full text of every article.
+  res.json({ posts: requestedStatus === 'published' ? posts.map(({ body, sources, ...p }) => p) : posts });
 });
 app.get(`${BASE}/news/posts/stats`, auth.requireAuth, auth.requireRole('admin', 'super_admin'), (req, res) => res.json(news.getStats()));
 app.get(`${BASE}/news/posts/:id`, (req, res) => { const p = news.getPost(req.params.id); if (!p || (p.status && p.status !== 'published' && !access.ADMIN_ROLES.includes(signedInRole(req)))) return res.status(404).json({ error: 'Not found' }); res.json({ post: p }); });

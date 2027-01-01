@@ -1261,7 +1261,7 @@ export const electionArchiveApi = {
 
 // ─── News & Posts ─────────────────────────────────────────────────────────────
 
-export type PostCategory = 'NEWS' | 'ANNOUNCEMENT' | 'PRESS_RELEASE' | 'CAMPAIGN_UPDATE' | 'MEDIA';
+export type PostCategory = 'NEWS' | 'ANNOUNCEMENT' | 'PRESS_RELEASE' | 'CAMPAIGN_UPDATE' | 'PROBLEMS' | 'MEDIA';
 export type PostStatus = 'draft' | 'published' | 'archived';
 
 export interface Post {
@@ -1282,6 +1282,9 @@ export interface Post {
   updatedAt: string;
   viewCount: number;
   sources?: { name: string; url: string }[];
+  /** Only for the articles about problems and solutions: the subject, and the parties that were in government. */
+  topic?: string;
+  era?: string;
 }
 
 export interface PostListItem extends Omit<Post, 'body'> {}

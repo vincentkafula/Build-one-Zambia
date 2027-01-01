@@ -169,7 +169,7 @@ async function loadPhoto(a) {
   return { type, body: Buffer.from(await r.arrayBuffer()) };
 }
 app.get('/images/news/photo/:id.jpg', async (req, res) => {
-  const a = ARTICLES.find(x => x.id === req.params.id);
+  const a = ARTICLES.find(x => x.id === req.params.id && x.photo);
   if (!a) return res.status(404).end();
   let p = photos.get(a.id);
   if (!p) {

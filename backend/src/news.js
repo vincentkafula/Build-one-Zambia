@@ -60,7 +60,7 @@ export function listPosts(filters = {}) {
 
   return posts
     .sort((a, b) => new Date(b.publishedAt || b.createdAt) - new Date(a.publishedAt || a.createdAt))
-    .slice(0, filters.limit || 100);
+    .slice(0, filters.limit || 1000);
 }
 
 export function getPost(id) {
