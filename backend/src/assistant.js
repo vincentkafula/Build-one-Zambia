@@ -7,6 +7,7 @@
  * says that it is automatic, and a person can always take over.
  */
 import { randomBytes } from 'crypto';
+import QRCode from 'qrcode';
 import { kv } from './db.js';
 import * as registrations from './registrations.js';
 import * as shop from './shop.js';
@@ -35,9 +36,12 @@ const MENU = ['Join the party', 'My application', 'Shop and prices', 'Track my o
 const MORE = { options: ['Main menu', 'Talk to a person'] };
 const menu = (c, text = 'What can I help you with?') => say({ ...c, flow: null }, text, { options: MENU });
 
-export function start() {
-  const c = { id: `chat-${Date.now().toString(36)}${randomBytes(3).toString('hex')}`, token: randomBytes(32).toString('base64url'), status: 'bot', flow: null, messages: [], createdAt: now(), topics: [] };
-  const s = put(menu(c, 'Hello, and welcome to Build One Zambia. I am an automatic assistant, not a person. What can I help you with?'));
+/** join: opened from the registration page, so it starts with the application. from: where the link was shared. */
+export function start({ join: joining = false, from = '' } = {}) {
+  const c = { id: `chat-${Date.now().toString(36)}${randomBytes(3).toString('hex')}`, token: randomBytes(32).toString('base64url'), status: 'bot', flow: null, messages: [], createdAt: now(), topics: joining ? ['membership'] : [], from: from === 'whatsapp' ? 'whatsapp' : '' };
+  const s = put(joining
+    ? askJoin(say(c, 'Hello, and welcome to Build One Zambia. I am an automatic assistant, not a person. I will help you to apply for membership. It takes about two minutes.'), 0, {})
+    : menu(c, 'Hello, and welcome to Build One Zambia. I am an automatic assistant, not a person. What can I help you with?'));
   kv.set('boz:chat:index', [s.id, ...index()]);
   return publicView(s);
 }
@@ -76,9 +80,13 @@ const JOIN = [
     key: 'phone', ask: () => ({ text: 'What is your phone number? For example 0971234567.' }),
     take: (t) => { const phone = phoneOf(t); if (!phone) return 'That does not look like a phone number. Please try again, for example 0971234567.'; return memberByPhone(phone) ? { duplicate: true } : { phone }; },
   },
+  {
+    key: 'whatsapp', ask: () => ({ text: 'May the party office write to you on WhatsApp on this number about your application? A person writes, not a machine. You can still join if you say no.', options: ['Yes, on WhatsApp', 'No WhatsApp please'] }),
+    take: (t) => (/^y/i.test(t) ? { whatsappConsentAt: now() } : /^n/i.test(t) ? { whatsappConsentAt: null } : 'Please choose yes or no.'),
+  },
   { key: 'province', ...choose('province') }, { key: 'district', ...choose('district') }, { key: 'constituency', ...choose('constituency') }, { key: 'ward', ...choose('ward') },
   { key: 'eligible', ask: () => ({ text: 'Do you confirm that you are 18 or older and that you want to join by your own choice?', options: ['Yes, I confirm', 'No, stop'] }), take: (t) => (yes(t) ? { eligibleAt: now() } : null) },
-  { key: 'send', ask: (d) => ({ text: `Please check your application:\n\nName: ${d.fullName}\nPhone: ${d.phone}\nProvince: ${d.province}\nDistrict: ${d.district}\nConstituency: ${d.constituency}\nWard: ${d.ward}\n\nShall I send it?`, options: ['Send my application', 'Start again', 'No, stop'] }), take: (t) => (/^start again/i.test(t) ? 'again' : yes(t) ? { ok: true } : null) },
+  { key: 'send', ask: (d) => ({ text: `Please check your application:\n\nName: ${d.fullName}\nPhone: ${d.phone}\nWhatsApp messages: ${d.whatsappConsentAt ? 'yes' : 'no'}\nProvince: ${d.province}\nDistrict: ${d.district}\nConstituency: ${d.constituency}\nWard: ${d.ward}\n\nShall I send it?`, options: ['Send my application', 'Start again', 'No, stop'] }), take: (t) => (/^start again/i.test(t) ? 'again' : yes(t) ? { ok: true } : null) },
 ];
 const askJoin = (c, step, data) => { const q = JOIN[step].ask(data); return say({ ...c, flow: { name: 'join', step, data } }, q.text, q.options ? { options: q.options } : {}); };
 
@@ -96,10 +104,32 @@ async function join(c, text, notify) {
   const [firstName, ...rest] = d.fullName.split(' ');
   const reg = await registrations.registerMember({
     fullName: d.fullName, firstName, lastName: rest.join(' '), phone: d.phone, province: d.province, district: d.district, constituency: d.constituency, ward: d.ward,
-    applicationRef, source: 'website assistant', consentAt: d.consentAt, consentVersion: CONSENT_VERSION, eligibilityConfirmedAt: d.eligibleAt,
+    applicationRef, source: c.from === 'whatsapp' ? 'WhatsApp link' : 'website assistant', whatsappConsentAt: d.whatsappConsentAt || null, consentAt: d.consentAt, consentVersion: CONSENT_VERSION, eligibilityConfirmedAt: d.eligibleAt,
   });
   notify?.(reg);
-  return say({ ...c, flow: null, applicationId: reg.id }, `Your application has been sent. Your reference number is ${applicationRef}. Please write it down.\n\nThe party office will review it. You can come back at any time and choose "My application" to see the answer. The office may ask to see your NRC in person or through a secure form, never in this chat.`, MORE);
+  return say({ ...c, flow: null, applicationId: reg.id }, `Your application has been sent. Your reference number is ${applicationRef}. Please write it down.\n\nThe party office will review it. You can come back at any time and choose "My application" to see the answer. The office may ask to see your NRC in person or through a secure form, never in this chat.`, { ...MORE, link: { label: 'Invite a friend on WhatsApp', url: `https://wa.me/?text=${encodeURIComponent(INVITE())}` } });
+}
+
+// ─── WhatsApp ────────────────────────────────────────────────────────────────
+// WhatsApp does not let a political party run an automatic service there, and
+// may ban a party's number for automatic messages or messages without permission.
+// So people share a link to the registration on this website, and everything
+// written on WhatsApp is written and sent by a person.
+
+export const joinLink = () => `${siteUrl()}/join?from=whatsapp`;
+const INVITE = () => `Join Build One Zambia, a Zambian political party. Apply for membership in about two minutes: ${joinLink()}`;
+const WA = 'boz:whatsapp:number';
+export const whatsappNumber = () => kv.get(WA) || '';
+export function setWhatsappNumber(text) {
+  if (!str(text, 30)) { kv.del(WA); return ''; }
+  const n = phoneOf(text);
+  if (!n) throw new Error('Please write the whole number with the country code, for example +260971234567.');
+  kv.set(WA, n);
+  return n;
+}
+export async function whatsappKit() {
+  const members = registrations.listMembers().filter(m => m.source === 'WhatsApp link');
+  return { number: whatsappNumber(), link: joinLink(), invite: INVITE(), qr: await QRCode.toDataURL(joinLink(), { width: 900, margin: 2, color: { dark: '#007F3D', light: '#FFFFFF' } }), applications: members.length, approved: members.filter(m => m.status === 'approved').length };
 }
 
 // ─── Questions about an application or an order ──────────────────────────────

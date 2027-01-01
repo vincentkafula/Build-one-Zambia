@@ -385,11 +385,29 @@ function DocumentViewer({ regId, type }: { regId: string; type: TabKey }) {
 
 // ── Member detail panel ────────────────────────────────────────────────────────
 
+/** Opens WhatsApp with a ready message. A person reads it and sends it. Only for people who allowed it. */
+function WhatsAppAnswer({ reg }: { reg: MemberReg }) {
+  const r = reg as unknown as { whatsappConsentAt?: string | null; applicationRef?: string; membershipNumber?: string; status?: string; phone?: string; source?: string };
+  if (!r.source || !r.applicationRef) return null;
+  if (!r.whatsappConsentAt || !r.phone) return <p className="text-sm text-gray-600">Came through: {r.source}. This person did not allow messages on WhatsApp. Please call instead.</p>;
+  const hello = `Hello ${reg.fullName}, this is the party office of Build One Zambia about your application ${r.applicationRef}. `;
+  const text = r.status === 'approved' ? `${hello}Your membership is approved.${r.membershipNumber ? ` Your membership number is ${r.membershipNumber}.` : ''} To get your membership card, open https://www.bozplans.org/join, choose "Main menu" and then "My application".`
+    : r.status === 'rejected' ? `${hello}We could not approve it. Please answer here if you would like to know why.`
+      : `${hello}We have received it and are reviewing it. We will tell you when there is an answer.`;
+  return (
+    <div className="flex flex-wrap items-center gap-3">
+      <a href={`https://wa.me/${r.phone.replace(/\D/g, '')}?text=${encodeURIComponent(text)}`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold text-white" style={{ backgroundColor: '#007F3D' }}><Phone size={14} />Write on WhatsApp</a>
+      <span className="text-sm text-gray-600">Came through: {r.source}. WhatsApp opens with a ready message. You send it yourself.</span>
+    </div>
+  );
+}
+
 function MemberDetail({ reg }: { reg: MemberReg }) {
   const docsMeta = (reg as unknown as { documentsMeta?: Record<string, { name: string; size: number } | null> }).documentsMeta;
   const documentsUploaded = (reg as unknown as { documentsUploaded?: boolean }).documentsUploaded;
   return (
     <div className="space-y-5">
+      <WhatsAppAnswer reg={reg} />
       {/* Personal */}
       <div>
         <p className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-3">Personal Information</p>
@@ -704,7 +722,7 @@ function RegRow({
           )}
         </div>
         <div className="flex items-center gap-3 shrink-0 ml-3">
-          <span className="text-xs text-gray-400">{new Date(reg.submittedAt).toLocaleDateString()}</span>
+          <span className="text-xs text-gray-400">{new Date(reg.submittedAt || (reg as unknown as { createdAt: string }).createdAt).toLocaleDateString('en-GB')}</span>
           {open ? <ChevronUp size={14} className="text-gray-400" /> : <ChevronDown size={14} className="text-gray-400" />}
         </div>
       </button>

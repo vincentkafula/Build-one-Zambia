@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Send, Trash2 } from 'lucide-react';
+import { WhatsAppRegistration } from './WhatsAppRegistration';
 import { api, Btn, Card, Empty, field, GREEN, Loading, OSWALD, RED, useAct, when } from './social/kit';
 
 interface Row { id: string; status: 'bot' | 'waiting' | 'person' | 'closed'; last: string; updatedAt: string; unread?: boolean; count: number; applicationId?: string }
@@ -26,6 +27,7 @@ export function WebsiteMessages() {
       <h2 className="text-2xl font-bold text-gray-900" style={OSWALD}>Website Messages</h2>
       <p className="text-sm text-gray-600 mt-1 mb-5">The assistant on the website takes membership applications and answers questions. When someone asks for a person, answer here. Applications arrive under Registrations.</p>
       {shown}
+      <WhatsAppRegistration />
       <div className="grid grid-cols-1 lg:grid-cols-[340px_1fr] gap-5 items-start">
         <Card>
           <div className="space-y-2 mb-3"><input aria-label="Search messages" className={field} placeholder="Search messages" value={search} onChange={e => setSearch(e.target.value)} /><select aria-label="Show" className={field} value={status} onChange={e => setStatus(e.target.value)}><option value="">All conversations</option>{Object.entries(STATE).map(([k, [l]]) => <option key={k} value={k}>{l}</option>)}</select></div>
