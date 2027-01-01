@@ -14,18 +14,18 @@
    "target": "10 percent a year",
    "assessment": {
     "status": "outstanding",
-    "found": "The economy grew every year, but not by 10 percent. World Bank figures: 6.2 percent in 2021, 5.2 in 2022, 5.4 in 2023, 3.8 in 2024 and 5.4 in 2025. A severe drought hit farming and electricity in 2024.",
+    "found": "The economy never came near 10 percent in any year. World Bank figures: 6.2 percent in 2021, 5.2 in 2022, 5.4 in 2023 and 3.8 in 2024. In 2025 it was 3.8 percent. A severe drought hit farming and electricity in 2024.",
     "sources": [
      {
       "name": "World Bank, GDP growth, Zambia",
       "url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG?locations=ZM"
      },
      {
-      "name": "IMF country report, January 2026",
-      "url": "https://www.imf.org/-/media/files/publications/cr/2026/english/1zmbea2026001-source-pdf.pdf"
+      "name": "The Star, 27 March 2026",
+      "url": "https://www.thestar.com.my/news/world/2026/03/27/zambia039s-economy-expands-by-38-pct-in-2025"
      }
     ],
-    "date": "2026-12-31"
+    "date": "2027-01-01"
    }
   },
   {
@@ -45,7 +45,22 @@
    "id": "upnd21-p03-provide-universal-access-to-high",
    "page": 3,
    "topic": "health",
-   "quote": "Provide universal access to high quality healthcare"
+   "quote": "Provide universal access to high quality healthcare",
+   "assessment": {
+    "status": "outstanding",
+    "found": "Patients still go without staff and medicine. In May 2025 the United States cut 50 million dollars of health aid a year, because free medicines were stolen and sold. In February 2026 health facilities were reported to be short of nurses, clinical officers and other staff.",
+    "sources": [
+     {
+      "name": "Reuters, 9 May 2025",
+      "url": "https://www.aol.com/news/us-cut-health-aid-zambia-134335962.html"
+     },
+     {
+      "name": "Lusaka Times, 19 February 2026",
+      "url": "https://www.lusakatimes.com/2026/02/19/the-4500-health-jobs-remain-on-track-after-muchimas-exit/"
+     }
+    ],
+    "date": "2027-01-01"
+   }
   },
   {
    "id": "upnd21-p03-eradicate-zesco-blackouts-through-better",
@@ -53,8 +68,8 @@
    "topic": "power",
    "quote": "Eradicate ZESCO blackouts through better management of existing facilities, increased investment and diversifying of our energy portfolio",
    "assessment": {
-    "status": "partial",
-    "found": "During the 2024 drought some homes had no power for up to 21 hours a day, and in November 2025 ZESCO cut supply to homes to three hours a day. In June 2026 ZESCO said it did not expect nationwide load shedding to return, because generation had improved.",
+    "status": "outstanding",
+    "found": "The blackouts did not end. In the 2024 drought some homes had no power for up to 21 hours a day. In November 2025 ZESCO cut the supply to homes to three hours a day. Only in June 2026, two months before the election, did ZESCO say that it did not expect nationwide load shedding to return.",
     "sources": [
      {
       "name": "News Diggers",
@@ -69,14 +84,29 @@
       "url": "https://www.lusakatimes.com/2026/06/10/zesco-rules-out-return-to-nationwide-load-shedding/"
      }
     ],
-    "date": "2026-12-31"
+    "date": "2027-01-01"
    }
   },
   {
    "id": "upnd21-p03-eradicate-government-waste-corruption-and",
    "page": 3,
    "topic": "spending",
-   "quote": "Eradicate government waste, corruption and strengthen governance"
+   "quote": "Eradicate government waste, corruption and strengthen governance",
+   "assessment": {
+    "status": "outstanding",
+    "found": "Waste and corruption were not eradicated. In May 2025 the United States cut 50 million dollars of health aid a year because of systemic theft of medicines. The procurement authority found that 41 of 50 contracts of the Constituency Development Fund were late, had expired or had no proper approval for an extension.",
+    "sources": [
+     {
+      "name": "Reuters, 9 May 2025",
+      "url": "https://www.aol.com/news/us-cut-health-aid-zambia-134335962.html"
+     },
+     {
+      "name": "Lusaka Times, 8 December 2026",
+      "url": "https://www.lusakatimes.com/2026/12/08/who-takes-responsibility-when-public-money-builds-dangerous-infrastructure/"
+     }
+    ],
+    "date": "2027-01-01"
+   }
   },
   {
    "id": "upnd21-p03-transform-and-diversify-the-economy",
@@ -100,7 +130,22 @@
    "id": "upnd21-p05-improve-budget-credibility-through-better",
    "page": 5,
    "topic": "spending",
-   "quote": "Improve budget credibility through better planning and adherence to expenditure plans"
+   "quote": "Improve budget credibility through better planning and adherence to expenditure plans",
+   "assessment": {
+    "status": "outstanding",
+    "found": "In 2026 the government planned to spend K253.1 billion. After two extra budgets it was K299.1 billion. The gap between income and spending was planned at 2.1 percent of the economy and became 5.9 percent.",
+    "sources": [
+     {
+      "name": "ZIPAR, analysis of the 2027 budget",
+      "url": "https://www.zipar.org.zm/storage/publications/documents/01M77GY4EA5AWRD7DPRPN4X7AJ.pdf"
+     },
+     {
+      "name": "UNDP and KPMG, 2026 budget highlights",
+      "url": "https://www.undp.org/sites/g/files/zskgke326/files/2025-10/undp_kpmg_zambia_2026_national_budget_highlights.pdf"
+     }
+    ],
+    "date": "2027-01-01"
+   }
   },
   {
    "id": "upnd21-p05-ensure-fiscal-expenditure-rationalization-prudence",
@@ -184,7 +229,22 @@
    "id": "upnd21-p06-ensure-that-monitoring-the-implementation",
    "page": 6,
    "topic": "services",
-   "quote": "Ensure that monitoring the implementation and impact of various policies and projects is strengthened"
+   "quote": "Ensure that monitoring the implementation and impact of various policies and projects is strengthened",
+   "assessment": {
+    "status": "outstanding",
+    "found": "The Auditor General found that 1,657 groups received K53.8 million from the Constituency Development Fund in 2023 and nobody monitored them. By October 2024 councils had collected less than K27 million of the K254 million in loans that was due. In 2026 the loans were stopped.",
+    "sources": [
+     {
+      "name": "Auditor General, report on the Constituency Development Fund for 2023",
+      "url": "https://acazambia.org/wp-content/uploads/2025/01/2023-CDF-Report.pdf"
+     },
+     {
+      "name": "Lusaka Times, 29 September 2026",
+      "url": "https://www.lusakatimes.com/2026/09/29/cdf-empowerment-loans-frozen-after-borrowers-repay-only-35-percent/"
+     }
+    ],
+    "date": "2027-01-01"
+   }
   },
   {
    "id": "upnd21-p06-ensuring-that-decentralization-by-devolution",
@@ -232,7 +292,22 @@
    "id": "upnd21-p07-guarantee-the-independence-of-the",
    "page": 7,
    "topic": "services",
-   "quote": "Guarantee the independence of the judiciary"
+   "quote": "Guarantee the independence of the judiciary",
+   "assessment": {
+    "status": "outstanding",
+    "found": "In August 2026 the courts were closed from 24 to 26 August, during the last days for a petition against the presidential result. The EU observers wrote that the judiciary did not explain it, and that two of the seven days for filing were lost. In October 2024 the President had removed three judges of the Constitutional Court. The government says the law was followed.",
+    "sources": [
+     {
+      "name": "EU Election Observation Mission, final report on the 2026 elections",
+      "url": "https://www.eeas.europa.eu/sites/default/files/2026/documents/EU%20EOM%20ZMB%202026%20FR.pdf"
+     },
+     {
+      "name": "allAfrica, 12 October 2026",
+      "url": "https://allafrica.com/stories/202610120007.html"
+     }
+    ],
+    "date": "2027-01-01"
+   }
   },
   {
    "id": "upnd21-p07-separate-the-offices-of-the",
@@ -410,7 +485,26 @@
    "id": "upnd21-p10-ensure-an-end-to-load",
    "page": 10,
    "topic": "power",
-   "quote": "ensure an end to load shedding whilst ensuring sufficient capacity to power our economic growth ambition"
+   "quote": "ensure an end to load shedding whilst ensuring sufficient capacity to power our economic growth ambition",
+   "assessment": {
+    "status": "outstanding",
+    "found": "The blackouts did not end. In the 2024 drought some homes had no power for up to 21 hours a day. In November 2025 ZESCO cut the supply to homes to three hours a day. Only in June 2026, two months before the election, did ZESCO say that it did not expect nationwide load shedding to return.",
+    "sources": [
+     {
+      "name": "News Diggers",
+      "url": "https://diggers.news/?p=322053"
+     },
+     {
+      "name": "Lusaka Times, 4 November 2025",
+      "url": "https://www.lusakatimes.com/2025/11/04/zesco-cuts-power-supply-to-three-hours-daily-as-generation-crisis-deepens/"
+     },
+     {
+      "name": "Lusaka Times, 10 June 2026",
+      "url": "https://www.lusakatimes.com/2026/06/10/zesco-rules-out-return-to-nationwide-load-shedding/"
+     }
+    ],
+    "date": "2027-01-01"
+   }
   },
   {
    "id": "upnd21-p10-the-implementation-of-an-ambitious",
@@ -561,7 +655,18 @@
    "id": "upnd21-p12-ensure-fiscal-discipline-and-minimize",
    "page": 12,
    "topic": "debt",
-   "quote": "Ensure fiscal discipline and minimize government borrowing in the local market so as not to crowd out the private sector"
+   "quote": "Ensure fiscal discipline and minimize government borrowing in the local market so as not to crowd out the private sector",
+   "assessment": {
+    "status": "outstanding",
+    "found": "Debt inside Zambia rose from K253.7 billion at the end of 2025 to K280.9 billion at the end of June 2026. That is K27.2 billion more in six months. In the same year spending went K46 billion over the plan.",
+    "sources": [
+     {
+      "name": "ZIPAR, analysis of the 2027 budget",
+      "url": "https://www.zipar.org.zm/storage/publications/documents/01M77GY4EA5AWRD7DPRPN4X7AJ.pdf"
+     }
+    ],
+    "date": "2027-01-01"
+   }
   },
   {
    "id": "upnd21-p13-increase-the-share-of-education",
@@ -657,7 +762,7 @@
    "quote": "Free education",
    "assessment": {
     "status": "fulfilled",
-    "found": "Since January 2022, public schools have been free from early childhood education to Grade 12. The Ministry of Education says that more than 2.3 million more learners entered school. UNICEF says the higher numbers have put schools under pressure.",
+    "found": "The fees are gone since January 2022. Quality did not follow. The Ministry says more than 2.3 million more learners came, and 96 percent of head teachers told researchers that classrooms became more crowded. The education policy of 2025 still speaks of low results in reading and numbers.",
     "sources": [
      {
       "name": "UNICEF, Education Budget Brief 2025",
@@ -666,9 +771,17 @@
      {
       "name": "Mail & Guardian, 10 February 2026",
       "url": "https://mg.co.za/news/africa/2026-02-10-free-education-becomes-zambia-s-election-battleground/"
+     },
+     {
+      "name": "Global Education Monitoring Report, Zambia",
+      "url": "https://sts-international.org/wp-content/uploads/2026/01/work_GEMZambiaReport.pdf"
+     },
+     {
+      "name": "Ministry of Education, National Education Policy 2025",
+      "url": "https://www.edu.gov.zm/wp-content/uploads/2026/05/NATIONAL-EDUCATION-POLICY-2025.pdf"
      }
     ],
-    "date": "2026-12-31"
+    "date": "2027-01-01"
    }
   },
   {
@@ -715,13 +828,35 @@
    "id": "upnd21-p15-give-autonomy-to-the-police",
    "page": 15,
    "topic": "services",
-   "quote": "Give autonomy to the police in the enforcement of the Act"
+   "quote": "Give autonomy to the police in the enforcement of the Act",
+   "assessment": {
+    "status": "outstanding",
+    "found": "The EU observers wrote in their final report that the Public Order Act is applied arbitrarily. Opposition parties and civil society complained of police obstruction and political bias, and the observers saw disproportionate action, including tear gas.",
+    "sources": [
+     {
+      "name": "EU Election Observation Mission, final report on the 2026 elections",
+      "url": "https://www.eeas.europa.eu/sites/default/files/2026/documents/EU%20EOM%20ZMB%202026%20FR.pdf"
+     }
+    ],
+    "date": "2027-01-01"
+   }
   },
   {
    "id": "upnd21-p15-establish-an-independent-electoral-commission",
    "page": 15,
    "topic": "services",
-   "quote": "Establish an independent Electoral Commission where the selection of commissioners will no longer be at the discretion of the sitting Republican President"
+   "quote": "Establish an independent Electoral Commission where the selection of commissioners will no longer be at the discretion of the sitting Republican President",
+   "assessment": {
+    "status": "outstanding",
+    "found": "The sitting President still appoints all five commissioners, and the National Assembly confirms them. That is the system the UPND promised to end.",
+    "sources": [
+     {
+      "name": "EU Election Observation Mission, final report on the 2026 elections",
+      "url": "https://www.eeas.europa.eu/sites/default/files/2026/documents/EU%20EOM%20ZMB%202026%20FR.pdf"
+     }
+    ],
+    "date": "2027-01-01"
+   }
   },
   {
    "id": "upnd21-p16-complete-the-constitutional-reform-agenda",
@@ -749,7 +884,7 @@
    "target": "1 million dollars per constituency",
    "assessment": {
     "status": "fulfilled",
-    "found": "The Constituency Development Fund went up from K1.6 million per constituency in 2021 to K40 million in 2026. At any exchange rate below K40 to the dollar, that is more than one million dollars. In October 2026 the Finance Minister said the 2027 amount would be lower than first planned.",
+    "found": "The amount was raised, from K1.6 million per constituency in 2021 to K40 million in 2026. The management failed. In 2023 more than half of the fund was not spent, and only about K35 of every K100 lent to businesses since 2021 came back.",
     "sources": [
      {
       "name": "UNDP and ZIPAR on the 2026 budget",
@@ -758,9 +893,17 @@
      {
       "name": "Lusaka Times, 12 October 2026",
       "url": "https://www.lusakatimes.com/2026/10/12/government-to-cut-next-years-cdf-as-maize-overspend-squeezes-treasury/"
+     },
+     {
+      "name": "Transparency International Zambia, March 2025",
+      "url": "https://tizambia.org.zm/2025/03/ti-z-reaffirms-its-call-for-accountability-in-the-utilization-of-the-constituency-development-fund-cdf/"
+     },
+     {
+      "name": "Lusaka Times, 29 September 2026",
+      "url": "https://www.lusakatimes.com/2026/09/29/cdf-empowerment-loans-frozen-after-borrowers-repay-only-35-percent/"
      }
     ],
-    "date": "2026-12-31"
+    "date": "2027-01-01"
    }
   },
   {
@@ -904,5 +1047,6 @@
    "topic": "plans",
    "quote": "Ensure that professional personnel, some of whom the country has trained at a high cost, are allowed to represent the country in our foreign missions"
   }
- ]
+ ],
+ "confirmed": true
 }

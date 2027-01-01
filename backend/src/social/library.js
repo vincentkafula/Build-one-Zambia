@@ -20,7 +20,7 @@ export const TOPICS = {
   mining: 'Mining and natural resources', education: 'Education', health: 'Healthcare', housing: 'Housing development', roads: 'Road and transport infrastructure', industry: 'Industrialisation', youth: 'Youth empowerment',
   debt: 'Public debt', spending: 'Government expenditure', corruption: 'Corruption prevention', services: 'Public service delivery', business: 'Business development', plans: 'National development plans',
 };
-export const KINDS = { plan: 'Our plans', promise: 'Manifesto promise', check: 'Promise check', correction: 'Correction', data: 'Official figure', news: 'News', message: 'Own message', local: 'Question to a place', shop: 'Shop' };
+export const KINDS = { long: 'Long message', plan: 'Our plans', promise: 'Manifesto promise', check: 'Promise check', correction: 'Correction', data: 'Official figure', news: 'News', message: 'Own message', local: 'Question to a place', shop: 'Shop' };
 /** The kind of post each topic becomes in the existing post list. */
 export const POST_CATEGORY = { economy: 'economy', jobs: 'economy', living: 'economy', fuel: 'economy', power: 'infrastructure', agriculture: 'agriculture', mining: 'mining', education: 'education', health: 'policy', housing: 'housing', roads: 'infrastructure', industry: 'mining', youth: 'education', debt: 'economy', spending: 'economy', corruption: 'policy', services: 'policy', business: 'economy', plans: 'policy' };
 export const REPEAT_DAYS = 365;
@@ -247,6 +247,9 @@ export async function seed() {
   await add(year.map(m => ({ kind: 'message', topic: m.topic, title: m.title, body: m.date ? m.text : `${m.title}\n\n${m.text}`, date: m.date, link: m.link ? siteUrl() + m.link : '', sources: m.sources, status: 'ready' })), 'website');
   const local = JSON.parse(readFileSync(new URL('../data/localMessages.json', import.meta.url), 'utf8'));
   await add(local.map(m => ({ kind: 'local', topic: m.topic, title: m.title, body: m.text, sources: m.sources, status: 'ready' })), 'website');
+  // Long messages: what was promised, what happened, and the party's own plan. The sources stand under the text.
+  const long = JSON.parse(readFileSync(new URL('../data/longMessages.json', import.meta.url), 'utf8'));
+  await add(long.map(m => ({ kind: 'long', topic: m.topic, title: m.title, body: `${m.title}\n\n${m.text}\n\nSources: ${m.sources.map(s => s.name).join('; ')}.`, link: siteUrl() + m.link, sources: m.sources, priority: m.priority, validUntil: m.until ? new Date(`${m.until}T23:59:59+02:00`).toISOString() : null, status: 'ready' })), 'website');
   const SAY = [n => `In our official shop: ${n}.\n\nSee the picture and today's price on our website. We deliver in all ten provinces.`, n => `${n}\n\nShow your colours. You find it in the official Build One Zambia shop.`, n => `Looking for a gift for a friend who loves Zambia?\n\n${n}, in the official Build One Zambia shop.`];
   await add(catalogue().map((p, i) => ({ kind: 'shop', topic: 'business', title: `Shop: ${p.name}`, body: SAY[i % 3](p.name), link: `${siteUrl()}/shop?product=${p.slug}`, sources: [{ name: 'Build One Zambia shop', url: `${siteUrl()}/shop` }], status: 'ready' })), 'website');
   return add(items.map(m => ({ kind: 'plan', topic: m.topic, title: m.title, body: `${m.title}\n\n${m.text}`, link: m.topic === 'plans' ? `${siteUrl()}/register/member` : link, sources: [{ name: 'Build One Zambia, published plans', url: link }], status: 'ready' })), 'website');

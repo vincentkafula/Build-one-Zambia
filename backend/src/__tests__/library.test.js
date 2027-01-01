@@ -53,16 +53,21 @@ test('subjects are recognised by rules', () => {
   for (const [t, k] of [['ZESCO announces new load shedding hours', 'power'], ['ERB cuts petrol price', 'fuel'], ['Government recruits 4,000 teachers for schools', 'education'], ['Copper production rises at Mopani mine', 'mining'], ['Council repairs road to Chongwe', 'roads'], ['Nice weather today', null]]) assert.equal(library.topicOf(t), k, t);
 });
 
-test('every shipped promise has its page, and no prepared judgement counts before a person confirms it', async () => {
+test('every shipped promise has its page, and every approved check has its proof', async () => {
+  // The live site holds checks from an earlier version that nobody confirmed, and one that a person judged.
+  const shipped = JSON.parse(fs.readFileSync(new URL('../data/upndManifesto.json', import.meta.url), 'utf8')).commitments, judged = shipped.filter(c => c.assessment), [old, own] = judged;
+  kv.set('boz:promise:index', [old.id, own.id]);
+  kv.set(`boz:promise:${old.id}`, { ...old, docId: 'upnd21', assessment: { ...old.assessment, found: 'An old text with an old figure.', confirmedBy: null }, history: [] });
+  kv.set(`boz:promise:${own.id}`, { ...own, docId: 'upnd21', assessment: { ...own.assessment, status: 'partial', found: 'The office decided this by itself.', confirmedBy: 'admin' }, history: [] });
   await autopilot.prepare();
   const c = manifesto.counts();
-  assert.equal(c.total, 115); assert.equal(c.toConfirm, 14); assert.equal(c.unchecked, 115);
-  assert.ok(manifesto.list().every(p => p.page >= 1 && p.page <= 20 && p.quote));
-  assert.ok(manifesto.forPublic().promises.every(p => p.status === 'unchecked' && !p.found));
-  assert.equal((await library.list({ kind: 'check' })).total, 0);
-  assert.equal(await manifesto.confirm(manifesto.list({ status: 'toconfirm' }).map(p => p.id), 'admin'), 14);
+  assert.equal(c.total, 144); assert.equal(c.toConfirm, 0); assert.equal(c.outstanding + c.partial + c.fulfilled + c.unverifiable, judged.length);
+  assert.ok(manifesto.list({ docId: 'upnd21' }).every(p => p.page >= 1 && p.page <= 20 && p.quote));
+  assert.equal(manifesto.get(old.id).assessment.found, old.assessment.found);
+  assert.equal(manifesto.get(own.id).assessment.found, 'The office decided this by itself.');
+  for (const x of judged) { assert.ok(x.assessment.sources.length && x.assessment.sources.every(q => q.url.startsWith('https://')), x.id); }
   const checks = (await library.list({ kind: 'check' })).items;
-  assert.equal(checks.length, 14);
+  assert.equal(checks.length, judged.length - 1);
   for (const x of checks) { assert.match(x.body, /page \d+/); assert.match(x.body, /assessment on \d+ \w+ \d{4}/); assert.match(x.body, /Sources: /); assert.ok(x.sources.length >= 2); }
   const n = (await library.stats()).total; await autopilot.prepare();
   assert.equal((await library.stats()).total, n, 'a restart adds nothing twice');
@@ -73,13 +78,13 @@ test('a judgement needs evidence, an old one stops counting, and a changed one i
   const id = manifesto.list({ search: 'lifestyle audits' })[0].id;
   await assert.rejects(manifesto.assess(id, { status: 'outstanding', found: 'We heard that nothing happened here.' }, 'a'), /source/);
   await manifesto.assess(id, { status: 'outstanding', found: 'We found no published audit in the annual report.', sources: src, date: '2020-01-01' }, 'a');
-  assert.equal((await library.list({ kind: 'check' })).total, 0, 'older than 180 days');
+  assert.equal((await library.list({ kind: 'check', search: 'lifestyle audits' })).total, 0, 'older than 180 days');
   const today = new Date().toISOString().slice(0, 10);
   await manifesto.assess(id, { status: 'outstanding', found: 'We found no published audit in the annual report.', sources: src, date: today }, 'a');
-  await library.markUsed((await library.list({ kind: 'check' })).items[0].id);
+  await library.markUsed((await library.list({ kind: 'check', search: 'lifestyle audits' })).items[0].id);
   await manifesto.assess(id, { status: 'partial', found: 'A first report about ten audits was published this week.', sources: src, date: today }, 'a');
   const fix = await library.next({ kinds: ['correction'] });
-  assert.match(fix.body, /not fulfilled so far/); assert.match(fix.body, /now: partly fulfilled/);
+  assert.match(fix.body, /we said about this promise: failed/); assert.match(fix.body, /now: only partly kept/);
   assert.equal(manifesto.forPublic().promises.find(p => p.id === id).earlier.length, 2);
 });
 
@@ -175,4 +180,33 @@ test('a whole year: 1,825 different messages at five a day, none twice', async (
     await library.markUsed(m.id);
   }
   assert.equal(seen.size, 1825 - dated);
+});
+
+test('long messages go out at the best reading hours, each with its sources, and expire when they grow old', async () => {
+  await connect(); await autopilot.prepare();
+  const long = JSON.parse(fs.readFileSync(new URL('../data/longMessages.json', import.meta.url), 'utf8'));
+  assert.equal((await library.stats()).kinds.long, long.length);
+  for (const m of long) { assert.ok(m.text.split(/\s+/).length >= 130, m.title); assert.ok(m.sources.length, m.title); assert.doesNotMatch(m.text, /[–—]/, m.title); }
+  assert.deepEqual(autopilot.longTimes({ times: autopilot.EVERY_TWO_HOURS, long: 4 }), ['06:00', '12:00', '18:00', '20:00']);
+  assert.equal(autopilot.longTimes({ times: ['07:00', '19:00'], long: 4 }).length, 2);
+  // Settings saved before long messages existed do not name them.
+  kv.set('boz:autopilot', { on: true, source: 'library', times: autopilot.EVERY_TWO_HOURS, platforms: ['facebook'], kinds: ['plan', 'message', 'local'], topics: [] });
+  // A greeting for a special day goes before a long message, so this test looks at two ordinary days.
+  const special = new Set(JSON.parse(fs.readFileSync(new URL('../data/yearMessages.json', import.meta.url), 'utf8')).map(m => m.date).filter(Boolean)), day = (t) => new Date(t + 2 * HOUR).toISOString().slice(0, 10);
+  let at = slot(); while (special.has(day(at)) || special.has(day(at + 24 * HOUR))) at += 24 * HOUR;
+  for (let i = 0; i < 12; i++) await autopilot.tick(at + i * 2 * HOUR);
+  const all = posts.list({ all: true }).posts;
+  assert.equal(all.length, 12);
+  for (const p of all) { const t = new Date(Date.parse(p.scheduledAt) + 2 * HOUR).toISOString().slice(11, 16); assert.equal(p.library.kind === 'long', ['06:00', '12:00', '18:00', '20:00'].includes(t), t); }
+  assert.ok(all.filter(p => p.library.kind === 'long').every(p => /Sources: /.test(p.texts.facebook)));
+  assert.equal((await library.stats()).held, 0);
+  const late = await library.next({ kinds: ['long'], at: Date.parse('2027-12-01') });
+  assert.ok(late && !/22 December 2026/.test(late.body));
+});
+
+test('the new manifesto is in the tracker, without a judgement and without posts of its own', async () => {
+  await autopilot.prepare();
+  const n = manifesto.list({ docId: 'upnd26' });
+  assert.equal(n.length, 29); assert.ok(n.every(p => !p.assessment));
+  assert.equal((await library.list({ kind: 'promise', search: '2026 to 2031' })).total, 0);
 });
