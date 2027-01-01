@@ -191,7 +191,9 @@ test('long messages go out at the best reading hours, each with its sources, and
   assert.equal(autopilot.longTimes({ times: ['07:00', '19:00'], long: 4 }).length, 2);
   // Settings saved before long messages existed do not name them.
   kv.set('boz:autopilot', { on: true, source: 'library', times: autopilot.EVERY_TWO_HOURS, platforms: ['facebook'], kinds: ['plan', 'message', 'local'], topics: [] });
-  const at = slot();
+  // A greeting for a special day goes before a long message, so this test looks at two ordinary days.
+  const special = new Set(JSON.parse(fs.readFileSync(new URL('../data/yearMessages.json', import.meta.url), 'utf8')).map(m => m.date).filter(Boolean)), day = (t) => new Date(t + 2 * HOUR).toISOString().slice(0, 10);
+  let at = slot(); while (special.has(day(at)) || special.has(day(at + 24 * HOUR))) at += 24 * HOUR;
   for (let i = 0; i < 12; i++) await autopilot.tick(at + i * 2 * HOUR);
   const all = posts.list({ all: true }).posts;
   assert.equal(all.length, 12);
