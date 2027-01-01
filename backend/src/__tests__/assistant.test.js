@@ -88,10 +88,11 @@ test('the WhatsApp link opens the application, and permission to write is kept a
   const n = registrations.listMembers().find(x => x.phone === '+260977654321');
   assert.equal(n.whatsappConsentAt, null); assert.equal(n.source, 'website assistant');
   const kit = await a.whatsappKit();
-  assert.equal(kit.applications, 1); assert.equal(kit.number, ''); assert.match(kit.qr, /^data:image\/png/);
+  assert.equal(kit.applications, 1); assert.equal(kit.number, '+260571224074'); assert.match(kit.qr, /^data:image\/png/);
 });
 
 test('the WhatsApp number of the office', () => {
+  assert.equal(a.whatsappNumber(), '+260571224074');
   assert.throws(() => a.setWhatsappNumber('hello'), /country code/);
   assert.equal(a.setWhatsappNumber('0971 234 567'), '+260971234567');
   assert.equal(a.setWhatsappNumber(''), ''); assert.equal(a.whatsappNumber(), '');

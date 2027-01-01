@@ -118,10 +118,11 @@ async function join(c, text, notify) {
 
 export const joinLink = () => `${siteUrl()}/join?from=whatsapp`;
 const INVITE = () => `Join Build One Zambia, a Zambian political party. Apply for membership in about two minutes: ${joinLink()}`;
-const WA = 'boz:whatsapp:number';
-export const whatsappNumber = () => kv.get(WA) || '';
+// The office answers on the same number that stands on the contact page. An admin can change or remove it.
+const WA = 'boz:whatsapp:number', OFFICE = '+260571224074';
+export const whatsappNumber = () => kv.get(WA) ?? OFFICE;
 export function setWhatsappNumber(text) {
-  if (!str(text, 30)) { kv.del(WA); return ''; }
+  if (!str(text, 30)) { kv.set(WA, ''); return ''; }
   const n = phoneOf(text);
   if (!n) throw new Error('Please write the whole number with the country code, for example +260971234567.');
   kv.set(WA, n);
