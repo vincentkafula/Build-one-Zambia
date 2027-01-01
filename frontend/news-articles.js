@@ -2,52 +2,52 @@
 export const ARTICLES = [
  {
   "id": "change-the-election-system-not-the-term-limit",
-  "title": "Repair the elections first. Leave the term limit alone.",
-  "summary": "Parliament has asked for a change of the two-term limit. In a country where the count of 2026 is still in doubt, that is the wrong change at the worst time."
+  "title": "Repair the elections first and leave the term limit alone",
+  "summary": "Parliament wants to open the two-term limit for discussion. We think it is the wrong change, and that it comes at the worst possible time."
  },
  {
   "id": "ten-repairs-before-2031",
-  "title": "Ten repairs our elections need before 2031",
-  "summary": "Complaining is not enough. These are the ten changes that Build One Zambia demands, so that nobody has to doubt the next result."
+  "title": "Ten things we want repaired before the 2031 election",
+  "summary": "It is easy to complain about the last election. These are the ten changes we are asking for, so that nobody has to doubt the next one."
  },
  {
   "id": "opposition-leaders-in-detention",
   "title": "Four months in custody: the men who stood against the President",
-  "summary": "Brian Mundubile came second in the presidential election. Since August he has been locked up. In December a court said that the long detention was unreasonable. He stayed in custody."
+  "summary": "Brian Mundubile came second in the presidential election. He has been in custody since August, even though a court found in December that the long detention was unreasonable."
  },
  {
   "id": "the-week-the-courts-were-closed",
   "title": "The week the courts were closed",
-  "summary": "A candidate has seven days to challenge a presidential result. In August 2026 the courts were shut for two of them. Nobody has explained why."
+  "summary": "Anyone who wants to challenge a presidential result has seven days to do it. In August 2026 the courts were shut for two of them, and we still do not know why."
  },
  {
   "id": "96-percent-for-one-party",
   "title": "96 percent for one party: whose television is ZNBC?",
-  "summary": "European Union observers measured the campaign on the national broadcaster. The result is worse than most people thought."
+  "summary": "European Union observers measured how ZNBC divided its time during the campaign. Even people who expected the worst may be surprised."
  },
  {
   "id": "soldiers-missing-forms-and-wrong-numbers",
   "title": "Soldiers, missing forms and numbers that do not match",
-  "summary": "What happened between the closing of the polling stations and the result of 18 August? The facts that are known, and the questions that nobody answers."
+  "summary": "We looked at what is known about the days between the vote and the result of 18 August. Some of it is still waiting for an answer."
  },
  {
   "id": "one-rule-for-the-president-another-for-the-rest",
-  "title": "One rule for the President, another rule for everybody else",
-  "summary": "One visit to each province for the opposition. Free travel for the President. This is how the campaign of 2026 worked."
+  "title": "One rule for the President, another for everybody else",
+  "summary": "Last year most candidates could visit each province once. The President could go wherever he liked. Here is how the 2026 campaign worked in practice."
  },
  {
   "id": "cdf-forty-million-and-nobody-in-charge",
-  "title": "CDF: forty million kwacha and nobody in charge",
-  "summary": "The Constituency Development Fund became 25 times bigger. The management did not. The reports of the Auditor General show where it went wrong."
+  "title": "CDF: forty million kwacha, and who is looking after it?",
+  "summary": "The Constituency Development Fund is 25 times bigger than it was in 2021. Reading the audit reports, you wonder whether anybody prepared the councils for it."
  },
  {
   "id": "full-classrooms-empty-clinics",
   "title": "Full classrooms, empty clinics",
-  "summary": "Free education without enough classrooms. Clinics without medicine. Two good promises that failed because nobody prepared the second step."
+  "summary": "Free education was the right decision, and so was building clinics. But somebody should have asked what would happen on the day after the opening."
  },
  {
   "id": "twelve-promises-that-failed",
-  "title": "Five years are over: twelve promises that failed",
-  "summary": "The UPND asked for five years and got them. We took its own manifesto of 2021 and checked it, page by page. These twelve promises were not kept."
+  "title": "We checked the UPND manifesto of 2021, and twelve promises failed",
+  "summary": "The UPND asked Zambians for five years and got them. So we took out the manifesto it wrote in 2021 and started to check it, promise by promise."
  }
 ];
