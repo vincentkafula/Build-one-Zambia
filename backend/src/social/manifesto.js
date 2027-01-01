@@ -55,7 +55,13 @@ async function refresh(p) {
 }
 
 export async function seed() {
-  const data = JSON.parse(readFileSync(new URL('../data/upndManifesto.json', import.meta.url), 'utf8')), d = data.document, have = new Set(index()), fresh_ = [];
+  for (const file of ['upndManifesto.json', 'upndManifesto2026.json']) seedOne(JSON.parse(readFileSync(new URL(`../data/${file}`, import.meta.url), 'utf8')));
+  await library.add(index().map(get).filter(p => p && posted(p)).map(promisePost), 'promise tracker');
+}
+// Promises for 2026 to 2031 are too young to ask what became of them, so the tracker lists them without a post of their own.
+const posted = (p) => p.docId !== 'upnd26';
+function seedOne(data) {
+  const d = data.document, have = new Set(index()), fresh_ = [];
   if (!documents().some(x => x.id === d.id)) kv.set(DOCS, [...documents(), d]);
   for (const c of data.commitments) {
     if (have.has(c.id)) continue;
@@ -63,7 +69,6 @@ export async function seed() {
     fresh_.push(c.id);
   }
   if (fresh_.length) kv.set(INDEX, [...index(), ...fresh_]);
-  await library.add(index().map(get).filter(Boolean).map(promisePost), 'promise tracker');
 }
 
 // ─── Changes by a person ─────────────────────────────────────────────────────
@@ -78,7 +83,7 @@ export async function save(id, { quote, page, topic, target, docId }) {
     kv.set(INDEX, [...index(), p.id]);
   }
   kv.set(KEY(p.id), p);
-  if (!old || old.quote !== p.quote || old.page !== p.page || old.topic !== p.topic) { await library.removeByRef(p.id, ['promise']); await library.add([promisePost(p)], 'promise tracker'); await refresh(p); }
+  if (!old || old.quote !== p.quote || old.page !== p.page || old.topic !== p.topic) { await library.removeByRef(p.id, ['promise']); if (posted(p)) await library.add([promisePost(p)], 'promise tracker'); await refresh(p); }
   return p;
 }
 export async function assess(id, { status, found, sources, date }, by) {

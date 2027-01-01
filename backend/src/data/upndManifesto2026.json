@@ -1,0 +1,195 @@
+{
+ "document": {
+  "id": "upnd26",
+  "name": "UPND Manifesto 2026 to 2031",
+  "party": "United Party for National Development (UPND)",
+  "pages": 48
+ },
+ "commitments": [
+  {
+   "id": "upnd26-p02-electricity-insecurity-and-load-shedding-shall",
+   "page": 2,
+   "topic": "power",
+   "quote": "Electricity insecurity and load-shedding shall be permanently resolved"
+  },
+  {
+   "id": "upnd26-p07-working-with-private-sector-to",
+   "page": 7,
+   "topic": "jobs",
+   "quote": "Working with private sector to create 2 million new jobs in the coming years, with a deliberate focus on youth and women",
+   "target": "2 million jobs"
+  },
+  {
+   "id": "upnd26-p07-more-than-double-tevet-enrolment",
+   "page": 7,
+   "topic": "education",
+   "quote": "More than double TEVET enrolment, supporting 100,000+ young people with industry-linked training",
+   "target": "100,000 young people"
+  },
+  {
+   "id": "upnd26-p07-raise-maize-production-to-10",
+   "page": 7,
+   "topic": "agriculture",
+   "quote": "Raise maize production to 10 million metric tonnes; wheat to 1 million and soya beans to 3 million MT per year, as market availability allows",
+   "target": "10 million tonnes of maize"
+  },
+  {
+   "id": "upnd26-p07-bring-500-000-additional-hectares-under",
+   "page": 7,
+   "topic": "agriculture",
+   "quote": "Bring 500,000 additional hectares under irrigation and modernise agriculture",
+   "target": "500,000 hectares"
+  },
+  {
+   "id": "upnd26-p07-target-us-1-billion-per-year",
+   "page": 7,
+   "topic": "agriculture",
+   "quote": "Target US$1 billion per year in beef exports and grow the cattle herd to 11 million",
+   "target": "11 million cattle"
+  },
+  {
+   "id": "upnd26-p07-double-the-size-of-zambia-s",
+   "page": 7,
+   "topic": "economy",
+   "quote": "Double the size of Zambia's economy (GDP) creating stability, prosperity and jobs",
+   "target": "double"
+  },
+  {
+   "id": "upnd26-p07-expand-electricity-generation-from-around",
+   "page": 7,
+   "topic": "power",
+   "quote": "Expand electricity generation from around 3,400 MW to over 10,000 MW",
+   "target": "10,000 MW"
+  },
+  {
+   "id": "upnd26-p07-grow-copper-production-to-3",
+   "page": 7,
+   "topic": "mining",
+   "quote": "Grow copper production to 3 million metric tonnes",
+   "target": "3 million tonnes"
+  },
+  {
+   "id": "upnd26-p08-establish-a-public-university-in",
+   "page": 8,
+   "topic": "education",
+   "quote": "Establish a public university in every province, where none currently exists",
+   "target": "one in every province"
+  },
+  {
+   "id": "upnd26-p08-strengthen-decentralisation-so-growth-reaches",
+   "page": 8,
+   "topic": "services",
+   "quote": "Strengthen decentralisation so growth reaches every province and district"
+  },
+  {
+   "id": "upnd26-p08-digitise-government-services-national-identity",
+   "page": 8,
+   "topic": "services",
+   "quote": "Digitise government services, national identity, land registry, business registration and tax administration"
+  },
+  {
+   "id": "upnd26-p10-establishing-a-youth-enterprise-growth",
+   "page": 10,
+   "topic": "youth",
+   "quote": "establishing a Youth Enterprise Growth Fund"
+  },
+  {
+   "id": "upnd26-p12-fertiliser-availability-improves-through-local",
+   "page": 12,
+   "topic": "agriculture",
+   "quote": "Fertiliser availability improves through local manufacturing, reducing import dependence and lowering costs for farmers"
+  },
+  {
+   "id": "upnd26-p14-develop-agro-processing-hubs-in-every",
+   "page": 14,
+   "topic": "agriculture",
+   "quote": "Develop agro-processing hubs in every province, supporting milling, oil pressing, cold storage and value addition",
+   "target": "one in every province"
+  },
+  {
+   "id": "upnd26-p16-establish-formal-mineral-trading-centres",
+   "page": 16,
+   "topic": "mining",
+   "quote": "Establish formal mineral trading centres and gold marketing hubs"
+  },
+  {
+   "id": "upnd26-p21-prioritise-electrification-of-rural-growth",
+   "page": 21,
+   "topic": "power",
+   "quote": "Prioritise electrification of Rural Growth Centres, farming blocks, schools, health facilities and water systems to unlock local economic activity"
+  },
+  {
+   "id": "upnd26-p22-maintain-selected-rural-roads-under",
+   "page": 22,
+   "topic": "roads",
+   "quote": "Maintain selected rural roads under the Improved Rural Connectivity Project (IRCP)"
+  },
+  {
+   "id": "upnd26-p22-rehabilitate-and-expand-key-rail",
+   "page": 22,
+   "topic": "roads",
+   "quote": "Rehabilitate and expand key rail networks across the country"
+  },
+  {
+   "id": "upnd26-p24-connect-more-than-100-rural",
+   "page": 24,
+   "topic": "services",
+   "quote": "connect more than 100 rural communities across all 10 provinces to the digital economy through the Smart Village Programme",
+   "target": "100 communities"
+  },
+  {
+   "id": "upnd26-p27-we-will-expand-classroom-infrastructure",
+   "page": 27,
+   "topic": "education",
+   "quote": "We will expand classroom infrastructure, recruit additional teachers and improve the quality of learning across the country"
+  },
+  {
+   "id": "upnd26-p28-progressively-increasing-the-domestic-health",
+   "page": 28,
+   "topic": "health",
+   "quote": "progressively increasing the domestic health budget to meet the needs of a growing population"
+  },
+  {
+   "id": "upnd26-p30-youth-owned-businesses-preferential-public-procurement",
+   "page": 30,
+   "topic": "youth",
+   "quote": "Youth-owned businesses: preferential public procurement access"
+  },
+  {
+   "id": "upnd26-p33-revising-the-public-order-act",
+   "page": 33,
+   "topic": "services",
+   "quote": "Revising the Public Order Act to guarantee freedom of assembly whilst maintaining public safety"
+  },
+  {
+   "id": "upnd26-p33-strengthening-the-independence-and-operational",
+   "page": 33,
+   "topic": "services",
+   "quote": "Strengthening the independence and operational capacity of the Judiciary, the Anti-Corruption Commission and other oversight institutions"
+  },
+  {
+   "id": "upnd26-p33-strengthening-the-autonomy-and-capacity",
+   "page": 33,
+   "topic": "services",
+   "quote": "Strengthening the autonomy and capacity of the Electoral Commission of Zambia"
+  },
+  {
+   "id": "upnd26-p33-cadreism-has-been-significantly-reduced",
+   "page": 33,
+   "topic": "services",
+   "quote": "Cadreism has been significantly reduced, and we commit to eliminating it entirely"
+  },
+  {
+   "id": "upnd26-p34-establish-fast-track-courts-for-gbv",
+   "page": 34,
+   "topic": "services",
+   "quote": "establish fast-track courts for GBV cases"
+  },
+  {
+   "id": "upnd26-p36-senior-officials-operate-under-performance",
+   "page": 36,
+   "topic": "services",
+   "quote": "Senior officials operate under performance contracts tied directly to national priorities and sector targets"
+  }
+ ]
+}

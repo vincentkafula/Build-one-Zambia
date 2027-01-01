@@ -3,9 +3,10 @@ import { OctagonX, Play, Plus, X } from 'lucide-react';
 import { MediaLibrary } from './MediaLibrary';
 import { Btn, Card, Dialog, Field, field, GREEN, Loading, Notice, OSWALD, RED, social, Thumb, useAct, when, type Overview, type Platform } from './kit';
 
-interface Settings { on: boolean; source: 'library' | 'ai'; times: string[]; platforms: Platform[]; kinds: string[]; topics: string[]; categories: string[]; pictures: Record<string, string[]>; withPictures: boolean }
+interface Settings { on: boolean; source: 'library' | 'ai'; times: string[]; platforms: Platform[]; kinds: string[]; topics: string[]; categories: string[]; pictures: Record<string, string[]>; withPictures: boolean; long: number }
 interface Ai { ready: boolean; provider: string | null; month: string; spent: number; texts: number; budget: number }
 interface Status {
+  longTimes: string[]; longLeft: number;
   settings: Settings; missing: string[]; last: { at: string; ok: boolean; text: string; note?: string } | null; information: number; connected: Platform[]; paused: { at: string; by: string; reason: string } | null;
   library: { total: number; fresh: number; held: number }; daysLeft: number; next: { at: string; title?: string } | null; today: number; published: number; problems: number; accounts: { platform: Platform; name: string; problem?: string | null }[]; kinds: Record<string, string>; topics: Record<string, string>; ai: Ai;
 }
@@ -68,7 +69,10 @@ export function AutoPosting({ overview: o }: { overview: Overview }) {
           </div>
         </div>
         {m.source === 'library' && <div className="mt-6 space-y-4">
-          <div><p className="text-sm font-semibold text-gray-800 mb-1.5">Kinds of messages</p><div className="flex flex-wrap gap-2">{Object.entries(st.kinds).map(([k, l]) => <button key={k} type="button" aria-pressed={m.kinds.includes(k)} onClick={() => setM({ ...m, kinds: flip(m.kinds, k) })} className="px-3 py-1.5 rounded-lg text-xs font-semibold" style={chip(m.kinds.includes(k))}>{l}</button>)}</div></div>
+          <div><label className="text-sm font-semibold text-gray-800 block mb-1.5" htmlFor="long-a-day">Long messages each day</label>
+            <select id="long-a-day" className={`${field} !w-auto`} value={Math.min(m.long, m.times.length)} onChange={e => setM({ ...m, long: Number(e.target.value) })}>{Array.from({ length: m.times.length + 1 }, (_, n) => <option key={n} value={n}>{n === 0 ? 'None' : n === m.times.length ? `${n} (every post)` : n}</option>)}</select>
+            <p className="text-xs text-gray-700 mt-1.5">They compare what was promised with our plan and name their sources. {st.longTimes.length > 0 && <>Now at {st.longTimes.join(', ')}. </>}{st.longLeft} new ones are left. When they are used up, the other kinds take over.</p></div>
+          <div><p className="text-sm font-semibold text-gray-800 mb-1.5">Other kinds of messages</p><div className="flex flex-wrap gap-2">{Object.entries(st.kinds).filter(([k]) => k !== 'long').map(([k, l]) => <button key={k} type="button" aria-pressed={m.kinds.includes(k)} onClick={() => setM({ ...m, kinds: flip(m.kinds, k) })} className="px-3 py-1.5 rounded-lg text-xs font-semibold" style={chip(m.kinds.includes(k))}>{l}</button>)}</div></div>
           <div><p className="text-sm font-semibold text-gray-800 mb-1.5">Subjects <span className="font-normal text-gray-600">(none chosen means all)</span></p><div className="flex flex-wrap gap-2">{Object.entries(st.topics).map(([k, l]) => <button key={k} type="button" aria-pressed={m.topics.includes(k)} onClick={() => setM({ ...m, topics: flip(m.topics, k) })} className="px-3 py-1.5 rounded-lg text-xs font-semibold" style={chip(m.topics.includes(k))}>{l}</button>)}</div></div>
         </div>}
         <div className="flex flex-wrap gap-2 mt-6">

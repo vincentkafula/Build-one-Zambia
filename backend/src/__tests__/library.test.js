@@ -56,8 +56,8 @@ test('subjects are recognised by rules', () => {
 test('every shipped promise has its page, and no prepared judgement counts before a person confirms it', async () => {
   await autopilot.prepare();
   const c = manifesto.counts();
-  assert.equal(c.total, 115); assert.equal(c.toConfirm, 14); assert.equal(c.unchecked, 115);
-  assert.ok(manifesto.list().every(p => p.page >= 1 && p.page <= 20 && p.quote));
+  assert.equal(c.total, 144); assert.equal(c.toConfirm, 14); assert.equal(c.unchecked, 144);
+  assert.ok(manifesto.list({ docId: 'upnd21' }).every(p => p.page >= 1 && p.page <= 20 && p.quote));
   assert.ok(manifesto.forPublic().promises.every(p => p.status === 'unchecked' && !p.found));
   assert.equal((await library.list({ kind: 'check' })).total, 0);
   assert.equal(await manifesto.confirm(manifesto.list({ status: 'toconfirm' }).map(p => p.id), 'admin'), 14);
@@ -175,4 +175,31 @@ test('a whole year: 1,825 different messages at five a day, none twice', async (
     await library.markUsed(m.id);
   }
   assert.equal(seen.size, 1825 - dated);
+});
+
+test('long messages go out at the best reading hours, each with its sources, and expire when they grow old', async () => {
+  await connect(); await autopilot.prepare();
+  const long = JSON.parse(fs.readFileSync(new URL('../data/longMessages.json', import.meta.url), 'utf8'));
+  assert.equal((await library.stats()).kinds.long, long.length);
+  for (const m of long) { assert.ok(m.text.split(/\s+/).length >= 130, m.title); assert.ok(m.sources.length, m.title); assert.doesNotMatch(m.text, /[–—]/, m.title); }
+  assert.deepEqual(autopilot.longTimes({ times: autopilot.EVERY_TWO_HOURS, long: 4 }), ['06:00', '12:00', '18:00', '20:00']);
+  assert.equal(autopilot.longTimes({ times: ['07:00', '19:00'], long: 4 }).length, 2);
+  // Settings saved before long messages existed do not name them.
+  kv.set('boz:autopilot', { on: true, source: 'library', times: autopilot.EVERY_TWO_HOURS, platforms: ['facebook'], kinds: ['plan', 'message', 'local'], topics: [] });
+  const at = slot();
+  for (let i = 0; i < 12; i++) await autopilot.tick(at + i * 2 * HOUR);
+  const all = posts.list({ all: true }).posts;
+  assert.equal(all.length, 12);
+  for (const p of all) { const t = new Date(Date.parse(p.scheduledAt) + 2 * HOUR).toISOString().slice(11, 16); assert.equal(p.library.kind === 'long', ['06:00', '12:00', '18:00', '20:00'].includes(t), t); }
+  assert.ok(all.filter(p => p.library.kind === 'long').every(p => /Sources: /.test(p.texts.facebook)));
+  assert.equal((await library.stats()).held, 0);
+  const late = await library.next({ kinds: ['long'], at: Date.parse('2027-12-01') });
+  assert.ok(late && !/22 December 2026/.test(late.body));
+});
+
+test('the new manifesto is in the tracker, without a judgement and without posts of its own', async () => {
+  await autopilot.prepare();
+  const n = manifesto.list({ docId: 'upnd26' });
+  assert.equal(n.length, 29); assert.ok(n.every(p => !p.assessment));
+  assert.equal((await library.list({ kind: 'promise', search: '2026 to 2031' })).total, 0);
 });

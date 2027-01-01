@@ -17,13 +17,13 @@ export default function PromisesPage() {
   const one = params.get('id');
   const [data, setData] = useState<Data | null>(null);
   const [error, setError] = useState(false);
-  const [f, setF] = useState({ topic: '', status: '', search: '' });
+  const [f, setF] = useState({ topic: '', status: '', search: '', doc: '' });
   useEffect(() => { fetch(`${API_BASE}/promises`).then(r => (r.ok ? r.json() : Promise.reject())).then(setData).catch(() => setError(true)); }, []);
   const rows = useMemo(() => {
     if (!data) return [];
     if (one) return data.promises.filter(p => p.id === one);
     const q = f.search.toLowerCase();
-    return data.promises.filter(p => (!f.topic || p.topic === f.topic) && (!f.status || p.status === f.status) && (!q || `${p.quote} ${p.found || ''}`.toLowerCase().includes(q))).sort((a, b) => ORDER.indexOf(a.status) - ORDER.indexOf(b.status) || a.page - b.page);
+    return data.promises.filter(p => (!f.doc || p.docId === f.doc) && (!f.topic || p.topic === f.topic) && (!f.status || p.status === f.status) && (!q || `${p.quote} ${p.found || ''}`.toLowerCase().includes(q))).sort((a, b) => ORDER.indexOf(a.status) - ORDER.indexOf(b.status) || a.page - b.page);
   }, [data, f, one]);
   return (
     <div style={{ backgroundColor: '#eef7f1', fontFamily: 'Open Sans, sans-serif' }}>
@@ -37,7 +37,7 @@ export default function PromisesPage() {
         {data && <>
           {one ? <button type="button" onClick={() => setParams({})} className="mb-5 underline font-semibold text-sm" style={{ color: '#007F3D' }}>Show all promises</button> : <>
             <div className="grid grid-cols-2 md:grid-cols-5 gap-3 mb-5">{ORDER.map(k => <button key={k} type="button" aria-pressed={f.status === k} onClick={() => setF({ ...f, status: f.status === k ? '' : k })} className="bg-white rounded-xl p-4 text-left border-2" style={{ borderColor: f.status === k ? COLOUR[k] : '#cfe5d8' }}><span className="block text-3xl font-bold" style={{ ...OSWALD, color: COLOUR[k] }}>{data.promises.filter(p => p.status === k).length}</span><span className="text-sm text-gray-800">{data.statuses[k]}</span></button>)}</div>
-            <div className="flex flex-wrap gap-3 mb-6"><span className="relative flex-1 min-w-56"><Search className="w-4 h-4 absolute left-3.5 top-3.5 text-gray-500" /><input aria-label="Search promises" placeholder="Search" className={`${input} w-full !pl-10`} value={f.search} onChange={e => setF({ ...f, search: e.target.value })} /></span><select aria-label="Subject" className={input} value={f.topic} onChange={e => setF({ ...f, topic: e.target.value })}><option value="">Every subject</option>{Object.entries(data.topics).map(([k, l]) => <option key={k} value={k}>{l}</option>)}</select></div>
+            <div className="flex flex-wrap gap-3 mb-6"><span className="relative flex-1 min-w-56"><Search className="w-4 h-4 absolute left-3.5 top-3.5 text-gray-500" /><input aria-label="Search promises" placeholder="Search" className={`${input} w-full !pl-10`} value={f.search} onChange={e => setF({ ...f, search: e.target.value })} /></span>{data.documents.length > 1 && <select aria-label="Manifesto" className={input} value={f.doc} onChange={e => setF({ ...f, doc: e.target.value })}><option value="">Every manifesto</option>{data.documents.map(d => <option key={d.id} value={d.id}>{d.name}</option>)}</select>}<select aria-label="Subject" className={input} value={f.topic} onChange={e => setF({ ...f, topic: e.target.value })}><option value="">Every subject</option>{Object.entries(data.topics).map(([k, l]) => <option key={k} value={k}>{l}</option>)}</select></div>
           </>}
           <p className="text-sm text-gray-700 mb-3" role="status">{rows.length} {rows.length === 1 ? 'promise' : 'promises'}</p>
           <ul className="space-y-4">{rows.map(p => { const d = data.documents.find(x => x.id === p.docId); return (

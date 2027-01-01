@@ -49,3 +49,10 @@ Facebook Graph API; news feeds of Lusaka Times, News Diggers and Zambia Monitor;
 - Twelve posts a day is a lot. If Facebook warns the Page or people hide the posts, choose fewer times.
 - With the writing assistant connected, it writes posts and translations. Summaries of news and manifesto analysis by it are not built yet.
 - Database backups: switch on daily backups for PostgreSQL in Railway.
+
+## Long messages
+
+- `backend/src/data/longMessages.json` holds the long messages: what was promised, what happened, and our plan, each with sources.
+- "Long messages each day" in the dashboard sets how many go out (4 at the start). They take the best reading times of the day. The other times keep the short messages.
+- A message with an `until` date is not posted after that day, because its facts would be old.
+- The promises of the UPND manifesto for 2026 to 2031 are in the promise tracker without a judgement. Short posts are not made from them.
