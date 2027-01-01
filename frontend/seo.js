@@ -50,7 +50,7 @@ const PRIVATE = [
   [/^\/results\/(data-entry|ecz-entry)$/, 'Sign In'],
 ];
 // The articles that come with the website have their own title, text and picture for search engines and for sharing.
-for (const a of ARTICLES) PAGES[`/news/latest/${a.id}`] = [`${a.title} | BOZ`, a.summary, 0.7, photoPath(a.id), a.photo];
+for (const a of ARTICLES) PAGES[`/news/latest/${a.id}`] = [`${a.title} | BOZ`, a.summary, 0.7, a.photo ? photoPath(a.id) : `/images/news/${a.id}.jpg`, a.photo];
 const OLD = { '/home': '/', '/presidential': '/results/presidential', '/parliament': '/results/parliament', '/mayoral': '/results/mayoral', '/councillor': '/results/councillor' };
 
 /** The title, description, address and visibility of a page. */
@@ -85,7 +85,7 @@ export function withSeo(html, pathname) {
   meta('name', 'description', d); meta('name', 'robots', s.index ? 'index, follow' : 'noindex');
   meta('property', 'og:title', t); meta('property', 'og:description', d); meta('property', 'og:url', u);
   meta('name', 'twitter:title', t); meta('name', 'twitter:description', d);
-  if (s.image) { meta('property', 'og:image', esc(s.image)); meta('property', 'og:image:width', s.photo.width); meta('property', 'og:image:height', s.photo.height); meta('property', 'og:image:alt', esc(s.photo.caption)); meta('name', 'twitter:image', esc(s.image)); meta('property', 'og:type', 'article'); }
+  if (s.image) { meta('property', 'og:image', esc(s.image)); meta('property', 'og:image:width', s.photo?.width ?? 960); meta('property', 'og:image:height', s.photo?.height ?? 540); meta('property', 'og:image:alt', esc(s.photo?.caption ?? s.title)); meta('name', 'twitter:image', esc(s.image)); meta('property', 'og:type', 'article'); }
   if (s.index) html = html.replace('<div id="root"></div>', () => `<div id="root">${firstView(s)}</div>`);
   return html;
 }
