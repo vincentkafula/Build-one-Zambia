@@ -453,16 +453,17 @@ export function AboutPage() {
             Three pictures sit at the centre. The excavator stands for construction and infrastructure. The industrial buildings stand for manufacturing and economic growth. The tractor stands for farming and food security. Together they show the Zambia we want to build: modern, able to provide for itself, and built by all of us.
           </BodyText>
           <BodyText className="mb-10">
-            The BOZ flag has three equal horizontal bands: black, green and gold.
+            Our party uses the four colours of the Zambian flag: green, red, black and orange. They mean to us what they mean to the whole nation, and they guide us as we work for the Zambian dream.
           </BodyText>
 
           <h3 className="mb-8 text-white" style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.3rem', letterSpacing: '0.06em' }}>What the Colours Stand For</h3>
 
-          <div className="grid md:grid-cols-3 gap-6 mb-10">
+          <div className="grid sm:grid-cols-2 gap-6 mb-10">
             {[
-              { colour: '#111111', on: '#FFC72C', name: 'Black', desc: 'For the people of Zambia. The citizens, workers, farmers and young people who have faced hardship and kept fighting, generation after generation, for dignity, justice and real freedom.' },
-              { colour: '#007F3D', on: '#FFFFFF', name: 'Green', desc: "For our land. Its fertile soil has fed our families for centuries, yet past systems have too often neglected or exploited it." },
-              { colour: '#FFC72C', on: '#111111', name: 'Gold', desc: "For our wealth. Copper, emeralds and the other riches of our country belong to all Zambians, not to a privileged few." },
+              { colour: '#198A00', on: '#FFFFFF', name: 'Green', desc: "For our land, its forests, plants and fields. Its fertile soil has fed our families for centuries, and we will look after it." },
+              { colour: '#DE2010', on: '#FFFFFF', name: 'Red', desc: 'For the struggle for freedom. We honour the men and women who fought for our independence, and we protect the freedom they won for us.' },
+              { colour: '#000000', on: '#EF7D00', name: 'Black', desc: 'For the people of Zambia. The citizens, workers, farmers and young people who have faced hardship and kept working for dignity, justice and real freedom.' },
+              { colour: '#EF7D00', on: '#000000', name: 'Orange', desc: 'For our mineral wealth, above all our copper. The riches under our soil belong to all Zambians, not to a privileged few.' },
             ].map(c => (
               <div key={c.name} className="overflow-hidden bg-white flex flex-col" style={{ borderRadius: '10px' }}>
                 {/* Each colour stands on its opposite, so it can be seen at once. */}
