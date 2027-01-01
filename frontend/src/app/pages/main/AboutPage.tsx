@@ -432,9 +432,9 @@ export function AboutPage() {
                 content: 'The Constitution of Zambia is the foundation of everything in our policies.',
               },
             ].map(item => (
-              <div key={item.heading} className="p-7" style={{ backgroundColor: 'rgba(0,0,0,0.16)', border: '1px solid rgba(255,255,255,0.18)', borderRadius: '8px' }}>
-                <h3 className="mb-3 text-white" style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.1rem', letterSpacing: '0.06em', color: 'var(--boz-cream)' }}>{item.heading}</h3>
-                <p style={{ color: 'rgba(255,255,255,0.95)', fontSize: '14px', lineHeight: 1.8 }}>{item.content}</p>
+              <div key={item.heading} className="p-7 bg-white" style={{ borderTop: '4px solid #dc2626', borderRadius: '8px' }}>
+                <h3 className="mb-3" style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.1rem', letterSpacing: '0.06em', color: '#007F3D' }}>{item.heading}</h3>
+                <p style={{ color: '#1f2937', fontSize: '14px', lineHeight: 1.8 }}>{item.content}</p>
               </div>
             ))}
           </div>
@@ -460,14 +460,19 @@ export function AboutPage() {
 
           <div className="grid md:grid-cols-3 gap-6 mb-10">
             {[
-              { colour: '#1a1a1a', name: 'Black', border: '#333', desc: 'For the people of Zambia. The citizens, workers, farmers and young people who have faced hardship and kept fighting, generation after generation, for dignity, justice and real freedom.' },
-              { colour: '#007F3D', name: 'Green', border: '#007F3D', desc: "For our land. Its fertile soil has fed our families for centuries, yet past systems have too often neglected or exploited it." },
-              { colour: '#854d0e', name: 'Gold', border: '#92400e', desc: "For our wealth. Copper, emeralds and the other riches of our country belong to all Zambians, not to a privileged few." },
+              { colour: '#111111', on: '#FFC72C', name: 'Black', desc: 'For the people of Zambia. The citizens, workers, farmers and young people who have faced hardship and kept fighting, generation after generation, for dignity, justice and real freedom.' },
+              { colour: '#007F3D', on: '#FFFFFF', name: 'Green', desc: "For our land. Its fertile soil has fed our families for centuries, yet past systems have too often neglected or exploited it." },
+              { colour: '#FFC72C', on: '#111111', name: 'Gold', desc: "For our wealth. Copper, emeralds and the other riches of our country belong to all Zambians, not to a privileged few." },
             ].map(c => (
-              <div key={c.name} className="p-6" style={{ backgroundColor: 'rgba(0,0,0,0.16)', border: '1px solid rgba(255,255,255,0.18)', borderRadius: '8px' }}>
-                <div className="w-10 h-10 rounded-full mb-4" style={{ backgroundColor: c.colour, border: `2px solid ${c.border}` }} />
-                <h4 className="mb-2 text-white font-bold" style={{ fontFamily: 'Oswald, sans-serif', letterSpacing: '0.06em' }}>{c.name}</h4>
-                <p style={{ color: 'rgba(255,255,255,0.95)', fontSize: '14px', lineHeight: 1.8 }}>{c.desc}</p>
+              <div key={c.name} className="overflow-hidden bg-white flex flex-col" style={{ borderRadius: '10px' }}>
+                {/* Each colour stands on its opposite, so it can be seen at once. */}
+                <div className="h-40 flex items-center justify-center" style={{ backgroundColor: c.on, borderBottom: '1px solid #e5e7eb' }}>
+                  <div className="w-24 h-24 rounded-full" role="img" aria-label={`The party colour ${c.name.toLowerCase()}`} style={{ backgroundColor: c.colour }} />
+                </div>
+                <div className="p-6">
+                  <h4 className="mb-2 font-bold" style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.25rem', letterSpacing: '0.04em', color: '#111111' }}>{c.name}</h4>
+                  <p style={{ color: '#1f2937', fontSize: '14px', lineHeight: 1.8 }}>{c.desc}</p>
+                </div>
               </div>
             ))}
           </div>

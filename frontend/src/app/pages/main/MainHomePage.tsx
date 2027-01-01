@@ -340,54 +340,54 @@ export default function MainHomePage() {
           {/* Partner blocs */}
           <div className="grid sm:grid-cols-3 gap-6 mb-14">
             {/* USA */}
-            <div data-glow className="p-8 rounded-xl" style={{ backgroundColor: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.1)' }}>
+            <div data-glow className="p-8 rounded-xl bg-white">
               <div className="flex items-center gap-3 mb-5">
                 <div className="w-12 h-12 rounded-full flex items-center justify-center text-2xl" style={{ backgroundColor: 'rgba(59,130,246,0.15)', border: '1px solid rgba(59,130,246,0.3)' }}>🇺🇸</div>
                 <div>
-                  <p className="font-bold text-white" style={{ fontFamily: 'Oswald, sans-serif', fontSize: '18px' }}>United States</p>
-                  <p className="text-xs" style={{ color: 'rgba(255,255,255,0.95)' }}>7,000+ Local Chambers</p>
+                  <p className="font-bold" style={{ fontFamily: 'Oswald, sans-serif', fontSize: '18px', color: '#007F3D' }}>United States</p>
+                  <p className="text-xs" style={{ color: '#1f2937' }}>7,000+ Local Chambers</p>
                 </div>
               </div>
-              <p className="text-sm leading-relaxed" style={{ color: 'rgba(255,255,255,0.95)' }}>
+              <p className="text-sm leading-relaxed" style={{ color: '#1f2937' }}>
                 We plan to pair every Zambian ward with a U.S. chamber of commerce, to open doors to American markets, investors and business networks.
               </p>
             </div>
 
             {/* China */}
-            <div data-glow className="p-8 rounded-xl" style={{ backgroundColor: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.1)' }}>
+            <div data-glow className="p-8 rounded-xl bg-white">
               <div className="flex items-center gap-3 mb-5">
                 <div className="w-12 h-12 rounded-full flex items-center justify-center text-2xl" style={{ backgroundColor: 'rgba(220,38,38,0.15)', border: '1px solid rgba(220,38,38,0.3)' }}>🇨🇳</div>
                 <div>
-                  <p className="font-bold text-white" style={{ fontFamily: 'Oswald, sans-serif', fontSize: '18px' }}>China</p>
-                  <p className="text-xs" style={{ color: 'rgba(255,255,255,0.95)' }}>Business Associations</p>
+                  <p className="font-bold" style={{ fontFamily: 'Oswald, sans-serif', fontSize: '18px', color: '#007F3D' }}>China</p>
+                  <p className="text-xs" style={{ color: '#1f2937' }}>Business Associations</p>
                 </div>
               </div>
-              <p className="text-sm leading-relaxed" style={{ color: 'rgba(255,255,255,0.95)' }}>
+              <p className="text-sm leading-relaxed" style={{ color: '#1f2937' }}>
                 We want to work with Chinese business associations to bring manufacturing partners, investment and trade to our local economy.
               </p>
             </div>
 
             {/* Global */}
-            <div data-glow className="p-8 rounded-xl" style={{ backgroundColor: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.1)' }}>
+            <div data-glow className="p-8 rounded-xl bg-white">
               <div className="flex items-center gap-3 mb-5">
                 <div className="w-12 h-12 rounded-full flex items-center justify-center text-2xl" style={{ backgroundColor: 'rgba(25,135,84,0.15)', border: '1px solid rgba(25,135,84,0.3)' }}>🌍</div>
                 <div>
-                  <p className="font-bold text-white" style={{ fontFamily: 'Oswald, sans-serif', fontSize: '18px' }}>Global Partners</p>
-                  <p className="text-xs" style={{ color: 'rgba(255,255,255,0.95)' }}>Africa, Europe and Asia</p>
+                  <p className="font-bold" style={{ fontFamily: 'Oswald, sans-serif', fontSize: '18px', color: '#007F3D' }}>Global Partners</p>
+                  <p className="text-xs" style={{ color: '#1f2937' }}>Africa, Europe and Asia</p>
                 </div>
               </div>
-              <p className="text-sm leading-relaxed" style={{ color: 'rgba(255,255,255,0.95)' }}>
+              <p className="text-sm leading-relaxed" style={{ color: '#1f2937' }}>
                 We will look for trade partners in Africa, Europe and Asia, so that local entrepreneurs have a bigger market to sell to.
               </p>
             </div>
           </div>
 
           {/* Impact statement */}
-          <div data-glow className="rounded-2xl p-6 sm:p-10" style={{ background: 'linear-gradient(135deg, rgba(220,38,38,0.15) 0%, rgba(25,135,84,0.15) 100%)', border: '1px solid rgba(255,255,255,0.1)' }}>
+          <div data-glow className="rounded-2xl p-6 sm:p-10" style={{ backgroundColor: '#FFF6E0' }}>
             <div className="grid md:grid-cols-2 gap-10 items-center">
               <div>
-                <p className="leading-relaxed" style={{ color: '#ffffff', fontSize: '16px', lineHeight: 1.85 }}>
-                  Through these partnerships, every Zambian ward will gain a <strong style={{ color: '#ffffff' }}>direct link to the United States, China, and beyond</strong>. It will open export markets, bring in investment and help local entrepreneurs compete around the world.
+                <p className="leading-relaxed" style={{ color: '#14210f', fontSize: '16px', lineHeight: 1.85 }}>
+                  Through these partnerships, every Zambian ward will gain a <strong style={{ color: '#14210f' }}>direct link to the United States, China, and beyond</strong>. It will open export markets, bring in investment and help local entrepreneurs compete around the world.
                 </p>
               </div>
               <div className="grid grid-cols-2 gap-4">
@@ -397,9 +397,9 @@ export default function MainHomePage() {
                   { num: '10', label: 'Provinces' },
                   { num: '116', label: 'Districts' },
                 ].map(({ num, label }) => (
-                  <div key={label} className="text-center p-4 rounded-lg" style={{ backgroundColor: 'rgba(255,255,255,0.06)' }}>
-                    <p className="font-bold" style={{ fontFamily: 'Oswald, sans-serif', fontSize: '2rem', color: 'var(--boz-gold)', lineHeight: 1 }}><CountUp value={num} /></p>
-                    <p className="text-xs mt-1" style={{ color: 'rgba(255,255,255,0.95)' }}>{label}</p>
+                  <div key={label} className="text-center p-4 rounded-lg" style={{ backgroundColor: '#ffffff' }}>
+                    <p className="font-bold" style={{ fontFamily: 'Oswald, sans-serif', fontSize: '2rem', color: '#007F3D', lineHeight: 1 }}><CountUp value={num} /></p>
+                    <p className="text-xs mt-1" style={{ color: '#1f2937' }}>{label}</p>
                   </div>
                 ))}
               </div>

@@ -29,6 +29,7 @@ const ContactDonatePage    = lazy(() => import('./pages/main/ContactDonatePage')
 const ShopPage             = lazy(() => import('./pages/main/ShopPage'));
 const MaleCandidatesPage   = lazy(() => import('./pages/main/MaleCandidatesPage'));
 const FemaleCandidatesPage = lazy(() => import('./pages/main/FemaleCandidatesPage'));
+const JoinPage             = lazy(() => import('./pages/main/JoinPage'));
 const OpportunitiesPage    = lazy(() => import('./pages/main/OpportunitiesPage'));
 const ChambersPage         = lazy(() => import('./pages/main/ChambersPage'));
 const DonatePage           = lazy(() => import('./pages/main/DonatePage'));
@@ -150,6 +151,7 @@ const MainLayout = memo(function MainLayout() {
               <Route path="/home/female"         element={<FemaleCandidatesPage />} />
               <Route path="/home/opportunities"  element={<OpportunitiesPage />} />
               {/* /home/chambers removed — chambers are private to dashboards only */}
+              <Route path="/join"                 element={<JoinPage />} />
               <Route path="/register/member"        element={<MemberRegistration />} />
               <Route path="/register/cooperative"  element={<CooperativeRegistration />} />
               <Route path="/register/chamber"      element={<ChamberRegistration />} />

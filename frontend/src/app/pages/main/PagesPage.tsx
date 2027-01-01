@@ -257,33 +257,33 @@ export function PagesPage() {
               {section.pages.map(page => (
                 <div
                   key={page.title}
-                  style={{ backgroundColor: 'rgba(0,0,0,0.18)', border: `1px solid rgba(255,255,255,0.18)`, borderRadius: '12px', overflow: 'hidden', display: 'flex', flexDirection: 'column', transition: 'border-color 0.2s' }}
-                  onMouseEnter={e => (e.currentTarget as HTMLElement).style.borderColor = section.color}
-                  onMouseLeave={e => (e.currentTarget as HTMLElement).style.borderColor = 'rgba(255,255,255,0.18)'}
+                  style={{ backgroundColor: '#ffffff', border: '2px solid #ffffff', borderRadius: '12px', overflow: 'hidden', display: 'flex', flexDirection: 'column', transition: 'border-color 0.2s' }}
+                  onMouseEnter={e => (e.currentTarget as HTMLElement).style.borderColor = '#FFC72C'}
+                  onMouseLeave={e => (e.currentTarget as HTMLElement).style.borderColor = '#ffffff'}
                 >
                   {/* Card header */}
-                  <div style={{ padding: '24px 24px 16px', borderBottom: '1px solid rgba(255,255,255,0.05)' }}>
+                  <div style={{ padding: '24px 24px 16px', borderBottom: '1px solid #e5e7eb' }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '12px' }}>
-                      <div style={{ width: '40px', height: '40px', borderRadius: '10px', backgroundColor: `${section.color}18`, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-                        <page.icon style={{ width: '20px', height: '20px', color: section.color }} />
+                      <div style={{ width: '40px', height: '40px', borderRadius: '10px', backgroundColor: '#007F3D', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                        <page.icon style={{ width: '20px', height: '20px', color: '#ffffff' }} />
                       </div>
                       <Link
                         to={page.path}
-                        style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.05rem', letterSpacing: '0.04em', color: '#ffffff', textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '6px' }}
-                        onMouseEnter={e => (e.currentTarget as HTMLElement).style.color = section.color}
-                        onMouseLeave={e => (e.currentTarget as HTMLElement).style.color = '#fff'}
+                        style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.05rem', letterSpacing: '0.04em', color: '#14210f', textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '6px' }}
+                        onMouseEnter={e => (e.currentTarget as HTMLElement).style.color = '#dc2626'}
+                        onMouseLeave={e => (e.currentTarget as HTMLElement).style.color = '#14210f'}
                       >
                         {page.title}
                         <ArrowRight style={{ width: '14px', height: '14px', flexShrink: 0 }} />
                       </Link>
                     </div>
-                    <p style={{ fontSize: '13px', lineHeight: 1.75, color: 'rgba(255,255,255,0.95)', margin: 0 }}>{page.desc}</p>
+                    <p style={{ fontSize: '13px', lineHeight: 1.75, color: '#1f2937', margin: 0 }}>{page.desc}</p>
                   </div>
 
                   {/* Sub-links */}
                   {page.sub.length > 0 && (
                     <div style={{ padding: '12px 24px 16px', flex: 1 }}>
-                      <p style={{ fontSize: '10px', letterSpacing: '0.14em', color: '#ffffff', fontFamily: 'Oswald, sans-serif', marginBottom: '8px' }}>
+                      <p style={{ fontSize: '10px', letterSpacing: '0.14em', color: '#4b5563', fontFamily: 'Oswald, sans-serif', marginBottom: '8px' }}>
                         {page.sub.length > 4 ? `${page.sub.length} ENTRIES` : 'INCLUDES'}
                       </p>
                       <div style={{ display: 'flex', flexDirection: 'column', gap: '2px', maxHeight: page.sub.length > 6 ? '160px' : 'none', overflowY: page.sub.length > 6 ? 'auto' : 'visible' }}>
@@ -291,9 +291,9 @@ export function PagesPage() {
                           <Link
                             key={sub.label}
                             to={sub.path}
-                            style={{ fontSize: '12px', color: 'rgba(255,255,255,0.95)', textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '6px', padding: '3px 0', transition: 'color 0.15s' }}
-                            onMouseEnter={e => (e.currentTarget as HTMLElement).style.color = section.color}
-                            onMouseLeave={e => (e.currentTarget as HTMLElement).style.color = '#6b7280'}
+                            style={{ fontSize: '12px', color: '#1f2937', textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '6px', padding: '3px 0', transition: 'color 0.15s' }}
+                            onMouseEnter={e => (e.currentTarget as HTMLElement).style.color = '#dc2626'}
+                            onMouseLeave={e => (e.currentTarget as HTMLElement).style.color = '#1f2937'}
                           >
                             <ChevronRight style={{ width: '12px', height: '12px', flexShrink: 0 }} />
                             {sub.label}
@@ -307,7 +307,7 @@ export function PagesPage() {
                   <div style={{ padding: '12px 24px 20px' }}>
                     <Link
                       to={page.path}
-                      style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '11px', letterSpacing: '0.08em', fontFamily: 'Oswald, sans-serif', color: section.color, textDecoration: 'none' }}
+                      style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '11px', letterSpacing: '0.08em', fontFamily: 'Oswald, sans-serif', color: '#b91c1c', textDecoration: 'none' }}
                     >
                       VISIT PAGE <ArrowRight style={{ width: '13px', height: '13px' }} />
                     </Link>
@@ -374,9 +374,9 @@ export function PagesPage() {
               { num: '10',     label: 'Provinces' },
               { num: '8.79M',  label: 'Registered Voters' },
             ].map(stat => (
-              <div key={stat.label} style={{ backgroundColor: 'rgba(0,0,0,0.18)', border: '1px solid rgba(255,255,255,0.16)', borderTop: `3px solid ${R}`, padding: '20px 16px', borderRadius: '8px' }}>
-                <div style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.6rem', color: 'var(--boz-gold)', letterSpacing: '0.04em', marginBottom: '4px' }}>{stat.num}</div>
-                <div style={{ fontSize: '11px', color: 'rgba(255,255,255,0.95)', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.06em' }}>{stat.label}</div>
+              <div key={stat.label} style={{ backgroundColor: '#ffffff', borderTop: `3px solid ${R}`, padding: '20px 16px', borderRadius: '8px' }}>
+                <div style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.6rem', color: '#007F3D', letterSpacing: '0.04em', marginBottom: '4px' }}>{stat.num}</div>
+                <div style={{ fontSize: '11px', color: '#1f2937', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.06em' }}>{stat.label}</div>
               </div>
             ))}
           </div>
@@ -391,11 +391,11 @@ export function PagesPage() {
           <SectionHeader label="OUR COMMITMENTS" title={<>TRANSPARENCY <span style={{ color: 'var(--boz-gold)' }}>PRINCIPLES</span></>} />
           <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
             {TRANSPARENCY_PRINCIPLES.map(p => (
-              <div key={p.title} style={{ display: 'flex', gap: '20px', backgroundColor: 'rgba(0,0,0,0.18)', border: '1px solid rgba(255,255,255,0.16)', padding: '28px 24px', alignItems: 'flex-start', borderRadius: '10px' }}>
-                <CheckCircle2 style={{ width: '22px', height: '22px', color: 'var(--boz-gold)', flexShrink: 0, marginTop: '2px' }} />
+              <div key={p.title} style={{ display: 'flex', gap: '20px', backgroundColor: '#ffffff', padding: '28px 24px', alignItems: 'flex-start', borderRadius: '10px' }}>
+                <CheckCircle2 style={{ width: '22px', height: '22px', color: '#007F3D', flexShrink: 0, marginTop: '2px' }} />
                 <div>
-                  <h4 style={{ fontFamily: 'Oswald, sans-serif', letterSpacing: '0.05em', fontSize: '1rem', color: '#ffffff', marginBottom: '6px', marginTop: 0 }}>{p.title}</h4>
-                  <p style={{ fontSize: '14px', lineHeight: 1.75, color: 'rgba(255,255,255,0.95)', margin: 0 }}>{p.desc}</p>
+                  <h4 style={{ fontFamily: 'Oswald, sans-serif', letterSpacing: '0.05em', fontSize: '1rem', color: '#14210f', marginBottom: '6px', marginTop: 0 }}>{p.title}</h4>
+                  <p style={{ fontSize: '14px', lineHeight: 1.75, color: '#1f2937', margin: 0 }}>{p.desc}</p>
                 </div>
               </div>
             ))}
