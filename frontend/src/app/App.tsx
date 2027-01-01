@@ -139,6 +139,7 @@ const MainLayout = memo(function MainLayout() {
               <Route path="/news/live"          element={<LiveStreamingPage />} />
               <Route path="/news/documents"         element={<DocumentsPage />} />
               <Route path="/news/latest"            element={<NewsPage />} />
+              <Route path="/news/latest/:id"        element={<NewsPage />} />
               <Route path="/news/music"             element={<PartyMusicPage />} />
               <Route path="/news/gallery"           element={<EventsGalleryPage />} />
               <Route path="/news/press-statements"  element={<PressStatementsPage />} />
