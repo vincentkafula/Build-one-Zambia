@@ -1,7 +1,8 @@
 import { RallyHero } from '../../components/RallyHero';
 import { plainDashes } from '../../lib/plainDashes';
 import { useState, useEffect } from 'react';
-import { ArrowLeft, Calendar, User, Tag, Search, ArrowRight, Clock } from 'lucide-react';
+import { useNavigate, useParams } from 'react-router';
+import { ArrowLeft, Calendar, ExternalLink, User, Tag, Search, ArrowRight, Clock } from 'lucide-react';
 import { newsApi, Post, PostListItem, PostCategory } from '../../lib/api';
 
 const CATEGORIES: (PostCategory | 'ALL')[] = ['ALL', 'NEWS', 'PRESS_RELEASE', 'CAMPAIGN_UPDATE', 'ANNOUNCEMENT', 'MEDIA'];
@@ -59,14 +60,25 @@ function ArticleView({ article, onBack }: { article: Post; onBack: () => void })
       {/* Body is stored as one block of text; split on blank lines so
           paragraph breaks the author actually typed are preserved */}
       <div style={{ display: 'flex', flexDirection: 'column', gap: '22px' }}>
-        {article.body.split(/\n\s*\n/).filter(Boolean).map((para, i) => (
-          <p key={i} style={{ fontSize: '15px', lineHeight: 1.9, color: 'rgba(255,255,255,0.95)', margin: 0, whiteSpace: 'pre-wrap' }}>
+        {article.body.split(/\n\s*\n/).filter(Boolean).map((para, i) => para.startsWith('## ') ? (
+          <h2 key={i} style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.5rem', lineHeight: 1.3, color: '#ffffff', margin: '14px 0 -6px' }}>{para.slice(3)}</h2>
+        ) : (
+          <p key={i} style={{ fontSize: '17px', lineHeight: 1.8, color: '#ffffff', margin: 0, whiteSpace: 'pre-wrap' }}>
             {para}
           </p>
         ))}
       </div>
 
-      <div style={{ marginTop: '56px', paddingTop: '24px', borderTop: '1px solid rgba(255,255,255,0.16)', display: 'flex', alignItems: 'center', gap: '8px' }}>
+      {!!article.sources?.length && <div style={{ marginTop: '44px', backgroundColor: '#ffffff', color: '#14210f', padding: '22px 24px', borderRadius: '10px' }}>
+        <h2 style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.1rem', margin: '0 0 10px' }}>Sources</h2>
+        <ul style={{ margin: 0, padding: 0, listStyle: 'none', display: 'grid', gap: '8px', fontSize: '14px' }}>{article.sources.map(s => <li key={s.name}>{s.url ? <a href={s.url} target="_blank" rel="noreferrer" style={{ color: '#007F3D', textDecoration: 'underline' }}>{s.name} <ExternalLink style={{ width: '12px', height: '12px', display: 'inline' }} /></a> : s.name}</li>)}</ul>
+      </div>}
+
+      <div style={{ marginTop: '28px', display: 'flex', flexWrap: 'wrap', gap: '12px' }}>
+        {([['Share on Facebook', 'https://www.facebook.com/sharer/sharer.php?u='], ['Share on WhatsApp', 'https://wa.me/?text=']] as const).map(([label, to]) => <a key={label} href={to + encodeURIComponent(`https://www.bozplans.org/news/latest/${article.id}`)} target="_blank" rel="noreferrer" style={{ backgroundColor: '#ffffff', color: '#007F3D', fontWeight: 600, fontSize: '14px', padding: '11px 18px', borderRadius: '8px' }}>{label}</a>)}
+      </div>
+
+      <div style={{ marginTop: '40px', paddingTop: '24px', borderTop: '1px solid rgba(255,255,255,0.16)', display: 'flex', alignItems: 'center', gap: '8px' }}>
         <Tag style={{ width: '13px', height: '13px', color: 'var(--boz-gold)' }} />
         <span style={{ fontSize: '12px', color: 'rgba(255,255,255,0.95)', fontFamily: 'Oswald, sans-serif', letterSpacing: '0.08em' }}>
           {CATEGORY_LABEL[article.category] || article.category} · {formatDate(article.publishedAt || article.createdAt)} · {article.author}
@@ -139,7 +151,10 @@ function ArticleCard({ article, onRead, featured }: { article: PostListItem; onR
 export function NewsPage() {
   const [activeCategory, setActiveCategory] = useState<PostCategory | 'ALL'>('ALL');
   const [search, setSearch] = useState('');
-  const [openArticleId, setOpenArticleId] = useState<string | null>(null);
+  // Every article has its own address, so it can be shared and found.
+  const openArticleId = useParams().id || null, navigate = useNavigate();
+  const setOpenArticleId = (id: string | null) => { navigate(id ? `/news/latest/${id}` : '/news/latest'); window.scrollTo(0, 0); };
+  const [missing, setMissing] = useState(false);
   const [openArticle, setOpenArticle] = useState<Post | null>(null);
   const [posts, setPosts] = useState<PostListItem[]>([]);
   const [loading, setLoading] = useState(true);
@@ -154,8 +169,9 @@ export function NewsPage() {
   }, []);
 
   useEffect(() => {
-    if (!openArticleId) { setOpenArticle(null); return; }
-    newsApi.getPost(openArticleId).then(res => setOpenArticle(plainDashes(res.post))).catch(() => setOpenArticleId(null));
+    setOpenArticle(null); setMissing(false);
+    if (!openArticleId) return;
+    newsApi.getPost(openArticleId).then(res => setOpenArticle(plainDashes(res.post))).catch(() => setMissing(true));
   }, [openArticleId]);
 
   const filtered = posts.filter(a => {
@@ -180,7 +196,7 @@ export function NewsPage() {
         {openArticle ? (
           <ArticleView article={openArticle} onBack={() => setOpenArticleId(null)} />
         ) : (
-          <div style={{ padding: '96px 16px', textAlign: 'center', color: 'rgba(255,255,255,0.95)' }}>Loading…</div>
+          <div style={{ padding: '96px 16px', textAlign: 'center', color: 'rgba(255,255,255,0.95)' }}>{missing ? <>This article could not be found. <button type="button" onClick={() => setOpenArticleId(null)} style={{ textDecoration: 'underline' }}>See all news</button></> : 'Loading…'}</div>
         )}
       </div>
     );

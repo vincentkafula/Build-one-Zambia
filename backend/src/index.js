@@ -3810,6 +3810,7 @@ app.listen(PORT, '0.0.0.0', () => {
   campaigns.startMailer();
   posts.start();
   autopilot.start();
+  try { news.seedArticles(); } catch (e) { console.error('[news]', e.message); }
   monitor.start();
   setInterval(reports.saveVisits, 60_000).unref();
   assistant.cleanUp();

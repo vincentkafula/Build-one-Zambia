@@ -4,6 +4,7 @@
 
 import { kv } from './db.js';
 import { randomUUID } from 'crypto';
+import { readFileSync } from 'fs';
 
 function uid() { return `post_${Date.now().toString(36)}_${randomUUID().slice(0, 6)}`; }
 function getIndex() { return kv.get('boz:news:index') || []; }
@@ -158,6 +159,23 @@ export function hardDeletePost(id) {
   kv.del(`boz:news:post:${id}`);
   kv.del(`boz:news:image:${id}`);
   setIndex(getIndex().filter(i => i !== id));
+}
+
+/**
+ * Articles that come with the website. Each one is added once. What an admin changes, hides or deletes later stays that way.
+ */
+export function seedArticles(now = Date.now()) {
+  const SEEDED = 'boz:news:seeded', done = new Set(kv.get(SEEDED) || []);
+  const list = JSON.parse(readFileSync(new URL('./data/newsArticles.json', import.meta.url), 'utf8')).filter(a => !done.has(a.id));
+  if (!list.length) return 0;
+  list.forEach((a, i) => {
+    const at = new Date(now - i * 60_000).toISOString(); // keeps their order on the page
+    kv.set(`boz:news:post:${a.id}`, { ...a, tags: [], published: true, archived: false, featured: !!a.featured, publishedAt: at, author: 'Build One Zambia', coverImageUrl: `/images/news/${a.id}.jpg`, hasCustomImage: false, createdAt: at, updatedAt: at });
+  });
+  const ids = list.map(a => a.id);
+  setIndex([...ids, ...getIndex().filter(id => !ids.includes(id))]);
+  kv.set(SEEDED, [...done, ...ids]);
+  return ids.length;
 }
 
 export function getStats() {

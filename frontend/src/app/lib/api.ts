@@ -1281,6 +1281,7 @@ export interface Post {
   createdAt: string;
   updatedAt: string;
   viewCount: number;
+  sources?: { name: string; url: string }[];
 }
 
 export interface PostListItem extends Omit<Post, 'body'> {}
