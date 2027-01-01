@@ -1159,7 +1159,7 @@ export const ARTICLES = [
  {
   "id": "the-trader-who-pays-and-pays-again",
   "title": "The trader who pays, and pays, and pays again",
-  "summary": "A small business in Zambia has to deal with many fees and many offices. Each window is a cost, and some windows are a temptation.",
+  "summary": "A small business in Zambia has to deal with many fees and many offices. It costs money and time, and it opens the door to bribes.",
   "photo": {
    "page": "https://commons.wikimedia.org/wiki/File:Zambia_-Gumboots_and_umbrellas_for_sale.jpg",
    "by": "Thatlowdownwoman",
@@ -1429,7 +1429,7 @@ export const ARTICLES = [
  {
   "id": "when-a-friend-stops-paying",
   "title": "What happens when a friend stops paying?",
-  "summary": "About one third of our public health system was paid for by one foreign country. That is generous, and it is dangerous.",
+  "summary": "About one third of our public health system was paid for by one foreign country. We are grateful for it, and we should also be worried.",
   "photo": {
    "page": "https://commons.wikimedia.org/wiki/File:MRDT_in_Zambia_(31870336571).jpg",
    "by": "President's Malaria Initiative",
