@@ -1,0 +1,147 @@
+import { useCallback, useEffect, useState } from 'react';
+import { api, Btn, Card, Empty, Field, field, GREEN, Loading, Notice, OSWALD, RED, useAct, when } from './social/kit';
+import { API_BASE } from '../lib/apiBase';
+
+interface Lang { name: string; own: string; speech: string }
+interface Limits { minutes: number; idleSeconds: number; questionsPerDay: number; questionsPerConversation: number; dollarsPerMonth: number; videoMinutesPerMonth: number }
+interface Settings { on: boolean; greeting: string; style: string; languages: string[]; voice: { speed: number; own: boolean }; video: { on: boolean; permission: { by: string; at: string } | null }; limits: Limits; keep: { on: boolean; days: number } }
+interface Doc { id: string; name: string; length: number; approved: boolean; addedBy: string; addedAt: string; start: string }
+interface Answer { id: string; question: string; answer: string }
+interface Data {
+  settings: Settings; languages: Record<string, Lang>; photo: string | null; knowledge: { texts: number; kinds: Record<string, number>; at: string }; documents: Doc[]; answers: Answer[]; talking: number;
+  month: { talks: number; questions: number; known: number; unknown: number; ms: number; usd: number; videoSeconds: number; good: number; bad: number; topics: [string, number][]; languages: Record<string, number>; problems: { at: string; text: string }[]; days: { date: string; talks: number; questions: number }[] };
+  services: { brain: { name: string; ready: boolean; model: string }; voice: { name: string; ready: boolean }; video: { name: string; ready: boolean; perMinute: number } };
+  kept: { id: string; at: string; language: string; messages: { from: string; text: string }[] }[];
+}
+const TABS = ['Overview', 'Knowledge', 'Voice and face', 'Limits and privacy'] as const;
+const LIMITS: [keyof Limits, string, string][] = [
+  ['minutes', 'Minutes for one conversation', '1 to 30'], ['idleSeconds', 'Ends after this many quiet seconds', '30 to 300'], ['questionsPerConversation', 'Questions in one conversation', '5 to 200'],
+  ['questionsPerDay', 'Questions a day, all visitors together', '0 to 20000'], ['dollarsPerMonth', 'Dollars a month for the answers and the face', 'After this, it answers from your pages only, which is free'], ['videoMinutesPerMonth', 'Minutes a month for the moving face', '0 to 5000'],
+];
+const Ready = ({ ok, name, children }: { ok: boolean; name: string; children: React.ReactNode }) => (
+  <li className="py-3 flex gap-3 text-sm text-gray-900"><span className="w-3 h-3 rounded-full mt-1.5 shrink-0" style={{ backgroundColor: ok ? GREEN : '#EF7D00' }} /><span><strong>{name}: {ok ? 'connected' : 'not connected'}</strong><span className="block text-gray-700">{children}</span></span></li>
+);
+
+/** The control room of the AI assistant visitors can speak with. */
+export function AiAssistantAdmin() {
+  const [d, setD] = useState<Data | null>(null);
+  const [s, setS] = useState<Settings | null>(null);
+  const [tab, setTab] = useState<(typeof TABS)[number]>('Overview');
+  const [qa, setQa] = useState({ id: '', question: '', answer: '' });
+  const { act, busy, shown } = useAct();
+  const take = useCallback((x: Data) => { setD(x); setS(x.settings); }, []);
+  useEffect(() => { api<Data>('GET', '/talk/admin').then(take).catch(() => {}); }, [take]);
+  if (!d || !s) return <Loading />;
+  const send = (key: string, method: string, path: string, body: unknown, done: string) => act(key, async () => { take(await api<Data>(method, `/talk/admin${path}`, body)); return done; });
+  const save = (body: object, done = 'Saved.') => send('save', 'PUT', '', body, done);
+  const m = d.month, seconds = m.questions ? (m.ms / m.questions / 1000).toFixed(1) : '0';
+  const addFile = (file?: File) => file && act('file', async () => {
+    if (file.size > 15 * 1024 * 1024) throw new Error('This file is bigger than 15 MB.');
+    const r = await fetch(`${API_BASE}/talk/admin/documents?name=${encodeURIComponent(file.name)}`, { method: 'POST', headers: { 'Content-Type': 'application/octet-stream', Authorization: `Bearer ${sessionStorage.getItem('boz_session_token') || ''}` }, body: file });
+    const x = await r.json().catch(() => ({})); if (!r.ok) throw new Error(x.error || 'This file could not be added.');
+    take(x); return 'Added. Read the beginning below and approve it. The assistant uses it only after that.';
+  });
+  const addPhoto = (file?: File) => file && act('photo', async () => {
+    const bmp = await createImageBitmap(file).catch(() => { throw new Error('This picture could not be opened.'); }), k = Math.min(1, 1100 / Math.max(bmp.width, bmp.height)), c = document.createElement('canvas');
+    c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k); c.getContext('2d')!.drawImage(bmp, 0, 0, c.width, c.height);
+    take(await api<Data>('PUT', '/talk/admin/photo', { photo: c.toDataURL('image/webp', 0.85) })); return 'The picture is changed.';
+  });
+  return (
+    <div className="space-y-5 min-w-0">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h2 className="text-2xl font-bold text-gray-900" style={OSWALD}>AI Assistant</h2>
+        <Btn color={s.on ? RED : GREEN} busy={busy === 'save'} onClick={() => save({ on: !s.on }, s.on ? 'The assistant is switched off.' : 'The assistant is switched on.')}>{s.on ? 'Switch off' : 'Switch on'}</Btn>
+      </div>
+      <div role="tablist" className="flex flex-wrap gap-2">{TABS.map(t => <button key={t} type="button" role="tab" aria-selected={tab === t} onClick={() => setTab(t)} className="px-4 py-2 rounded-full text-sm font-semibold" style={{ backgroundColor: tab === t ? GREEN : '#fff', color: tab === t ? '#fff' : '#374151', border: `1.5px solid ${tab === t ? GREEN : '#d1d5db'}` }}>{t}</button>)}</div>
+      {shown}
+
+      {tab === 'Overview' && <>
+        <Card title="This month">
+          <dl className="grid grid-cols-2 md:grid-cols-4 gap-4">{([['Conversations', m.talks], ['Questions', m.questions], ['Answered from your information', m.known], ['Not known', m.unknown], ['Seconds until an answer starts', seconds], ['Estimated cost', `$${m.usd.toFixed(2)}`], ['Good / bad answers', `${m.good} / ${m.bad}`], ['Talking right now', d.talking]] as [string, string | number][]).map(([k, v]) => <div key={k}><dt className="text-xs text-gray-700">{k}</dt><dd className="text-2xl font-bold text-gray-900" style={OSWALD}>{v}</dd></div>)}</dl>
+          <p className="text-xs text-gray-600 mt-4">The cost is an estimate. The bill of the company counts. If many questions are not known, add documents or ready answers under Knowledge.</p>
+        </Card>
+        <Card title="Services">
+          <ul className="divide-y divide-gray-100">
+            <Ready ok={d.services.brain.ready} name="Natural conversation">{d.services.brain.ready ? `${d.services.brain.name}, model ${d.services.brain.model}.` : 'Without it the assistant reads fitting parts of your pages, in English only. To connect it, add ANTHROPIC_API_KEY on the server.'}</Ready>
+            <Ready ok={d.services.voice.ready} name="Voice of Vincent Kafula">{d.services.voice.ready ? 'Your own voice server answers.' : 'The visitor hears the standard voice of his own browser. To connect it, rent a computer with a graphics card and follow the setup guide.'}</Ready>
+            <Ready ok={d.services.video.ready} name="Moving face">{d.services.video.ready ? `${d.services.video.name}, about $${d.services.video.perMinute} a minute.` : 'The visitor sees the photo. Tavus can make it move, after it gives the party written permission.'}</Ready>
+          </ul>
+        </Card>
+        <div className="grid lg:grid-cols-2 gap-5">
+          <Card title="What people ask about">{m.topics.length ? <ol className="text-sm text-gray-900 divide-y divide-gray-100">{m.topics.map(([t, c]) => <li key={t} className="py-2 flex justify-between gap-3"><span>{t}</span><strong>{c}</strong></li>)}</ol> : <Empty>No questions yet this month.</Empty>}</Card>
+          <Card title="Technical problems">{m.problems.length ? <ul className="text-sm text-gray-900 divide-y divide-gray-100">{m.problems.map((p, i) => <li key={i} className="py-2">{p.text}<span className="block text-xs text-gray-600">{when(p.at)}</span></li>)}</ul> : <Empty>No problems this month.</Empty>}</Card>
+        </div>
+      </>}
+
+      {tab === 'Knowledge' && <>
+        <Card title="What the assistant knows">
+          <p className="text-sm text-gray-800">{d.knowledge.texts} pieces of text from your plans, news articles, press statements, events, shop and approved documents. New and changed pages are added by themselves within five minutes.</p>
+        </Card>
+        <Card title="Documents" action={<label className="px-4 py-2.5 rounded-lg text-sm font-semibold text-white cursor-pointer" style={{ backgroundColor: GREEN }}>{busy === 'file' ? 'Reading...' : 'Add a document'}<input type="file" className="sr-only" accept=".pdf,.docx,.xlsx,.txt,.md,.csv" onChange={e => { addFile(e.target.files?.[0]); e.target.value = ''; }} /></label>}>
+          <p className="text-sm text-gray-700 mb-3">PDF, Word, Excel or text, up to 15 MB. Everybody can hear what is in an approved document, so never add private papers.</p>
+          {d.documents.length ? <ul className="divide-y divide-gray-100">{d.documents.map(x => (
+            <li key={x.id} className="py-3 text-sm text-gray-900"><div className="flex flex-wrap items-center gap-2"><strong className="flex-1 min-w-40 break-words">{x.name}</strong><span className="text-xs text-gray-700">{x.approved ? 'In use' : 'Waiting for approval'}</span>
+              <Btn small outline busy={busy === x.id} onClick={() => send(x.id, 'PUT', `/documents/${x.id}`, { approved: !x.approved }, x.approved ? 'The assistant no longer uses it.' : 'The assistant uses it now.')}>{x.approved ? 'Stop using' : 'Approve'}</Btn>
+              <Btn small color={RED} outline onClick={() => confirm(`Remove "${x.name}"? This cannot be undone.`) && send(x.id, 'DELETE', `/documents/${x.id}`, undefined, 'Removed.')}>Remove</Btn></div>
+              <p className="mt-1 text-xs text-gray-600 whitespace-pre-line line-clamp-4">{x.start}</p></li>))}</ul> : <Empty>No documents yet.</Empty>}
+        </Card>
+        <Card title="Ready answers">
+          <p className="text-sm text-gray-700 mb-3">Write the exact answer for an important question. It comes before everything else.</p>
+          <div className="grid gap-3 mb-4">
+            <Field label="Question"><input className={field} maxLength={200} value={qa.question} onChange={e => setQa({ ...qa, question: e.target.value })} /></Field>
+            <Field label="Answer"><textarea className={field} rows={3} maxLength={900} value={qa.answer} onChange={e => setQa({ ...qa, answer: e.target.value })} /></Field>
+            <div className="flex gap-2"><Btn busy={busy === 'qa'} disabled={!qa.question.trim() || !qa.answer.trim()} onClick={() => act('qa', async () => { take(await api<Data>('POST', '/talk/admin/answers', qa)); setQa({ id: '', question: '', answer: '' }); return 'Saved.'; })}>{qa.id ? 'Save changes' : 'Add answer'}</Btn>{qa.id && <Btn outline onClick={() => setQa({ id: '', question: '', answer: '' })}>Cancel</Btn>}</div>
+          </div>
+          <ul className="divide-y divide-gray-100">{d.answers.map(a => <li key={a.id} className="py-3 text-sm text-gray-900 flex flex-wrap gap-2"><span className="flex-1 min-w-52"><strong className="block">{a.question}</strong>{a.answer}</span><Btn small outline onClick={() => setQa(a)}>Change</Btn><Btn small outline color={RED} onClick={() => confirm('Remove this answer?') && send(a.id, 'DELETE', `/answers/${a.id}`, undefined, 'Removed.')}>Remove</Btn></li>)}</ul>
+        </Card>
+      </>}
+
+      {tab === 'Voice and face' && <>
+        <Card title="How it speaks">
+          <div className="grid gap-4">
+            <Field label="First words" hint="They must say that this is an AI assistant."><textarea className={field} rows={4} maxLength={400} value={s.greeting} onChange={e => setS({ ...s, greeting: e.target.value })} /></Field>
+            <Field label="Personality" hint="How it should sound. The safety rules always stay."><textarea className={field} rows={3} maxLength={600} value={s.style} onChange={e => setS({ ...s, style: e.target.value })} /></Field>
+            <Field label={`Speaking speed: ${s.voice.speed.toFixed(2)}`}><input type="range" min={0.7} max={1.3} step={0.05} value={s.voice.speed} onChange={e => setS({ ...s, voice: { ...s.voice, speed: Number(e.target.value) } })} className="w-full" /></Field>
+            <label className="flex items-start gap-2 text-sm text-gray-900"><input type="checkbox" className="mt-1" checked={s.voice.own} onChange={e => setS({ ...s, voice: { ...s.voice, own: e.target.checked } })} /><span>Use the copied voice of Vincent Kafula when the voice server is connected.</span></label>
+            <div><Btn busy={busy === 'save'} onClick={() => save({ greeting: s.greeting, style: s.style, voice: s.voice })}>Save</Btn></div>
+          </div>
+        </Card>
+        <Card title="Languages">
+          <p className="text-sm text-gray-700 mb-3">English is always on. Switch another language on only after somebody who speaks it has tested it. The others need the natural conversation service. Browsers cannot listen to or speak Bemba, Nyanja, Tonga and Lozi yet, so these work in writing.</p>
+          <div className="flex flex-wrap gap-2 mb-4">{Object.entries(d.languages).map(([k, l]) => { const on = s.languages.includes(k); return <button key={k} type="button" aria-pressed={on} disabled={k === 'en'} onClick={() => setS({ ...s, languages: on ? s.languages.filter(x => x !== k) : [...s.languages, k] })} className="px-3 py-2 rounded-full text-sm font-semibold" style={{ backgroundColor: on ? GREEN : '#fff', color: on ? '#fff' : '#374151', border: `1.5px solid ${on ? GREEN : '#d1d5db'}` }}>{l.name}{l.speech ? '' : ' (writing)'}</button>; })}</div>
+          <Btn busy={busy === 'save'} onClick={() => save({ languages: s.languages })}>Save languages</Btn>
+        </Card>
+        <Card title="Face">
+          <div className="flex flex-wrap items-start gap-5">
+            <img src={d.photo ? `${API_BASE}/talk/photo?v=${encodeURIComponent(d.photo)}` : '/images/ai-assistant.webp'} alt="The picture visitors see" className="w-48 rounded-xl" />
+            <div className="flex-1 min-w-60 space-y-4 text-sm text-gray-900">
+              <div className="flex flex-wrap gap-2"><label className="px-4 py-2.5 rounded-lg text-sm font-semibold cursor-pointer" style={{ border: `1.5px solid ${GREEN}`, color: GREEN }}>{busy === 'photo' ? 'One moment...' : 'Change the picture'}<input type="file" accept="image/*" className="sr-only" onChange={e => { addPhoto(e.target.files?.[0]); e.target.value = ''; }} /></label>{d.photo && <Btn outline onClick={() => send('photo', 'PUT', '/photo', { photo: '' }, 'The first picture is back.')}>Use the first picture</Btn>}</div>
+              <div><p className="font-semibold mb-1">Moving face with Tavus</p><p className="text-gray-700 mb-3">Tavus allows political use only with its written permission. Confirm here only if you have that permission in writing.</p>
+                {s.video.permission ? <p className="mb-3">Permission confirmed by {s.video.permission.by}, {when(s.video.permission.at)}. <button type="button" className="underline" style={{ color: RED }} onClick={() => save({ video: { permission: false } }, 'Withdrawn. The moving face is off.')}>Withdraw</button></p>
+                  : <Btn outline onClick={() => confirm('Do you have the written permission of Tavus for a political party?') && save({ video: { permission: true } }, 'Confirmed.')}>We have written permission</Btn>}
+                {s.video.permission && <Btn color={s.video.on ? RED : GREEN} disabled={!d.services.video.ready} onClick={() => save({ video: { on: !s.video.on } })}>{s.video.on ? 'Switch the moving face off' : 'Switch the moving face on'}</Btn>}
+                {s.video.permission && !d.services.video.ready && <div className="mt-3"><Notice>The keys for Tavus are not on the server yet. See the setup guide.</Notice></div>}
+              </div>
+            </div>
+          </div>
+        </Card>
+      </>}
+
+      {tab === 'Limits and privacy' && <>
+        <Card title="Limits">
+          <div className="grid sm:grid-cols-2 gap-4 mb-4">{LIMITS.map(([k, label, hint]) => <Field key={k} label={label} hint={hint}><input type="number" min={0} className={field} value={s.limits[k]} onChange={e => setS({ ...s, limits: { ...s.limits, [k]: Number(e.target.value) } })} /></Field>)}</div>
+          <Btn busy={busy === 'save'} onClick={() => save({ limits: s.limits })}>Save limits</Btn>
+        </Card>
+        <Card title="Keeping conversations">
+          <p className="text-sm text-gray-800 mb-3">This is off. The dashboard then shows only numbers and topics, never words of a visitor. If you switch it on, a visitor must also agree before his conversation is kept. Political views are sensitive information, so keep as little as you can.</p>
+          <div className="flex flex-wrap items-end gap-3">
+            <Field label="Days until it is deleted"><input type="number" min={1} max={90} className={`${field} !w-28`} value={s.keep.days} onChange={e => setS({ ...s, keep: { ...s.keep, days: Number(e.target.value) } })} /></Field>
+            <Btn outline busy={busy === 'save'} onClick={() => save({ keep: { days: s.keep.days } })}>Save days</Btn>
+            <Btn color={s.keep.on ? RED : GREEN} onClick={() => (!s.keep.on || confirm('Switch off and delete all kept conversations?')) && save({ keep: { on: !s.keep.on } })}>{s.keep.on ? 'Switch off and delete all' : 'Switch on'}</Btn>
+          </div>
+          {d.kept.length > 0 && <ul className="mt-4 divide-y divide-gray-100">{d.kept.map(k => <li key={k.id} className="py-2 text-sm text-gray-900"><details><summary className="cursor-pointer">{when(k.at)}, {k.messages.length} messages</summary><div className="mt-2 space-y-1">{k.messages.map((x, i) => <p key={i}><strong>{x.from === 'visitor' ? 'Visitor' : 'Assistant'}:</strong> {x.text}</p>)}<Btn small outline color={RED} onClick={() => send(k.id, 'DELETE', `/kept/${k.id}`, undefined, 'Deleted.')}>Delete</Btn></div></details></li>)}</ul>}
+        </Card>
+      </>}
+    </div>
+  );
+}

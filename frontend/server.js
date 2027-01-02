@@ -17,7 +17,7 @@ app.use((req, res, next) => {
     'X-Content-Type-Options': 'nosniff',
     'Referrer-Policy': 'strict-origin-when-cross-origin',
     'Strict-Transport-Security': 'max-age=31536000',
-    'Permissions-Policy': 'camera=(self), microphone=(self), geolocation=(), usb=()',
+    'Permissions-Policy': 'camera=(self), microphone=(self "https://tavus.daily.co"), geolocation=(), usb=()',
   });
   next();
 });
@@ -83,12 +83,15 @@ async function proxyToBackend(req, res, targetPath) {
       });
     }
 
+    // An answer of the AI assistant comes in pieces and stops when the visitor closes the page.
+    const live = /\/talk\/(ask|brain)/.test(targetPath), gone = new AbortController();
+    if (live) res.on('close', () => gone.abort());
     const response = await fetch(url, {
       method: req.method,
       headers: forwardHeaders,
       body: body?.length ? body : undefined,
       // The writing assistant and video uploads need longer than other requests.
-      signal: AbortSignal.timeout(/\/(social|assistant)\//.test(targetPath) ? 120_000 : 30_000),
+      signal: AbortSignal.any([gone.signal, AbortSignal.timeout(/\/(social|assistant|talk)\//.test(targetPath) ? 120_000 : 30_000)]),
     });
 
     // Forward response status + headers
@@ -99,10 +102,16 @@ async function proxyToBackend(req, res, targetPath) {
       }
     });
 
+    if (live && response.body) {
+      res.flushHeaders();
+      for await (const piece of response.body) res.write(piece);
+      return res.end();
+    }
     // Stream body back
     const buffer = Buffer.from(await response.arrayBuffer());
     res.end(buffer);
   } catch (err) {
+    if (res.headersSent || res.destroyed) return res.end();
     console.error(`[proxy] ${req.method} ${url} → ERROR: ${err.name}: ${err.message}`);
     if (err.name === 'TooBig') {
       res.status(413).set('Connection', 'close').json({ error: 'This file is too big.' });

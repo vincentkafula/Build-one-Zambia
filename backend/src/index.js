@@ -43,6 +43,8 @@ import * as facts from './social/facts.js';
 import * as ai from './social/ai.js';
 import * as vault from './social/vault.js';
 import * as assistant from './assistant.js';
+import * as talk from './talk/talk.js';
+import * as talkKnowledge from './talk/knowledge.js';
 import * as reports from './reports.js';
 import * as mfa from './mfa.js';
 import * as stock from './stock.js';
@@ -3599,6 +3601,48 @@ inbox('post', '/:id/reply', req => { assistant.reply(req.params.id, req.body?.te
 inbox('post', '/:id/close', req => { assistant.close(req.params.id); return { conversation: assistant.open(req.params.id) }; });
 inbox('delete', '/:id', req => { assistant.remove(req.params.id); note(req, 'conversation_deleted', req.params.id); return { success: true }; });
 
+// ─── The AI assistant visitors can speak with ────────────────────────────────
+const talkLimiter = limiter(15, 1500, 'Too many messages. Please wait a few minutes.');
+const talkError = (fn) => async (req, res) => { try { res.json(await fn(req)); } catch (e) { res.status(400).json({ error: e.message }); } };
+app.get(`${BASE}/talk`, (req, res) => res.set('Cache-Control', 'no-store').json(talk.info()));
+app.get(`${BASE}/talk/photo`, (req, res) => { const p = talk.photo(); return p ? res.set({ 'Content-Type': p.type, 'Cache-Control': 'public, max-age=86400' }).send(p.body) : res.status(404).end(); });
+app.post(`${BASE}/talk/start`, limiter(15, 200, 'Too many conversations. Please wait a few minutes.'), talkError(req => talk.start({ language: req.body?.language, agreed: req.body?.agreed })));
+app.post(`${BASE}/talk/end`, lookupLimiter, (req, res) => { talk.finish(req.body?.token); res.json({}); });
+app.post(`${BASE}/talk/rate`, lookupLimiter, (req, res) => { talk.feedback(req.body?.token, req.body?.good === true); res.json({}); });
+app.post(`${BASE}/talk/video`, limiter(15, 60, 'Please wait a few minutes.'), talkError(req => talk.startVideo(req.body?.token)));
+app.post(`${BASE}/talk/video/end`, lookupLimiter, (req, res) => { talk.endVideo(req.body?.token); res.json({}); });
+/** An answer is sent piece by piece, so that the voice can start early. Closing the connection stops the work. */
+function stream(req, res) {
+  const gone = new AbortController();
+  res.on('close', () => gone.abort());
+  res.set({ 'Content-Type': 'text/event-stream; charset=utf-8', 'Cache-Control': 'no-store', 'X-Accel-Buffering': 'no' }).flushHeaders();
+  return { signal: gone.signal, send: (x) => { if (!gone.signal.aborted) res.write(`data: ${typeof x === 'string' ? x : JSON.stringify(x)}\n\n`); } };
+}
+app.post(`${BASE}/talk/ask`, talkLimiter, async (req, res) => {
+  const s = stream(req, res);
+  try { await talk.ask(req.body?.token, req.body?.text, s.send, s.signal); } catch (e) { console.error('[talk]', e.message); s.send({ error: 'I cannot answer right now. Please try again.' }); }
+  res.end();
+});
+app.post(`${BASE}/talk/speak`, talkLimiter, async (req, res) => { const a = await talk.speak(req.body?.token, req.body?.text); return a ? res.set({ 'Content-Type': a.type, 'Cache-Control': 'no-store' }).send(a.body) : res.status(204).end(); });
+// The video service asks here what the assistant should say.
+app.post(`${BASE}/talk/brain/chat/completions`, talkLimiter, async (req, res) => {
+  if (!talk.videoKey(req.headers.authorization)) return res.status(401).json({ error: { message: 'Not allowed' } });
+  const s = stream(req, res), id = `chatcmpl-${Date.now()}`, piece = (delta, finish_reason = null) => s.send({ id, object: 'chat.completion.chunk', created: Math.floor(Date.now() / 1000), model: 'boz-assistant', choices: [{ index: 0, delta, finish_reason }] });
+  piece({ role: 'assistant', content: '' });
+  try { await talk.videoAnswer(req.body?.messages, text => piece({ content: text }), s.signal); } catch (e) { console.error('[talk]', e.message); piece({ content: 'I cannot answer right now. Please try again.' }); }
+  piece({}, 'stop'); s.send('[DONE]'); res.end();
+});
+const talkAdmin = (method, path, fn) => app[method](`${BASE}/talk/admin${path}`, ...mailAdmin, mailRoute(async req => { const r = await fn(req); return r || talk.admin(); }));
+talkAdmin('get', '', () => talk.admin());
+talkAdmin('put', '', req => { const r = talk.save(req.body || {}, who(req)); note(req, 'ai_assistant_changed', '', Object.keys(req.body || {}).join(', ')); return r; });
+talkAdmin('put', '/photo', req => { talk.setPhoto(req.body?.photo); note(req, 'ai_assistant_photo'); });
+app.post(`${BASE}/talk/admin/documents`, ...mailAdmin, express.raw({ type: () => true, limit: '15mb' }), mailRoute(async req => { if (!Buffer.isBuffer(req.body) || !req.body.length) throw new Error('Please choose a file.'); const d = await talkKnowledge.addDocument(req.body, String(req.query.name || ''), who(req)); note(req, 'ai_document_added', d.name); return talk.admin(); }));
+talkAdmin('put', '/documents/:id', req => { talkKnowledge.approveDocument(req.params.id, req.body?.approved === true, who(req)); note(req, 'ai_document_approved', req.params.id, String(req.body?.approved === true)); });
+talkAdmin('delete', '/documents/:id', req => { talkKnowledge.removeDocument(req.params.id); note(req, 'ai_document_removed', req.params.id); });
+talkAdmin('post', '/answers', req => { talkKnowledge.saveAnswer(req.body || {}, who(req)); note(req, 'ai_answer_saved'); });
+talkAdmin('delete', '/answers/:id', req => { talkKnowledge.removeAnswer(req.params.id); note(req, 'ai_answer_removed', req.params.id); });
+talkAdmin('delete', '/kept/:id', req => { talk.removeKept(req.params.id); note(req, 'ai_conversation_deleted', req.params.id); });
+
 app.post(`${BASE}/email/resend/order/:orderId`, auth.requireAuth, auth.requireRole('super_admin', 'admin'), async (req, res) => {
   const order = shop.getOrder(req.params.orderId);
   if (!order) return res.status(404).json({ success: false, error: 'Order not found' });
@@ -3824,6 +3868,7 @@ app.listen(PORT, '0.0.0.0', () => {
   monitor.start();
   setInterval(reports.saveVisits, 60_000).unref();
   assistant.cleanUp();
+  setInterval(talk.cleanUp, 3_600_000).unref();
   setInterval(assistant.cleanUp, 12 * 3_600_000).unref();
 });
 

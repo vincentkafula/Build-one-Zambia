@@ -1,7 +1,9 @@
-import { useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router';
-import { MessageCircle, Send, X } from 'lucide-react';
+import { Mic, Send, X } from 'lucide-react';
 import { API_BASE } from '../lib/apiBase';
+
+const TalkAssistant = lazy(() => import('./talk/TalkAssistant').then(m => ({ default: m.TalkAssistant })));
 
 interface Message { id: string; from: 'assistant' | 'visitor' | 'office'; text: string; at: string; options?: string[]; link?: { label: string; url: string } }
 interface Chat { token: string; status: 'bot' | 'waiting' | 'person' | 'closed'; messages: Message[] }
@@ -19,6 +21,8 @@ async function post(path: string, body: unknown): Promise<Chat> {
 export function ChatAssistant({ join = false }: { join?: boolean }) {
   const KEY = join ? 'boz_join' : 'boz_chat';
   const [open, setOpen] = useState(join);
+  // The spoken conversation with the AI assistant of Vincent Kafula. It is loaded only when somebody opens it.
+  const [talk, setTalk] = useState(false);
   const [chat, setChat] = useState<Chat | null>(null);
   const [text, setText] = useState('');
   const [busy, setBusy] = useState(false);
@@ -43,7 +47,7 @@ export function ChatAssistant({ join = false }: { join?: boolean }) {
   // While a person is answering, look for new messages.
   const waiting = open && chat && ['waiting', 'person'].includes(chat.status) ? chat.token : null;
   useEffect(() => { if (!waiting) return; const t = setInterval(() => { if (!document.hidden) post('read', { token: waiting }).then(setChat).catch(() => {}); }, 8000); return () => clearInterval(t); }, [waiting]);
-  useEffect(() => { if (join) return; const show = () => setOpen(true); window.addEventListener('boz-open-assistant', show); return () => window.removeEventListener('boz-open-assistant', show); }, [join]);
+  useEffect(() => { if (join) return; const show = () => setOpen(true); window.addEventListener('boz-open-assistant', show); const speak = () => { setOpen(false); setTalk(true); }; window.addEventListener('boz-open-talk', speak); return () => { window.removeEventListener('boz-open-assistant', show); window.removeEventListener('boz-open-talk', speak); }; }, [join]);
 
   const say = async (value: string) => {
     if (!value.trim() || !chat || busy) return;
@@ -55,10 +59,12 @@ export function ChatAssistant({ join = false }: { join?: boolean }) {
   };
   const close = () => { setOpen(false); opener.current?.focus(); };
   const again = () => { remember(KEY, null); setChat(null); setText(''); begin(); };
+  useEffect(() => { if (hidden) setTalk(false); }, [hidden]);
   if (hidden) return null;
   const last = chat?.messages.at(-1);
   return (
     <div className={join ? 'w-full' : 'fixed right-4 z-[60] flex flex-col items-end'} style={{ bottom: join ? undefined : 72, fontFamily: 'Open Sans, sans-serif' }}>
+      {talk && !join && <Suspense fallback={null}><TalkAssistant onClose={() => { setTalk(false); opener.current?.focus(); }} onChat={() => { setTalk(false); setOpen(true); }} /></Suspense>}
       {open && (
         <div role={join ? 'region' : 'dialog'} aria-label={join ? 'Membership application' : 'Website assistant'} onKeyDown={e => { if (e.key === 'Escape' && !join) close(); }} className={`bg-white rounded-2xl overflow-hidden flex flex-col ${join ? '' : 'mb-3'}`} style={{ width: join ? '100%' : 'min(380px, calc(100vw - 32px))', height: join ? 'min(640px, calc(100svh - 170px))' : 'min(560px, calc(100vh - 170px))', minHeight: join ? 420 : undefined, boxShadow: '0 20px 50px rgba(0,60,30,0.3)', border: '1px solid #cfe5d8' }}>
           <div className="flex items-center gap-3 px-4 py-3 text-white shrink-0" style={{ backgroundColor: GREEN }}>
@@ -68,6 +74,10 @@ export function ChatAssistant({ join = false }: { join?: boolean }) {
               ? <button type="button" onClick={again} disabled={busy} className="px-3 py-1.5 rounded-full text-xs font-semibold bg-white disabled:opacity-60" style={{ color: GREEN }}>New application</button>
               : <button type="button" onClick={close} aria-label="Close the assistant" className="p-1"><X className="w-5 h-5" /></button>}
           </div>
+          {!join && <button type="button" onClick={() => { setOpen(false); setTalk(true); }} className="flex items-center gap-3 px-4 py-2.5 text-left shrink-0 border-b border-gray-200 bg-white text-gray-900">
+            <img src="/images/ai-assistant-face.webp" alt="" width={40} height={40} className="w-10 h-10 rounded-full" />
+            <span className="flex-1 text-sm"><strong className="block">Talk with your voice</strong>AI assistant of Vincent Kafula</span><Mic className="w-5 h-5" style={{ color: GREEN }} />
+          </button>}
           <div className="flex-1 overflow-y-auto p-4 space-y-3" aria-live="polite" style={{ backgroundColor: '#f3f8f5' }}>
             {chat?.messages.map(m => (
               <div key={m.id} className={m.from === 'visitor' ? 'flex justify-end' : ''}>
@@ -91,8 +101,8 @@ export function ChatAssistant({ join = false }: { join?: boolean }) {
           </form>
         </div>
       )}
-      {!join && <button ref={opener} type="button" onClick={() => (open ? close() : setOpen(true))} aria-expanded={open} aria-label={open ? 'Close the assistant' : 'Ask us or join the party'} className="flex items-center gap-2 rounded-full text-white font-semibold px-4 h-14" style={{ backgroundColor: '#dc2626', boxShadow: '0 8px 24px rgba(0,0,0,0.3)' }}>
-        {open ? <X className="w-6 h-6" /> : <MessageCircle className="w-6 h-6" />}<span className="hidden sm:inline text-sm">{open ? 'Close' : 'Ask us or join'}</span>
+      {!join && !talk && <button ref={opener} type="button" onClick={() => (open ? close() : setOpen(true))} aria-expanded={open} aria-label={open ? 'Close the assistant' : 'Ask us or join the party'} className={`flex items-center gap-2.5 rounded-full text-white font-semibold h-14 ${open ? 'px-4' : 'p-1 sm:pr-5'}`} style={{ backgroundColor: '#dc2626', boxShadow: '0 8px 24px rgba(0,0,0,0.3)' }}>
+        {open ? <X className="w-6 h-6" /> : <img src="/images/ai-assistant-face.webp" alt="" width={48} height={48} className="w-12 h-12 rounded-full" style={{ border: '2px solid #fff' }} />}<span className="hidden sm:inline text-sm">{open ? 'Close' : 'Ask us or join'}</span>
       </button>}
     </div>
   );

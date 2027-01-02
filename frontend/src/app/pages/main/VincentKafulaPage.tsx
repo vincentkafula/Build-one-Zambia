@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { Link } from 'react-router';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Mic } from 'lucide-react';
 import { PERSON } from '../../../../person.js';
 import { SITE } from '../../../../seo.js';
 
@@ -26,6 +26,7 @@ export default function VincentKafulaPage() {
             <div className="mt-7 flex flex-wrap gap-3">
               <Link to="/campaign" className="boz-cta inline-flex items-center gap-2 px-6 py-3.5 rounded font-semibold" style={{ backgroundColor: '#ffffff', color: '#00602e' }}>Read his plans <ArrowRight className="w-4 h-4" /></Link>
               <Link to="/register/member" className="boz-cta inline-flex items-center px-6 py-3.5 rounded font-semibold" style={{ backgroundColor: '#dc2626', color: '#ffffff' }}>Join the party</Link>
+              <button type="button" onClick={() => window.dispatchEvent(new Event('boz-open-talk'))} className="boz-cta inline-flex items-center gap-2 px-6 py-3.5 rounded font-semibold" style={{ border: '2px solid #ffffff', color: '#ffffff' }}><Mic className="w-4 h-4" /> Talk to his AI assistant</button>
             </div>
           </div>
           <div className="flex justify-center">
