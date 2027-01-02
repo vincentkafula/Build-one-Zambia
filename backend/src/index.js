@@ -33,6 +33,7 @@ import * as campaigns from './campaigns.js';
 import * as posts from './social/posts.js';
 import * as platforms from './social/platforms.js';
 import * as autopilot from './social/autopilot.js';
+import * as videos from './social/videos.js';
 import * as library from './social/library.js';
 import * as manifesto from './social/manifesto.js';
 import * as monitor from './social/monitor.js';
@@ -3476,6 +3477,8 @@ social('get', '/overview', () => ({
 social('put', '/settings', req => { posts.saveSettings(req.body || {}); note(req, 'social_settings_changed'); return { settings: posts.settings() }; });
 social('get', '/autopilot', () => autopilot.status());
 social('put', '/autopilot', async req => { const s = await autopilot.save(req.body || {}); note(req, s.settings.on ? 'autopilot_on' : 'autopilot_off', '', s.settings.times.join(', ')); return s; });
+social('get', '/videos', () => videos.status());
+social('put', '/videos', req => { const s = videos.save(req.body || {}); note(req, 'daily_videos_changed', '', `${s.on ? 'on' : 'off'}, ${s.times.join(', ')}`); return s; });
 social('post', '/pause', req => { const p = posts.pause(who(req), req.body?.reason); note(req, 'publishing_paused', '', p.reason); return autopilot.status(); });
 social('post', '/resume', async req => { const late = posts.resume(who(req)); note(req, 'publishing_resumed', '', `${late} late posts taken off the calendar`); return { ...(await autopilot.status()), late }; });
 social('put', '/ai-budget', req => { const s = ai.setBudget(req.body?.budget); note(req, 'ai_budget_changed', '', `$${s.budget}`); return s; });
@@ -3816,6 +3819,7 @@ app.listen(PORT, '0.0.0.0', () => {
   campaigns.startMailer();
   posts.start();
   autopilot.start();
+  videos.start();
   try { news.seedArticles(); } catch (e) { console.error('[news]', e.message); }
   monitor.start();
   setInterval(reports.saveVisits, 60_000).unref();
