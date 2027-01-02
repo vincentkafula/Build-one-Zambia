@@ -48,8 +48,9 @@ test('it always says that it is an AI', async () => {
   assert.throws(() => talk.save({ greeting: 'Hello, I am Vincent Kafula.' }, 'a'), /must say/);
 });
 test('people find the recorded answer in many words', () => {
-  const ask = { tender: ['Will you abolish the tender system?', 'what is this tender thing', 'how will you buy machines'], tenderwhy: ['why do you want to end tenders', 'what is wrong with tenders'], farmers: ['I am a farmer from Choma, what can you do for me'], schools: ['what about schools'], roads: ['can we really build our own roads'], unite: ['what about my tribe'], water: ['my village has no clean water'], compounds: ['will you chase people from Kanyama'], jobs: ['I have no work'], money: ['how will you pay for all this'], vision: ['what is possible for Zambia'] };
-  for (const [id, list] of Object.entries(ask)) for (const q of list) { const m = library.match(q); assert.equal(m?.id, id, q); assert.ok(m.like >= 0.5, q); }
+  const ask = { tender: ['Will you abolish the tender system?', 'what is this tender thing', 'how will you buy machines'], tenderwhy: ['why do you want to end tenders', 'what is wrong with tenders'], farmers: ['I am a farmer from Choma, what can you do for me'], schools: ['what about schools'], roads: ['can we really build our own roads'], unite: ['what about my tribe'], water: ['my village has no clean water'], compounds: ['will you chase people from Kanyama'], jobs: ['I have no work'], money: ['how will you pay for all this'], vision: ['what is possible for Zambia'], boz: ['What is BOZ?', 'So, tell me about the party'], ai: ['Who are you?'] };
+  const wrong = library.all().flatMap(a => a.ask.filter(q => library.match(q)?.id !== a.id)); assert.deepEqual(wrong, []);
+  for (const [id, list] of Object.entries(ask)) for (const q of list) { const m = library.match(q); assert.equal(m?.id, id, q); assert.ok(m.like >= 0.62, q); }
 });
 test('it speaks about what is possible and never about other parties or people', async () => {
   for (const q of ['What did UPND do wrong?', 'Is HH a bad president?', 'Why is the other party better?', 'Was Lungu corrupt?']) assert.match((await ask(fresh(), q)).text, /^I do not speak against other parties/, q);

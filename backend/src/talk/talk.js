@@ -210,7 +210,7 @@ export async function ask(token, question, out, signal) {
   const price = office?.kind === 'shop' && office.cover >= 0.6 && /how much|price|cost/i.test(q);
   const same = english && !fixed && !ours && !price ? library.match(q) : null;
   if (fixed) recorded(library.get(fixed[1]));
-  else if (same && same.like >= (canThink() ? 0.72 : 0.5)) recorded(same);
+  else if (same && same.like >= (canThink() ? 0.72 : 0.62)) recorded(same);
   else {
     if (canThink()) {
       // A short follow-up such as "and how much?" also brings the texts of the question before it. Its own texts come first.

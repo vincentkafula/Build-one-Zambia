@@ -15,7 +15,8 @@
    "are you really vincent",
    "is this a recording",
    "are you a human or a computer",
-   "who are you"
+   "who are you",
+   "what are you"
   ],
   "text": "I am an AI assistant, a computer program. You hear the voice of Vincent Kafula, made with a computer, with his permission. He is not speaking to you live. What I say comes from the plans of Build One Zambia.",
   "url": "",
@@ -149,7 +150,13 @@
    "who are you as a party",
    "is the party registered",
    "what do you stand for",
-   "about the party"
+   "about the party",
+   "tell me about build one zambia",
+   "tell me about your party",
+   "what is your party",
+   "what is this party",
+   "about build one zambia",
+   "what is this website"
   ],
   "text": "Build One Zambia is a registered political party. We believe that Zambians can build their own country, with their own hands. Zambians will drive the machines, do the work and own the result.",
   "url": "/about",
@@ -165,6 +172,11 @@
    "what will change",
    "why build one zambia",
    "your dream for zambia",
+   "what are your plans",
+   "what do you want",
+   "what can you do for zambia",
+   "what will you do for zambia",
+   "tell me your plans",
    "what are your plans"
   ],
   "text": "Much is possible for Zambia. We have fertile soil, water, sun, copper and hard-working people. We plan to buy our own machines, train our own people, and build roads, homes, schools and factories in every province. Zambians will do the work.",
@@ -489,7 +501,11 @@
    "will you chase us from the compound",
    "kanyama",
    "informal settlements",
-   "demolish"
+   "demolish",
+   "will you chase people from kanyama",
+   "will you remove people",
+   "kanyama",
+   "people in kanyama"
   ],
   "text": "We want to rebuild the compounds, and we do not want to push people out. People who hold title come first and choose their floor in the new building. There will be clean water, toilets, electricity and dignity for every family.",
   "url": "/campaign",

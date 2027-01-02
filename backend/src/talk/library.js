@@ -25,8 +25,14 @@ const weight = (w) => Math.log(1 + ROWS.length / ((seen.get(w) || 0) + 0.7));
 // Names of places say where somebody lives, not what he asks about.
 const PLACES = new Set(words('Chavuma Chililabombwe Chingola Chipata Choma Chinsali Kabwe Kalabo Kalulushi Kaoma Kapiri Mposhi Kasama Kitwe Livingstone Luanshya Lundazi Lusaka Mansa Mazabuka Mbala Mkushi Mongu Monze Mpika Mufulira Mumbwa Mwinilunga Nakonde Ndola Petauke Samfya Senanga Serenje Sesheke Siavonga Solwezi Copperbelt Luapula Muchinga Northern Eastern Southern Western Central province village district town'));
 
+// Short questions such as "What is BOZ?" have only words that the search leaves out. They are compared as they are.
+const plain = (t) => t.toLowerCase().replace(/’/g, "'").replace(/what's/g, 'what is').replace(/[^a-z0-9' ]+/g, ' ').replace(/^\s*(please|so|ok|okay|and|hello|hi|hey|sir)\s+/, '').replace(/\s+please\s*$/, '').replace(/\s+/g, ' ').trim();
+const EXACT = new Map(LIST.flatMap(a => a.ask.map(q => [plain(q), a.id])));
+
 /** The recorded answer whose questions are most like this one. `like` goes from 0 to 1. */
 export function match(question) {
+  const same = EXACT.get(plain(question));
+  if (same) return { ...byId.get(same), like: 1 };
   const said = words(question), topic = said.filter(w => !PLACES.has(w)), why = /\b(why|reason|wrong|benefit|advantage)\b/i.test(question);
   const q = new Set(topic.length ? topic : said), sum = (s) => [...s].reduce((n, w) => n + weight(w), 0), all_ = sum(q);
   if (!q.size) return null;
