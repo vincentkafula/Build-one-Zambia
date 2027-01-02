@@ -2,7 +2,7 @@ import { useState, useMemo, lazy, Suspense } from 'react';
 import { useNavigate } from 'react-router';
 import {
   LayoutDashboard, BarChart2, MapPin, UserCircle, Lock, ShieldCheck,
-  Edit2, Save, TrendingUp, Users, CheckCircle, Clock, ExternalLink, Radio, FileText, Activity, Scale, ShoppingBag, Newspaper, Crown, Building2, Mail, Award, Vote, ScanLine, Server, Shield, Calendar, User, Upload, Music, Archive, Send, Megaphone, MessageCircle, BarChart3, Package,
+  Edit2, Save, TrendingUp, Users, CheckCircle, Clock, ExternalLink, Radio, FileText, Activity, Scale, ShoppingBag, Newspaper, Crown, Building2, Mail, Award, Vote, ScanLine, Server, Shield, Calendar, User, Upload, Music, Archive, Send, Megaphone, MessageCircle, BarChart3, Package, Mic,
 } from 'lucide-react';
 import { DashboardShell, DashCard, StatCard } from '../../components/DashboardShell';
 import { SuperAdminGate, getSuperAdminToken } from '../../components/SuperAdminGate';
@@ -28,6 +28,7 @@ const SecurityDashboard       = lazy(() => import('../../components/SecurityDash
 const PressStatementsAdmin    = lazy(() => import('../../components/PressStatementsAdmin').then(m => ({ default: m.PressStatementsAdmin })));
 const EmailAdmin              = lazy(() => import('../../components/EmailAdmin').then(m => ({ default: m.EmailAdmin })));
 const SocialCentre = lazy(() => import('../../components/social/SocialCentre').then(m => ({ default: m.SocialCentre })));
+const AiAssistantAdmin = lazy(() => import('../../components/AiAssistantAdmin').then(m => ({ default: m.AiAssistantAdmin })));
 const WebsiteMessages = lazy(() => import('../../components/WebsiteMessages').then(m => ({ default: m.WebsiteMessages })));
 const ReportsAdmin = lazy(() => import('../../components/ReportsAdmin').then(m => ({ default: m.ReportsAdmin })));
 const StockAdmin = lazy(() => import('../../components/StockAdmin').then(m => ({ default: m.StockAdmin })));
@@ -64,7 +65,7 @@ type SectionKey = 'overview' | 'notice-board' | 'system-setup' | 'election-users
   'results-approval' | 'live-results' | 'voter-verify' | 'voter-roll-upload' |
   'voter-turnout' | 'ballot-scan' | 'registrations' | 'security-centre' |
   'events' | 'music' | 'shop' | 'news' | 'leadership' | 'membership-admin' | 'adoption-certs' | 'appointment-certs' |
-  'press-statements' | 'email' | 'send-emails' | 'social' | 'messages' | 'reports' | 'stock' | 'chamber-amendments' | 'live-streams' | 'documents' |
+  'press-statements' | 'email' | 'send-emails' | 'social' | 'messages' | 'ai-assistant' | 'reports' | 'stock' | 'chamber-amendments' | 'live-streams' | 'documents' |
   'personal-details' | 'security' | 'presidential-runoff' | 'past-elections';
 
 const NAV: { group: string; items: { key: SectionKey; label: string; icon: React.ReactNode }[] }[] = [
@@ -305,13 +306,13 @@ export default function ManagerDashboard() {
   // These screens use dark text, so they need a light panel on this dark page.
   const LIGHT_SECTIONS = new Set<SectionKey>([
     'election-users', 'candidates', 'leadership', 'news', 'press-statements', 'events', 'music', 'membership-admin',
-    'registrations', 'email', 'send-emails', 'social', 'messages', 'reports', 'stock', 'adoption-certs', 'appointment-certs', 'chamber-amendments', 'security-centre',
+    'registrations', 'email', 'send-emails', 'social', 'messages', 'ai-assistant', 'reports', 'stock', 'adoption-certs', 'appointment-certs', 'chamber-amendments', 'security-centre',
     'results-approval', 'presidential-runoff', 'shadow-cabinet', 'shop', 'system-setup', 'voter-roll-upload',
   ]);
 
   const ADMIN_ONLY_SECTIONS = new Set<SectionKey>([
     'system-setup', 'election-users', 'candidates', 'shadow-cabinet', 'shop', 'news', 'leadership',
-    'membership-admin', 'registrations', 'press-statements', 'email', 'send-emails', 'social', 'messages', 'reports', 'stock', 'adoption-certs', 'appointment-certs',
+    'membership-admin', 'registrations', 'press-statements', 'email', 'send-emails', 'social', 'messages', 'ai-assistant', 'reports', 'stock', 'adoption-certs', 'appointment-certs',
     'chamber-amendments', 'security-centre', 'live-streams', 'documents', 'events', 'music',
     'voter-roll-upload', 'past-elections',
   ]);
@@ -403,6 +404,7 @@ export default function ManagerDashboard() {
       case 'press-statements':   return <Suspense fallback={<SectionLoader />}><PressStatementsAdmin /></Suspense>;
       case 'email':              return <Suspense fallback={<SectionLoader />}><EmailAdmin /></Suspense>;
       case 'social': return <Suspense fallback={<SectionLoader />}><SocialCentre /></Suspense>;
+      case 'ai-assistant': return <Suspense fallback={<SectionLoader />}><AiAssistantAdmin /></Suspense>;
       case 'messages': return <Suspense fallback={<SectionLoader />}><WebsiteMessages /></Suspense>;
       case 'reports': return <Suspense fallback={<SectionLoader />}><ReportsAdmin /></Suspense>;
       case 'stock': return <Suspense fallback={<SectionLoader />}><StockAdmin /></Suspense>;
@@ -507,6 +509,7 @@ export default function ManagerDashboard() {
                 {[
                   { key: 'social',            label: 'Social Media',          desc: 'Write, design, plan and publish posts, also automatically.',   icon: <Megaphone size={18} />,   color: '#dc2626' },
                   { key: 'messages',          label: 'Website Messages',      desc: 'Answer people on the website, and share the registration on WhatsApp.',               icon: <MessageCircle size={18} />, color: '#dc2626' },
+                  { key: 'ai-assistant',      label: 'AI Assistant',          desc: 'The assistant visitors can speak with: knowledge, voice, limits and costs.', icon: <Mic size={18} />, color: '#dc2626' },
                   { key: 'reports',           label: 'Reports',               desc: 'Visits, sales, membership and posts. Download Excel, CSV or PDF.',  icon: <BarChart3 size={18} />,   color: '#dc2626' },
                   { key: 'stock',             label: 'Stock',                 desc: 'How many of each party product you have left.',                     icon: <Package size={18} />,     color: '#dc2626' },
                   { key: 'system-setup',      label: 'System Setup',         desc: 'Configure backend, check service health.',                          icon: <Server size={18} />,      color: '#007F3D' },

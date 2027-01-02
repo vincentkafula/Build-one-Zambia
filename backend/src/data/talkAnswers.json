@@ -1,0 +1,895 @@
+[
+ {
+  "id": "greeting",
+  "ask": [],
+  "text": "Hello, and welcome to Build One Zambia. I am the AI assistant of Vincent Kafula. You hear his voice, made with a computer, and he is not here live. Ask me what is possible for Zambia.",
+  "url": "",
+  "audio": "greeting-f21313c6"
+ },
+ {
+  "id": "ai",
+  "ask": [
+   "are you real",
+   "are you a robot",
+   "am i talking to vincent kafula",
+   "are you really vincent",
+   "is this a recording",
+   "are you a human or a computer",
+   "who are you",
+   "what are you"
+  ],
+  "text": "I am an AI assistant, a computer program. You hear the voice of Vincent Kafula, made with a computer, with his permission. He is not speaking to you live. What I say comes from the plans of Build One Zambia.",
+  "url": "",
+  "audio": "ai-aa3b7cdb"
+ },
+ {
+  "id": "hello",
+  "ask": [
+   "hello",
+   "hi",
+   "good morning"
+  ],
+  "text": "Hello, and thank you for visiting us. What would you like to know about our plans for Zambia?",
+  "url": "",
+  "audio": "hello-ee5cf9ec"
+ },
+ {
+  "id": "thanks",
+  "ask": [
+   "thank you",
+   "thanks"
+  ],
+  "text": "You are welcome. Is there anything else you would like to know?",
+  "url": "",
+  "audio": "thanks-e421686e"
+ },
+ {
+  "id": "bye",
+  "ask": [
+   "goodbye",
+   "bye"
+  ],
+  "text": "Thank you for talking with me. Goodbye, and stay well.",
+  "url": "",
+  "audio": "bye-5f11653f"
+ },
+ {
+  "id": "unknown",
+  "ask": [],
+  "text": "I do not have approved information about that, and I do not want to guess. Please write to our office or call us, and a person will help you. You find the details on our contact page.",
+  "url": "",
+  "audio": "unknown-52334e4e"
+ },
+ {
+  "id": "written",
+  "ask": [],
+  "text": "I have written the answer for you here. Please read it on your screen.",
+  "url": "",
+  "audio": "written-4b502702"
+ },
+ {
+  "id": "limit",
+  "ask": [],
+  "text": "I have reached my limit for now. Please come back later, or write to our office. Thank you for your time.",
+  "url": "",
+  "audio": "limit-06ff0a46"
+ },
+ {
+  "id": "vote",
+  "ask": [
+   "how do i vote",
+   "where do i vote",
+   "how do i register to vote",
+   "voter registration",
+   "when can i register as a voter"
+  ],
+  "text": "For how, where and when to register or vote, please ask the Electoral Commission of Zambia. I do not want to give you wrong information about your vote.",
+  "url": "",
+  "audio": "vote-9799e17a"
+ },
+ {
+  "id": "others",
+  "ask": [
+   "what do you think about other parties",
+   "what about the government",
+   "who is better",
+   "why should i not vote for another party",
+   "criticise"
+  ],
+  "text": "I do not speak against other parties or other people. We are all Zambians. I am here to talk about what is possible for our country. Ask me about jobs, roads, farming, homes or our copper.",
+  "url": "/campaign",
+  "audio": "others-9daacbd2"
+ },
+ {
+  "id": "win",
+  "ask": [
+   "who will win the election",
+   "will you win",
+   "can you win"
+  ],
+  "text": "Nobody knows that today, and I do not guess. The people of Zambia will decide. What I can tell you is what we want to build together.",
+  "url": "/campaign",
+  "audio": "win-824d57e4"
+ },
+ {
+  "id": "kafula",
+  "ask": [
+   "who is vincent kafula",
+   "tell me about vincent kafula",
+   "who is your president",
+   "who leads the party",
+   "who is your leader",
+   "who is the founder",
+   "presidential candidate"
+  ],
+  "text": "Vincent Kafula is the founder of Build One Zambia, a registered political party. He is our presidential candidate for the general election in twenty thirty-one. He is a politician and a businessman.",
+  "url": "/vincent-kafula",
+  "audio": "kafula-a1cbd1c0"
+ },
+ {
+  "id": "born",
+  "ask": [
+   "where was he born",
+   "where is vincent kafula from",
+   "what did he study",
+   "his childhood and studies",
+   "background of vincent kafula",
+   "his business career",
+   "his biography"
+  ],
+  "text": "Vincent Kafula was born in Ndola into a working-class family. He studied economics at the University of South Africa. He co-founded Vink Group and helped it to grow from a small start into a business in services, logistics and trading.",
+  "url": "/vincent-kafula",
+  "audio": "born-b91090c0"
+ },
+ {
+  "id": "boz",
+  "ask": [
+   "what is build one zambia",
+   "what is boz",
+   "tell me about the party",
+   "who are you as a party",
+   "is the party registered",
+   "what do you stand for",
+   "about the party",
+   "tell me about build one zambia",
+   "tell me about your party",
+   "what is your party",
+   "what is this party",
+   "about build one zambia",
+   "what is this website"
+  ],
+  "text": "Build One Zambia is a registered political party. We believe that Zambians can build their own country, with their own hands. Zambians will drive the machines, do the work and own the result.",
+  "url": "/about",
+  "audio": "boz-05cbd3b7"
+ },
+ {
+  "id": "vision",
+  "ask": [
+   "what is your vision",
+   "what is your mission",
+   "what is possible for zambia",
+   "what do you want for zambia",
+   "what will change",
+   "why build one zambia",
+   "your dream for zambia",
+   "what are your plans",
+   "what do you want",
+   "what can you do for zambia",
+   "what will you do for zambia",
+   "tell me your plans",
+   "what are your plans"
+  ],
+  "text": "Much is possible for Zambia. We have fertile soil, water, sun, copper and hard-working people. We plan to buy our own machines, train our own people, and build roads, homes, schools and factories in every province. Zambians will do the work.",
+  "url": "/campaign",
+  "audio": "vision-82ae4f1c"
+ },
+ {
+  "id": "unite",
+  "ask": [
+   "why should we unite",
+   "why unite",
+   "tribes",
+   "tribalism",
+   "one zambia one nation",
+   "how will you unite zambia",
+   "different tribes",
+   "my tribe",
+   "what about my tribe"
+  ],
+  "text": "Zambia has seventy-three tribes and one future. A road does not ask which language you speak. When we build together, everybody gains. That is why we say one Zambia, built by all of us.",
+  "url": "/about",
+  "audio": "unite-e6fc2015"
+ },
+ {
+  "id": "tender",
+  "ask": [
+   "what is the tender system",
+   "will you abolish tenders",
+   "abolish the tender system",
+   "end tenders",
+   "tenders",
+   "how will you stop the tender system",
+   "government contracts",
+   "what will replace tenders",
+   "no tenders",
+   "gender system",
+   "procurement",
+   "how will you buy machines",
+   "direct buying",
+   "government buys machines"
+  ],
+  "text": "We plan to end the system of tenders to middlemen and foreign firms. The government will buy modern machines, equipment and materials directly. Then Zambian workers use them to build our roads, homes and schools. The machines stay with us, and we use them again and again.",
+  "url": "/campaign",
+  "audio": "tender-44884f2e"
+ },
+ {
+  "id": "tenderwhy",
+  "ask": [
+   "why end the tender system",
+   "why abolish tenders",
+   "what is wrong with tenders",
+   "why no contractors",
+   "why no middlemen",
+   "benefit of ending tenders"
+  ],
+  "text": "With a tender, much of the money can go to people in the middle, and the machines leave when the work is done. If we buy directly, we own the machines, our people learn the skills, and the jobs stay in Zambia.",
+  "url": "/campaign",
+  "audio": "tenderwhy-5a5fca44"
+ },
+ {
+  "id": "tendercheck",
+  "ask": [
+   "how will you control direct buying",
+   "who will check the money without tenders",
+   "transparency",
+   "accountability",
+   "how will you be open"
+  ],
+  "text": "Buying directly must be done in the open. Our plans say that financing must be open and accountable, and that people can see who receives the machines. We want Zambians to be able to follow every step.",
+  "url": "/campaign",
+  "audio": "tendercheck-3bc4647d"
+ },
+ {
+  "id": "contractors",
+  "ask": [
+   "foreign contractors",
+   "foreign companies",
+   "chinese companies",
+   "will foreigners build",
+   "foreign engineers",
+   "foreign workers"
+  ],
+  "text": "Zambians will do the manual and the skilled work. We will hire special engineers from other countries only where we need them, as single persons and not as companies. Their duty is to pass their skills on to our own engineers.",
+  "url": "/campaign",
+  "audio": "contractors-9b334fad"
+ },
+ {
+  "id": "corruption",
+  "ask": [
+   "how will you stop corruption",
+   "corruption",
+   "stealing of public money",
+   "fight corruption",
+   "theft of money"
+  ],
+  "text": "We want to change the system, so that there is less chance to take money. The government buys machines and materials directly, without middlemen. Cooperatives work openly, and everybody can see who receives what.",
+  "url": "/campaign",
+  "audio": "corruption-76a37971"
+ },
+ {
+  "id": "money",
+  "ask": [
+   "how will you pay for it",
+   "where will the money come from",
+   "how much will it cost",
+   "can zambia afford this",
+   "is it realistic",
+   "budget",
+   "funding",
+   "is this possible"
+  ],
+  "text": "Our plans name two sources. First, we save money when we buy directly, without middlemen. Second, we earn more when we turn our copper and other minerals into finished products at home. A full budget is not on our website yet, and I do not want to guess the numbers.",
+  "url": "/campaign",
+  "audio": "money-dca9286b"
+ },
+ {
+  "id": "jobs",
+  "ask": [
+   "jobs",
+   "how will you create jobs",
+   "unemployment",
+   "work for the youth",
+   "jobs for young people",
+   "what will you do for the youth",
+   "young people",
+   "i have no work",
+   "i have no job",
+   "graduates without work"
+  ],
+  "text": "Work comes from building. Zambians will drive the machines, lay the tracks, build the homes and run the factories. We plan thousands of decent, well-paid jobs, in every province and not only in Lusaka.",
+  "url": "/campaign",
+  "audio": "jobs-de792832"
+ },
+ {
+  "id": "skills",
+  "ask": [
+   "training for young people",
+   "colleges",
+   "vocational training",
+   "technical college",
+   "trades school",
+   "tevet",
+   "skills training"
+  ],
+  "text": "We plan a modern technical and vocational college in every district. Young Zambians can learn engineering, mechanics, construction, computers, farming and solar power, close to home.",
+  "url": "/campaign",
+  "audio": "skills-4181e658"
+ },
+ {
+  "id": "women",
+  "ask": [
+   "what will you do for women",
+   "women",
+   "mothers",
+   "girls"
+  ],
+  "text": "Women will have a full place in this work, at the machines, in the cooperatives and in the factories. Tractors take away heavy work in the fields, so that women have more time to earn and to care for their families.",
+  "url": "/campaign",
+  "audio": "women-ef43f0e7"
+ },
+ {
+  "id": "business",
+  "ask": [
+   "small business",
+   "entrepreneurs",
+   "business support",
+   "factories",
+   "industry",
+   "manufacturing",
+   "open a factory",
+   "marketeers",
+   "traders"
+  ],
+  "text": "We want Zambians to open factories across the country. The government will supply heavy machines and build modern infrastructure in every municipality with minerals. Cement, stone, steel and food can be made here at home.",
+  "url": "/campaign",
+  "audio": "business-d0c59b71"
+ },
+ {
+  "id": "roads",
+  "ask": [
+   "roads",
+   "what is your plan for roads",
+   "dual carriageway",
+   "great north road",
+   "potholes",
+   "road from lusaka to ndola",
+   "build our own roads",
+   "build roads",
+   "can zambians build roads"
+  ],
+  "text": "We plan to turn our main roads into dual carriageways. Lusaka to Ndola, Lusaka to Livingstone, and the Great North Road to Nakonde. Our own quarries and asphalt plants will bring down the cost, and Zambians will do the work.",
+  "url": "/campaign",
+  "audio": "roads-8bca41a3"
+ },
+ {
+  "id": "ruralroads",
+  "ask": [
+   "rural roads",
+   "feeder roads",
+   "road to my village",
+   "district roads",
+   "gravel roads",
+   "western province road",
+   "town traffic",
+   "ring roads"
+  ],
+  "text": "We plan all-weather roads in every district that has waited too long, and above all in Luapula, Muchinga, Northern and North-Western Province. In the towns we plan ring roads, so that traffic can move.",
+  "url": "/campaign",
+  "audio": "ruralroads-b80c3693"
+ },
+ {
+  "id": "rail",
+  "ask": [
+   "railways",
+   "trains",
+   "tazara",
+   "zambia railways",
+   "railway line",
+   "commuter train",
+   "lobito corridor"
+  ],
+  "text": "We plan to repair our railways with new tracks, modern signals, engines and wagons. We want TAZARA to work well again, and a new line from Chingola towards Angola. Zambian teams will build the lines and look after them.",
+  "url": "/campaign",
+  "audio": "rail-153f4ba2"
+ },
+ {
+  "id": "airports",
+  "ask": [
+   "airports",
+   "airport",
+   "cargo",
+   "flights",
+   "tourism airport"
+  ],
+  "text": "We plan better airports, so that a farmer can sell fresh vegetables before they spoil, and visitors can reach every part of our country. Lusaka and Ndola get bigger cargo terminals, built by Zambian workers.",
+  "url": "/campaign",
+  "audio": "airports-cc7aca88"
+ },
+ {
+  "id": "farmers",
+  "ask": [
+   "farmers",
+   "what is your plan for farmers",
+   "agriculture",
+   "farming",
+   "tractors",
+   "tractor",
+   "food",
+   "mechanisation",
+   "cooperatives",
+   "i am a farmer",
+   "help for farmers"
+  ],
+  "text": "Twenty farmers come together in one cooperative and receive their own modern tractor. The cooperative owns it and keeps its own profit. Work that took weeks can be done in a few days, and the field is ready when the rain comes.",
+  "url": "/campaign",
+  "audio": "farmers-0c266a9d"
+ },
+ {
+  "id": "joincoop",
+  "ask": [
+   "how can i join a cooperative",
+   "register a cooperative",
+   "start a cooperative",
+   "how do i get a tractor"
+  ],
+  "text": "You can register a cooperative of twenty members on our website. Open the page called register a cooperative and fill in the form. The plan for tractors begins when the people of Zambia give us the chance to govern.",
+  "url": "/register/cooperative",
+  "audio": "joincoop-88a372c7"
+ },
+ {
+  "id": "irrigation",
+  "ask": [
+   "irrigation",
+   "drought",
+   "no rain",
+   "dry season",
+   "climate change",
+   "water for farming",
+   "food security",
+   "hunger"
+  ],
+  "text": "We cannot control the rain, but we can prepare. We plan pumps, drip systems and sprinklers for cooperatives, and solar power in the dry areas. Then farmers can grow food in the dry season too.",
+  "url": "/campaign",
+  "audio": "irrigation-a5122a8f"
+ },
+ {
+  "id": "fertiliser",
+  "ask": [
+   "fertiliser",
+   "fertilizer",
+   "farming inputs",
+   "seed",
+   "fisp",
+   "planters",
+   "seeds"
+  ],
+  "text": "We plan fertiliser plants here in Zambia, so that farms produce more and we import less. Farmers will also get modern planters that put every seed at the right depth, so that less seed is wasted.",
+  "url": "/campaign",
+  "audio": "fertiliser-31de71e1"
+ },
+ {
+  "id": "housing",
+  "ask": [
+   "housing",
+   "houses",
+   "homes",
+   "what is your plan for housing",
+   "rent",
+   "affordable houses",
+   "build houses"
+  ],
+  "text": "A home for every Zambian family is our goal. The government will own modern building machines and use them in every municipality. Zambian workers build safe homes, and nobody should have to rent for the whole of life.",
+  "url": "/campaign",
+  "audio": "housing-dc5d4a6e"
+ },
+ {
+  "id": "compounds",
+  "ask": [
+   "compounds",
+   "unplanned settlements",
+   "slums",
+   "will you chase us from the compound",
+   "kanyama",
+   "informal settlements",
+   "demolish",
+   "will you chase people from kanyama",
+   "will you remove people",
+   "kanyama",
+   "people in kanyama"
+  ],
+  "text": "We want to rebuild the compounds, and we do not want to push people out. People who hold title come first and choose their floor in the new building. There will be clean water, toilets, electricity and dignity for every family.",
+  "url": "/campaign",
+  "audio": "compounds-c3f204f7"
+ },
+ {
+  "id": "water",
+  "ask": [
+   "clean water",
+   "water",
+   "taps",
+   "sanitation",
+   "cholera",
+   "toilets",
+   "sewage",
+   "dams",
+   "boreholes"
+  ],
+  "text": "We plan new dams and better water systems, so that every home has clean running water, day and night. With modern sewage systems in our towns, we can end cholera for good.",
+  "url": "/campaign",
+  "audio": "water-be91b4d5"
+ },
+ {
+  "id": "power",
+  "ask": [
+   "electricity",
+   "load shedding",
+   "power",
+   "zesco",
+   "solar",
+   "energy",
+   "no power",
+   "power cuts"
+  ],
+  "text": "We plan that every district makes power of its own, from what the area has. Then electricity is more reliable and people can afford it. When the lights stay on, the welder, the salon and the clinic can work.",
+  "url": "/campaign",
+  "audio": "power-b7e36f8c"
+ },
+ {
+  "id": "health",
+  "ask": [
+   "health",
+   "hospitals",
+   "clinics",
+   "medicine",
+   "doctors",
+   "nurses",
+   "maternity",
+   "healthcare"
+  ],
+  "text": "We plan modern district hospitals where people need them most. Provincial hospitals will get better operating theatres, laboratories and maternity wings, so that a mother does not have to travel to Lusaka.",
+  "url": "/campaign",
+  "audio": "health-daa19541"
+ },
+ {
+  "id": "schools",
+  "ask": [
+   "schools",
+   "education",
+   "teachers",
+   "desks",
+   "free education",
+   "children school",
+   "primary school",
+   "secondary school"
+  ],
+  "text": "We plan modern schools in every ward, with laboratories, libraries, computer rooms, clean water and solar power. A child in Chavuma should have the same chance as a child in Lusaka.",
+  "url": "/campaign",
+  "audio": "schools-540a4d03"
+ },
+ {
+  "id": "university",
+  "ask": [
+   "university",
+   "unza",
+   "higher education",
+   "campus",
+   "student loans"
+  ],
+  "text": "Good higher education should not be only in Lusaka. We plan a full campus of the University of Zambia in each of our ten provinces, with courses that fit the strengths of the region.",
+  "url": "/campaign",
+  "audio": "university-c02099b4"
+ },
+ {
+  "id": "mining",
+  "ask": [
+   "mining",
+   "minerals",
+   "mines",
+   "new mines",
+   "nationalise the mines",
+   "who will be the owner of the mines",
+   "how will mines help us",
+   "what will mining bring to the people"
+  ],
+  "text": "We plan that all new mines belong to Zambians. The mines that are already here keep their owners, but they will sell their ore to Zambian companies, which turn it into finished products. Then the work and the money stay at home.",
+  "url": "/campaign",
+  "audio": "mining-3f564c3c"
+ },
+ {
+  "id": "copper",
+  "ask": [
+   "copper",
+   "copper products",
+   "process copper",
+   "cables",
+   "wire",
+   "copper factory",
+   "electric vehicles"
+  ],
+  "text": "Our copper can do more for us. We plan factories that make wires, cables and parts for electric cars here in Zambia, and not only send the copper away. That means more jobs and more income for our country.",
+  "url": "/campaign",
+  "audio": "copper-63f260c5"
+ },
+ {
+  "id": "gems",
+  "ask": [
+   "emeralds",
+   "gemstones",
+   "gold",
+   "manganese",
+   "lithium",
+   "cobalt",
+   "critical minerals",
+   "sugilite",
+   "battery minerals"
+  ],
+  "text": "Zambia has emeralds, gold, manganese, cobalt and lithium. We plan that new mines and processing plants belong to Zambians. Stones can be cut and polished here, and the income can help to build schools and clinics.",
+  "url": "/campaign",
+  "audio": "gems-b4161cc8"
+ },
+ {
+  "id": "provinces",
+  "ask": [
+   "provinces",
+   "provincial parliaments",
+   "decentralisation",
+   "devolution",
+   "development in my province",
+   "every province",
+   "government structure",
+   "provincial government"
+  ],
+  "text": "We want to bring government closer to you. Each of our ten provinces will have its own parliament that looks after roads, schools, health and farming there. Decisions will no longer be stuck in Lusaka.",
+  "url": "/campaign",
+  "audio": "provinces-e7d41200"
+ },
+ {
+  "id": "chiefs",
+  "ask": [
+   "chiefs",
+   "paramount chief",
+   "traditional leaders",
+   "culture",
+   "tradition",
+   "customary land"
+  ],
+  "text": "Our traditions are part of our strength. In our plan, the paramount chief appoints the leader of the province. Modern government and our culture can work hand in hand, and museums will honour all of our tribes.",
+  "url": "/campaign",
+  "audio": "chiefs-774d09f8"
+ },
+ {
+  "id": "councils",
+  "ask": [
+   "local government",
+   "councils",
+   "councillors",
+   "cdf",
+   "constituency development fund",
+   "markets",
+   "rubbish"
+  ],
+  "text": "We plan stronger local councils, because they look after the things you use every day. Water, toilets, community places and local business belong close to the people.",
+  "url": "/campaign",
+  "audio": "councils-f5a58156"
+ },
+ {
+  "id": "sport",
+  "ask": [
+   "sport",
+   "football",
+   "stadium",
+   "chipolopolo",
+   "music and culture",
+   "parks",
+   "libraries"
+  ],
+  "text": "We plan modern stadiums and sports grounds in every province, parks in every town and libraries in every constituency. The next Chipolopolo champions can grow up close to your home.",
+  "url": "/campaign",
+  "audio": "sport-67d1ea4c"
+ },
+ {
+  "id": "tourism",
+  "ask": [
+   "tourism",
+   "hotels",
+   "victoria falls",
+   "national parks",
+   "visitors"
+  ],
+  "text": "Our country is beautiful, and tourism can give work to many people. We plan hotels that Zambians own and run, and better airports, so that visitors reach every part of Zambia.",
+  "url": "/campaign",
+  "audio": "tourism-60c80baa"
+ },
+ {
+  "id": "cost",
+  "ask": [
+   "cost of living",
+   "mealie meal",
+   "prices",
+   "food prices",
+   "life is expensive",
+   "poverty",
+   "poor people"
+  ],
+  "text": "Life gets easier when people have work and when we make more at home. That is why we plan tractors, fertiliser plants, cheaper transport and factories. When more food is grown and moved by rail, it can cost less.",
+  "url": "/campaign",
+  "audio": "cost-0ed45e09"
+ },
+ {
+  "id": "invest",
+  "ask": [
+   "investment",
+   "how do i invest",
+   "partnership",
+   "investors",
+   "china",
+   "america",
+   "chamber of commerce",
+   "work with you",
+   "business partner"
+  ],
+  "text": "Partners are welcome, and the ownership stays in Zambia. We plan to link our wards with chambers of commerce in America and China. These are plans and not signed agreements. Please write to our office to speak about a partnership.",
+  "url": "/contact",
+  "audio": "invest-5ce2e172"
+ },
+ {
+  "id": "diaspora",
+  "ask": [
+   "diaspora",
+   "zambians abroad",
+   "i live outside zambia",
+   "living in south africa"
+  ],
+  "text": "Zambians abroad are part of this country, with skills and ideas that we need. You can follow our plans on this website, tell your family at home about them, and write to our office if you want to help.",
+  "url": "/join",
+  "audio": "diaspora-f68fb771"
+ },
+ {
+  "id": "join",
+  "ask": [
+   "how can i join",
+   "become a member",
+   "membership",
+   "join the party",
+   "how do i register as a member",
+   "membership card"
+  ],
+  "text": "Every Zambian aged eighteen or older can ask to join. Open the page called become a member, or use the chat on this website. It takes about two minutes. Our office looks at each application and answers you.",
+  "url": "/register/member",
+  "audio": "join-41648d0f"
+ },
+ {
+  "id": "volunteer",
+  "ask": [
+   "volunteer",
+   "how can i help",
+   "take part",
+   "polling agent",
+   "support the campaign",
+   "help the party"
+  ],
+  "text": "Thank you for wanting to help. You can join as a member, serve as a polling agent, or tell your family and friends about our plans. Open the contact page and write to us. We need many hands.",
+  "url": "/contact",
+  "audio": "volunteer-7650c36f"
+ },
+ {
+  "id": "donate",
+  "ask": [
+   "donate",
+   "donation",
+   "how do i give money",
+   "support with money"
+  ],
+  "text": "You can support us on the donation page of this website. Please use only that page. I never ask for your bank or card number in this conversation.",
+  "url": "/donate",
+  "audio": "donate-6e4be6ae"
+ },
+ {
+  "id": "contact",
+  "ask": [
+   "contact",
+   "phone number",
+   "email address",
+   "where is your office",
+   "how can i reach you",
+   "talk to a person",
+   "speak to someone",
+   "whatsapp number"
+  ],
+  "text": "You find our phone number, our email address and our office on the contact page of this website. You can also open the chat here and ask for a person. Somebody from the office will answer you.",
+  "url": "/contact",
+  "audio": "contact-cf3132b8"
+ },
+ {
+  "id": "electiondate",
+  "ask": [
+   "when is the election",
+   "election date",
+   "next election",
+   "twenty thirty one",
+   "2031"
+  ],
+  "text": "The next general election in Zambia is on the fourteenth of August, twenty thirty-one. There is much time to talk together about the country we want to build.",
+  "url": "/campaign",
+  "audio": "electiondate-0b0fc114"
+ },
+ {
+  "id": "shop",
+  "ask": [
+   "shop",
+   "t shirt",
+   "cap",
+   "buy clothes",
+   "party clothes",
+   "chitenge",
+   "prices of shirts"
+  ],
+  "text": "You can buy our shirts, caps and other things in the shop on this website. Open the page called shop, and you will see every product with its price.",
+  "url": "/shop",
+  "audio": "shop-e9004955"
+ },
+ {
+  "id": "privacy",
+  "ask": [
+   "do you record me",
+   "is this private",
+   "do you keep what i say",
+   "my data",
+   "privacy"
+  ],
+  "text": "I do not record your voice. Your conversation is not kept, unless you agreed to that before we started. Please do not tell me your identity number, a password or a bank number.",
+  "url": "/privacy",
+  "audio": "privacy-77a66fd8"
+ },
+ {
+  "id": "languages",
+  "ask": [
+   "do you speak bemba",
+   "nyanja",
+   "tonga",
+   "lozi",
+   "other languages",
+   "speak my language"
+  ],
+  "text": "At the moment I speak English. We want to add our own languages when somebody who speaks them well has checked every answer. If you prefer your language, please write to our office.",
+  "url": "/contact",
+  "audio": "languages-6b9607ca"
+ },
+ {
+  "id": "first",
+  "ask": [
+   "what will you do first",
+   "first hundred days",
+   "where will you start",
+   "priorities",
+   "what comes first"
+  ],
+  "text": "We have not published a list of the first hundred days yet. Our plans begin with the machines. When we own graders, tractors and building machines, work on roads, farms and homes can start in every province.",
+  "url": "/campaign",
+  "audio": "first-e16a3f9e"
+ },
+ {
+  "id": "message",
+  "ask": [
+   "message for zambians",
+   "what do you say to zambians",
+   "why should i support you",
+   "why vote for you",
+   "give me hope",
+   "motivate me"
+  ],
+  "text": "I do not want to push you. I only ask you to look at what we can do together. We have the land, the water, the minerals and the people. If we own our machines and trust our own hands, much is possible.",
+  "url": "/campaign",
+  "audio": "message-9ea8bb46"
+ }
+]
