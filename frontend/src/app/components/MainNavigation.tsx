@@ -106,15 +106,7 @@ export function MainNavigation() {
           {/* Logo */}
           <Link to="/" className="flex items-center gap-3 shrink-0 group">
             <img src={bozLogo} alt="Build One Zambia" className="w-12 h-12 object-contain transition-transform duration-500 group-hover:rotate-[8deg] group-hover:scale-105" />
-            <div className="hidden sm:block">
-              <div className="text-white font-bold leading-tight tracking-wide" style={{ fontFamily: 'Oswald, sans-serif', fontSize: '16px', letterSpacing: '0.05em' }}>
-                BUILD ONE
-              </div>
-              <div className="leading-tight tracking-widest" style={{ fontFamily: 'Oswald, sans-serif', fontSize: '16px', color: 'var(--boz-gold)', letterSpacing: '0.12em' }}>
-                ZAMBIA
-              </div>
-            </div>
-            <span className="max-w-[92px] sm:max-w-none text-white text-[11px] sm:pl-3 sm:border-l border-white/40 leading-tight uppercase" style={{ fontFamily: 'Oswald, sans-serif', letterSpacing: '0.08em' }}>Zambian <br className="hidden sm:block" />Political Party</span>
+            <span className="pl-3 py-0.5 border-l border-white/60 text-white text-[13px] sm:text-[15px] font-medium leading-tight uppercase" style={{ fontFamily: 'Oswald, sans-serif', letterSpacing: '0.06em' }}>Zambian<br />Political Party</span>
           </Link>
 
           {/* Desktop Nav */}
