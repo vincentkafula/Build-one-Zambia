@@ -28,9 +28,8 @@ export default function VincentKafulaPage() {
               <Link to="/register/member" className="boz-cta inline-flex items-center px-6 py-3.5 rounded font-semibold" style={{ backgroundColor: '#dc2626', color: '#ffffff' }}>Join the party</Link>
             </div>
           </div>
-          <div className="relative flex justify-center">
-            <div aria-hidden="true" className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[88%] max-w-[380px] aspect-[4/5] rounded-t-full" style={{ backgroundColor: '#ffffff' }} />
-            <img src={PERSON.photo} alt={`${PERSON.name}, ${PERSON.role}`} width={540} height={720} fetchPriority="high" className="relative block w-[82%] max-w-[360px] h-auto" />
+          <div className="flex justify-center">
+            <img src={PERSON.photo} alt={`${PERSON.name}, ${PERSON.role}`} width={540} height={720} fetchPriority="high" className="block w-[88%] max-w-[420px] h-auto" />
           </div>
         </div>
       </section>
