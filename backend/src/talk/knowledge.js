@@ -48,9 +48,10 @@ export function removeAnswer(x) { kv.set(ANSWERS, answers().filter(a => a.id !==
 
 // ─── The index ───────────────────────────────────────────────────────────────
 
-const STOP = new Set('a an and are as at be but by can do does for from give had has have he her his how i in into is it its me my of on or our please she so tell than that the their them there they this to us was we were what when where which who why will with would you your about boz build one zambia zambian party fix solve improve number give get make know want need think please kindly going could should must much many some any more about really explain more information detail details'.split(' '));
+export const OTHERS = /\b(upnd|pf|patriotic front|mmd|unip|socialist party|ruling party|hakainde|hichilema|hh|edgar|lungu|sata|chiluba|mwanawasa|rupiah|m'?membe|mundubile|kalaba)\b/i;
+const STOP = new Set('a an and are as at be but by can do does for from give had has have he her his how i in into is it its me my of on or our please she so tell than that the their them there they this to us was we were what when where which who why will with would you your about boz build one zambia zambian party own say something thing things bring fix solve improve number give get make know want need think please kindly going could should must much many some any more about really explain more information detail details'.split(' '));
 const SAME = { youth: 'young', youths: 'young', people: 'people', blackout: 'power', blackouts: 'power', call: 'contact',  farmers: 'farm', farmer: 'farm', farming: 'farm', agriculture: 'farm', agricultural: 'farm', houses: 'house', housing: 'house', home: 'house', homes: 'house', roads: 'road', highway: 'road', railways: 'rail', railway: 'rail', train: 'rail', trains: 'rail', jobs: 'job', work: 'job', employment: 'job', unemployment: 'job', schools: 'school', education: 'school', hospitals: 'clinic', hospital: 'clinic', clinics: 'clinic', health: 'clinic', healthcare: 'clinic', medicine: 'clinic', electricity: 'power', loadshedding: 'power', energy: 'power', stealing: 'corruption', corrupt: 'corruption', theft: 'corruption', member: 'join', membership: 'join', mines: 'mine', mining: 'mine', minerals: 'mine', founder: 'founded', born: 'birth', birthplace: 'birth', telephone: 'contact', phone: 'contact', email: 'contact', address: 'contact', office: 'contact', vision: 'vision', mission: 'vision', donate: 'donation', partners: 'partnership', partner: 'partnership', partnerships: 'partnership', invest: 'investment', investors: 'investment', leader: 'leadership', leaders: 'leadership', leads: 'leadership' };
-export const words = (s) => String(s).toLowerCase().replace(/load[ -]shedding/g, 'loadshedding').replace(/['’]s\b/g, '').split(/[^\p{L}\p{N}]+/u).filter(w => w.length > 1 && !STOP.has(w)).map(w => SAME[w] || w.replace(/(?<=\w{3})(ing|ies|es|ed|s)$/, ''));
+export const words = (s) => String(s).toLowerCase().replace(/load[ -]shedding/g, 'loadshedding').replace(/['’]s\b/g, '').split(/[^\p{L}\p{N}]+/u).filter(w => w.length > 1 && !STOP.has(w)).map(w => SAME[w]?.replace(/(?<=\w{3})e$/, '') || w.replace(/(?<=\w{3})(ing|ies|es|ed|s)$/, '').replace(/(?<=\w{3})e$/, ''));
 
 /** Long texts are cut at the end of a paragraph, so each piece says one thing. */
 function pieces(text, max = 900) {
@@ -74,14 +75,14 @@ function collect() {
   for (const f of facts.list({ status: 'approved' })) if (!copied.has(f.title) && !f.importKey?.startsWith('news:')) add('fact', f.title, f.text, f.url || '');
   for (const f of facts.live()) add(f.id.startsWith('live-product') ? 'shop' : 'fact', f.title, f.text, site + (f.id.startsWith('live-product') ? '/shop' : f.id === 'live-join' ? '/register/member' : f.id.startsWith('live-event') ? '/about/events' : f.id === 'live-contact' ? '/contact' : '/campaign'), f.id.startsWith('live-product') ? 0.8 : 1.3);
   for (const p of news.listPosts().filter(x => x.status === undefined || x.status === 'published')) {
-    // Most articles end with what the party would do. That part is the party's answer and stands on its own.
+    // The assistant speaks about what is possible. So it knows the last part of an article, what the party would do, and not the complaints.
     const url = `${site}/news/latest/${p.id}`, body = plain(p.body), at = body.lastIndexOf('\n## '), last = at > 0 && /\b(boz|we|our|build one zambia)\b/i.test(body.slice(at + 4).split('\n')[0]);
-    add('article', p.title, `${p.summary || ''}\n${(last ? body.slice(0, at) : body).replace(/^#+ .*$/gm, '')}`, url, 0.8);
     if (last) add('plan', p.title, body.slice(body.indexOf('\n', at + 4)), url, 1);
   }
   for (const s of press.listStatements()) if (s.published !== false) add('article', s.title, plain(s.summary), `${site}/news/press-statements`, 0.9);
   for (const d of kv.get(DOCS) || []) if (d.approved) add('document', d.name, kv.get(`${DOCS}:${d.id}`) || '', '');
-  return list;
+  // It does not speak about other parties or their people.
+  return list.filter(x => x.kind === 'answer' || x.kind === 'document' || !OTHERS.test(`${x.title} ${x.text}`));
 }
 let index = null;
 export function forget() { index = null; }

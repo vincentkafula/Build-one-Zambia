@@ -2,16 +2,23 @@
 
 An AI assistant that represents Vincent Kafula on www.bozplans.org. Visitors speak or write, and it answers by voice with subtitles. It always says that it is an AI.
 
+## What it speaks about
+Only what is possible for Zambia: the party's plans, work, farming, roads, energy, and ending the system of tenders to middlemen and foreign firms. It does not speak about other parties, their people or earlier governments, and it insults nobody. Articles that complain about the past are not in its knowledge, only the part that says what the party would do.
+
 ## What works without any key
-- A spoken conversation in English: the visitor's browser turns speech into words and speaks the answer with its own standard voice. Speaking works in Chrome, Edge and Safari. Other browsers can write.
-- Answers taken word for word from the party's published pages, approved information, approved documents and ready answers. If nothing fits, it says so and gives the office's contact details.
+- A spoken conversation in English. The visitor's browser turns speech into words. Speaking works in Chrome, Edge and Safari. Other browsers can write.
+- **62 answers in the copied voice of Vincent Kafula.** The words are in `backend/src/data/talkAnswers.json` and the recordings in `frontend/public/voice`. `library.js` finds the right one, also when people ask it in other words. A recorded answer costs nothing.
+- Other questions are answered in writing from the party's published plans, approved documents and ready answers, and his voice says that the answer is on the screen. If nothing fits, it says so and names the office.
+- Visitors never hear the standard voice of their browser, unless an administrator switches "Speak only with the voice of Vincent Kafula" off.
 - Interrupting, repeating, subtitles, text, full screen, limits, dashboard.
+
+To change or add a recorded answer: change the text in `talkAnswers.json`, make the new recording with the voice server and put it in `frontend/public/voice`. The name of the file holds a mark of the text, and a test checks that every recording is there. Without a recording, write a ready answer in the dashboard. It comes first, in writing.
 
 ## What needs a service
 | What | Service | How to switch it on | Cost, January 2027 |
 |---|---|---|---|
 | Natural conversation, follow-up questions, other languages | Claude by Anthropic | `ANTHROPIC_API_KEY` on the backend in Railway | about $0.0005 an answer with Haiku 5.5, so about $0.50 for 1,000 answers |
-| The copied voice of Vincent Kafula | our own voice server, `tools/voice-server` | rent a computer with an NVIDIA card (8 GB), start the server behind https, set `VOICE_SERVER_URL` and `VOICE_SERVER_KEY` | the rent of the computer. Check the price of the hosting company |
+| The copied voice for every other answer | our own voice server, `tools/voice-server` | rent a computer with an NVIDIA card (8 GB), start the server behind https, set `VOICE_SERVER_URL` and `VOICE_SERVER_KEY` | the rent of the computer. Check the price of the hosting company |
 | A face that moves its lips | Tavus | see below | $0.32 to $0.37 a minute, plus the plan |
 
 ### Tavus, step by step

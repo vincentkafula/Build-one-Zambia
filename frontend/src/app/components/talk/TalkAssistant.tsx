@@ -1,10 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Maximize2, Mic, MicOff, Minimize2, PhoneOff, RotateCcw, Send, ThumbsDown, ThumbsUp, Video, Volume2, VolumeX, X } from 'lucide-react';
 import { API_BASE } from '../../lib/apiBase';
-import { canListen, isPhone, isVisitor, Listener, Speaker, voiceFor, voicesReady } from './speech';
+import { canListen, isPhone, isVisitor, Listener, Speaker, voiceFor, voicesReady, type Voice } from './speech';
 
-interface Info { on: boolean; greeting: string; photo: string | null; languages: { id: string; name: string; own: string; speech: string }[]; smart: boolean; voice: { speed: number; own: boolean }; video: boolean; minutes: number; idleSeconds: number; keep: number }
-interface Line { id: number; from: 'visitor' | 'assistant'; text: string; source?: { title: string; url: string } | null; rated?: boolean }
+interface Info { on: boolean; greeting: string; photo: string | null; languages: { id: string; name: string; own: string; speech: string }[]; smart: boolean; voice: Voice & { greeting: string | null }; video: boolean; minutes: number; idleSeconds: number; keep: number }
+interface Line { id: number; from: 'visitor' | 'assistant'; text: string; audio?: string; source?: { title: string; url: string } | null; rated?: boolean }
 type Status = 'ready' | 'connecting' | 'listening' | 'processing' | 'speaking' | 'interrupted' | 'ended';
 const LABEL: Record<Status, string> = { ready: 'Ready to talk', connecting: 'Connecting', listening: 'Listening', processing: 'Processing', speaking: 'Speaking', interrupted: 'Connection interrupted', ended: 'Conversation ended' };
 const DOT: Record<Status, string> = { ready: '#6b7280', connecting: '#EF7D00', listening: '#198A00', processing: '#EF7D00', speaking: '#007F3D', interrupted: '#DE2010', ended: '#6b7280' };
@@ -84,15 +84,16 @@ export function TalkAssistant({ onClose, onChat }: { onClose: () => void; onChat
     if (!q || !token.current) return;
     quiet(); setNote(''); setText(''); lastUse.current = Date.now();
     // "Say that again" needs no new answer.
-    if (/^(please )?(repeat( that)?|say (that|it) again|can you repeat.*|pardon|sorry\?)[.!? ]*$/i.test(q)) { const last = [...lines].reverse().find(l => l.from === 'assistant'); if (last) return sayAgain(last.text); }
+    if (/^(please )?(repeat( that)?|say (that|it) again|can you repeat.*|pardon|sorry\?)[.!? ]*$/i.test(q)) { const last = [...lines].reverse().find(l => l.from === 'assistant'); if (last) return sayAgain(last); }
     const id = ++n.current, mine = new AbortController();
     stop.current = mine;
     setLines(l => [...l, { id: ++n.current, from: 'visitor', text: q }, { id, from: 'assistant', text: '' }]);
     setCaption(''); go('processing'); now.current = '';
     if (isPhone()) listener.current?.stop();
-    let all = '', spoken = 0, source: Line['source'] = null, problem = '';
+    let all = '', spoken = 0, source: Line['source'] = null, problem = '', audio = '';
     // Each finished sentence goes to the voice at once, so it starts before the whole answer is there.
     const speakNew = (last: boolean) => {
+      if (audio) return;
       const part = all.slice(spoken), m = last ? part : (part.match(/^[\s\S]*[.!?…。！？](?=\s|$)/)?.[0] ?? '');
       if (!m.trim() || (!last && m.length < 25)) return;
       spoken += m.length; now.current = all;
@@ -108,7 +109,8 @@ export function TalkAssistant({ onClose, onChat }: { onClose: () => void; onChat
         const parts = (left + value).split('\n\n'); left = parts.pop() || '';
         for (const p of parts) {
           const e = JSON.parse(p.replace(/^data: /, ''));
-          if (e.text) { all += e.text; setLines(l => l.map(x => (x.id === id ? { ...x, text: all } : x))); speakNew(false); }
+          if (e.audio) { audio = e.audio; now.current = all; speaker.current?.play(audio); }
+          if (e.text) { all += e.text; setLines(l => l.map(x => (x.id === id ? { ...x, text: all } : x))); if (!info?.voice.own || info.voice.live) speakNew(false); }
           if (e.source) source = e.source;
           if (e.error) problem = e.error;
           if (e.ended) { end(e.error); return; }
@@ -116,7 +118,7 @@ export function TalkAssistant({ onClose, onChat }: { onClose: () => void; onChat
       }
       speakNew(true);
       if (problem && !all) throw new Error(problem);
-      setLines(l => l.map(x => (x.id === id ? { ...x, source } : x)));
+      setLines(l => l.map(x => (x.id === id ? { ...x, source, audio } : x)));
       if (!speaker.current?.speaking) rest();
     } catch (e) {
       if (mine.signal.aborted) { setLines(l => l.filter(x => x.id !== id || x.text)); return; }
@@ -125,7 +127,7 @@ export function TalkAssistant({ onClose, onChat }: { onClose: () => void; onChat
     }
   };
   const askNow = useRef(ask); askNow.current = ask;
-  const sayAgain = (t: string) => { quiet(); now.current = t; t.split(/(?<=[.!?…])\s+/).forEach(s => speaker.current?.add(s)); };
+  const sayAgain = (l: { text: string; audio?: string | null }) => { quiet(); now.current = l.text; if (l.audio) speaker.current?.play(l.audio); else l.text.split(/(?<=[.!?…])\s+/).forEach(s => speaker.current?.add(s)); if (!speaker.current?.speaking) rest(); };
 
   const openMic = async () => {
     if (!lang?.speech || !canListen()) { setNote(lang?.speech ? 'This browser cannot listen. Please use Chrome, Edge or Safari for a spoken conversation. You can write here.' : `I cannot listen to ${lang?.name} yet. You can write here.`); return false; }
@@ -156,18 +158,17 @@ export function TalkAssistant({ onClose, onChat }: { onClose: () => void; onChat
   const begin = async (withVoice: boolean) => {
     if (!info) return;
     setNote(''); setLines([]); go('connecting'); setSound(withVoice);
-    const sp = (own: { token: string } | null) => new Speaker(lang?.speech || 'en-ZA', info.voice.speed, own, () => { go('speaking'); if (micOn.current && !isPhone()) listener.current?.start(); }, () => { if (status_.current === 'speaking') rest(); });
-    const voice = sp(info.voice.own ? { token: '' } : null);
+    const voice = new Speaker(lang?.speech || 'en-ZA', info.voice, () => { go('speaking'); if (micOn.current && !isPhone()) listener.current?.start(); }, () => { if (status_.current === 'speaking') rest(); });
     voice.unlock();
     try {
       const r = await post('start', { language, agreed }), d = await r.json();
       if (!r.ok) throw new Error(d.error);
       token.current = d.token; until.current = Date.now() + info.minutes * 60_000; lastUse.current = Date.now();
-      if (info.voice.own) (voice as unknown as { own: { token: string } }).own.token = d.token;
+      voice.token = d.token;
       speaker.current = voice; voice.muted = !withVoice;
       if (withVoice) { await voicesReady(); await openMic(); if (!info.voice.own && lang && !voiceFor(lang.speech || 'en-ZA')) setNote(`Your device has no voice for ${lang.name}. I will answer in writing.`); }
       setLines([{ id: ++n.current, from: 'assistant', text: info.greeting }]);
-      if (withVoice) { go('speaking'); sayAgain(info.greeting); } else rest();
+      if (withVoice) { go('listening'); sayAgain({ text: info.greeting, audio: info.voice.greeting }); } else rest();
     } catch (e) { go('ready'); setNote((e as Error).message || 'I could not start. Please try again.'); }
   };
   const startVideo = async () => {
@@ -205,7 +206,7 @@ export function TalkAssistant({ onClose, onChat }: { onClose: () => void; onChat
             <h2 className="text-xl font-bold mb-2" style={OSWALD}>Talk with the AI assistant of Vincent Kafula</h2>
             {note && <p role="alert" className="mb-3 p-3 rounded-lg text-sm" style={{ backgroundColor: '#fee2e2', color: '#991b1b' }}>{note}</p>}
             {info && !info.on ? <p className="text-sm">The assistant is switched off at the moment. You can use the website chat.</p> : <>
-              <p className="text-sm mb-4">Ask about the party, its plans and how to take part. You speak with a computer, not with Vincent Kafula himself.</p>
+              <p className="text-sm mb-4">Ask about the party, its plans and how to take part. {info?.voice.own ? 'You hear his voice, made with a computer. He is not here live.' : 'You speak with a computer, not with Vincent Kafula himself.'}</p>
               {info && info.languages.length > 1 && <label className="block text-sm font-semibold mb-3">Language<select value={language} onChange={e => setLanguage(e.target.value)} className="mt-1 w-full px-3 py-2.5 rounded-lg border border-gray-300 bg-white text-base font-normal">{info.languages.map(l => <option key={l.id} value={l.id}>{l.own}{l.speech ? '' : ' (in writing)'}</option>)}</select></label>}
               <div className="grid gap-2">
                 <button type="button" disabled={!info || status === 'connecting'} onClick={() => begin(true)} className="flex items-center justify-center gap-2 px-4 py-3.5 rounded-lg text-white font-semibold disabled:opacity-60" style={{ backgroundColor: GREEN }}><Mic className="w-5 h-5" />{status === 'connecting' ? 'Connecting...' : 'Start talking'}</button>
@@ -224,7 +225,7 @@ export function TalkAssistant({ onClose, onChat }: { onClose: () => void; onChat
                   <p className={`rounded-2xl px-3.5 py-2.5 break-words ${big ? 'text-lg' : 'text-sm'}`} style={l.from === 'visitor' ? { backgroundColor: GREEN, color: '#fff' } : { backgroundColor: '#fff', color: '#111827', border: '1px solid #dbe9e1' }}>{l.text}</p>
                   {l.source && <a href={l.source.url} target="_blank" rel="noreferrer" className="block mt-1 text-xs underline" style={{ color: GREEN }}>Read more: {l.source.title}</a>}
                   {l.source !== undefined && <div className="flex items-center gap-1 mt-1">
-                    <button type="button" aria-label="Say it again" title="Say it again" onClick={() => sayAgain(l.text)} className="p-1.5 text-gray-600"><RotateCcw className="w-4 h-4" /></button>
+                    <button type="button" aria-label="Say it again" title="Say it again" onClick={() => sayAgain(l)} className="p-1.5 text-gray-600"><RotateCcw className="w-4 h-4" /></button>
                     {l.rated ? <span className="text-xs text-gray-600">Thank you</span> : <><button type="button" aria-label="Good answer" title="Good answer" onClick={() => rate(l, true)} className="p-1.5 text-gray-600"><ThumbsUp className="w-4 h-4" /></button><button type="button" aria-label="Bad answer" title="Bad answer" onClick={() => rate(l, false)} className="p-1.5 text-gray-600"><ThumbsDown className="w-4 h-4" /></button></>}
                   </div>}
                 </div>

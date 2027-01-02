@@ -65,53 +65,61 @@ export function voiceFor(lang: string) {
   return [...same].sort((a, b) => score(b) - score(a))[0];
 }
 
-/** Speaks sentence after sentence. New sentences can be added while it speaks, and it can be stopped at any moment. */
+export interface Voice { speed: number; /** Only the voice of Vincent Kafula may be heard. */ own: boolean; /** The voice server can speak any sentence. */ live: boolean }
+/**
+ * Plays recordings and speaks sentences, one after the other. More can be added
+ * while it speaks, and it can be stopped at any moment. With `own` nobody hears
+ * the standard voice of the browser: a sentence without a recording stays in writing.
+ */
 export class Speaker {
-  private queue: { text: string; audio: Promise<Blob | null> | null }[] = [];
+  private queue: { text: string; sound: Promise<string | null> | null }[] = [];
   private busy = false;
   private round = 0;
   private audio: HTMLAudioElement | null = null;
   private waker = 0;
   muted = false;
-  constructor(private lang: string, private speed: number, private own: { token: string } | null, private started: (text: string) => void, private idle: () => void) {}
+  token = '';
+  constructor(private lang: string, private voice: Voice, private started: () => void, private idle: () => void) {}
   /** Phones allow sound only after a touch. Call this from the button that starts the conversation. */
   unlock() {
-    if (canSpeak()) { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; speechSynthesis.speak(u); }
-    if (this.own) { this.audio = new Audio('data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA='); this.audio.play().catch(() => {}); }
+    if (!this.voice.own && canSpeak()) { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; speechSynthesis.speak(u); }
+    this.audio = new Audio('data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA='); this.audio.play().catch(() => {});
   }
   get speaking() { return this.busy || this.queue.length > 0; }
+  /** A recording that is already on the website. */
+  play(url: string) { if (!this.muted) this.push({ text: '', sound: Promise.resolve(url) }); }
   add(text: string) {
     const t = text.trim();
-    if (!t || this.muted) return;
-    const own = this.own;
-    this.queue.push({ text: t, audio: own ? fetch(`${API_BASE}/talk/speak`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ token: own.token, text: t }) }).then(r => (r.status === 200 ? r.blob() : null)).catch(() => null) : null });
-    if (!this.busy) this.next();
+    if (!t || this.muted || (this.voice.own && !this.voice.live)) return;
+    this.push({ text: t, sound: this.voice.live ? fetch(`${API_BASE}/talk/speak`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ token: this.token, text: t }) }).then(async r => (r.status === 200 ? URL.createObjectURL(await r.blob()) : null)).catch(() => null) : null });
   }
+  private push(item: { text: string; sound: Promise<string | null> | null }) { this.queue.push(item); if (!this.busy) this.next(); }
   stop() {
     this.round++; this.queue = []; this.busy = false; clearInterval(this.waker);
     if (canSpeak()) speechSynthesis.cancel();
-    this.audio?.pause();
+    if (this.audio) { this.audio.onended = this.audio.onerror = null; this.audio.pause(); }
   }
   private async next() {
     const item = this.queue.shift(), round = this.round;
     if (!item) { this.busy = false; this.idle(); return; }
     this.busy = true;
     const on = () => round === this.round;
-    const sound = await item.audio;
+    const sound = await item.sound;
     if (!on()) return;
     const ended = () => { clearInterval(this.waker); if (on()) this.next(); };
     if (sound) {
-      const url = URL.createObjectURL(sound), a = this.audio ||= new Audio();
-      a.src = url; a.onended = a.onerror = () => { URL.revokeObjectURL(url); ended(); };
-      this.started(item.text);
+      const a = this.audio ||= new Audio();
+      a.src = sound; a.playbackRate = a.defaultPlaybackRate = this.voice.speed;
+      a.onended = a.onerror = () => { if (sound.startsWith('blob:')) URL.revokeObjectURL(sound); ended(); };
+      this.started();
       a.play().catch(ended);
       return;
     }
-    const v = voiceFor(this.lang);
-    if (!canSpeak() || !v) { this.started(item.text); window.setTimeout(ended, Math.min(7000, 800 + item.text.length * 45)); return; }
+    const v = this.voice.own ? null : voiceFor(this.lang);
+    if (!canSpeak() || !v) { ended(); return; }
     const u = new SpeechSynthesisUtterance(item.text);
-    u.voice = v; u.lang = v.lang; u.rate = this.speed; u.onend = u.onerror = ended;
-    this.started(item.text);
+    u.voice = v; u.lang = v.lang; u.rate = this.voice.speed; u.onend = u.onerror = ended;
+    this.started();
     speechSynthesis.speak(u);
     // Some browsers fall asleep in the middle of a sentence, or never report its end.
     let quiet = 0;

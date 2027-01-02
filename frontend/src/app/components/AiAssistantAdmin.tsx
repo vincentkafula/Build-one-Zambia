@@ -8,7 +8,7 @@ interface Settings { on: boolean; greeting: string; style: string; languages: st
 interface Doc { id: string; name: string; length: number; approved: boolean; addedBy: string; addedAt: string; start: string }
 interface Answer { id: string; question: string; answer: string }
 interface Data {
-  settings: Settings; languages: Record<string, Lang>; photo: string | null; knowledge: { texts: number; kinds: Record<string, number>; at: string }; documents: Doc[]; answers: Answer[]; talking: number;
+  settings: Settings; languages: Record<string, Lang>; photo: string | null; knowledge: { texts: number; kinds: Record<string, number>; at: string }; documents: Doc[]; answers: Answer[]; recorded: { id: string; text: string; ask: string[]; audio: string }[]; talking: number;
   month: { talks: number; questions: number; known: number; unknown: number; ms: number; usd: number; videoSeconds: number; good: number; bad: number; topics: [string, number][]; languages: Record<string, number>; problems: { at: string; text: string }[]; days: { date: string; talks: number; questions: number }[] };
   services: { brain: { name: string; ready: boolean; model: string }; voice: { name: string; ready: boolean }; video: { name: string; ready: boolean; perMinute: number } };
   kept: { id: string; at: string; language: string; messages: { from: string; text: string }[] }[];
@@ -63,7 +63,7 @@ export function AiAssistantAdmin() {
         <Card title="Services">
           <ul className="divide-y divide-gray-100">
             <Ready ok={d.services.brain.ready} name="Natural conversation">{d.services.brain.ready ? `${d.services.brain.name}, model ${d.services.brain.model}.` : 'Without it the assistant reads fitting parts of your pages, in English only. To connect it, add ANTHROPIC_API_KEY on the server.'}</Ready>
-            <Ready ok={d.services.voice.ready} name="Voice of Vincent Kafula">{d.services.voice.ready ? 'Your own voice server answers.' : 'The visitor hears the standard voice of his own browser. To connect it, rent a computer with a graphics card and follow the setup guide.'}</Ready>
+            <Ready ok={d.services.voice.ready} name="Voice server">{d.services.voice.ready ? 'Your own voice server answers.' : `${d.recorded.length} answers are recorded in his voice and work now. With a voice server he can also speak every other answer. For that, rent a computer with a graphics card and follow the setup guide.`}</Ready>
             <Ready ok={d.services.video.ready} name="Moving face">{d.services.video.ready ? `${d.services.video.name}, about $${d.services.video.perMinute} a minute.` : 'The visitor sees the photo. Tavus can make it move, after it gives the party written permission.'}</Ready>
           </ul>
         </Card>
@@ -76,6 +76,10 @@ export function AiAssistantAdmin() {
       {tab === 'Knowledge' && <>
         <Card title="What the assistant knows">
           <p className="text-sm text-gray-800">{d.knowledge.texts} pieces of text from your plans, news articles, press statements, events, shop and approved documents. New and changed pages are added by themselves within five minutes.</p>
+        </Card>
+        <Card title={`Recorded answers (${d.recorded.length})`}>
+          <p className="text-sm text-gray-700 mb-3">These answers were written from the party's plans and recorded in the voice of Vincent Kafula. To change one, write a ready answer with the same question below. It then comes first, in writing.</p>
+          <ul className="max-h-96 overflow-y-auto divide-y divide-gray-100">{d.recorded.map(r => <li key={r.id} className="py-3 text-sm text-gray-900"><strong className="block">{r.ask[0] || r.id}</strong><p className="my-1">{r.text}</p><audio controls preload="none" src={r.audio} className="h-9 w-full max-w-sm" /></li>)}</ul>
         </Card>
         <Card title="Documents" action={<label className="px-4 py-2.5 rounded-lg text-sm font-semibold text-white cursor-pointer" style={{ backgroundColor: GREEN }}>{busy === 'file' ? 'Reading...' : 'Add a document'}<input type="file" className="sr-only" accept=".pdf,.docx,.xlsx,.txt,.md,.csv" onChange={e => { addFile(e.target.files?.[0]); e.target.value = ''; }} /></label>}>
           <p className="text-sm text-gray-700 mb-3">PDF, Word, Excel or text, up to 15 MB. Everybody can hear what is in an approved document, so never add private papers.</p>
@@ -102,7 +106,7 @@ export function AiAssistantAdmin() {
             <Field label="First words" hint="They must say that this is an AI assistant."><textarea className={field} rows={4} maxLength={400} value={s.greeting} onChange={e => setS({ ...s, greeting: e.target.value })} /></Field>
             <Field label="Personality" hint="How it should sound. The safety rules always stay."><textarea className={field} rows={3} maxLength={600} value={s.style} onChange={e => setS({ ...s, style: e.target.value })} /></Field>
             <Field label={`Speaking speed: ${s.voice.speed.toFixed(2)}`}><input type="range" min={0.7} max={1.3} step={0.05} value={s.voice.speed} onChange={e => setS({ ...s, voice: { ...s.voice, speed: Number(e.target.value) } })} className="w-full" /></Field>
-            <label className="flex items-start gap-2 text-sm text-gray-900"><input type="checkbox" className="mt-1" checked={s.voice.own} onChange={e => setS({ ...s, voice: { ...s.voice, own: e.target.checked } })} /><span>Use the copied voice of Vincent Kafula when the voice server is connected.</span></label>
+            <label className="flex items-start gap-2 text-sm text-gray-900"><input type="checkbox" className="mt-1" checked={s.voice.own} onChange={e => setS({ ...s, voice: { ...s.voice, own: e.target.checked } })} /><span>Speak only with the voice of Vincent Kafula. Recorded answers are heard, all other answers are in writing until the voice server is connected. If you switch this off, visitors hear the standard voice of their browser.</span></label>
             <div><Btn busy={busy === 'save'} onClick={() => save({ greeting: s.greeting, style: s.style, voice: s.voice })}>Save</Btn></div>
           </div>
         </Card>
