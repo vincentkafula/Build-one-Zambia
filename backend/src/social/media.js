@@ -63,7 +63,10 @@ export async function serve(req, res) {
   if (m?.file) return void res.sendFile(m.file, { maxAge: '1y', immutable: true, headers: { 'Content-Type': m.mime, 'X-Content-Type-Options': 'nosniff' } }, (e) => { if (e && !res.headersSent) res.status(404).json({ error: 'Not found' }); });
   const data = m && await blobs.get(m.id);
   if (!data) return res.status(404).json({ error: 'Not found' });
-  res.set({ 'Content-Type': m.mime, 'Cache-Control': 'public, max-age=31536000, immutable', 'Accept-Ranges': 'bytes', 'X-Content-Type-Options': 'nosniff' });
+  send(req, res, m.mime, data);
+}
+export function send(req, res, mime, data) {
+  res.set({ 'Content-Type': mime, 'Cache-Control': 'public, max-age=31536000, immutable', 'Accept-Ranges': 'bytes', 'X-Content-Type-Options': 'nosniff' });
   const range = /^bytes=(\d+)-(\d*)$/.exec(req.headers.range || '');
   if (!range) return res.send(data);
   const from = Number(range[1]), to = Math.min(range[2] ? Number(range[2]) : data.length - 1, data.length - 1);

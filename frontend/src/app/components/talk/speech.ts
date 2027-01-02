@@ -1,4 +1,5 @@
-import type { Face } from './face';
+/** A picture that speaks: the live face of Anam, or his own recordings. */
+export interface Screen { takes(url: string): boolean; say(url: string, started: () => void, ended: () => void): Promise<void>; stop(): void; close(): void }
 import { API_BASE } from '../../lib/apiBase';
 
 /* Listening and speaking with what the visitor's own browser offers. */
@@ -79,9 +80,12 @@ export class Speaker {
   private audio: HTMLAudioElement | null = null;
   private waker = 0;
   muted = false;
+  private low = false;
+  /** Silent, but the picture goes on. */
+  hush(on: boolean) { this.low = on; if (this.audio) this.audio.muted = on; }
   token = '';
-  /** In a video call the moving face speaks instead of the loudspeaker element. */
-  face: Face | null = null;
+  /** In a video call the moving picture speaks instead of the loudspeaker element. */
+  face: Screen | null = null;
   constructor(private lang: string, private voice: Voice, private started: () => void, private idle: () => void) {}
   /** Phones allow sound only after a touch. Call this from the button that starts the conversation. */
   unlock() {
@@ -111,14 +115,14 @@ export class Speaker {
     const sound = await item.sound;
     if (!on()) return;
     const ended = () => { clearInterval(this.waker); if (on()) this.next(); };
-    if (sound && this.face) {
+    if (sound && this.face?.takes(sound)) {
       const drop = () => { if (sound.startsWith('blob:')) URL.revokeObjectURL(sound); };
       this.face.say(sound, this.started, () => { drop(); ended(); }).catch(() => { drop(); ended(); });
       return;
     }
     if (sound) {
       const a = this.audio ||= new Audio();
-      a.src = sound; a.playbackRate = a.defaultPlaybackRate = this.voice.speed;
+      a.src = sound; a.muted = this.low; a.playbackRate = a.defaultPlaybackRate = this.voice.speed;
       a.onended = a.onerror = () => { if (sound.startsWith('blob:')) URL.revokeObjectURL(sound); ended(); };
       this.started();
       a.play().catch(ended);

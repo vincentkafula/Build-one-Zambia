@@ -1,21 +1,23 @@
 import { useCallback, useEffect, useState } from 'react';
 import { api, Btn, Card, Empty, Field, field, GREEN, Loading, Notice, OSWALD, RED, useAct, when } from './social/kit';
+import { OwnVideos, type ClipItem } from './OwnVideos';
 import { API_BASE } from '../lib/apiBase';
 
 interface Lang { name: string; own: string; speech: string }
 interface Limits { minutes: number; idleSeconds: number; questionsPerDay: number; questionsPerConversation: number; dollarsPerMonth: number; videoMinutesPerMonth: number }
-interface Settings { on: boolean; greeting: string; style: string; languages: string[]; voice: { speed: number; own: boolean }; video: { on: boolean; permission: { by: string; at: string } | null }; limits: Limits; keep: { on: boolean; days: number }; learn: { on: boolean } }
+interface Settings { on: boolean; greeting: string; style: string; languages: string[]; voice: { speed: number; own: boolean }; video: { on: boolean; permission: { by: string; at: string } | null }; limits: Limits; keep: { on: boolean; days: number }; learn: { on: boolean }; clips: { on: boolean } }
 interface Doc { id: string; name: string; length: number; approved: boolean; addedBy: string; addedAt: string; start: string }
 interface Answer { id: string; question: string; answer: string }
 interface Lesson { id: string; topic: string; ask: string[]; text: string; open?: boolean; own?: boolean; status: 'waiting' | 'yes' | 'no'; by: string | null }
 interface Data {
+  clips: { ready: boolean; size: number; items: ClipItem[] };
   training: Lesson[]; missed: { id: string; question: string; count: number; last: string }[];
   settings: Settings; languages: Record<string, Lang>; photo: string | null; knowledge: { texts: number; kinds: Record<string, number>; at: string }; documents: Doc[]; answers: Answer[]; recorded: { id: string; text: string; ask: string[]; audio: string }[]; talking: number;
   month: { talks: number; questions: number; known: number; unknown: number; ms: number; usd: number; videoSeconds: number; good: number; bad: number; topics: [string, number][]; languages: Record<string, number>; problems: { at: string; text: string }[]; days: { date: string; talks: number; questions: number }[] };
   services: { brain: { name: string; ready: boolean; model: string }; voice: { name: string; ready: boolean }; video: { name: string; ready: boolean; perMinute: number; rule: string; allowed: boolean; hasKey: boolean } };
   kept: { id: string; at: string; language: string; messages: { from: string; text: string }[] }[];
 }
-const TABS = ['Overview', 'Training', 'Knowledge', 'Voice and face', 'Limits and privacy'] as const;
+const TABS = ['Overview', 'Training', 'My videos', 'Knowledge', 'Voice and face', 'Limits and privacy'] as const;
 const LIMITS: [keyof Limits, string, string][] = [
   ['minutes', 'Minutes for one conversation', '1 to 30'], ['idleSeconds', 'Ends after this many quiet seconds', '30 to 300'], ['questionsPerConversation', 'Questions in one conversation', '5 to 200'],
   ['questionsPerDay', 'Questions a day, all visitors together', '0 to 20000'], ['dollarsPerMonth', 'Dollars a month for the answers and the face', 'After this, it answers from your pages only, which is free'], ['videoMinutesPerMonth', 'Minutes a month for the moving face', '0 to 5000'],
@@ -96,7 +98,8 @@ export function AiAssistantAdmin() {
         </Card>
         <Card title="Services">
           <ul className="divide-y divide-gray-100">
-            <Ready ok={d.services.brain.ready} name="Natural conversation">{d.services.brain.ready ? `${d.services.brain.name}, model ${d.services.brain.model}.` : 'Without it the assistant reads fitting parts of your pages, in English only. To connect it, add ANTHROPIC_API_KEY on the server.'}</Ready>
+            <Ready ok={s.clips.on && d.clips.ready} name="Video conversation with your own recordings">{d.clips.ready ? (s.clips.on ? 'Visitors can start a video conversation.' : 'Ready. Switch it on under My videos.') : 'Record your answers under My videos. This needs no other company.'}</Ready>
+            <Ready ok={d.services.brain.ready} name="Natural conversation">{d.services.brain.ready ? <>{d.services.brain.name}, model {d.services.brain.model}. The key is on the server. Test it to see if it works and has credit. <span className="block mt-2"><Btn small outline busy={busy === 'test'} onClick={() => send('test', 'POST', '/test', {}, 'Claude answers. The natural conversation works.')}>Test it now</Btn></span></> : 'Without it the assistant reads fitting parts of your pages, in English only. To connect it, add ANTHROPIC_API_KEY on the server.'}</Ready>
             <Ready ok={d.services.voice.ready} name="Voice server">{d.services.voice.ready ? 'Your own voice server answers.' : `${d.recorded.length} answers are recorded in his voice and work now. With a voice server he can also speak every other answer. For that, rent a computer with a graphics card and follow the setup guide.`}</Ready>
             <Ready ok={d.services.video.ready} name="Live video call">{d.services.video.ready ? `${d.services.video.name}, about $${d.services.video.perMinute} a minute.` : 'Visitors see the photo. Anam can make it a live video call. Set it up under Voice and face.'}</Ready>
           </ul>
@@ -108,6 +111,8 @@ export function AiAssistantAdmin() {
       </>}
 
       {tab === 'Training' && <Training d={d} learn={s.learn.on} send={send} save={save} busy={busy} write={q => { setQa({ id: '', question: q, answer: '' }); setTab('Knowledge'); }} />}
+
+      {tab === 'My videos' && <OwnVideos items={d.clips.items} ready={d.clips.ready} on={s.clips.on} size={d.clips.size} busy={busy} onSwitch={on => save({ clips: { on } }, on ? 'The video conversation is on.' : 'The video conversation is off.')} onRemove={id => send(id, 'DELETE', `/clips/${id}`, undefined, 'Deleted.')} onData={(x, done) => act('clip', async () => { take(x as Data); return done; })} />}
 
       {tab === 'Knowledge' && <>
         <Card title="What the assistant knows">

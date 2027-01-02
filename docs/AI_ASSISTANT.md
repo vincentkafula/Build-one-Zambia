@@ -23,7 +23,21 @@ To change or add a recorded answer: change the text in `talkAnswers.json`, make 
 4. Switch on "Questions it could not answer". Each week, write the answers to the questions asked most. Each answer works at once.
 5. With `ANTHROPIC_API_KEY` the assistant uses what it learned for questions in any words. Without the key it only finds questions that are close to the prepared ones.
 
-The lessons have no recording. They are shown in writing until a voice server is connected.
+The lessons have no recording. They are shown in writing until he records them under My videos or a voice server is connected.
+
+## The video conversation with his own recordings, step by step
+
+This needs no other company and no key. Nothing in the picture is made by a computer.
+
+1. Dashboard, AI Assistant, **My videos**. Use Chrome, Edge or Safari on a computer, in a quiet room with light on the face. Use the same place and clothes for all videos.
+2. Record **Listening quietly**: 20 seconds without speaking. It is shown while a visitor speaks.
+3. Record **Your welcome**, then as many answers as you like. The words stand next to the camera. Change them first if they do not sound like you. The saved words are the subtitles.
+4. **Switch the video conversation on**. Visitors then see "Start video call".
+
+- An approved lesson appears in the list too. If an approved answer is changed later, its old video is not used until it is recorded again.
+- A question without a video is answered with the copied voice or in writing, and the picture stays quiet. The label on the picture always says which of the two it is.
+- The videos are in the table `boz_media`, at most 30 MB each and 1.5 GB together. Watch the size of the database volume in Railway.
+- Code: `backend/src/talk/clips.js`, `frontend/src/app/components/talk/clips.ts`, `frontend/src/app/components/OwnVideos.tsx`.
 
 ## What needs a service
 | What | Service | How to switch it on | Cost, January 2027 |
@@ -68,6 +82,9 @@ Rules change. Read them before every new service.
 - There is no new database table and nothing to migrate. Settings, documents and daily numbers are in `boz_kv`.
 - **No vector database.** The website is a few hundred short texts. A word search (BM25) finds them in a few milliseconds and costs nothing. With thousands of long documents, change `search` in `knowledge.js` to pgvector.
 - **No WebRTC of our own.** The browser listens and speaks by itself, and answers arrive as a stream. WebRTC comes with the moving face.
+
+## If Claude does not answer
+Overview, **Test it now** shows the reason in plain words, for example that the account has no credit. While it fails, the assistant answers from the approved answers and pages, and tries Claude again after five minutes.
 
 ## Safety
 - Keys stay on the server. Each conversation has its own random code that ends with it.
