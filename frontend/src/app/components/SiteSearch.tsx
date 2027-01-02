@@ -46,7 +46,7 @@ const PAGES: SearchItem[] = [
 ];
 
 const MALE_CANDIDATES: SearchItem[] = [
-  { id: 'kafula', title: 'Vincent Kafula', description: 'Presidential Candidate of Build One Zambia · Economic Empowerment & National Unity', path: '/home/male', category: 'Male Candidates', keywords: ['vincent', 'kafula', 'president', 'presidential', 'economics', 'ndola'] },
+  { id: 'kafula', title: 'Vincent Kafula', description: 'Presidential Candidate of Build One Zambia · Economic Empowerment & National Unity', path: '/vincent-kafula', category: 'Candidates', keywords: ['vincent', 'kafula', 'president', 'presidential', 'economics', 'ndola'] },
 ];
 
 const POLICIES: SearchItem[] = [

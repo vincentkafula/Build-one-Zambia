@@ -51,7 +51,7 @@ export function HeroPortrait() {
             <img
               key={src}
               src={src}
-              alt={i === index ? 'Build One Zambia' : ''}
+              alt={i === index ? 'Vincent Kafula, founder of Build One Zambia' : ''}
               aria-hidden={i !== index}
               data-on={i === index}
               width={900}

@@ -6,9 +6,10 @@ import bozLogo from '../../assets/photos/One_Zambia_Logo.png';
 import { SiteSearch } from './SiteSearch';
 
 const ABOUT_DROPDOWN = [
+  { label: 'Vincent Kafula',    path: '/vincent-kafula',     desc: 'Our founder and presidential candidate' },
   { label: 'Leadership',        path: '/about#leadership',   desc: 'Our national, provincial, district and branch leaders' },
   { label: 'Events',            path: '/about/events',       desc: 'Rallies, forums and summits, past and upcoming' },
-  { label: 'Male Candidates',   path: '/home/male',          desc: 'Meet Vincent Kafula, our presidential candidate' },
+  { label: 'Male Candidates',   path: '/home/male',          desc: 'The men who stand for our party' },
   { label: 'Female Candidates', path: '/home/female',        desc: 'To be announced' },
   { label: 'Opportunities',     path: '/home/opportunities', desc: 'Membership, cooperatives & internships' },
   { label: 'Contact',           path: '/contact',            desc: 'Get in touch with Build One Zambia' },

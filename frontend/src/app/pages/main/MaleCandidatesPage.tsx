@@ -179,6 +179,7 @@ export function MaleCandidatesPage() {
                   <blockquote className="mb-8 pl-5 py-1" style={{ borderLeft: `4px solid ${O}` }}>
                     <p style={{ fontFamily: 'Georgia, serif', fontSize: '1rem', color: NAVY, lineHeight: 1.75 }}>{c.quote}</p>
                   </blockquote>
+              <Link to="/vincent-kafula" className="mb-8 inline-flex items-center gap-2 font-semibold underline" style={{ color: O_TEXT }}>Read more about Vincent Kafula <ArrowRight className="w-4 h-4" /></Link>
               <div className="flex items-center justify-between flex-wrap gap-6">
                 <div>
                   <p style={{ fontFamily: 'Oswald, sans-serif', fontSize: '1.1rem', color: O_TEXT, letterSpacing: '0.04em' }}>

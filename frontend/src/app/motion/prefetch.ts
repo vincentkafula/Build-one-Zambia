@@ -10,6 +10,7 @@ const PAGES: Record<string, () => Promise<unknown>> = {
   '/contact': () => import('../pages/main/ContactDonatePage'),
   '/donate': () => import('../pages/main/DonatePage'),
   '/shop': () => import('../pages/main/ShopPage'),
+  '/vincent-kafula': () => import('../pages/main/VincentKafulaPage'),
   '/home/male': () => import('../pages/main/MaleCandidatesPage'),
   '/home/female': () => import('../pages/main/FemaleCandidatesPage'),
   '/home/opportunities': () => import('../pages/main/OpportunitiesPage'),
