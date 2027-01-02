@@ -6,6 +6,7 @@
  * Before you add a service, read its rules about politics. In January 2027
  * OpenAI, HeyGen and ElevenLabs did not allow campaign use, so they are not here.
  */
+import { kv } from '../db.js';
 const env = (k) => process.env[k] || '';
 const fail = (what, r, text) => { console.error(`[talk] ${what} ${r.status} ${String(text).slice(0, 300)}`); return new Error(`${what} answered ${r.status}`); };
 
@@ -78,4 +79,36 @@ const tavus = {
   end(id) { return this.call(`/conversations/${encodeURIComponent(id)}/end`); },
 };
 
-export const brain = claude, voice = ownVoice, video = tavus;
+// Anam moves the face of the photo to sound that we send: the recordings in the voice of Vincent Kafula.
+// The browser of the visitor sends that sound, so Anam never gets the visitor's own voice or camera.
+// Its rules (January 2027) forbid campaign use of its stock actors, not of a person's own face.
+// They also forbid propaganda and disinformation, and the visitor must be told that it is an AI.
+const FACE = 'boz:talk:face';
+const anam = {
+  name: 'Anam', hasKey: () => !!env('ANAM_API_KEY'), face: () => env('ANAM_AVATAR_ID') || kv.get(FACE)?.id || '',
+  ready() { return !!(this.hasKey() && this.face()); },
+  perMinute: () => Number(env('ANAM_PRICE_MINUTE')) || 0.16,
+  rule: 'Anam forbids propaganda and false information, and its stock actors may not be used for politics. Your own face may be used when you agree. Confirm that this is your own face, that you agree that Anam makes it move, and that you have read its rules.',
+  async call(path, body) {
+    const r = await fetch(`${env('ANAM_API_URL') || 'https://api.anam.ai'}/v1${path}`, { method: 'POST', signal: AbortSignal.timeout(path === '/avatars' ? 120_000 : 15_000), headers: { Authorization: `Bearer ${env('ANAM_API_KEY')}`, 'content-type': 'application/json' }, body: JSON.stringify(body) });
+    const text = await r.text();
+    if (!r.ok) throw fail('Anam', r, text);
+    try { return JSON.parse(text); } catch { return {}; }
+  },
+  async makeFace(imageUrl) {
+    const a = await this.call('/avatars', { displayName: 'Vincent Kafula', imageUrl });
+    if (!/^[\w-]{8,64}$/.test(a.id || '')) throw new Error('Anam gave no face');
+    kv.set(FACE, { id: a.id, at: new Date().toISOString() });
+  },
+  async start({ seconds }) {
+    const d = await this.call('/auth/session-token', { personaConfig: { avatarId: this.face(), enableAudioPassthrough: true, maxSessionLengthSeconds: Math.max(30, seconds) } });
+    if (!d.sessionToken) throw new Error('Anam gave no session');
+    return { session: d.sessionToken };
+  },
+};
+tavus.rule = 'Tavus allows political use only with its written permission. Confirm here only if you have that permission in writing.';
+
+// Tavus is used only when its keys are there and those of Anam are not.
+const face = () => (tavus.ready() && !anam.hasKey() ? tavus : anam);
+export const video = new Proxy({}, { get: (_, k) => { const p = face(), v = p[k]; return typeof v === 'function' ? v.bind(p) : v; } });
+export const brain = claude, voice = ownVoice;

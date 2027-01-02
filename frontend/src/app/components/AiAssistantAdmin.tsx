@@ -10,7 +10,7 @@ interface Answer { id: string; question: string; answer: string }
 interface Data {
   settings: Settings; languages: Record<string, Lang>; photo: string | null; knowledge: { texts: number; kinds: Record<string, number>; at: string }; documents: Doc[]; answers: Answer[]; recorded: { id: string; text: string; ask: string[]; audio: string }[]; talking: number;
   month: { talks: number; questions: number; known: number; unknown: number; ms: number; usd: number; videoSeconds: number; good: number; bad: number; topics: [string, number][]; languages: Record<string, number>; problems: { at: string; text: string }[]; days: { date: string; talks: number; questions: number }[] };
-  services: { brain: { name: string; ready: boolean; model: string }; voice: { name: string; ready: boolean }; video: { name: string; ready: boolean; perMinute: number } };
+  services: { brain: { name: string; ready: boolean; model: string }; voice: { name: string; ready: boolean }; video: { name: string; ready: boolean; perMinute: number; rule: string; allowed: boolean; hasKey: boolean } };
   kept: { id: string; at: string; language: string; messages: { from: string; text: string }[] }[];
 }
 const TABS = ['Overview', 'Knowledge', 'Voice and face', 'Limits and privacy'] as const;
@@ -64,7 +64,7 @@ export function AiAssistantAdmin() {
           <ul className="divide-y divide-gray-100">
             <Ready ok={d.services.brain.ready} name="Natural conversation">{d.services.brain.ready ? `${d.services.brain.name}, model ${d.services.brain.model}.` : 'Without it the assistant reads fitting parts of your pages, in English only. To connect it, add ANTHROPIC_API_KEY on the server.'}</Ready>
             <Ready ok={d.services.voice.ready} name="Voice server">{d.services.voice.ready ? 'Your own voice server answers.' : `${d.recorded.length} answers are recorded in his voice and work now. With a voice server he can also speak every other answer. For that, rent a computer with a graphics card and follow the setup guide.`}</Ready>
-            <Ready ok={d.services.video.ready} name="Moving face">{d.services.video.ready ? `${d.services.video.name}, about $${d.services.video.perMinute} a minute.` : 'The visitor sees the photo. Tavus can make it move, after it gives the party written permission.'}</Ready>
+            <Ready ok={d.services.video.ready} name="Live video call">{d.services.video.ready ? `${d.services.video.name}, about $${d.services.video.perMinute} a minute.` : 'Visitors see the photo. Anam can make it a live video call. Set it up under Voice and face.'}</Ready>
           </ul>
         </Card>
         <div className="grid lg:grid-cols-2 gap-5">
@@ -120,11 +120,15 @@ export function AiAssistantAdmin() {
             <img src={d.photo ? `${API_BASE}/talk/photo?v=${encodeURIComponent(d.photo)}` : '/images/ai-assistant.webp'} alt="The picture visitors see" className="w-48 rounded-xl" />
             <div className="flex-1 min-w-60 space-y-4 text-sm text-gray-900">
               <div className="flex flex-wrap gap-2"><label className="px-4 py-2.5 rounded-lg text-sm font-semibold cursor-pointer" style={{ border: `1.5px solid ${GREEN}`, color: GREEN }}>{busy === 'photo' ? 'One moment...' : 'Change the picture'}<input type="file" accept="image/*" className="sr-only" onChange={e => { addPhoto(e.target.files?.[0]); e.target.value = ''; }} /></label>{d.photo && <Btn outline onClick={() => send('photo', 'PUT', '/photo', { photo: '' }, 'The first picture is back.')}>Use the first picture</Btn>}</div>
-              <div><p className="font-semibold mb-1">Moving face with Tavus</p><p className="text-gray-700 mb-3">Tavus allows political use only with its written permission. Confirm here only if you have that permission in writing.</p>
-                {s.video.permission ? <p className="mb-3">Permission confirmed by {s.video.permission.by}, {when(s.video.permission.at)}. <button type="button" className="underline" style={{ color: RED }} onClick={() => save({ video: { permission: false } }, 'Withdrawn. The moving face is off.')}>Withdraw</button></p>
-                  : <Btn outline onClick={() => confirm('Do you have the written permission of Tavus for a political party?') && save({ video: { permission: true } }, 'Confirmed.')}>We have written permission</Btn>}
-                {s.video.permission && <Btn color={s.video.on ? RED : GREEN} disabled={!d.services.video.ready} onClick={() => save({ video: { on: !s.video.on } })}>{s.video.on ? 'Switch the moving face off' : 'Switch the moving face on'}</Btn>}
-                {s.video.permission && !d.services.video.ready && <div className="mt-3"><Notice>The keys for Tavus are not on the server yet. See the setup guide.</Notice></div>}
+              <div><p className="font-semibold mb-1">Live video call with {d.services.video.name}</p>
+                {!d.services.video.hasKey && <div className="mb-3"><Notice>Step 1: put the key of Anam on the server in Railway, with the name ANAM_API_KEY. The setup guide shows how.</Notice></div>}
+                <p className="text-gray-700 mb-3">{d.services.video.rule}</p>
+                {d.services.video.allowed && s.video.permission ? <p className="mb-3">Confirmed by {s.video.permission.by}, {when(s.video.permission.at)}. <button type="button" className="underline" style={{ color: RED }} onClick={() => save({ video: { permission: false } }, 'Withdrawn. The video call is off.')}>Withdraw</button></p>
+                  : <Btn outline onClick={() => confirm(d.services.video.rule) && save({ video: { permission: true } }, 'Confirmed.')}>I confirm this</Btn>}
+                {d.services.video.allowed && <div className="flex flex-wrap gap-2">
+                  {d.services.video.name === 'Anam' && d.services.video.hasKey && <Btn outline={d.services.video.ready} busy={busy === 'face'} onClick={() => send('face', 'POST', '/face', {}, 'The moving face is ready. You can switch the video call on.')}>{d.services.video.ready ? 'Make the face again' : 'Make my moving face'}</Btn>}
+                  {d.services.video.ready && <Btn color={s.video.on ? RED : GREEN} onClick={() => save({ video: { on: !s.video.on } })}>{s.video.on ? 'Switch the video call off' : 'Switch the video call on'}</Btn>}
+                </div>}
               </div>
             </div>
           </div>

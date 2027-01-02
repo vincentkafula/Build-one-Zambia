@@ -27,6 +27,8 @@ const server = http.createServer(async (req, res) => {
   }
   if (req.url === '/speak') return res.writeHead(200, { 'content-type': 'audio/wav' }).end('RIFFsound');
   if (req.url === '/v2/conversations') return res.writeHead(200).end(JSON.stringify({ conversation_id: 'c1', conversation_url: 'https://tavus.daily.co/c1', meeting_token: 'tok/1', status: 'active' }));
+  if (req.url === '/v1/avatars') return res.writeHead(201).end(JSON.stringify({ id: '11111111-2222-3333-4444-555555555555' }));
+  if (req.url === '/v1/auth/session-token') return res.writeHead(200).end(JSON.stringify({ sessionToken: 'short' }));
   return res.writeHead(200).end('');
 });
 await new Promise(r => server.listen(0, r));
@@ -115,9 +117,10 @@ test('the copied voice says only what the assistant has just said', async () => 
 });
 test('the moving face needs written permission, keys and a budget, and is always ended', async () => {
   withClaude();
-  assert.throws(() => talk.save({ video: { on: true } }, 'a'), /written permission/);
+  assert.throws(() => talk.save({ video: { on: true } }, 'a'), /First confirm the rules/);
   talk.save({ video: { permission: true } }, 'a'); assert.throws(() => talk.save({ video: { on: true } }, 'a'), /not connected/);
   Object.assign(process.env, { TAVUS_API_KEY: 't', TAVUS_PAL_ID: 'p', TAVUS_FACE_ID: 'f', TALK_VIDEO_KEY: 'secret', TAVUS_API_URL: base });
+  assert.throws(() => talk.save({ video: { on: true } }, 'a'), /rules of Tavus/); talk.save({ video: { permission: true } }, 'a');
   talk.save({ video: { on: true } }, 'a'); assert.equal(talk.info().video, true);
   const t = fresh(), v = await talk.startVideo(t);
   assert.equal(v.url, 'https://tavus.daily.co/c1?t=tok%2F1');
@@ -126,6 +129,19 @@ test('the moving face needs written permission, keys and a budget, and is always
   assert.equal(talk.videoKey('Bearer secret'), true); assert.equal(talk.videoKey('Bearer no'), false);
   let said = ''; await talk.videoAnswer([{ role: 'system', content: 'x' }, { role: 'user', content: 'What about roads?' }], x => { said += x; }); assert.match(said, /dual carriageways/);
   talk.save({ video: { permission: false } }, 'a'); assert.equal(talk.info().video, false); delete process.env.TAVUS_API_KEY;
+});
+
+test('the video call with Anam: key, confirmation, face, short session, and a monthly limit', async () => {
+  await assert.rejects(talk.makeFace(), /First confirm/); talk.save({ video: { permission: true } }, 'a'); await assert.rejects(talk.makeFace(), /key of Anam/);
+  Object.assign(process.env, { ANAM_API_KEY: 'topkey', ANAM_API_URL: base });
+  assert.throws(() => talk.save({ video: { on: true } }, 'a'), /not connected/);
+  await talk.makeFace(); assert.match(seen.at(-1).body.imageUrl, /^https:\/\/.*vincent-kafula-video\.jpg$/);
+  talk.save({ video: { on: true } }, 'a'); assert.equal(talk.info().video, true);
+  const t = fresh(), v = await talk.startVideo(t), b = seen.at(-1).body.personaConfig;
+  assert.equal(v.session, 'short'); assert.equal(seen.at(-1).headers.authorization, 'Bearer topkey'); assert.equal(b.enableAudioPassthrough, true); assert.ok(b.maxSessionLengthSeconds <= 600);
+  assert.ok(!JSON.stringify([v, talk.info(), talk.admin()]).includes('topkey')); await assert.rejects(talk.startVideo(t), /not available/);
+  talk.endVideo(t); talk.save({ limits: { videoMinutesPerMonth: 0 } }, 'a'); assert.equal(talk.info().video, false); await assert.rejects(talk.startVideo(t), /not available/);
+  talk.save({ limits: { videoMinutesPerMonth: 60 }, video: { permission: false } }, 'a'); delete process.env.ANAM_API_KEY;
 });
 
 function zip(files) {

@@ -33,13 +33,20 @@ const DEFAULT = {
   keep: { on: false, days: 30 },
 };
 export function settings() { const s = kv.get(SETTINGS) || {}; return { ...DEFAULT, ...s, voice: { ...DEFAULT.voice, ...s.voice }, video: { ...DEFAULT.video, ...s.video }, limits: { ...DEFAULT.limits, ...s.limits }, keep: { ...DEFAULT.keep, ...s.keep } }; }
+// A confirmation counts only for the service it was given for.
+const allowed = (s) => !!s.video.permission && (s.video.permission.for || 'Tavus') === video.name;
+export async function makeFace() {
+  if (!allowed(settings())) throw new Error(`First confirm the rules of ${video.name}.`);
+  if (video.name !== 'Anam' || !video.hasKey()) throw new Error('The key of Anam is not on the server yet.');
+  try { await video.makeFace(`${siteUrl()}/images/vincent-kafula-video.jpg`); } catch (e) { problem(e.message); throw new Error(`${e.message}. Please check your Anam account, or try again in a few minutes.`); }
+}
 export function save(x, by) {
   const s = settings(), l = x.limits || {};
   const video_ = { ...s.video };
-  if (x.video?.permission === true && !s.video.permission) video_.permission = { by, at: now() };
+  if (x.video?.permission === true && !allowed(s)) video_.permission = { by, at: now(), for: video.name };
   if (x.video?.permission === false) { video_.permission = null; video_.on = false; }
   if (x.video?.on !== undefined) {
-    if (x.video.on && !video_.permission) throw new Error('First confirm that Tavus has given the party written permission.');
+    if (x.video.on && !allowed({ video: video_ })) throw new Error(`First confirm the rules of ${video.name}.`);
     if (x.video.on && !video.ready()) throw new Error('The moving face is not connected yet. The setup guide says which keys are needed.');
     video_.on = !!x.video.on;
   }
@@ -95,7 +102,7 @@ export function info() {
   return {
     on: s.on, greeting: s.greeting, photo: kv.get(PHOTO)?.at || null, languages: s.languages.map(k => ({ id: k, ...LANGUAGES[k] })).filter(l => l.id === 'en' || brain.ready()),
     // With `own`, only the voice of Vincent Kafula is heard: recorded answers, and everything else when the voice server is connected.
-    smart: canThink(), voice: { speed: s.voice.speed, own: s.voice.own, live: s.voice.own && voice.ready(), greeting: s.voice.own ? library.soundOf(s.greeting) : null }, video: s.video.on && !!s.video.permission && video.ready() && canThink() && videoLeft() > 60,
+    smart: canThink(), voice: { speed: s.voice.speed, own: s.voice.own, live: s.voice.own && voice.ready(), greeting: s.voice.own ? library.soundOf(s.greeting) : null }, video: s.video.on && allowed(s) && video.ready() && (video.name === 'Anam' ? s.voice.own : canThink()) && videoLeft() > 60,
     minutes: s.limits.minutes, idleSeconds: s.limits.idleSeconds, keep: s.keep.on ? s.keep.days : 0,
   };
 }
@@ -255,7 +262,7 @@ export async function startVideo(token) {
   if (!t || !info().video || t.video) throw new Error('The moving face is not available right now. You can go on with the voice.');
   const seconds = Math.floor(Math.min((t.until - Date.now()) / 1000, videoLeft()));
   t.video = { id: null, seconds, from: Date.now() };
-  try { const c = await video.start({ greeting: settings().greeting, seconds }); t.video.id = c.id; return { url: c.url }; }
+  try { const c = await video.start({ greeting: settings().greeting, seconds }); t.video.id = c.id; return { url: c.url, session: c.session }; }
   catch (e) { t.video = null; problem(e.message); throw new Error('The moving face is not available right now. You can go on with the voice.'); }
 }
 function stopVideo(t) {
@@ -283,5 +290,5 @@ export async function videoAnswer(messages, onText, signal) {
 // ─── The dashboard ───────────────────────────────────────────────────────────
 export const admin = () => ({
   settings: settings(), languages: LANGUAGES, photo: kv.get(PHOTO)?.at || null, knowledge: knowledge.size(), documents: knowledge.documents(), answers: knowledge.answers(), recorded: library.all(), month: month(), talking: talks.size, kept: kept(),
-  services: { brain: { name: brain.name, ready: brain.ready(), model: brain.model() }, voice: { name: voice.name, ready: voice.ready() }, video: { name: video.name, ready: video.ready(), perMinute: video.perMinute() } },
+  services: { brain: { name: brain.name, ready: brain.ready(), model: brain.model() }, voice: { name: voice.name, ready: voice.ready() }, video: { name: video.name, ready: video.ready(), perMinute: video.perMinute(), rule: video.rule, allowed: allowed(settings()), hasKey: video.name === 'Tavus' || video.hasKey() } },
 });

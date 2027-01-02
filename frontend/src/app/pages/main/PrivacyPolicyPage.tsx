@@ -53,6 +53,7 @@ const SECTIONS: LegalSection[] = [
       'Resend, to send emails;',
       'Anthropic, whose software helps our assistant to answer general questions. It receives your question, never your membership application;',
       'The maker of your browser (for example Google, Microsoft or Apple), if you speak with the AI assistant. Your browser may send your voice to it to turn it into words. You can write your question if you do not want this;',
+      'Anam, if you start a video call with the AI assistant. It makes the moving picture and receives your internet address, which every video connection needs. It does not receive your voice, your camera or your words;',
       'Tavus, if the AI assistant shows a moving face and you choose to use it. It then receives your voice, and your picture if you switch your camera on;',
       'Railway, which hosts this website and its database;',
       'suppliers and couriers, who receive the name, phone number and address needed to deliver an order; and',

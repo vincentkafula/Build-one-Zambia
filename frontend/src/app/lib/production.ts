@@ -151,7 +151,7 @@ function injectCSP(): void {
     "font-src 'self' https://fonts.gstatic.com data:",
     "img-src 'self' data: blob: https:",
     "media-src 'self' data: blob: https:",
-    "connect-src 'self' https://*.up.railway.app wss://*.up.railway.app https://*.flutterwave.com https://api.ravepay.co https://api.sgmpayment.com https://flw-events-ge.myflutterwave.com",
+    "connect-src 'self' https://api.anam.ai https://*.anam.ai wss://*.anam.ai https://*.up.railway.app wss://*.up.railway.app https://*.flutterwave.com https://api.ravepay.co https://api.sgmpayment.com https://flw-events-ge.myflutterwave.com",
     "worker-src 'self' blob:",
     // 'self' and blob: are the document previews. The others are payments and videos.
     "frame-src 'self' blob: https://*.up.railway.app https://*.flutterwave.com https://*.daily.co https://*.tavus.io https://www.youtube-nocookie.com https://www.facebook.com",
