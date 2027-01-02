@@ -27,6 +27,7 @@ const CampaignPage      = lazy(() => import('./pages/main/CampaignPage'));
 const PagesPage         = lazy(() => import('./pages/main/PagesPage'));
 const ContactDonatePage    = lazy(() => import('./pages/main/ContactDonatePage'));
 const ShopPage             = lazy(() => import('./pages/main/ShopPage'));
+const VincentKafulaPage   = lazy(() => import('./pages/main/VincentKafulaPage'));
 const MaleCandidatesPage   = lazy(() => import('./pages/main/MaleCandidatesPage'));
 const FemaleCandidatesPage = lazy(() => import('./pages/main/FemaleCandidatesPage'));
 const JoinPage             = lazy(() => import('./pages/main/JoinPage'));
@@ -147,6 +148,7 @@ const MainLayout = memo(function MainLayout() {
               <Route path="/shop"               element={<ShopPage />} />
               <Route path="/shop/account"       element={<BuyerDashboard />} />
               <Route path="/verify/:membershipNumber" element={<VerifyMembershipPage />} />
+              <Route path="/vincent-kafula"      element={<VincentKafulaPage />} />
               <Route path="/home/male"           element={<MaleCandidatesPage />} />
               <Route path="/home/female"         element={<FemaleCandidatesPage />} />
               <Route path="/home/opportunities"  element={<OpportunitiesPage />} />

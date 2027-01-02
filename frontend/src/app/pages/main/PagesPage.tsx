@@ -63,7 +63,7 @@ const SITE_SECTIONS = [
         icon: Users, title: 'Male Candidates', path: '/home/male',
         desc: 'Meet Vincent Kafula, our founder and presidential candidate.',
         sub: [
-          { label: 'Vincent Kafula (Presidential Candidate)', path: '/home/male' },
+          { label: 'Vincent Kafula (Presidential Candidate)', path: '/vincent-kafula' },
         ],
       },
       {

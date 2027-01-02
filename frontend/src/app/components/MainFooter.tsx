@@ -13,6 +13,7 @@ const SOCIALS = [
 const QUICK_LINKS = [
   { label: 'Home', path: '/' },
   { label: 'About Us', path: '/about' },
+  { label: 'Vincent Kafula', path: '/vincent-kafula' },
   { label: 'Campaign', path: '/campaign' },
   { label: 'Build One Zambia Election Portal', path: '/pages#portal' },
   { label: 'Our Polling Agents', path: '/pages#agents' },

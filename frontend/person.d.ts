@@ -1,0 +1,1 @@
+export const PERSON: { path: string; name: string; role: string; photo: string; share: string; intro: string; facts: [string, string][]; story: [string, string][]; plans: [string, string][]; faq: [string, string][] };
