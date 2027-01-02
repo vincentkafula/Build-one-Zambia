@@ -14,6 +14,13 @@ Only what is possible for Zambia: the party's plans, work, farming, roads, energ
 
 To change or add a recorded answer: change the text in `talkAnswers.json`, make the new recording with the voice server and put it in `frontend/public/voice`. The name of the file holds a mark of the text, and a test checks that every recording is there. Without a recording, write a ready answer in the dashboard. It comes first, in writing.
 
+## What it says about other parties
+
+- It may talk about the record of UNIP, the MMD, the PF and the UPND, and say why our plan is better.
+- Every fact comes from our sourced articles or from the Promise Tracker. If a promise was kept, it says so when somebody asks.
+- It criticises decisions and results, never the person, a tribe or the supporters. It calls nobody a thief.
+- If a fact changes, correct the article or the tracker and the answer in `backend/src/data/talkAnswers.json`, and record that answer again. `say` holds the words as the voice has to read them.
+
 ## Training it, step by step
 
 1. Dashboard, AI Assistant, Training. There are 316 prepared answers. None of them is used before it is approved.

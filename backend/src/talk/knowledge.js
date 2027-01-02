@@ -60,6 +60,10 @@ export const lands = (t) => LANDS.filter(([, re]) => re.test(t)).map(([n]) => n)
 /** Does a text with these questions speak about every country that the visitor names, and does it not need another one? */
 export const sameLand = (question, asks, text) => { const q = lands(question), a = lands(asks), all = lands(`${asks} ${text}`); return q.every(x => all.includes(x)) && (!a.length || a.some(x => q.includes(x))); };
 
+const data = (f) => JSON.parse(readFileSync(new URL(`../data/${f}.json`, import.meta.url), 'utf8'));
+const ARTICLES = new Set(data('newsArticles').map(a => a.id)), PROMISES = data('upndManifesto').commitments.filter(c => c.assessment && c.assessment.status !== 'unverifiable').map(c => ({ ...c, year: 2021 }));
+const STATUS = { outstanding: 'It was not kept.', fulfilled: 'It was kept.', partial: 'It was kept only in part.' };
+
 /** Long texts are cut at the end of a paragraph, so each piece says one thing. */
 function pieces(text, max = 900) {
   const out = [];
@@ -83,14 +87,15 @@ function collect() {
   for (const f of facts.list({ status: 'approved' })) if (!copied.has(f.title) && !f.importKey?.startsWith('news:')) add('fact', f.title, f.text, f.url || '');
   for (const f of facts.live()) add(f.id.startsWith('live-product') ? 'shop' : 'fact', f.title, f.text, site + (f.id.startsWith('live-product') ? '/shop' : f.id === 'live-join' ? '/register/member' : f.id.startsWith('live-event') ? '/about/events' : f.id === 'live-contact' ? '/contact' : '/campaign'), f.id.startsWith('live-product') ? 0.8 : 1.3);
   for (const p of news.listPosts().filter(x => x.status === undefined || x.status === 'published')) {
-    // The assistant speaks about what is possible. So it knows the last part of an article, what the party would do, and not the complaints.
+    // The last part of an article says what the party would do. The part before it is the record: what happened under each government, checked and with sources.
     const url = `${site}/news/latest/${p.id}`, body = plain(p.body), at = body.lastIndexOf('\n## '), last = at > 0 && /\b(boz|we|our|build one zambia)\b/i.test(body.slice(at + 4).split('\n')[0]);
     if (last) add('plan', p.title, body.slice(body.indexOf('\n', at + 4)), url, 1);
+    if (ARTICLES.has(p.id)) add('record', p.title, last ? body.slice(0, at) : body, url, 0.85);
   }
+  for (const c of PROMISES) add('record', `Promise of the UPND in ${c.year}: ${c.quote}`, `In its manifesto of ${c.year} the UPND promised: "${c.quote}". ${STATUS[c.assessment.status] || ''} ${c.assessment.found}`, `${site}/promises`, 1);
   for (const s of press.listStatements()) if (s.published !== false) add('article', s.title, plain(s.summary), `${site}/news/press-statements`, 0.9);
   for (const d of kv.get(DOCS) || []) if (d.approved) add('document', d.name, kv.get(`${DOCS}:${d.id}`) || '', '');
-  // It does not speak about other parties or their people.
-  return list.filter(x => x.kind === 'answer' || x.kind === 'document' || !OTHERS.test(`${x.title} ${x.text}`));
+  return list;
 }
 let index = null;
 export function forget() { index = null; }

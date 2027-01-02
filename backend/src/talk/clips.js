@@ -16,14 +16,14 @@ const str = (v, n) => String(v ?? '').replace(/\s+/g, ' ').trim().slice(0, n);
 
 // In the recordings he speaks himself. These answers need other words than those of the copied voice.
 const OWN = {
-  greeting: 'Hello, I am Vincent Kafula. Welcome to Build One Zambia. I recorded my answers for you myself, so I am not here live. A computer listens to your question and chooses my answer. Ask me what is possible for Zambia.',
-  ai: 'You are watching me, Vincent Kafula, in recordings that I made myself. I am not here live. An AI, a computer program, listens to your question and chooses the recording that fits.',
-  unknown: 'I have not recorded an answer to that yet, and I do not want a computer to guess for me. Please write to our office or call us. You find the details on our contact page.',
-  limit: 'We have reached the limit for today. Please come back later, or write to our office. Thank you for your time.',
-  kafula: 'I am the founder of Build One Zambia, a registered political party, and its presidential candidate for the general election in twenty thirty-one. I am a politician and a businessman.',
-  born: 'I was born in Ndola into a working-class family. I studied economics at the University of South Africa. I co-founded Vink Group and helped it to grow from a small start into a business in services, logistics and trading.',
-  privacy: 'This website does not record your voice. Your conversation is not kept, unless you agreed to that before we started. Please do not tell us your identity number, a password or a bank number.',
-  languages: 'For now my answers here are in English. We want to add our own languages when somebody who speaks them well has checked every answer. If you prefer your language, please write to our office.',
+  greeting: "Hello, I'm Vincent Kafula. Welcome to Build One Zambia. I recorded my answers for you myself, so I'm not here live. A computer listens to your question and chooses my answer. So, what would you like to talk about?",
+  ai: "Well, yes and no. This is really me, Vincent Kafula, but you're watching recordings. I'm not here live. An AI, a computer program, listens to your question and chooses the recording that fits.",
+  unknown: "Well, I haven't recorded an answer to that one yet, and I don't want a computer to guess for me. Please write to our office or call us. You'll find the details on our contact page.",
+  limit: "Well, we've reached the limit for today. Please come back a bit later, or write to our office. Thank you for your time.",
+  kafula: "Well, I'm the founder of Build One Zambia, and our presidential candidate for twenty thirty-one. I was born in Ndola, I studied economics, and I'm a businessman as well as a politician.",
+  born: "I was born in Ndola, into a working-class family. Money was tight, but I studied economics at the University of South Africa. Later I co-founded Vink Group, and it grew from a small start into a business in services, logistics and trading.",
+  privacy: "Good question. No, this website doesn't record your voice. And your conversation isn't kept, unless you agreed to that before we started. But please, don't tell us your identity number, a password or a bank number.",
+  languages: "Well, for now my answers here are in English. We want to add our own languages, but first somebody who speaks them well has to check every answer. If you'd like to use your own language, please write to our office.",
 };
 const NEEDED = ['idle', 'greeting'];
 const all = () => kv.get(LIST) || {};

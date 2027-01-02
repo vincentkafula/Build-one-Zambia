@@ -228,7 +228,7 @@ export function TalkAssistant({ onClose, onChat }: { onClose: () => void; onChat
 
   const face = info?.photo ? `${API_BASE}/talk/photo?v=${encodeURIComponent(info.photo)}` : '/images/ai-assistant.webp';
   return (
-    <div ref={box} tabIndex={-1} role="dialog" aria-label="AI assistant of Vincent Kafula" onKeyDown={e => { if (e.key === 'Escape') { if (big) setBig(false); else shut(); } }}
+    <div ref={box} tabIndex={-1} role="dialog" aria-label="Vincent, AI assistant of Vincent Kafula" onKeyDown={e => { if (e.key === 'Escape') { if (big) setBig(false); else shut(); } }}
       className={`bg-white overflow-hidden flex flex-col outline-none ${big ? 'fixed inset-0 z-[110] lg:flex-row' : 'mb-3 rounded-2xl'}`}
       style={{ fontFamily: 'Open Sans, sans-serif', ...(big ? {} : { width: 'min(400px, calc(100vw - 32px))', height: 'min(680px, calc(100svh - 150px))', boxShadow: '0 20px 50px rgba(0,60,30,0.3)', border: '1px solid #cfe5d8' }) }}>
       <div className={`relative shrink-0 overflow-hidden ${big ? `${live === 'off' ? 'h-[46svh]' : 'h-[56svh]'} lg:h-full lg:w-[62%]` : running ? 'h-[200px]' : 'h-[230px]'}`} style={{ backgroundColor: '#dfeee6' }}>
@@ -240,7 +240,7 @@ export function TalkAssistant({ onClose, onChat }: { onClose: () => void; onChat
         <video ref={screen} id="boz-live-face" autoPlay={!info?.own} playsInline aria-label={info?.own ? 'Vincent Kafula speaks in a recording.' : 'Moving picture of the AI assistant. It is made by a computer.'} className={`absolute inset-0 w-full h-full object-cover ${(own ? own === 'speaks' : live === 'on') ? '' : 'invisible'}`} style={{ objectPosition: '50% 20%' }} />
         {camera && <video ref={self} autoPlay playsInline muted aria-label="Your own camera. Only you see it." className="absolute right-3 bottom-14 w-20 sm:w-36 aspect-[3/4] sm:aspect-video object-cover rounded-xl" style={{ border: '2px solid #fff', transform: 'scaleX(-1)' }} />}
         {live === 'joining' && <p className="absolute inset-x-0 bottom-14 text-center"><span className="px-3 py-1.5 rounded-full text-sm font-semibold bg-white" style={{ color: '#14402A' }}>The video call is starting...</span></p>}
-        <span className={`absolute left-3 px-2.5 py-1 rounded-full text-xs font-bold ${video || big ? 'top-3' : 'bottom-14'}`} style={{ backgroundColor: '#ffffff', color: '#14402A' }}>{own === 'speaks' ? 'Recorded by Vincent Kafula, not live' : own && status === 'speaking' ? 'AI answer, voice made with a computer' : 'AI assistant, not a live person'}</span>
+        <span className={`absolute left-3 px-2.5 py-1 rounded-full text-xs font-bold ${video || big ? 'top-3' : 'bottom-14'}`} style={{ backgroundColor: '#ffffff', color: '#14402A' }}>{own === 'speaks' ? 'Recorded by Vincent Kafula, not live' : own && status === 'speaking' ? 'Vincent, AI answer, voice made with a computer' : 'Vincent Kafula, AI assistant'}</span>
         <div className="absolute right-2 top-2 flex gap-1.5">
           <button type="button" aria-label={big ? 'Smaller window' : 'Full screen'} title={big ? 'Smaller window' : 'Full screen'} onClick={() => setBig(!big)} className="w-9 h-9 rounded-full bg-white flex items-center justify-center" style={{ color: '#14402A' }}>{big ? <Minimize2 className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />}</button>
           <button type="button" aria-label="Close" title="Close" onClick={shut} className="w-9 h-9 rounded-full bg-white flex items-center justify-center" style={{ color: '#14402A' }}><X className="w-5 h-5" /></button>
@@ -253,10 +253,10 @@ export function TalkAssistant({ onClose, onChat }: { onClose: () => void; onChat
       <div className="flex-1 min-h-0 flex flex-col">
         {status === 'ready' || (status === 'connecting' && !big) ? (
           <div className="flex-1 overflow-y-auto p-5 text-gray-900">
-            <h2 className="text-xl font-bold mb-2" style={OSWALD}>Talk with the AI assistant of Vincent Kafula</h2>
+            <h2 className="text-xl font-bold mb-2" style={OSWALD}>Talk with Vincent</h2>
             {note && <p role="alert" className="mb-3 p-3 rounded-lg text-sm" style={{ backgroundColor: '#fee2e2', color: '#991b1b' }}>{note}</p>}
             {info && !info.on ? <p className="text-sm">The assistant is switched off at the moment. You can use the website chat.</p> : <>
-              <p className="text-sm mb-4">Ask about the party, its plans and how to take part. {info?.voice.own ? 'You hear his voice, made with a computer. He is not here live.' : 'You speak with a computer, not with Vincent Kafula himself.'}</p>
+              <p className="text-sm mb-4">Vincent is the AI assistant of Vincent Kafula. Ask him about our plans, the promises of other parties, or how to take part. {info?.voice.own ? 'You hear his voice, made with a computer. He is not here live.' : 'You speak with a computer, not with Vincent Kafula himself.'}</p>
               {info && info.languages.length > 1 && <label className="block text-sm font-semibold mb-3">Language<select value={language} onChange={e => setLanguage(e.target.value)} className="mt-1 w-full px-3 py-2.5 rounded-lg border border-gray-300 bg-white text-base font-normal">{info.languages.map(l => <option key={l.id} value={l.id}>{l.own}{l.speech ? '' : ' (in writing)'}</option>)}</select></label>}
               <div className="grid gap-2">
                 {info?.video && <button type="button" disabled={status === 'connecting'} onClick={() => begin(true, true)} className="flex items-center justify-center gap-2 px-4 py-3.5 rounded-lg text-white font-semibold disabled:opacity-60" style={{ backgroundColor: GREEN }}><Video className="w-5 h-5" />Start video call</button>}
