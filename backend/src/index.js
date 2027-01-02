@@ -3638,6 +3638,9 @@ talkAdmin('put', '', req => { const r = talk.save(req.body || {}, who(req)); not
 talkAdmin('put', '/photo', req => { talk.setPhoto(req.body?.photo); note(req, 'ai_assistant_photo'); });
 app.post(`${BASE}/talk/admin/documents`, ...mailAdmin, express.raw({ type: () => true, limit: '15mb' }), mailRoute(async req => { if (!Buffer.isBuffer(req.body) || !req.body.length) throw new Error('Please choose a file.'); const d = await talkKnowledge.addDocument(req.body, String(req.query.name || ''), who(req)); note(req, 'ai_document_added', d.name); return talk.admin(); }));
 talkAdmin('post', '/face', async req => { await talk.makeFace(); note(req, 'ai_assistant_face_made'); });
+talkAdmin('put', '/training/:id', req => { const r = talk.decide(req.params.id, req.body, who(req)); note(req, 'ai_lesson_decided', req.params.id, String(req.body?.status)); return r; });
+talkAdmin('post', '/training', req => { const r = talk.approveReady(who(req)); note(req, 'ai_lessons_approved'); return r; });
+talkAdmin('delete', '/missed/:id', req => talk.forgetMissed(req.params.id));
 talkAdmin('put', '/documents/:id', req => { talkKnowledge.approveDocument(req.params.id, req.body?.approved === true, who(req)); note(req, 'ai_document_approved', req.params.id, String(req.body?.approved === true)); });
 talkAdmin('delete', '/documents/:id', req => { talkKnowledge.removeDocument(req.params.id); note(req, 'ai_document_removed', req.params.id); });
 talkAdmin('post', '/answers', req => { talkKnowledge.saveAnswer(req.body || {}, who(req)); note(req, 'ai_answer_saved'); });

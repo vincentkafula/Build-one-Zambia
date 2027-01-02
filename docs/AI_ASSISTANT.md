@@ -14,6 +14,17 @@ Only what is possible for Zambia: the party's plans, work, farming, roads, energ
 
 To change or add a recorded answer: change the text in `talkAnswers.json`, make the new recording with the voice server and put it in `frontend/public/voice`. The name of the file holds a mark of the text, and a test checks that every recording is there. Without a recording, write a ready answer in the dashboard. It comes first, in writing.
 
+## Training it, step by step
+
+1. Dashboard, AI Assistant, Training. There are 316 prepared answers. None of them is used before it is approved.
+2. "From your plans" follows what the party has published. Read them, then approve one by one or all together.
+   "In your name" holds answers that say "I". Vincent Kafula approves each one himself.
+3. "Your decision" has no published position of the party yet. Each one is approved alone.
+4. Switch on "Questions it could not answer". Each week, write the answers to the questions asked most. Each answer works at once.
+5. With `ANTHROPIC_API_KEY` the assistant uses what it learned for questions in any words. Without the key it only finds questions that are close to the prepared ones.
+
+The lessons have no recording. They are shown in writing until a voice server is connected.
+
 ## What needs a service
 | What | Service | How to switch it on | Cost, January 2027 |
 |---|---|---|---|

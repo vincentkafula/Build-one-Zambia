@@ -4,7 +4,7 @@ import { API_BASE } from '../../lib/apiBase';
 import { canListen, isPhone, isVisitor, Listener, Speaker, voiceFor, voicesReady, type Voice } from './speech';
 import { Face } from './face';
 
-interface Info { on: boolean; greeting: string; photo: string | null; languages: { id: string; name: string; own: string; speech: string }[]; smart: boolean; voice: Voice & { greeting: string | null }; video: boolean; minutes: number; idleSeconds: number; keep: number }
+interface Info { on: boolean; greeting: string; photo: string | null; languages: { id: string; name: string; own: string; speech: string }[]; smart: boolean; voice: Voice & { greeting: string | null }; video: boolean; minutes: number; idleSeconds: number; keep: number; learn?: boolean }
 interface Line { id: number; from: 'visitor' | 'assistant'; text: string; audio?: string; source?: { title: string; url: string } | null; rated?: boolean }
 type Status = 'ready' | 'connecting' | 'listening' | 'processing' | 'speaking' | 'interrupted' | 'ended';
 const LABEL: Record<Status, string> = { ready: 'Ready to talk', connecting: 'Connecting', listening: 'Listening', processing: 'Processing', speaking: 'Speaking', interrupted: 'Connection interrupted', ended: 'Conversation ended' };
@@ -252,7 +252,7 @@ export function TalkAssistant({ onClose, onChat }: { onClose: () => void; onChat
                 <button type="button" disabled={!info || status === 'connecting'} onClick={() => begin(false)} className="px-4 py-3 rounded-lg font-semibold disabled:opacity-60" style={{ border: `1.5px solid ${GREEN}`, color: GREEN }}>I prefer to write</button>
               </div>
               {!!info?.keep && <label className="flex items-start gap-2 mt-4 text-sm"><input type="checkbox" checked={agreed} onChange={e => setAgreed(e.target.checked)} className="mt-1" /><span>The party may keep this conversation in writing for {info.keep} days, to improve its answers. This is your choice.</span></label>}
-              <p className="text-xs text-gray-600 mt-4">{info?.keep ? 'Without this, nothing you say is kept.' : 'We do not keep what you say.'} Your browser turns your voice into words, and some browsers use a service of Google, Microsoft or Apple for that. {info?.video && 'In a video call the company Anam makes the moving picture. It does not get your voice or your camera. '}Please do not say personal numbers or passwords. <a href="/privacy" className="underline" style={{ color: GREEN }}>Privacy Policy</a></p>
+              <p className="text-xs text-gray-600 mt-4">{info?.keep ? 'Without this, your conversation is not kept.' : 'We do not keep your conversation.'}{info?.learn && ' Only a question that I cannot answer is saved, without your name, so that I can learn.'} Your browser turns your voice into words, and some browsers use a service of Google, Microsoft or Apple for that. {info?.video && 'In a video call the company Anam makes the moving picture. It does not get your voice or your camera. '}Please do not say personal numbers or passwords. <a href="/privacy" className="underline" style={{ color: GREEN }}>Privacy Policy</a></p>
             </>}
             <button type="button" onClick={() => { end(); onChat(); }} className="mt-4 text-sm font-semibold underline" style={{ color: GREEN }}>Join the party, track an order or reach a person</button>
           </div>
