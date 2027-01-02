@@ -13,13 +13,13 @@ export const PERSON = {
     ['Political party', 'Build One Zambia (BOZ)'],
     ['Position', 'Founder and presidential candidate'],
     ['Education', 'BCom in Economics, UNISA'],
-    ['Business', 'Co-founder of Vink Multi Services Pty Ltd'],
+    ['Business', 'Co-founder of Vink Group'],
     ['Next election', '14 August 2031'],
     ['Official website', 'www.bozplans.org'],
   ],
   story: [
     ['From Ndola', 'Vincent Kafula was born in Ndola in 1988 into a working-class family. Growing up there taught him what ordinary Zambians go through to make ends meet.'],
-    ['Study and business', 'Money was tight in his early years, but he earned a BCom in Economics from UNISA. He later co-founded Vink Multi Services Pty Ltd and grew it from a start-up into a business working in services, logistics and trading.'],
+    ['Study and business', 'Money was tight in his early years, but he earned a BCom in Economics from UNISA. He later co-founded Vink Group and grew it from a start-up into a business working in services, logistics and trading.'],
     ['Why he started Build One Zambia', 'He founded Build One Zambia because he believes that Zambians can build their own country. He wants people to have economic power, a united nation and institutions that work.'],
   ],
   plans: [

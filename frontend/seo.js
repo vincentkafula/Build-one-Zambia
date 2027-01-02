@@ -85,7 +85,7 @@ const personData = () => JSON.stringify({
   mainEntity: {
     '@type': 'Person', '@id': `${SITE}${PERSON.path}#person`, name: PERSON.name, givenName: 'Vincent', familyName: 'Kafula', url: SITE + PERSON.path, image: [SITE + PERSON.share, SITE + PERSON.photo], description: PERSON.intro, jobTitle: PERSON.role,
     birthDate: '1988', birthPlace: { '@type': 'Place', name: 'Ndola, Zambia' }, nationality: { '@type': 'Country', name: 'Zambia' }, alumniOf: { '@type': 'CollegeOrUniversity', name: 'University of South Africa (UNISA)' },
-    affiliation: { '@id': `${SITE}/#party` }, memberOf: { '@id': `${SITE}/#party` }, worksFor: { '@type': 'Organization', name: 'Vink Multi Services Pty Ltd' },
+    affiliation: { '@id': `${SITE}/#party` }, memberOf: { '@id': `${SITE}/#party` }, worksFor: { '@type': 'Organization', name: 'Vink Group' },
   },
 }).replace(/</g, '\\u003c');
 

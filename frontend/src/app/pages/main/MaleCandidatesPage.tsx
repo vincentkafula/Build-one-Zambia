@@ -17,10 +17,10 @@ const NAVY = '#1e2d4a';
 const CANDIDATE = {
   name: 'Vincent Kafula',
   role: 'Presidential Candidate of Build One Zambia',
-  credentials: 'BCom Economics (UNISA) · Co-founder, Vink Multi Services Pty Ltd',
+  credentials: 'BCom Economics (UNISA) · Co-founder, Vink Group',
   constituency: 'National',
   focus: 'Economic Empowerment & National Unity',
-  bio1: 'Vincent Kafula was born in Ndola in 1988 into a working-class family. Growing up there taught him what ordinary Zambians go through to make ends meet. Money was tight in his early years, but he earned a BCom in Economics from UNISA. He later co-founded Vink Multi Services Pty Ltd and grew it from a start-up into a business working in services, logistics and trading.',
+  bio1: 'Vincent Kafula was born in Ndola in 1988 into a working-class family. Growing up there taught him what ordinary Zambians go through to make ends meet. Money was tight in his early years, but he earned a BCom in Economics from UNISA. He later co-founded Vink Group and grew it from a start-up into a business working in services, logistics and trading.',
   bio2: 'As presidential candidate, Kafula wants people to have economic power, a united nation and institutions that work. He is focused on creating jobs by supporting small businesses, investing in education, modernising farming and managing our minerals responsibly. Millions of Zambians will recognise their own story in his.',
   quote: '"Every Zambian, regardless of background, deserves a genuine opportunity to build a prosperous life."',
   signature: 'Vincent Kafula',
