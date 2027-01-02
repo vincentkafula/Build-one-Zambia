@@ -1,7 +1,8 @@
 /**
  * Answers that were written from the party's plans and recorded in the voice of
- * Vincent Kafula (made with a computer, with his permission). They say what is
- * possible for Zambia and never speak against anybody.
+ * Vincent Kafula (made with a computer, with his permission). Those about other
+ * governments name only facts with a source on this website. `say` holds the same
+ * words the way the voice has to read them.
  *
  * The sound files are in frontend/public/voice. Their name holds a mark of the
  * text, so a changed text never plays an old recording.
@@ -11,7 +12,7 @@ import { lands, sameLand, words } from './knowledge.js';
 import * as training from './training.js';
 
 const LIST = JSON.parse(readFileSync(new URL('../data/talkAnswers.json', import.meta.url), 'utf8'));
-const PAGES = { '/campaign': 'Our plans for Zambia', '/vincent-kafula': 'Vincent Kafula', '/about': 'About the party', '/contact': 'Contact', '/register/member': 'Become a member', '/register/cooperative': 'Register a cooperative', '/join': 'Join the party', '/donate': 'Donate', '/shop': 'Our shop', '/privacy': 'Privacy Policy' };
+const PAGES = { '/campaign': 'Our plans for Zambia', '/vincent-kafula': 'Vincent Kafula', '/about': 'About the party', '/contact': 'Contact', '/register/member': 'Become a member', '/register/cooperative': 'Register a cooperative', '/join': 'Join the party', '/donate': 'Donate', '/shop': 'Our shop', '/privacy': 'Privacy Policy', '/promises': 'Promise Tracker', '/news/latest/the-day-we-could-not-pay': 'The day Zambia could not pay', '/news/latest/when-the-companies-were-sold': 'When our companies were sold', '/news/latest/now-we-borrow-at-home': 'Now we borrow at home' };
 const sound = (a) => ({ ...a, audio: `/voice/${a.audio}.mp3`, page: PAGES[a.url] || '' });
 const byId = new Map(LIST.map(a => [a.id, sound(a)]));
 export const get = (id) => byId.get(id);

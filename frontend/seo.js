@@ -26,6 +26,7 @@ export const PAGES = {
   '/about/events': [`Party Events and Rallies | ${P}`, 'Rallies, forums and meetings of Build One Zambia, a Zambian political party.', 0.6],
   '/news/latest': [`Party News | ${P}`, 'The latest news from Build One Zambia (BOZ), a Zambian political party.', 0.8],
   '/news/press-statements': [`Press Statements | ${P} Political Party`, 'Official press statements and letters from the Zambian political party Build One Zambia.', 0.7],
+  '/news/videos': [`Videos: Our Plans for Zambia | ${P} (BOZ)`, 'Watch short videos about roads, homes, farming, schools, clinics, copper and jobs from Build One Zambia, a Zambian political party.', 0.8],
   '/news/documents': [`Party Documents and Policy Papers | ${P}`, 'Policy papers, the manifesto and other official documents of the Zambian political party Build One Zambia.', 0.7],
   '/news/live': [`Watch Live | ${P} Political Party`, 'Watch live events and past broadcasts of Build One Zambia, a Zambian political party.', 0.5],
   '/news/music': [`Party Music | ${P}`, 'Listen to the campaign songs of Build One Zambia, a Zambian political party.', 0.4],

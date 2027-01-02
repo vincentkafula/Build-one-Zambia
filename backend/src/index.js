@@ -3471,6 +3471,7 @@ app.post(`${BASE}/auth/two-step/off`, auth.requireAuth, loginLimiter, mailRoute(
 const social = (method, path, fn) => app[method](`${BASE}/social${path}`, ...mailAdmin, mailRoute(fn));
 const who = (req) => req.user.username;
 const note = (req, type, target, detail) => security.recordEvent(req, type, { target, detail });
+app.get(`${BASE}/videos`, (req, res) => res.set('Cache-Control', 'public, max-age=300').json({ videos: videos.published() }));
 app.get(`${BASE}/media/:file`, (req, res) => media.serve(req, res).catch(() => res.status(500).end()));
 social('get', '/overview', () => ({
   counts: posts.counts(), settings: posts.settings(), accounts: platforms.listAccounts(), platforms: platforms.PLATFORMS, later: platforms.LATER, auto: !!kv.get('boz:autopilot')?.on, categories: facts.CATEGORIES, languages: ai.LANGUAGES,

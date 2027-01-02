@@ -76,7 +76,7 @@ export function ChatAssistant({ join = false }: { join?: boolean }) {
           </div>
           {!join && <button type="button" onClick={() => { setOpen(false); setTalk(true); }} className="flex items-center gap-3 px-4 py-2.5 text-left shrink-0 border-b border-gray-200 bg-white text-gray-900">
             <img src="/images/ai-assistant-face.webp" alt="" width={40} height={40} className="w-10 h-10 rounded-full" />
-            <span className="flex-1 text-sm"><strong className="block">Talk with your voice</strong>AI assistant of Vincent Kafula</span><Mic className="w-5 h-5" style={{ color: GREEN }} />
+            <span className="flex-1 text-sm"><strong className="block">Talk with Vincent</strong>AI assistant of Vincent Kafula</span><Mic className="w-5 h-5" style={{ color: GREEN }} />
           </button>}
           <div className="flex-1 overflow-y-auto p-4 space-y-3" aria-live="polite" style={{ backgroundColor: '#f3f8f5' }}>
             {chat?.messages.map(m => (

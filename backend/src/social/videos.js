@@ -29,6 +29,9 @@ export function seed() {
   for (const v of LIST) if (!media.get(idOf(v.slug)) && existsSync(fileOf(v.slug))) media.ship(idOf(v.slug), { file: fileOf(v.slug), name: `Video: ${v.title}`, size: statSync(fileOf(v.slug)).size, width: 1080, height: 1920, seconds: v.seconds });
 }
 
+/** The videos for the page Media, Videos. Only the sentences that describe the video. */
+export const published = () => LIST.filter(v => media.get(idOf(v.slug))).map(v => ({ slug: v.slug, title: v.title, text: v.text.split('\n\n').slice(1, -1).join(' '), seconds: v.seconds, link: v.link, file: `${idOf(v.slug)}.mp4` }));
+
 export function status(now = Date.now()) {
   const s = state(), next = slots(now).filter(x => x.at > now && !s.done.includes(x.id)).sort((a, b) => a.at - b.at)[0], left = waiting(s);
   return {

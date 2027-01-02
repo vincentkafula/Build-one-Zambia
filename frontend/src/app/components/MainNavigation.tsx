@@ -16,6 +16,7 @@ const ABOUT_DROPDOWN = [
 ];
 
 const NEWS_DROPDOWN = [
+  { label: 'Videos',           path: '/news/videos',           desc: 'Watch our plans for Zambia in short videos' },
   { label: 'Press Statements', path: '/news/press-statements', desc: 'Official press releases, letters and media statements' },
   { label: 'Live Streaming',   path: '/news/live',             desc: 'Watch live events and rallies' },
   { label: 'Party Music',      path: '/news/music',            desc: 'Campaign songs and audio content' },
