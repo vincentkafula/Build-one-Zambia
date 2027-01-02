@@ -73,7 +73,7 @@ export function Navigation() {
           {/* Brand */}
           <Link to="/" className="flex items-center shrink-0">
             <img src={buildOneZambiaLogo} alt="Build One Zambia" className="w-16 h-16 object-contain" />
-            <span className="ml-1 text-xs font-semibold leading-tight" style={{ color: '#14402A' }}>Build One Zambia<br />Zambian Political Party</span>
+            <span className="ml-1 text-xs font-semibold leading-tight" style={{ color: '#14402A' }}>Zambian<br />Political Party</span>
           </Link>
 
           {/* Desktop Nav */}
