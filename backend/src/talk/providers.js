@@ -10,6 +10,9 @@ import { kv } from '../db.js';
 const env = (k) => process.env[k] || '';
 const fail = (what, r, text) => { console.error(`[talk] ${what} ${r.status} ${String(text).slice(0, 300)}`); return new Error(`${what} answered ${r.status}`); };
 
+/** What an administrator can do about an error of Claude. */
+const why = (status, text) => (/credit balance/i.test(text) ? 'The Claude account has no credit. Buy credit at platform.claude.com under Settings, Billing.' : { 401: 'The key of Claude is wrong or not complete. Make a new key and put it into Railway again.', 403: 'The key of Claude is not allowed to do this. Make a new key in your main workspace.', 404: 'Claude does not know this model, or the key may not use it.', 429: 'Claude is busy or your spending limit is reached. Look at the limits at platform.claude.com.', 529: 'Claude is very busy. It is tried again by itself.' }[status] || `Claude answered ${status}.`);
+
 // ─── The brain ───────────────────────────────────────────────────────────────
 const claude = {
   name: 'Claude by Anthropic', ready: () => !!env('ANTHROPIC_API_KEY'), model: () => env('TALK_MODEL') || 'claude-haiku-5-5',
@@ -21,7 +24,7 @@ const claude = {
       method: 'POST', signal, headers: { 'x-api-key': env('ANTHROPIC_API_KEY'), 'anthropic-version': '2023-06-01', 'content-type': 'application/json' },
       body: JSON.stringify({ model: this.model(), max_tokens: maxTokens, system, messages, stream: true }),
     });
-    if (!r.ok) throw fail('Claude', r, await r.text());
+    if (!r.ok) { const text = await r.text(); fail('Claude', r, text); throw Object.assign(new Error(why(r.status, text)), { status: r.status }); }
     const usage = { in: 0, out: 0 };
     for await (const e of events(r.body)) {
       if (e.type === 'message_start') usage.in = e.message?.usage?.input_tokens || 0;

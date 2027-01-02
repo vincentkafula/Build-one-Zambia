@@ -202,3 +202,37 @@ test('questions without an answer are collected only when it is on, without numb
   const [m, ...rest] = missed(); assert.equal(rest.length, 0); assert.equal(m.count, 2); assert.doesNotMatch(m.question, /0977|123|a@b/); assert.deepEqual(Object.keys(m).sort(), ['count', 'id', 'last', 'question']);
   talk.save({ learn: { on: false } }, 'a'); assert.equal(missed().length, 0);
 });
+const mp4 = (n = 2000) => Buffer.concat([Buffer.from([0, 0, 0, 24]), Buffer.from('ftypisom'), Buffer.alloc(n, 7)]);
+test('his own recordings: needed ones first, honest words, used in a video call, and never after the answer has changed', async () => {
+  const clips = await import('../talk/clips.js');
+  assert.throws(() => talk.save({ clips: { on: true } }, 'a'), /First record/);
+  await assert.rejects(clips.add('idle', Buffer.from('not a video'), 'video/mp4', '', 'a'), /record it here/);
+  await assert.rejects(clips.add('nobody', mp4(), 'video/mp4', 'Hello there', 'a'), /not found/);
+  await assert.rejects(clips.add('greeting', mp4(), 'video/mp4', 'Hello, I am Vincent and I am here with you.', 'a'), /not live/);
+  await clips.add('idle', mp4(), 'video/mp4', '', 'a');
+  await clips.add('greeting', mp4(), 'video/mp4', clips.list().find(i => i.id === 'greeting').script, 'a');
+  await clips.add('tender', mp4(), 'video/mp4', 'My own words about tenders.', 'a');
+  assert.equal(talk.info().own, null);
+  talk.save({ clips: { on: true } }, 'a'); assert.ok(talk.info().own.idle.endsWith('.mp4')); assert.equal(talk.info().video, true);
+  const t = fresh(); assert.match((await ask(t, 'Will you abolish the tender system?')).e.find(x => x.audio).audio, /\/voice\//);
+  assert.deepEqual(await talk.startVideo(t), { own: true });
+  const a = await ask(t, 'Will you abolish the tender system?'); assert.equal(a.text, 'My own words about tenders.'); assert.match(a.e.find(x => x.audio).audio, /\/talk\/clip\/[0-9a-f]{32}\.mp4$/); assert.equal(a.e.filter(x => x.audio).length, 1);
+  assert.match((await ask(t, 'Where was he born?')).e.find(x => x.audio).audio, /\/voice\/born/); // no recording yet: the copied voice
+  const { list } = await import('../talk/training.js'), l = list().find(x => x.own && !(library.match(x.ask[0])?.like > 0.5)), q = l.ask[0];
+  await assert.rejects(clips.add(l.id, mp4(), 'video/mp4', 'words', 'a'), /approved first/);
+  talk.decide(l.id, { status: 'yes' }, 'a'); await clips.add(l.id, mp4(), 'video/mp4', 'The lesson in my words.', 'a');
+  assert.equal((await ask(t, q)).text, 'The lesson in my words.');
+  withClaude(); assert.equal((await ask(t, q)).text, 'The lesson in my words.'); assert.equal(seen.length, 0); delete process.env.ANTHROPIC_API_KEY;
+  talk.decide(l.id, { status: 'yes', text: 'This approved answer is a new one now.' }, 'a'); assert.equal((await ask(t, q)).text, 'This approved answer is a new one now.');
+  assert.equal(clips.list().find(i => i.id === l.id).clip.old, true);
+  talk.decide(l.id, { status: 'waiting' }, 'a');
+  talk.endVideo(t); assert.match((await ask(t, 'Will you abolish the tender system?')).e.find(x => x.audio).audio, /\/voice\//);
+  for (const i of ['tender', l.id, 'greeting']) await clips.remove(i); assert.equal(talk.info().own, null);
+  await clips.remove('idle'); assert.equal(clips.size(), 0); talk.save({ clips: { on: false } }, 'a');
+});
+test('without credit it says why, does not try each time, and still gives the nearest approved answer', async () => {
+  withClaude(); status = 401; const q = 'Tell me about the tender system you want to end';
+  const a = await ask(fresh(), 'How will you help the fishermen of Samfya with cold storage?'); assert.ok(a.text); assert.equal(seen.length, 1); assert.match(talk.admin().month.problems[0].text, /key of Claude is wrong/);
+  await ask(fresh(), q); assert.equal(seen.length, 1); assert.equal(talk.info().smart, false);
+  await assert.rejects(talk.test(), /key of Claude is wrong/); status = 200; claude = 'ready'; await talk.test(); assert.equal(talk.info().smart, true);
+});

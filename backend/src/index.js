@@ -45,6 +45,7 @@ import * as vault from './social/vault.js';
 import * as assistant from './assistant.js';
 import * as talk from './talk/talk.js';
 import * as talkKnowledge from './talk/knowledge.js';
+import * as talkClips from './talk/clips.js';
 import * as reports from './reports.js';
 import * as mfa from './mfa.js';
 import * as stock from './stock.js';
@@ -3638,6 +3639,10 @@ talkAdmin('put', '', req => { const r = talk.save(req.body || {}, who(req)); not
 talkAdmin('put', '/photo', req => { talk.setPhoto(req.body?.photo); note(req, 'ai_assistant_photo'); });
 app.post(`${BASE}/talk/admin/documents`, ...mailAdmin, express.raw({ type: () => true, limit: '15mb' }), mailRoute(async req => { if (!Buffer.isBuffer(req.body) || !req.body.length) throw new Error('Please choose a file.'); const d = await talkKnowledge.addDocument(req.body, String(req.query.name || ''), who(req)); note(req, 'ai_document_added', d.name); return talk.admin(); }));
 talkAdmin('post', '/face', async req => { await talk.makeFace(); note(req, 'ai_assistant_face_made'); });
+app.get(`${BASE}/talk/clip/:file`, (req, res) => talkClips.serve(req, res).catch(e => { console.error('[talk]', e.message); if (!res.headersSent) res.status(500).end(); }));
+app.post(`${BASE}/talk/admin/clips/:id`, ...mailAdmin, express.raw({ type: 'video/*', limit: '31mb' }), mailRoute(async req => { await talkClips.add(req.params.id, req.body, String(req.headers['content-type']).split(';')[0], req.query.text, who(req)); note(req, 'ai_video_added', req.params.id); return talk.admin(); }));
+talkAdmin('delete', '/clips/:id', async req => { await talkClips.remove(req.params.id); note(req, 'ai_video_removed', req.params.id); });
+talkAdmin('post', '/test', () => talk.test());
 talkAdmin('put', '/training/:id', req => { const r = talk.decide(req.params.id, req.body, who(req)); note(req, 'ai_lesson_decided', req.params.id, String(req.body?.status)); return r; });
 talkAdmin('post', '/training', req => { const r = talk.approveReady(who(req)); note(req, 'ai_lessons_approved'); return r; });
 talkAdmin('delete', '/missed/:id', req => talk.forgetMissed(req.params.id));

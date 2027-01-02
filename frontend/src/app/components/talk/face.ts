@@ -21,6 +21,8 @@ export class Face {
   private ctx: AudioContext | null = null;
   constructor(private video: HTMLVideoElement, private lost: () => void) {}
 
+  takes() { return true; }
+
   async connect(session: string) {
     const { createClient, AnamEvent } = await import('@anam-ai/js-sdk');
     const client = this.client = createClient(session, { disableInputAudio: true, metrics: { disableClientMetrics: true } });
