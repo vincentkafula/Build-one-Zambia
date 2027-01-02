@@ -104,9 +104,9 @@ export function MainNavigation() {
         <div className="flex items-center justify-between h-20">
 
           {/* Logo */}
-          <Link to="/" className="flex items-center gap-2 shrink-0 group">
+          <Link to="/" className="flex items-center gap-3 shrink-0 group">
             <img src={bozLogo} alt="Build One Zambia" className="w-12 h-12 object-contain transition-transform duration-500 group-hover:rotate-[8deg] group-hover:scale-105" />
-            <span className="text-white text-[13px] sm:text-[15px] font-medium leading-tight uppercase" style={{ fontFamily: 'Oswald, sans-serif', letterSpacing: '0.06em' }}>Zambian<br />Political Party</span>
+            <span className="pl-3 py-0.5 border-l border-white/60 text-white text-[13px] sm:text-[15px] font-medium leading-tight uppercase" style={{ fontFamily: 'Oswald, sans-serif', letterSpacing: '0.06em' }}>Zambian<br />Political Party</span>
           </Link>
 
           {/* Desktop Nav */}
