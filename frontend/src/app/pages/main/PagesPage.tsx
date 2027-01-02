@@ -89,6 +89,11 @@ const SITE_SECTIONS = [
         sub: [],
       },
       {
+        icon: Video, title: 'Videos', path: '/news/videos',
+        desc: 'Short videos about our plans for roads, homes, farming, schools, clinics, copper and jobs.',
+        sub: [],
+      },
+      {
         icon: Video, title: 'Live Streaming', path: '/news/live',
         desc: 'Watch campaign rallies, town halls, press conferences and major events live from across Zambia.',
         sub: [],

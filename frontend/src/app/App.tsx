@@ -39,6 +39,7 @@ const LiveStreamingPage    = lazy(() => import('./pages/main/LiveStreamingPage')
 const DocumentsPage        = lazy(() => import('./pages/main/DocumentsPage'));
 const NewsPage             = lazy(() => import('./pages/main/NewsPage'));
 const PartyMusicPage       = lazy(() => import('./pages/main/PartyMusicPage'));
+const VideosPage           = lazy(() => import('./pages/main/VideosPage'));
 const EventsGalleryPage    = lazy(() => import('./pages/main/EventsGalleryPage'));
 const AboutEventsPage      = lazy(() => import('./pages/main/AboutEventsPage'));
 const ChatAssistant        = lazy(() => import('./components/ChatAssistant').then(m => ({ default: m.ChatAssistant })));
@@ -143,6 +144,7 @@ const MainLayout = memo(function MainLayout() {
               <Route path="/news/latest"            element={<NewsPage />} />
               <Route path="/news/latest/:id"        element={<NewsPage />} />
               <Route path="/news/music"             element={<PartyMusicPage />} />
+              <Route path="/news/videos"            element={<VideosPage />} />
               <Route path="/news/gallery"           element={<EventsGalleryPage />} />
               <Route path="/news/press-statements"  element={<PressStatementsPage />} />
               <Route path="/shop"               element={<ShopPage />} />

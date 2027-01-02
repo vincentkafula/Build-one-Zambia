@@ -19,6 +19,7 @@ const PAGES: Record<string, () => Promise<unknown>> = {
   '/news/live': () => import('../pages/main/LiveStreamingPage'),
   '/news/music': () => import('../pages/main/PartyMusicPage'),
   '/news/documents': () => import('../pages/main/DocumentsPage'),
+  '/news/videos': () => import('../pages/main/VideosPage'),
   '/news/gallery': () => import('../pages/main/EventsGalleryPage'),
   '/dashboard-login': () => import('../pages/DashboardLogin'),
 };

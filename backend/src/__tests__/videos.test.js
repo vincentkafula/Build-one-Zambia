@@ -59,3 +59,9 @@ test('Facebook is asked to fetch the film from our website', async () => {
   assert.ok(c.body.description.includes(LIST[0].link)); assert.equal(made()[0].status, 'published');
   assert.ok(media.get(made()[0].mediaIds[0]).file.endsWith('.mp4'));
 });
+
+test('the website shows all videos with a description, and without the line of the post', () => {
+  const v = videos.published();
+  assert.equal(v.length, 14); assert.equal(new Set(v.map(x => x.file)).size, 14);
+  for (const x of v) { assert.ok(x.text.length > 30 && !/Together we rise|computer/.test(x.text), x.slug); assert.ok(fs.existsSync(new URL(`../../../frontend/public/images/videos/${x.slug}.webp`, import.meta.url)), x.slug); }
+});
