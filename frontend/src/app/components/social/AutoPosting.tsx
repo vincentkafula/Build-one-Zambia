@@ -10,10 +10,41 @@ interface Status {
   settings: Settings; missing: string[]; last: { at: string; ok: boolean; text: string; note?: string } | null; information: number; connected: Platform[]; paused: { at: string; by: string; reason: string } | null;
   library: { total: number; fresh: number; held: number }; daysLeft: number; next: { at: string; title?: string } | null; today: number; published: number; problems: number; accounts: { platform: Platform; name: string; problem?: string | null }[]; kinds: Record<string, string>; topics: Record<string, string>; ai: Ai;
 }
+interface Videos { on: boolean; times: string[]; running: boolean; left: number; days: number; next: string | null; last: { at: string; ok: boolean; text: string } | null; videos: { slug: string; title: string; seconds: number; url: string; usedAt: string | null; held: boolean }[] }
 interface SiteImage { id: string; name: string; topics: string[]; illustration: boolean }
 const TWO_HOURS = Array.from({ length: 12 }, (_, i) => `${String(i * 2).padStart(2, '0')}:00`);
 const FIVE = ['06:00', '10:00', '13:00', '17:00', '20:00'];
 const chip = (on: boolean) => ({ backgroundColor: on ? GREEN : '#fff', color: on ? '#fff' : '#374151', border: `1.5px solid ${on ? GREEN : '#d1d5db'}` });
+
+/** The films with a voice that go out on Facebook, two a day. */
+function DailyVideos() {
+  const [v, setV] = useState<Videos | null>(null);
+  const [times, setTimes] = useState<string[]>([]);
+  const { act, busy, shown } = useAct();
+  const take = (x: Videos) => { setV(x); setTimes(x.times); };
+  useEffect(() => { social<Videos>('GET', '/videos').then(take).catch(() => {}); }, []);
+  if (!v) return null;
+  const send = (body: object, done: string) => act('videos', async () => { take(await social<Videos>('PUT', '/videos', body)); return done; });
+  const held = v.videos.filter(x => x.held).map(x => x.slug);
+  return (
+    <Card title="Daily videos on Facebook">
+      {shown}
+      <p className="text-sm text-gray-800 mb-3">{v.on ? v.next ? `Next video: ${when(v.next)}. ` : v.left ? 'Waiting: automatic posting must be on and Facebook must be connected. ' : 'All videos have been posted. ' : 'Videos are switched off. '}{v.left} new videos are left, enough for {v.days} days. Each video goes out once.</p>
+      {v.last && !v.last.ok && <div className="mb-3"><Notice>{v.last.text}</Notice></div>}
+      <div className="flex flex-wrap items-center gap-2 mb-4">
+        {times.map((t, i) => <input key={i} type="time" aria-label={`Video time ${i + 1}`} className={`${field} !w-28 !px-2 !py-1.5`} value={t} onChange={e => setTimes(times.map((x, j) => (j === i ? e.target.value : x)))} />)}
+        <Btn small outline busy={busy === 'videos'} onClick={() => send({ times }, 'Saved.')}>Save times</Btn>
+        <Btn small color={v.on ? RED : GREEN} busy={busy === 'videos'} onClick={() => send({ on: !v.on }, v.on ? 'Videos are switched off.' : 'Videos are switched on.')}>{v.on ? 'Turn videos off' : 'Turn videos on'}</Btn>
+      </div>
+      <ul className="divide-y divide-gray-100">{v.videos.map(x => (
+        <li key={x.slug} className="py-2 flex flex-wrap items-center gap-3 text-sm text-gray-900">
+          <span className="flex-1 min-w-48"><strong>{x.title}</strong><span className="block text-xs text-gray-700">{Math.floor(x.seconds / 60)} min {x.seconds % 60} s · {x.usedAt ? `Posted or planned for ${when(x.usedAt)}` : x.held ? 'Held back' : 'Waiting'}</span></span>
+          <a href={x.url} target="_blank" rel="noreferrer" className="underline" style={{ color: GREEN }}>Watch</a>
+          {!x.usedAt && <Btn small outline busy={busy === 'videos'} onClick={() => send({ held: x.held ? held.filter(s => s !== x.slug) : [...held, x.slug] }, x.held ? 'This video will go out.' : 'This video is held back.')}>{x.held ? 'Let it go out' : 'Hold back'}</Btn>}
+        </li>))}</ul>
+    </Card>
+  );
+}
 
 /** The control room: what goes out, when, and the emergency stop. */
 export function AutoPosting({ overview: o }: { overview: Overview }) {
@@ -49,6 +80,8 @@ export function AutoPosting({ overview: o }: { overview: Overview }) {
           : <Btn color={RED} busy={busy === 'stop'} onClick={() => { const reason = window.prompt('Stop everything now? You can write a reason.', ''); if (reason !== null) act('stop', async () => { take(await social<Status>('POST', '/pause', { reason })); return 'Everything is stopped.'; }); }}><OctagonX className="w-4 h-4" />Emergency stop</Btn>}
       </div>
       <div className="grid grid-cols-2 lg:grid-cols-3 gap-3">{tiles.map(([l, n, bad]) => <div key={l} className="bg-white rounded-xl p-4 border" style={{ borderColor: '#cfe5d8' }}><span className="block text-2xl font-bold" style={{ ...OSWALD, color: bad ? RED : GREEN }}>{n}</span><span className="text-sm text-gray-700">{l}</span></div>)}</div>
+
+      <DailyVideos />
 
       <Card title="How it works">
         {!!st.missing.length && <div className="mb-4"><Notice>{st.missing.join(' ')}</Notice></div>}

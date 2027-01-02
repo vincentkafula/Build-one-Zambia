@@ -38,6 +38,12 @@ export async function add(buffer, mime, { name, width, height, seconds, source, 
   return { ...m, url: mediaUrl(m) };
 }
 
+/** Adds a file that ships with the website. It is served from the disk and not copied into the database. */
+export function ship(id, { file, name, size, width, height, seconds }) {
+  kv.set(KEY(id), { id, mime: 'video/mp4', file, size, name, width, height, seconds, source: 'website', credit: '', designId: null, createdAt: new Date().toISOString(), createdBy: 'website' });
+  if (!index().includes(id)) kv.set('boz:media:index', [id, ...index()]);
+}
+
 export function list({ search = '', type = '' } = {}) {
   const q = search.toLowerCase();
   return index().map(get).filter(m => m && (!q || `${m.name} ${m.credit}`.toLowerCase().includes(q)) && (!type || m.mime.startsWith(type))).map(m => ({ ...m, url: mediaUrl(m) }));
@@ -45,7 +51,7 @@ export function list({ search = '', type = '' } = {}) {
 
 export async function remove(id) {
   if (!get(id)) return false;
-  await blobs.del(id);
+  if (!get(id).file) await blobs.del(id);
   kv.del(KEY(id));
   kv.set('boz:media:index', index().filter(x => x !== id));
   return true;
@@ -54,6 +60,7 @@ export async function remove(id) {
 /** Sends the file, or the part of it that was asked for (phones play video this way). */
 export async function serve(req, res) {
   const m = get(String(req.params.file).split('.')[0]);
+  if (m?.file) return void res.sendFile(m.file, { maxAge: '1y', immutable: true, headers: { 'Content-Type': m.mime, 'X-Content-Type-Options': 'nosniff' } }, (e) => { if (e && !res.headersSent) res.status(404).json({ error: 'Not found' }); });
   const data = m && await blobs.get(m.id);
   if (!data) return res.status(404).json({ error: 'Not found' });
   res.set({ 'Content-Type': m.mime, 'Cache-Control': 'public, max-age=31536000, immutable', 'Accept-Ranges': 'bytes', 'X-Content-Type-Options': 'nosniff' });
