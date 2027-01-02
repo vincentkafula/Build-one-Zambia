@@ -14,12 +14,36 @@ Only what is possible for Zambia: the party's plans, work, farming, roads, energ
 
 To change or add a recorded answer: change the text in `talkAnswers.json`, make the new recording with the voice server and put it in `frontend/public/voice`. The name of the file holds a mark of the text, and a test checks that every recording is there. Without a recording, write a ready answer in the dashboard. It comes first, in writing.
 
+## Training it, step by step
+
+1. Dashboard, AI Assistant, Training. There are 316 prepared answers. None of them is used before it is approved.
+2. "From your plans" follows what the party has published. Read them, then approve one by one or all together.
+   "In your name" holds answers that say "I". Vincent Kafula approves each one himself.
+3. "Your decision" has no published position of the party yet. Each one is approved alone.
+4. Switch on "Questions it could not answer". Each week, write the answers to the questions asked most. Each answer works at once.
+5. With `ANTHROPIC_API_KEY` the assistant uses what it learned for questions in any words. Without the key it only finds questions that are close to the prepared ones.
+
+The lessons have no recording. They are shown in writing until a voice server is connected.
+
 ## What needs a service
 | What | Service | How to switch it on | Cost, January 2027 |
 |---|---|---|---|
 | Natural conversation, follow-up questions, other languages | Claude by Anthropic | `ANTHROPIC_API_KEY` on the backend in Railway | about $0.0005 an answer with Haiku 5.5, so about $0.50 for 1,000 answers |
 | The copied voice for every other answer | our own voice server, `tools/voice-server` | rent a computer with an NVIDIA card (8 GB), start the server behind https, set `VOICE_SERVER_URL` and `VOICE_SERVER_KEY` | the rent of the computer. Check the price of the hosting company |
-| A face that moves its lips | Tavus | see below | $0.32 to $0.37 a minute, plus the plan |
+| A live video call, the face moves while it speaks | Anam | `ANAM_API_KEY`, see below | $12 a month with 50 minutes and one call at a time, $49 with 250 minutes and three calls at a time, more minutes $0.14 to $0.16 each |
+| Another service for the face | Tavus | see below | $0.32 to $0.37 a minute, plus the plan |
+
+### The live video call with Anam, step by step
+1. Open an account at lab.anam.ai. The free plan has 30 minutes a month for testing. A public website needs a paid plan.
+2. In Anam, switch recordings off, so that no call is kept there.
+3. Make an API key. In Railway, open the **backend** service, Variables, and add `ANAM_API_KEY`. Never send the key to anybody and never put it in the website code.
+4. In the dashboard under AI Assistant, Voice and face: **I confirm this**, then **Make my moving face**, then **Switch the video call on**.
+
+How it works: the browser of the visitor turns his voice into words, our server finds the answer, and the recording in Vincent Kafula's voice goes to Anam, which sends back the moving face. Anam gets neither the microphone nor the camera of the visitor. If the minutes are used up, too many people call at once or the connection drops, the conversation goes on with the voice and the photo. The limit "video minutes a month" in the dashboard protects the bill.
+
+Rules, read on 2 January 2027 (anam.ai/acceptable-use-policy): no stock actors in political campaigns, no propaganda or disinformation, and visitors must be told that it is an AI. A person's own face in a campaign is not mentioned. Ask Anam in writing, so that the account is not closed later.
+
+The face is made from `frontend/public/images/vincent-kafula-video.jpg`. A sharp new photo (square, at least 1152 x 1152, head, shoulders and chest, mouth closed, no hands, plain background) gives a better picture.
 
 ### Tavus, step by step
 1. Ask Tavus in writing for permission to use its service for a political party. Its Acceptable Use Policy (4.7) requires this. Do not pay before you have the answer.
@@ -53,7 +77,7 @@ Rules change. Read them before every new service.
 - Limits for time, questions and dollars. When the money is used up, it goes on for free from the website's pages.
 
 ## What nobody has tested yet
-- Claude, Tavus and the voice server with real keys. Stand-ins answered on the test computer.
+- Claude, Anam, Tavus and the voice server with real keys. Stand-ins answered on the test computer.
 - Real microphones, real loudspeakers, real iPhones and Android phones, and noisy places.
 - Any language other than English. Each one stays off until somebody who speaks it has tested it.
 - Bemba, Nyanja, Tonga and Lozi cannot be spoken, because browsers do not offer them. They work in writing when Claude is connected.

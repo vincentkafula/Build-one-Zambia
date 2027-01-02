@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Maximize2, Mic, MicOff, Minimize2, PhoneOff, RotateCcw, Send, ThumbsDown, ThumbsUp, Video, Volume2, VolumeX, X } from 'lucide-react';
+import { Camera, CameraOff, Maximize2, Mic, MicOff, Minimize2, PhoneOff, RotateCcw, Send, ThumbsDown, ThumbsUp, Video, Volume2, VolumeX, X } from 'lucide-react';
 import { API_BASE } from '../../lib/apiBase';
 import { canListen, isPhone, isVisitor, Listener, Speaker, voiceFor, voicesReady, type Voice } from './speech';
+import { Face } from './face';
 
-interface Info { on: boolean; greeting: string; photo: string | null; languages: { id: string; name: string; own: string; speech: string }[]; smart: boolean; voice: Voice & { greeting: string | null }; video: boolean; minutes: number; idleSeconds: number; keep: number }
+interface Info { on: boolean; greeting: string; photo: string | null; languages: { id: string; name: string; own: string; speech: string }[]; smart: boolean; voice: Voice & { greeting: string | null }; video: boolean; minutes: number; idleSeconds: number; keep: number; learn?: boolean }
 interface Line { id: number; from: 'visitor' | 'assistant'; text: string; audio?: string; source?: { title: string; url: string } | null; rated?: boolean }
 type Status = 'ready' | 'connecting' | 'listening' | 'processing' | 'speaking' | 'interrupted' | 'ended';
 const LABEL: Record<Status, string> = { ready: 'Ready to talk', connecting: 'Connecting', listening: 'Listening', processing: 'Processing', speaking: 'Speaking', interrupted: 'Connection interrupted', ended: 'Conversation ended' };
@@ -47,6 +48,10 @@ export function TalkAssistant({ onClose, onChat }: { onClose: () => void; onChat
   const [language, setLanguage] = useState('en');
   const [agreed, setAgreed] = useState(false);
   const [video, setVideo] = useState<string | null>(null);
+  // The live face: 'off', 'joining' or 'on'.
+  const [live, setLive] = useState<'off' | 'joining' | 'on'>('off');
+  const [camera, setCamera] = useState(false);
+  const faceRef = useRef<Face | null>(null), screen = useRef<HTMLVideoElement>(null), self = useRef<HTMLVideoElement>(null), selfStream = useRef<MediaStream | null>(null);
   const token = useRef(''), status_ = useRef<Status>('ready'), micOn = useRef(false), stop = useRef<AbortController | null>(null), now = useRef('');
   const listener = useRef<Listener | null>(null), speaker = useRef<Speaker | null>(null), level = useRef(0), stream = useRef<MediaStream | null>(null), lastUse = useRef(0), until = useRef(0), n = useRef(0);
   const box = useRef<HTMLDivElement>(null), log = useRef<HTMLDivElement>(null);
@@ -59,8 +64,10 @@ export function TalkAssistant({ onClose, onChat }: { onClose: () => void; onChat
   useEffect(() => { if (log.current) log.current.scrollTop = log.current.scrollHeight; }, [lines, caption]);
 
   const closeMic = () => { listener.current?.stop(); listener.current = null; stream.current?.getTracks().forEach(t => t.stop()); stream.current = null; level.current = 0; };
+  const closeCamera = () => { selfStream.current?.getTracks().forEach(t => t.stop()); selfStream.current = null; setCamera(false); };
+  const closeFace = () => { if (speaker.current) speaker.current.face = null; faceRef.current?.close(); faceRef.current = null; setLive('off'); };
   const end = useCallback((why = '') => {
-    stop.current?.abort(); speaker.current?.stop(); closeMic(); micOn.current = false; setMic(false); setVideo(null); setCaption('');
+    stop.current?.abort(); speaker.current?.stop(); closeFace(); closeCamera(); closeMic(); micOn.current = false; setMic(false); setVideo(null); setCaption('');
     if (token.current) { const t = token.current; token.current = ''; post('end', { token: t }).catch(() => {}); }
     if (!['ready', 'connecting'].includes(status_.current)) go('ended');
     if (why) setNote(why);
@@ -155,9 +162,36 @@ export function TalkAssistant({ onClose, onChat }: { onClose: () => void; onChat
     if (await openMic() && !speaker.current?.speaking) { go('listening'); listener.current?.start(); }
   };
 
-  const begin = async (withVoice: boolean) => {
+  /** Brings the live face to the screen. Without it the conversation goes on with the voice and the photo. */
+  const joinFace = async () => {
+    setLive('joining');
+    let made: Face | null = null;
+    try {
+      const r = await post('video', { token: token.current }), d = await r.json();
+      if (!r.ok) throw new Error(d.error);
+      if (d.url) { quiet(); closeMic(); micOn.current = false; setMic(false); setLive('off'); setVideo(d.url); go('listening'); return true; }
+      made = new Face(screen.current!, () => { quiet(); closeFace(); post('video/end', { token: token.current }).catch(() => {}); setNote('The video has ended. You can go on with the voice.'); rest(); });
+      faceRef.current = made;
+      await made.connect(d.session);
+      if (!token.current || faceRef.current !== made) { made.close(); return false; }
+      if (screen.current) screen.current.muted = false;
+      speaker.current!.face = made; setLive('on');
+      return true;
+    } catch {
+      if (faceRef.current === made) { faceRef.current = null; setLive('off'); }
+      if (token.current) { post('video/end', { token: token.current }).catch(() => {}); setNote('The video cannot start right now, perhaps because other visitors are using it. You can talk with the voice.'); }
+      return false;
+    }
+  };
+  const toggleCamera = async () => {
+    if (camera) return closeCamera();
+    try { selfStream.current = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user', width: 320 } }); setCamera(true); } catch { setNote('Your camera is blocked or not connected. The conversation works without it.'); }
+  };
+  useEffect(() => { if (camera && self.current) self.current.srcObject = selfStream.current; }, [camera]);
+
+  const begin = async (withVoice: boolean, withFace = false) => {
     if (!info) return;
-    setNote(''); setLines([]); go('connecting'); setSound(withVoice);
+    setNote(''); setLines([]); go('connecting'); setSound(withVoice); if (withFace) { setBig(true); /* Phones let a video play sound only after a touch. */ screen.current?.play().catch(() => {}); }
     const voice = new Speaker(lang?.speech || 'en-ZA', info.voice, () => { go('speaking'); if (micOn.current && !isPhone()) listener.current?.start(); }, () => { if (status_.current === 'speaking') rest(); });
     voice.unlock();
     try {
@@ -166,6 +200,7 @@ export function TalkAssistant({ onClose, onChat }: { onClose: () => void; onChat
       token.current = d.token; until.current = Date.now() + info.minutes * 60_000; lastUse.current = Date.now();
       voice.token = d.token;
       speaker.current = voice; voice.muted = !withVoice;
+      if (withFace) { await joinFace(); if (!token.current) return; }
       if (withVoice) { await voicesReady(); await openMic(); if (!info.voice.own && lang && !voiceFor(lang.speech || 'en-ZA')) setNote(`Your device has no voice for ${lang.name}. I will answer in writing.`); }
       setLines([{ id: ++n.current, from: 'assistant', text: info.greeting }]);
       if (withVoice) { go('listening'); sayAgain({ text: info.greeting, audio: info.voice.greeting }); } else rest();
@@ -173,12 +208,11 @@ export function TalkAssistant({ onClose, onChat }: { onClose: () => void; onChat
   };
   const startVideo = async () => {
     setNote('');
-    try { const r = await post('video', { token: token.current }), d = await r.json(); if (!r.ok) throw new Error(d.error); quiet(); closeMic(); micOn.current = false; setMic(false); setVideo(d.url); go('listening'); }
-    catch (e) { setNote((e as Error).message); }
+    quiet(); rest(); setBig(true); await joinFace();
   };
-  const stopVideo = () => { setVideo(null); post('video/end', { token: token.current }).catch(() => {}); rest(); };
+  const stopVideo = () => { quiet(); closeFace(); closeCamera(); setVideo(null); post('video/end', { token: token.current }).catch(() => {}); rest(); };
   const rate = (l: Line, good: boolean) => { setLines(x => x.map(y => (y.id === l.id ? { ...y, rated: true } : y))); post('rate', { token: token.current, good }).catch(() => {}); };
-  const toggleSound = () => { const s = !sound; setSound(s); if (speaker.current) { speaker.current.muted = !s; if (!s && speaker.current.speaking) { quiet(); rest(); } } };
+  const toggleSound = () => { const s = !sound; setSound(s); if (live === 'on' && screen.current) { screen.current.muted = !s; return; } if (speaker.current) { speaker.current.muted = !s; if (!s && speaker.current.speaking) { quiet(); rest(); } } };
   const shut = () => { end(); onClose(); };
 
   const face = info?.photo ? `${API_BASE}/talk/photo?v=${encodeURIComponent(info.photo)}` : '/images/ai-assistant.webp';
@@ -186,10 +220,14 @@ export function TalkAssistant({ onClose, onChat }: { onClose: () => void; onChat
     <div ref={box} tabIndex={-1} role="dialog" aria-label="AI assistant of Vincent Kafula" onKeyDown={e => { if (e.key === 'Escape') { if (big) setBig(false); else shut(); } }}
       className={`bg-white overflow-hidden flex flex-col outline-none ${big ? 'fixed inset-0 z-[110] lg:flex-row' : 'mb-3 rounded-2xl'}`}
       style={{ fontFamily: 'Open Sans, sans-serif', ...(big ? {} : { width: 'min(400px, calc(100vw - 32px))', height: 'min(680px, calc(100svh - 150px))', boxShadow: '0 20px 50px rgba(0,60,30,0.3)', border: '1px solid #cfe5d8' }) }}>
-      <div className={`relative shrink-0 overflow-hidden ${big ? 'h-[46svh] lg:h-full lg:w-[58%]' : running ? 'h-[200px]' : 'h-[230px]'}`} style={{ backgroundColor: '#dfeee6' }}>
+      <div className={`relative shrink-0 overflow-hidden ${big ? `${live === 'off' ? 'h-[46svh]' : 'h-[56svh]'} lg:h-full lg:w-[62%]` : running ? 'h-[200px]' : 'h-[230px]'}`} style={{ backgroundColor: '#dfeee6' }}>
         {video
           ? <iframe title="AI assistant with a moving face" src={video} allow="microphone; camera; autoplay; display-capture" className="w-full h-full border-0" />
           : <img src={face} alt="Vincent Kafula. This picture stands for the AI assistant, he is not here live." className="w-full h-full object-cover" style={{ objectPosition: big ? '50% 18%' : '50% 3%' }} />}
+        {/* Always here, because the connection needs it before the picture comes. */}
+        <video ref={screen} id="boz-live-face" autoPlay playsInline aria-label="Moving picture of the AI assistant. It is made by a computer." className={`absolute inset-0 w-full h-full object-cover ${live === 'on' ? '' : 'invisible'}`} style={{ objectPosition: '50% 20%' }} />
+        {camera && <video ref={self} autoPlay playsInline muted aria-label="Your own camera. Only you see it." className="absolute right-3 bottom-14 w-20 sm:w-36 aspect-[3/4] sm:aspect-video object-cover rounded-xl" style={{ border: '2px solid #fff', transform: 'scaleX(-1)' }} />}
+        {live === 'joining' && <p className="absolute inset-x-0 bottom-14 text-center"><span className="px-3 py-1.5 rounded-full text-sm font-semibold bg-white" style={{ color: '#14402A' }}>The video call is starting...</span></p>}
         <span className={`absolute left-3 px-2.5 py-1 rounded-full text-xs font-bold ${video || big ? 'top-3' : 'bottom-14'}`} style={{ backgroundColor: '#ffffff', color: '#14402A' }}>AI assistant, not a live person</span>
         <div className="absolute right-2 top-2 flex gap-1.5">
           <button type="button" aria-label={big ? 'Smaller window' : 'Full screen'} title={big ? 'Smaller window' : 'Full screen'} onClick={() => setBig(!big)} className="w-9 h-9 rounded-full bg-white flex items-center justify-center" style={{ color: '#14402A' }}>{big ? <Minimize2 className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />}</button>
@@ -201,7 +239,7 @@ export function TalkAssistant({ onClose, onChat }: { onClose: () => void; onChat
       </div>
 
       <div className="flex-1 min-h-0 flex flex-col">
-        {status === 'ready' || status === 'connecting' ? (
+        {status === 'ready' || (status === 'connecting' && !big) ? (
           <div className="flex-1 overflow-y-auto p-5 text-gray-900">
             <h2 className="text-xl font-bold mb-2" style={OSWALD}>Talk with the AI assistant of Vincent Kafula</h2>
             {note && <p role="alert" className="mb-3 p-3 rounded-lg text-sm" style={{ backgroundColor: '#fee2e2', color: '#991b1b' }}>{note}</p>}
@@ -209,11 +247,12 @@ export function TalkAssistant({ onClose, onChat }: { onClose: () => void; onChat
               <p className="text-sm mb-4">Ask about the party, its plans and how to take part. {info?.voice.own ? 'You hear his voice, made with a computer. He is not here live.' : 'You speak with a computer, not with Vincent Kafula himself.'}</p>
               {info && info.languages.length > 1 && <label className="block text-sm font-semibold mb-3">Language<select value={language} onChange={e => setLanguage(e.target.value)} className="mt-1 w-full px-3 py-2.5 rounded-lg border border-gray-300 bg-white text-base font-normal">{info.languages.map(l => <option key={l.id} value={l.id}>{l.own}{l.speech ? '' : ' (in writing)'}</option>)}</select></label>}
               <div className="grid gap-2">
-                <button type="button" disabled={!info || status === 'connecting'} onClick={() => begin(true)} className="flex items-center justify-center gap-2 px-4 py-3.5 rounded-lg text-white font-semibold disabled:opacity-60" style={{ backgroundColor: GREEN }}><Mic className="w-5 h-5" />{status === 'connecting' ? 'Connecting...' : 'Start talking'}</button>
+                {info?.video && <button type="button" disabled={status === 'connecting'} onClick={() => begin(true, true)} className="flex items-center justify-center gap-2 px-4 py-3.5 rounded-lg text-white font-semibold disabled:opacity-60" style={{ backgroundColor: GREEN }}><Video className="w-5 h-5" />Start video call</button>}
+                <button type="button" disabled={!info || status === 'connecting'} onClick={() => begin(true)} className="flex items-center justify-center gap-2 px-4 py-3.5 rounded-lg font-semibold disabled:opacity-60" style={info?.video ? { border: `1.5px solid ${GREEN}`, color: GREEN } : { backgroundColor: GREEN, color: '#fff' }}><Mic className="w-5 h-5" />{status === 'connecting' ? 'Connecting...' : info?.video ? 'Only voice' : 'Start talking'}</button>
                 <button type="button" disabled={!info || status === 'connecting'} onClick={() => begin(false)} className="px-4 py-3 rounded-lg font-semibold disabled:opacity-60" style={{ border: `1.5px solid ${GREEN}`, color: GREEN }}>I prefer to write</button>
               </div>
               {!!info?.keep && <label className="flex items-start gap-2 mt-4 text-sm"><input type="checkbox" checked={agreed} onChange={e => setAgreed(e.target.checked)} className="mt-1" /><span>The party may keep this conversation in writing for {info.keep} days, to improve its answers. This is your choice.</span></label>}
-              <p className="text-xs text-gray-600 mt-4">{info?.keep ? 'Without this, nothing you say is kept.' : 'We do not keep what you say.'} Your browser turns your voice into words, and some browsers use a service of Google, Microsoft or Apple for that. Please do not say personal numbers or passwords. <a href="/privacy" className="underline" style={{ color: GREEN }}>Privacy Policy</a></p>
+              <p className="text-xs text-gray-600 mt-4">{info?.keep ? 'Without this, your conversation is not kept.' : 'We do not keep your conversation.'}{info?.learn && ' Only a question that I cannot answer is saved, without your name, so that I can learn.'} Your browser turns your voice into words, and some browsers use a service of Google, Microsoft or Apple for that. {info?.video && 'In a video call the company Anam makes the moving picture. It does not get your voice or your camera. '}Please do not say personal numbers or passwords. <a href="/privacy" className="underline" style={{ color: GREEN }}>Privacy Policy</a></p>
             </>}
             <button type="button" onClick={() => { end(); onChat(); }} className="mt-4 text-sm font-semibold underline" style={{ color: GREEN }}>Join the party, track an order or reach a person</button>
           </div>
@@ -232,6 +271,7 @@ export function TalkAssistant({ onClose, onChat }: { onClose: () => void; onChat
               </div>
             ))}
             {lines.length === 1 && status !== 'ended' && <div className="flex flex-wrap gap-2">{ASK.map(q => <button key={q} type="button" onClick={() => ask(q)} className="px-3 py-2 rounded-full text-sm font-semibold bg-white" style={{ border: `1.5px solid ${GREEN}`, color: GREEN }}>{q}</button>)}</div>}
+            {status === 'connecting' && <p className="text-sm text-gray-600">Connecting...</p>}
             {status === 'processing' && <p className="text-sm text-gray-600">One moment...</p>}
             {caption && <p className="flex justify-end"><span className="max-w-[90%] rounded-2xl px-3.5 py-2.5 text-sm italic" style={{ border: `1.5px dashed ${GREEN}`, color: '#14402A' }}>{caption}</span></p>}
             {note && <p role="alert" className="p-3 rounded-lg text-sm" style={{ backgroundColor: '#fff7ed', color: '#7c2d12' }}>{note}</p>}
@@ -248,7 +288,8 @@ export function TalkAssistant({ onClose, onChat }: { onClose: () => void; onChat
                   {status === 'speaking' && <button type="button" onClick={() => { quiet(); rest(); }} className="px-4 h-12 rounded-full font-semibold text-sm" style={{ border: '1.5px solid #cfe5d8', color: '#14402A' }}>Stop talking</button>}
                   <Round label={mic ? 'Turn the microphone off' : 'Turn the microphone on'} on={mic} onClick={toggleMic} color={mic ? GREEN : '#ffffff'} ink={mic ? '#ffffff' : '#14402A'}>{mic ? <Mic className="w-5 h-5" /> : <MicOff className="w-5 h-5" />}</Round>
                   <Round label={sound ? 'Turn the sound off' : 'Turn the sound on'} on={sound} onClick={toggleSound}>{sound ? <Volume2 className="w-5 h-5" /> : <VolumeX className="w-5 h-5" />}</Round>
-                  {info?.video && <Round label="Show the moving face" onClick={startVideo}><Video className="w-5 h-5" /></Round>}
+                  {live === 'on' && <Round label={camera ? 'Turn your camera off' : 'Turn your camera on. Only you see it'} on={camera} onClick={toggleCamera} color={camera ? GREEN : '#ffffff'} ink={camera ? '#ffffff' : '#14402A'}>{camera ? <Camera className="w-5 h-5" /> : <CameraOff className="w-5 h-5" />}</Round>}
+                  {info?.video && live === 'off' && <Round label="Start the video" onClick={startVideo}><Video className="w-5 h-5" /></Round>}
                 </>}
                 <Round label="End the conversation" onClick={() => end()} color="#dc2626" ink="#ffffff"><PhoneOff className="w-5 h-5" /></Round>
               </div>

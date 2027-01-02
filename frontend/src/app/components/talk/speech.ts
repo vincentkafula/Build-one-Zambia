@@ -1,3 +1,4 @@
+import type { Face } from './face';
 import { API_BASE } from '../../lib/apiBase';
 
 /* Listening and speaking with what the visitor's own browser offers. */
@@ -79,6 +80,8 @@ export class Speaker {
   private waker = 0;
   muted = false;
   token = '';
+  /** In a video call the moving face speaks instead of the loudspeaker element. */
+  face: Face | null = null;
   constructor(private lang: string, private voice: Voice, private started: () => void, private idle: () => void) {}
   /** Phones allow sound only after a touch. Call this from the button that starts the conversation. */
   unlock() {
@@ -97,6 +100,7 @@ export class Speaker {
   stop() {
     this.round++; this.queue = []; this.busy = false; clearInterval(this.waker);
     if (canSpeak()) speechSynthesis.cancel();
+    this.face?.stop();
     if (this.audio) { this.audio.onended = this.audio.onerror = null; this.audio.pause(); }
   }
   private async next() {
@@ -107,6 +111,11 @@ export class Speaker {
     const sound = await item.sound;
     if (!on()) return;
     const ended = () => { clearInterval(this.waker); if (on()) this.next(); };
+    if (sound && this.face) {
+      const drop = () => { if (sound.startsWith('blob:')) URL.revokeObjectURL(sound); };
+      this.face.say(sound, this.started, () => { drop(); ended(); }).catch(() => { drop(); ended(); });
+      return;
+    }
     if (sound) {
       const a = this.audio ||= new Audio();
       a.src = sound; a.playbackRate = a.defaultPlaybackRate = this.voice.speed;

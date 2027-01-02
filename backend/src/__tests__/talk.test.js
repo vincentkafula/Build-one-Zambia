@@ -27,6 +27,8 @@ const server = http.createServer(async (req, res) => {
   }
   if (req.url === '/speak') return res.writeHead(200, { 'content-type': 'audio/wav' }).end('RIFFsound');
   if (req.url === '/v2/conversations') return res.writeHead(200).end(JSON.stringify({ conversation_id: 'c1', conversation_url: 'https://tavus.daily.co/c1', meeting_token: 'tok/1', status: 'active' }));
+  if (req.url === '/v1/avatars') return res.writeHead(201).end(JSON.stringify({ id: '11111111-2222-3333-4444-555555555555' }));
+  if (req.url === '/v1/auth/session-token') return res.writeHead(200).end(JSON.stringify({ sessionToken: 'short' }));
   return res.writeHead(200).end('');
 });
 await new Promise(r => server.listen(0, r));
@@ -115,9 +117,10 @@ test('the copied voice says only what the assistant has just said', async () => 
 });
 test('the moving face needs written permission, keys and a budget, and is always ended', async () => {
   withClaude();
-  assert.throws(() => talk.save({ video: { on: true } }, 'a'), /written permission/);
+  assert.throws(() => talk.save({ video: { on: true } }, 'a'), /First confirm the rules/);
   talk.save({ video: { permission: true } }, 'a'); assert.throws(() => talk.save({ video: { on: true } }, 'a'), /not connected/);
   Object.assign(process.env, { TAVUS_API_KEY: 't', TAVUS_PAL_ID: 'p', TAVUS_FACE_ID: 'f', TALK_VIDEO_KEY: 'secret', TAVUS_API_URL: base });
+  assert.throws(() => talk.save({ video: { on: true } }, 'a'), /rules of Tavus/); talk.save({ video: { permission: true } }, 'a');
   talk.save({ video: { on: true } }, 'a'); assert.equal(talk.info().video, true);
   const t = fresh(), v = await talk.startVideo(t);
   assert.equal(v.url, 'https://tavus.daily.co/c1?t=tok%2F1');
@@ -126,6 +129,19 @@ test('the moving face needs written permission, keys and a budget, and is always
   assert.equal(talk.videoKey('Bearer secret'), true); assert.equal(talk.videoKey('Bearer no'), false);
   let said = ''; await talk.videoAnswer([{ role: 'system', content: 'x' }, { role: 'user', content: 'What about roads?' }], x => { said += x; }); assert.match(said, /dual carriageways/);
   talk.save({ video: { permission: false } }, 'a'); assert.equal(talk.info().video, false); delete process.env.TAVUS_API_KEY;
+});
+
+test('the video call with Anam: key, confirmation, face, short session, and a monthly limit', async () => {
+  await assert.rejects(talk.makeFace(), /First confirm/); talk.save({ video: { permission: true } }, 'a'); await assert.rejects(talk.makeFace(), /key of Anam/);
+  Object.assign(process.env, { ANAM_API_KEY: 'topkey', ANAM_API_URL: base });
+  assert.throws(() => talk.save({ video: { on: true } }, 'a'), /not connected/);
+  await talk.makeFace(); assert.match(seen.at(-1).body.imageUrl, /^https:\/\/.*vincent-kafula-video\.jpg$/);
+  talk.save({ video: { on: true } }, 'a'); assert.equal(talk.info().video, true);
+  const t = fresh(), v = await talk.startVideo(t), b = seen.at(-1).body.personaConfig;
+  assert.equal(v.session, 'short'); assert.equal(seen.at(-1).headers.authorization, 'Bearer topkey'); assert.equal(b.enableAudioPassthrough, true); assert.ok(b.maxSessionLengthSeconds <= 600);
+  assert.ok(!JSON.stringify([v, talk.info(), talk.admin()]).includes('topkey')); await assert.rejects(talk.startVideo(t), /not available/);
+  talk.endVideo(t); talk.save({ limits: { videoMinutesPerMonth: 0 } }, 'a'); assert.equal(talk.info().video, false); await assert.rejects(talk.startVideo(t), /not available/);
+  talk.save({ limits: { videoMinutesPerMonth: 60 }, video: { permission: false } }, 'a'); delete process.env.ANAM_API_KEY;
 });
 
 function zip(files) {
@@ -154,4 +170,35 @@ test('a ready answer of the office comes first', async () => {
   knowledge.saveAnswer({ question: 'Do you have a youth league?', answer: 'Not yet. We will announce it on the website.' }, 'a');
   assert.match((await ask(fresh(), 'Do you have a youth league?')).text, /^Not yet/);
   knowledge.removeAnswer(knowledge.answers()[0].id);
+});
+test('a prepared lesson is used only after it is approved, in the words of the administrator', async () => {
+  const training = await import('../talk/training.js'), l = training.list().find(a => a.open && (library.match(a.ask[0])?.like || 0) < 0.5), q = l.ask[0];
+  assert.ok(training.list().every(a => a.status === 'waiting')); assert.ok(!(await ask(fresh(), q)).text.includes(l.text.slice(0, 40)));
+  talk.decide(l.id, { status: 'yes', text: 'This is the decision that I wrote myself.' }, 'a');
+  const a = await ask(fresh(), q); assert.equal(a.text, 'This is the decision that I wrote myself.'); assert.equal(a.last.source, null);
+  withClaude(); await ask(fresh(), `Tell me please, ${q} My brother in Kitwe wants to hear your thoughts on that and on rivers`); assert.match(JSON.stringify(seen[0].body.messages), /decision that I wrote myself/); delete process.env.ANTHROPIC_API_KEY;
+  talk.decide(l.id, { status: 'no' }, 'a'); assert.ok(!(await ask(fresh(), q)).text.includes('I wrote myself'));
+  const d = talk.approveReady('a').training; assert.ok(d.every(x => (x.status === 'yes') === !(x.open || x.own)));
+  assert.throws(() => talk.decide('t99999', { status: 'yes' }, 'a')); for (const x of d) talk.decide(x.id, { status: 'waiting' }, 'a');
+});
+test('a question about one country never gets the lesson about another one', async () => {
+  talk.approveReady('a');
+  const { approved } = await import('../talk/training.js');
+  for (const [q, land] of [['How did China become rich?', 'china'], ['How did Singapore become rich?', 'singapore'], ['How did Japan grow?', 'japan'], ['What did South Korea do?', 'korea'], ['How did Kenya become rich?', 'kenya'], ['What can we learn from Botswana?', 'botswana']]) {
+    const { text } = await ask(fresh(), q), l = approved().find(a => a.text === text);
+    assert.ok(/do not have approved/.test(text) || (l ? knowledge.lands(`${l.ask.join(' ')} ${l.text}`) : knowledge.lands(text)).includes(land), `${q} => ${text}`);
+  }
+  for (const x of approved()) talk.decide(x.id, { status: 'waiting' }, 'a');
+});
+test('the prepared lessons name no party and no politician', async () => {
+  const { list } = await import('../talk/training.js');
+  assert.deepEqual(list().filter(a => knowledge.OTHERS.test(a.text) || /[—–]/.test(a.text) || a.text.length > 900).map(a => a.id), []);
+});
+test('questions without an answer are collected only when it is on, without numbers, and deleted when it is off', async () => {
+  const { missed } = await import('../talk/training.js'), q = 'What is the weather in Paris? Ring 0977 123 456 or a@b.co';
+  await ask(fresh(), q); assert.equal(missed().length, 0);
+  talk.save({ learn: { on: true } }, 'a'); assert.equal(talk.info().learn, true);
+  await ask(fresh(), q); await ask(fresh(), q); await ask(fresh(), 'Where was he born?');
+  const [m, ...rest] = missed(); assert.equal(rest.length, 0); assert.equal(m.count, 2); assert.doesNotMatch(m.question, /0977|123|a@b/); assert.deepEqual(Object.keys(m).sort(), ['count', 'id', 'last', 'question']);
+  talk.save({ learn: { on: false } }, 'a'); assert.equal(missed().length, 0);
 });

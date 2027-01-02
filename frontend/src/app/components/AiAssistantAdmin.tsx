@@ -4,16 +4,18 @@ import { API_BASE } from '../lib/apiBase';
 
 interface Lang { name: string; own: string; speech: string }
 interface Limits { minutes: number; idleSeconds: number; questionsPerDay: number; questionsPerConversation: number; dollarsPerMonth: number; videoMinutesPerMonth: number }
-interface Settings { on: boolean; greeting: string; style: string; languages: string[]; voice: { speed: number; own: boolean }; video: { on: boolean; permission: { by: string; at: string } | null }; limits: Limits; keep: { on: boolean; days: number } }
+interface Settings { on: boolean; greeting: string; style: string; languages: string[]; voice: { speed: number; own: boolean }; video: { on: boolean; permission: { by: string; at: string } | null }; limits: Limits; keep: { on: boolean; days: number }; learn: { on: boolean } }
 interface Doc { id: string; name: string; length: number; approved: boolean; addedBy: string; addedAt: string; start: string }
 interface Answer { id: string; question: string; answer: string }
+interface Lesson { id: string; topic: string; ask: string[]; text: string; open?: boolean; own?: boolean; status: 'waiting' | 'yes' | 'no'; by: string | null }
 interface Data {
+  training: Lesson[]; missed: { id: string; question: string; count: number; last: string }[];
   settings: Settings; languages: Record<string, Lang>; photo: string | null; knowledge: { texts: number; kinds: Record<string, number>; at: string }; documents: Doc[]; answers: Answer[]; recorded: { id: string; text: string; ask: string[]; audio: string }[]; talking: number;
   month: { talks: number; questions: number; known: number; unknown: number; ms: number; usd: number; videoSeconds: number; good: number; bad: number; topics: [string, number][]; languages: Record<string, number>; problems: { at: string; text: string }[]; days: { date: string; talks: number; questions: number }[] };
-  services: { brain: { name: string; ready: boolean; model: string }; voice: { name: string; ready: boolean }; video: { name: string; ready: boolean; perMinute: number } };
+  services: { brain: { name: string; ready: boolean; model: string }; voice: { name: string; ready: boolean }; video: { name: string; ready: boolean; perMinute: number; rule: string; allowed: boolean; hasKey: boolean } };
   kept: { id: string; at: string; language: string; messages: { from: string; text: string }[] }[];
 }
-const TABS = ['Overview', 'Knowledge', 'Voice and face', 'Limits and privacy'] as const;
+const TABS = ['Overview', 'Training', 'Knowledge', 'Voice and face', 'Limits and privacy'] as const;
 const LIMITS: [keyof Limits, string, string][] = [
   ['minutes', 'Minutes for one conversation', '1 to 30'], ['idleSeconds', 'Ends after this many quiet seconds', '30 to 300'], ['questionsPerConversation', 'Questions in one conversation', '5 to 200'],
   ['questionsPerDay', 'Questions a day, all visitors together', '0 to 20000'], ['dollarsPerMonth', 'Dollars a month for the answers and the face', 'After this, it answers from your pages only, which is free'], ['videoMinutesPerMonth', 'Minutes a month for the moving face', '0 to 5000'],
@@ -21,6 +23,38 @@ const LIMITS: [keyof Limits, string, string][] = [
 const Ready = ({ ok, name, children }: { ok: boolean; name: string; children: React.ReactNode }) => (
   <li className="py-3 flex gap-3 text-sm text-gray-900"><span className="w-3 h-3 rounded-full mt-1.5 shrink-0" style={{ backgroundColor: ok ? GREEN : '#EF7D00' }} /><span><strong>{name}: {ok ? 'connected' : 'not connected'}</strong><span className="block text-gray-700">{children}</span></span></li>
 );
+
+type Send = (key: string, method: string, path: string, body: unknown, done: string) => void;
+/** Every prepared answer waits here for a decision. Only an approved one teaches the assistant. */
+function Training({ d, learn, send, save, busy, write }: { d: Data; learn: boolean; send: Send; save: (b: object, done?: string) => void; busy: string | null; write: (q: string) => void }) {
+  const [show, setShow] = useState<'waiting' | 'own' | 'open' | 'yes' | 'no'>('waiting'), [topic, setTopic] = useState(''), [find, setFind] = useState(''), [n, setN] = useState(10), [edit, setEdit] = useState<{ id: string; text: string } | null>(null);
+  const all = d.training, fits = (a: Lesson, k: typeof show) => (k === 'yes' || k === 'no' ? a.status === k : a.status === 'waiting' && (k === 'open' ? !!a.open : k === 'own' ? !!a.own : !a.open && !a.own)), count = (k: typeof show) => all.filter(a => fits(a, k)).length, yes = count('yes');
+  const list = all.filter(a => fits(a, show) && (!topic || a.topic === topic) && (!find || `${a.ask.join(' ')} ${a.text}`.toLowerCase().includes(find.toLowerCase())));
+  const set = (a: Lesson, status: Lesson['status'], text?: string) => { send(a.id, 'PUT', `/training/${a.id}`, { status, text }, status === 'yes' ? 'Approved. The assistant knows it now.' : status === 'no' ? 'The assistant will not use it.' : 'It waits again.'); setEdit(null); };
+  const SHOW: [typeof show, string][] = [['waiting', 'From your plans'], ['own', 'In your name'], ['open', 'Your decision'], ['yes', 'Approved'], ['no', 'Not used']];
+  return <>
+    <Card title={`The assistant has learned ${yes} of ${all.length} answers`}>
+      <div className="h-3 rounded-full overflow-hidden mb-3" style={{ backgroundColor: '#dfeee6' }} role="progressbar" aria-valuemin={0} aria-valuemax={all.length} aria-valuenow={yes} aria-label="Answers learned"><div className="h-full" style={{ width: `${(yes / all.length) * 100}%`, backgroundColor: GREEN }} /></div>
+      <p className="text-sm text-gray-800 mb-4">You are the teacher. Read an answer, change it until it is yours, and approve it. The assistant then uses it also when people ask in other words.</p>
+      <div className="flex flex-wrap gap-2 mb-4">{SHOW.map(([k, l]) => <button key={k} type="button" aria-pressed={show === k} onClick={() => { setShow(k); setN(10); }} className="px-3 py-2 rounded-full text-sm font-semibold" style={{ backgroundColor: show === k ? GREEN : '#fff', color: show === k ? '#fff' : '#374151', border: `1.5px solid ${show === k ? GREEN : '#d1d5db'}` }}>{l} ({count(k)})</button>)}</div>
+      <div className="grid sm:grid-cols-2 gap-3 mb-3"><Field label="Topic"><select className={field} value={topic} onChange={e => { setTopic(e.target.value); setN(10); }}><option value="">All topics</option>{[...new Set(all.map(a => a.topic))].map(t => <option key={t}>{t}</option>)}</select></Field><Field label="Search"><input className={field} value={find} onChange={e => { setFind(e.target.value); setN(10); }} placeholder="For example: pension" /></Field></div>
+      {show === 'waiting' && count('waiting') > 0 && <div className="mb-2"><Btn outline busy={busy === 'all'} onClick={() => confirm(`Approve all ${count('waiting')} answers that follow your published plans? Please read them first. You can change or remove each one later.`) && send('all', 'POST', '/training', {}, 'Approved. The assistant knows them now.')}>Approve all {count('waiting')}</Btn></div>}
+      {show === 'own' && <p className="text-sm text-gray-800 mb-2">These answers say "I" and speak for Vincent Kafula as a person. He reads and approves each one himself.</p>}
+      {show === 'open' && <p className="text-sm text-gray-800 mb-2">The party has no published position on these yet. Each one needs your own decision.</p>}
+      {list.length ? <ul className="divide-y divide-gray-200">{list.slice(0, n).map(a => <li key={a.id} className="py-4 text-sm text-gray-900">
+        <p className="text-xs text-gray-600">{a.topic}</p><p className="font-bold text-base">{a.ask[0]}</p>{a.ask.length > 1 && <p className="text-gray-700">Also asked: {a.ask.slice(1).join(' ')}</p>}
+        {edit?.id === a.id ? <textarea aria-label="Answer" className={`${field} my-2`} rows={5} maxLength={900} value={edit.text} onChange={e => setEdit({ id: a.id, text: e.target.value })} /> : <p className="my-2">{a.text}</p>}
+        <div className="flex flex-wrap gap-2">{(a.status !== 'yes' || edit?.id === a.id) && <Btn small busy={busy === a.id} onClick={() => set(a, 'yes', edit?.id === a.id ? edit.text : undefined)}>{edit?.id === a.id ? 'Save and approve' : 'Approve'}</Btn>}{edit?.id === a.id ? <Btn small outline onClick={() => setEdit(null)}>Cancel</Btn> : <Btn small outline onClick={() => setEdit({ id: a.id, text: a.text })}>Change</Btn>}{a.status !== 'no' && <Btn small outline color={RED} onClick={() => set(a, 'no')}>Do not use</Btn>}</div>
+      </li>)}</ul> : <Empty>Nothing here.</Empty>}
+      {list.length > n && <div className="mt-3"><Btn outline onClick={() => setN(n + 10)}>Show more ({list.length - n})</Btn></div>}
+    </Card>
+    <Card title="Questions it could not answer">
+      <p className="text-sm text-gray-800 mb-3">These are the next lessons. When this is on, a question without an answer is saved without a name, and long numbers and email addresses are taken out. It is deleted after 90 days. Visitors see this before they start.</p>
+      <div className="mb-3"><Btn color={learn ? RED : GREEN} busy={busy === 'save'} onClick={() => (!learn || confirm('Switch off and delete the saved questions?')) && save({ learn: { on: !learn } }, learn ? 'Switched off. The questions are deleted.' : 'Switched on.')}>{learn ? 'Switch off and delete' : 'Switch on'}</Btn></div>
+      {d.missed.length ? <ul className="divide-y divide-gray-200">{d.missed.slice(0, 50).map(m => <li key={m.id} className="py-3 flex flex-wrap items-center gap-2 text-sm text-gray-900"><span className="flex-1 min-w-52"><strong>{m.question}</strong><span className="block text-xs text-gray-600">Asked {m.count === 1 ? 'once' : `${m.count} times`}, last on {when(m.last)}</span></span><Btn small onClick={() => write(m.question)}>Write the answer</Btn><Btn small outline color={RED} onClick={() => send(m.id, 'DELETE', `/missed/${m.id}`, undefined, 'Removed.')}>Remove</Btn></li>)}</ul> : <Empty>{learn ? 'No open questions yet.' : 'This is switched off.'}</Empty>}
+    </Card>
+  </>;
+}
 
 /** The control room of the AI assistant visitors can speak with. */
 export function AiAssistantAdmin() {
@@ -64,7 +98,7 @@ export function AiAssistantAdmin() {
           <ul className="divide-y divide-gray-100">
             <Ready ok={d.services.brain.ready} name="Natural conversation">{d.services.brain.ready ? `${d.services.brain.name}, model ${d.services.brain.model}.` : 'Without it the assistant reads fitting parts of your pages, in English only. To connect it, add ANTHROPIC_API_KEY on the server.'}</Ready>
             <Ready ok={d.services.voice.ready} name="Voice server">{d.services.voice.ready ? 'Your own voice server answers.' : `${d.recorded.length} answers are recorded in his voice and work now. With a voice server he can also speak every other answer. For that, rent a computer with a graphics card and follow the setup guide.`}</Ready>
-            <Ready ok={d.services.video.ready} name="Moving face">{d.services.video.ready ? `${d.services.video.name}, about $${d.services.video.perMinute} a minute.` : 'The visitor sees the photo. Tavus can make it move, after it gives the party written permission.'}</Ready>
+            <Ready ok={d.services.video.ready} name="Live video call">{d.services.video.ready ? `${d.services.video.name}, about $${d.services.video.perMinute} a minute.` : 'Visitors see the photo. Anam can make it a live video call. Set it up under Voice and face.'}</Ready>
           </ul>
         </Card>
         <div className="grid lg:grid-cols-2 gap-5">
@@ -72,6 +106,8 @@ export function AiAssistantAdmin() {
           <Card title="Technical problems">{m.problems.length ? <ul className="text-sm text-gray-900 divide-y divide-gray-100">{m.problems.map((p, i) => <li key={i} className="py-2">{p.text}<span className="block text-xs text-gray-600">{when(p.at)}</span></li>)}</ul> : <Empty>No problems this month.</Empty>}</Card>
         </div>
       </>}
+
+      {tab === 'Training' && <Training d={d} learn={s.learn.on} send={send} save={save} busy={busy} write={q => { setQa({ id: '', question: q, answer: '' }); setTab('Knowledge'); }} />}
 
       {tab === 'Knowledge' && <>
         <Card title="What the assistant knows">
@@ -120,11 +156,15 @@ export function AiAssistantAdmin() {
             <img src={d.photo ? `${API_BASE}/talk/photo?v=${encodeURIComponent(d.photo)}` : '/images/ai-assistant.webp'} alt="The picture visitors see" className="w-48 rounded-xl" />
             <div className="flex-1 min-w-60 space-y-4 text-sm text-gray-900">
               <div className="flex flex-wrap gap-2"><label className="px-4 py-2.5 rounded-lg text-sm font-semibold cursor-pointer" style={{ border: `1.5px solid ${GREEN}`, color: GREEN }}>{busy === 'photo' ? 'One moment...' : 'Change the picture'}<input type="file" accept="image/*" className="sr-only" onChange={e => { addPhoto(e.target.files?.[0]); e.target.value = ''; }} /></label>{d.photo && <Btn outline onClick={() => send('photo', 'PUT', '/photo', { photo: '' }, 'The first picture is back.')}>Use the first picture</Btn>}</div>
-              <div><p className="font-semibold mb-1">Moving face with Tavus</p><p className="text-gray-700 mb-3">Tavus allows political use only with its written permission. Confirm here only if you have that permission in writing.</p>
-                {s.video.permission ? <p className="mb-3">Permission confirmed by {s.video.permission.by}, {when(s.video.permission.at)}. <button type="button" className="underline" style={{ color: RED }} onClick={() => save({ video: { permission: false } }, 'Withdrawn. The moving face is off.')}>Withdraw</button></p>
-                  : <Btn outline onClick={() => confirm('Do you have the written permission of Tavus for a political party?') && save({ video: { permission: true } }, 'Confirmed.')}>We have written permission</Btn>}
-                {s.video.permission && <Btn color={s.video.on ? RED : GREEN} disabled={!d.services.video.ready} onClick={() => save({ video: { on: !s.video.on } })}>{s.video.on ? 'Switch the moving face off' : 'Switch the moving face on'}</Btn>}
-                {s.video.permission && !d.services.video.ready && <div className="mt-3"><Notice>The keys for Tavus are not on the server yet. See the setup guide.</Notice></div>}
+              <div><p className="font-semibold mb-1">Live video call with {d.services.video.name}</p>
+                {!d.services.video.hasKey && <div className="mb-3"><Notice>Step 1: put the key of Anam on the server in Railway, with the name ANAM_API_KEY. The setup guide shows how.</Notice></div>}
+                <p className="text-gray-700 mb-3">{d.services.video.rule}</p>
+                {d.services.video.allowed && s.video.permission ? <p className="mb-3">Confirmed by {s.video.permission.by}, {when(s.video.permission.at)}. <button type="button" className="underline" style={{ color: RED }} onClick={() => save({ video: { permission: false } }, 'Withdrawn. The video call is off.')}>Withdraw</button></p>
+                  : <Btn outline onClick={() => confirm(d.services.video.rule) && save({ video: { permission: true } }, 'Confirmed.')}>I confirm this</Btn>}
+                {d.services.video.allowed && <div className="flex flex-wrap gap-2">
+                  {d.services.video.name === 'Anam' && d.services.video.hasKey && <Btn outline={d.services.video.ready} busy={busy === 'face'} onClick={() => send('face', 'POST', '/face', {}, 'The moving face is ready. You can switch the video call on.')}>{d.services.video.ready ? 'Make the face again' : 'Make my moving face'}</Btn>}
+                  {d.services.video.ready && <Btn color={s.video.on ? RED : GREEN} onClick={() => save({ video: { on: !s.video.on } })}>{s.video.on ? 'Switch the video call off' : 'Switch the video call on'}</Btn>}
+                </div>}
               </div>
             </div>
           </div>

@@ -7,7 +7,8 @@
  * text, so a changed text never plays an old recording.
  */
 import { readFileSync } from 'fs';
-import { words } from './knowledge.js';
+import { lands, sameLand, words } from './knowledge.js';
+import * as training from './training.js';
 
 const LIST = JSON.parse(readFileSync(new URL('../data/talkAnswers.json', import.meta.url), 'utf8'));
 const PAGES = { '/campaign': 'Our plans for Zambia', '/vincent-kafula': 'Vincent Kafula', '/about': 'About the party', '/contact': 'Contact', '/register/member': 'Become a member', '/register/cooperative': 'Register a cooperative', '/join': 'Join the party', '/donate': 'Donate', '/shop': 'Our shop', '/privacy': 'Privacy Policy' };
@@ -17,34 +18,43 @@ export const get = (id) => byId.get(id);
 export const all = () => [...byId.values()].map(({ id, ask, text, audio, url }) => ({ id, ask, text, audio, url }));
 export const soundOf = (text) => [...byId.values()].find(a => a.text === text)?.audio || null;
 
-const ROWS = LIST.flatMap(a => a.ask.map(q => ({ id: a.id, w: new Set(words(q)) }))).filter(r => r.w.size);
-const seen = new Map();
-for (const r of ROWS) for (const w of r.w) seen.set(w, (seen.get(w) || 0) + 1);
-const weight = (w) => Math.log(1 + ROWS.length / ((seen.get(w) || 0) + 0.7));
-
 // Names of places say where somebody lives, not what he asks about.
 const PLACES = new Set(words('Chavuma Chililabombwe Chingola Chipata Choma Chinsali Kabwe Kalabo Kalulushi Kaoma Kapiri Mposhi Kasama Kitwe Livingstone Luanshya Lundazi Lusaka Mansa Mazabuka Mbala Mkushi Mongu Monze Mpika Mufulira Mumbwa Mwinilunga Nakonde Ndola Petauke Samfya Senanga Serenje Sesheke Siavonga Solwezi Copperbelt Luapula Muchinga Northern Eastern Southern Western Central province village district town'));
 
 // Short questions such as "What is BOZ?" have only words that the search leaves out. They are compared as they are.
 const plain = (t) => t.toLowerCase().replace(/’/g, "'").replace(/what's/g, 'what is').replace(/[^a-z0-9' ]+/g, ' ').replace(/^\s*(please|so|ok|okay|and|hello|hi|hey|sir)\s+/, '').replace(/\s+please\s*$/, '').replace(/\s+/g, ' ').trim();
-const EXACT = new Map(LIST.flatMap(a => a.ask.map(q => [plain(q), a.id])));
-
-/** The recorded answer whose questions are most like this one. `like` goes from 0 to 1. */
-export function match(question) {
-  const same = EXACT.get(plain(question));
-  if (same) return { ...byId.get(same), like: 1 };
+function prepare(list) {
+  const rows = list.flatMap(a => a.ask.map(q => ({ id: a.id, w: new Set(words(q)), ok: (v) => sameLand(v, q, a.text) }))).filter(r => r.w.size), seen = new Map();
+  for (const r of rows) for (const w of r.w) seen.set(w, (seen.get(w) || 0) + 1);
+  return { rows, weight: (w) => Math.log(1 + rows.length / ((seen.get(w) || 0) + 0.7)), exact: new Map(list.flatMap(a => a.ask.map(q => [plain(q), a.id]))) };
+}
+function find(question, { rows, weight, exact }) {
+  const same = exact.get(plain(question));
+  if (same) return { id: same, like: 1 };
   const said = words(question), topic = said.filter(w => !PLACES.has(w)), why = /\b(why|reason|wrong|benefit|advantage)\b/i.test(question);
   const q = new Set(topic.length ? topic : said), sum = (s) => [...s].reduce((n, w) => n + weight(w), 0), all_ = sum(q);
-  if (!q.size) return null;
   let best = null;
-  for (const r of ROWS) {
+  for (const r of q.size ? rows : []) {
     if (why !== (r.id === 'tenderwhy') && /^tender(why)?$/.test(r.id)) continue;
     const both = [...r.w].filter(w => q.has(w));
-    if (!both.length) continue;
+    // The name of a country alone is not a subject.
+    if (!both.some(w => !lands(w).length) || !r.ok(question)) continue;
     const like = 2 * sum(both) / (all_ + sum(r.w));
     // "Is there a plan for …" shares only the word plan with the general answer. That is not enough.
     if (r.id === 'vision' && like < 0.75) continue;
     if (!best || like > best.like) best = { id: r.id, like };
   }
-  return best && { ...byId.get(best.id), like: best.like };
+  return best;
+}
+const RECORDED = prepare(LIST);
+/** The recorded answer whose questions are most like this one. `like` goes from 0 to 1. */
+export function match(question) { const b = find(question, RECORDED); return b && { ...byId.get(b.id), like: b.like }; }
+
+// The approved lessons. They are prepared again after each decision.
+let lessons = null;
+export const forget = () => { lessons = null; };
+export function learned(question) {
+  if (!lessons) { const list = training.approved(); lessons = { ...prepare(list), byId: new Map(list.map(a => [a.id, a])) }; }
+  const b = find(question, lessons);
+  return b && { ...lessons.byId.get(b.id), like: b.like };
 }

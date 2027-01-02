@@ -10,6 +10,7 @@
  */
 import { randomBytes } from 'crypto';
 import { readFileSync } from 'fs';
+import * as training from './training.js';
 import { kv } from '../db.js';
 import * as news from '../news.js';
 import * as press from '../press.js';
@@ -53,6 +54,12 @@ const STOP = new Set('a an and are as at be but by can do does for from give had
 const SAME = { youth: 'young', youths: 'young', people: 'people', blackout: 'power', blackouts: 'power', call: 'contact',  farmers: 'farm', farmer: 'farm', farming: 'farm', agriculture: 'farm', agricultural: 'farm', houses: 'house', housing: 'house', home: 'house', homes: 'house', roads: 'road', highway: 'road', railways: 'rail', railway: 'rail', train: 'rail', trains: 'rail', jobs: 'job', work: 'job', employment: 'job', unemployment: 'job', schools: 'school', education: 'school', hospitals: 'clinic', hospital: 'clinic', clinics: 'clinic', health: 'clinic', healthcare: 'clinic', medicine: 'clinic', electricity: 'power', loadshedding: 'power', energy: 'power', stealing: 'corruption', corrupt: 'corruption', theft: 'corruption', member: 'join', membership: 'join', mines: 'mine', mining: 'mine', minerals: 'mine', founder: 'founded', born: 'birth', birthplace: 'birth', telephone: 'contact', phone: 'contact', email: 'contact', address: 'contact', office: 'contact', vision: 'vision', mission: 'vision', donate: 'donation', partners: 'partnership', partner: 'partnership', partnerships: 'partnership', invest: 'investment', investors: 'investment', leader: 'leadership', leaders: 'leadership', leads: 'leadership' };
 export const words = (s) => String(s).toLowerCase().replace(/load[ -]shedding/g, 'loadshedding').replace(/['’]s\b/g, '').split(/[^\p{L}\p{N}]+/u).filter(w => w.length > 1 && !STOP.has(w)).map(w => SAME[w]?.replace(/(?<=\w{3})e$/, '') || w.replace(/(?<=\w{3})(ing|ies|es|ed|s)$/, '').replace(/(?<=\w{3})e$/, ''));
 
+/** The other countries that a text names. An answer about one country is never an answer about another one. */
+const LANDS = [['china', /\b(china|chinese)\b/i], ['korea', /\bkoreans?\b|\bkorea\b/i], ['singapore', /\bsingapore(an)?s?\b/i], ['japan', /\bjapan(ese)?\b/i], ['america', /\b(america|americans?|united states|usa)\b|\bUS\b/], ['germany', /\bgerman[sy]?\b/i], ['botswana', /\bbotswana\b/i], ['rwanda', /\brwandan?s?\b/i], ['malaysia', /\bmalaysian?s?\b/i], ['vietnam', /\bvietnam(ese)?\b/i], ['norway', /\bnorw(ay|egians?)\b/i], ['chile', /\bchilean?s?\b/i], ['dubai', /\b(dubai|emirates|uae)\b/i], ['ethiopia', /\bethiopian?s?\b/i], ['mauritius', /\bmaurit(ius|ians?)\b/i], ['southafrica', /\bsouth africans?\b|\bsouth africa\b/i], ['taiwan', /\btaiwan(ese)?\b/i], ['india', /\bindian?s?\b/i], ['britain', /\b(britain|british|england)\b/i], ['france', /\b(france|french)\b/i], ['russia', /\brussian?s?\b/i], ['brazil', /\bbrazil(ian)?s?\b/i], ['turkey', /\bturk(ey|ish)\b/i], ['indonesia', /\bindonesian?s?\b/i], ['kenya', /\bkenyan?s?\b/i], ['tanzania', /\btanzanian?s?\b/i], ['zimbabwe', /\bzimbabwe(an)?s?\b/i], ['congo', /\bcongo(lese)?\b/i], ['angola', /\bangolan?s?\b/i], ['namibia', /\bnamibian?s?\b/i], ['nigeria', /\bnigerian?s?\b/i], ['ghana', /\bghana(ian)?s?\b/i], ['finland', /\b(finland|finnish)\b/i], ['netherlands', /\b(netherlands|dutch|holland)\b/i], ['israel', /\bisraeli?s?\b/i], ['switzerland', /\b(switzerland|swiss)\b/i], ['canada', /\bcanad(a|ians?)\b/i], ['australia', /\baustralian?s?\b/i]];
+export const lands = (t) => LANDS.filter(([, re]) => re.test(t)).map(([n]) => n);
+/** Does a text with these questions speak about every country that the visitor names, and does it not need another one? */
+export const sameLand = (question, asks, text) => { const q = lands(question), a = lands(asks), all = lands(`${asks} ${text}`); return q.every(x => all.includes(x)) && (!a.length || a.some(x => q.includes(x))); };
+
 /** Long texts are cut at the end of a paragraph, so each piece says one thing. */
 function pieces(text, max = 900) {
   const out = [];
@@ -69,6 +76,7 @@ function collect() {
   const add = (kind, title, text, url, weight = 1) => pieces(text).forEach(t => list.push({ kind, title, text: t, url, weight }));
   const plain = (h) => String(h || '').replace(/<[^>]+>/g, ' ').replace(/[ \t]+/g, ' ');
   for (const a of answers()) list.push({ kind: 'answer', title: a.question, text: a.answer, url: '', weight: 1.6 });
+  for (const a of training.approved()) list.push({ kind: 'lesson', title: a.ask.join(' '), text: a.text, url: '', weight: 1.4 });
   for (const f of PERSON) add('fact', f.title, f.text, site + f.url, 1.25);
   for (const f of CAMPAIGN) add('plan', f.title, f.text, `${site}/campaign`, 1.1);
   const copied = new Set(CAMPAIGN.map(f => f.title));

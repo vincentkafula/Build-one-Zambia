@@ -12,6 +12,7 @@ import { siteUrl } from '../social/media.js';
 import { brain, voice, video } from './providers.js';
 import * as knowledge from './knowledge.js';
 import * as library from './library.js';
+import * as training from './training.js';
 
 const now = () => new Date().toISOString(), today = () => now().slice(0, 10);
 const str = (v, n) => String(v ?? '').replace(/\s+/g, ' ').trim().slice(0, n);
@@ -30,16 +31,23 @@ const DEFAULT = {
   style: 'Warm, calm and professional. Speak like a helpful person at the party office.', languages: ['en'],
   voice: { speed: 1, own: true }, video: { on: false, permission: null },
   limits: { minutes: 10, idleSeconds: 90, questionsPerDay: 1500, questionsPerConversation: 60, dollarsPerMonth: 10, videoMinutesPerMonth: 60 },
-  keep: { on: false, days: 30 },
+  keep: { on: false, days: 30 }, learn: { on: false },
 };
-export function settings() { const s = kv.get(SETTINGS) || {}; return { ...DEFAULT, ...s, voice: { ...DEFAULT.voice, ...s.voice }, video: { ...DEFAULT.video, ...s.video }, limits: { ...DEFAULT.limits, ...s.limits }, keep: { ...DEFAULT.keep, ...s.keep } }; }
+export function settings() { const s = kv.get(SETTINGS) || {}; return { ...DEFAULT, ...s, voice: { ...DEFAULT.voice, ...s.voice }, video: { ...DEFAULT.video, ...s.video }, limits: { ...DEFAULT.limits, ...s.limits }, keep: { ...DEFAULT.keep, ...s.keep }, learn: { ...DEFAULT.learn, ...s.learn } }; }
+// A confirmation counts only for the service it was given for.
+const allowed = (s) => !!s.video.permission && (s.video.permission.for || 'Tavus') === video.name;
+export async function makeFace() {
+  if (!allowed(settings())) throw new Error(`First confirm the rules of ${video.name}.`);
+  if (video.name !== 'Anam' || !video.hasKey()) throw new Error('The key of Anam is not on the server yet.');
+  try { await video.makeFace(`${siteUrl()}/images/vincent-kafula-video.jpg`); } catch (e) { problem(e.message); throw new Error(`${e.message}. Please check your Anam account, or try again in a few minutes.`); }
+}
 export function save(x, by) {
   const s = settings(), l = x.limits || {};
   const video_ = { ...s.video };
-  if (x.video?.permission === true && !s.video.permission) video_.permission = { by, at: now() };
+  if (x.video?.permission === true && !allowed(s)) video_.permission = { by, at: now(), for: video.name };
   if (x.video?.permission === false) { video_.permission = null; video_.on = false; }
   if (x.video?.on !== undefined) {
-    if (x.video.on && !video_.permission) throw new Error('First confirm that Tavus has given the party written permission.');
+    if (x.video.on && !allowed({ video: video_ })) throw new Error(`First confirm the rules of ${video.name}.`);
     if (x.video.on && !video.ready()) throw new Error('The moving face is not connected yet. The setup guide says which keys are needed.');
     video_.on = !!x.video.on;
   }
@@ -50,8 +58,9 @@ export function save(x, by) {
     on: x.on === undefined ? s.on : !!x.on, greeting, style: x.style === undefined ? s.style : str(x.style, 600), languages, video: video_,
     voice: { speed: between(x.voice?.speed, 0.7, 1.3, s.voice.speed), own: x.voice?.own === undefined ? s.voice.own : !!x.voice.own },
     limits: { minutes: between(l.minutes, 1, 30, s.limits.minutes), idleSeconds: between(l.idleSeconds, 30, 300, s.limits.idleSeconds), questionsPerDay: between(l.questionsPerDay, 0, 20000, s.limits.questionsPerDay), questionsPerConversation: between(l.questionsPerConversation, 5, 200, s.limits.questionsPerConversation), dollarsPerMonth: between(l.dollarsPerMonth, 0, 1000, s.limits.dollarsPerMonth), videoMinutesPerMonth: between(l.videoMinutesPerMonth, 0, 5000, s.limits.videoMinutesPerMonth) },
-    keep: { on: x.keep?.on === undefined ? s.keep.on : !!x.keep.on, days: between(x.keep?.days, 1, 90, s.keep.days) },
+    keep: { on: x.keep?.on === undefined ? s.keep.on : !!x.keep.on, days: between(x.keep?.days, 1, 90, s.keep.days) }, learn: { on: x.learn?.on === undefined ? s.learn.on : !!x.learn.on },
   });
+  if (x.learn?.on === false) training.forgetMissed();
   if (x.keep?.on === false) for (const k of kv.get('boz:talk:kept') || []) removeKept(k);
   return admin();
 }
@@ -95,8 +104,8 @@ export function info() {
   return {
     on: s.on, greeting: s.greeting, photo: kv.get(PHOTO)?.at || null, languages: s.languages.map(k => ({ id: k, ...LANGUAGES[k] })).filter(l => l.id === 'en' || brain.ready()),
     // With `own`, only the voice of Vincent Kafula is heard: recorded answers, and everything else when the voice server is connected.
-    smart: canThink(), voice: { speed: s.voice.speed, own: s.voice.own, live: s.voice.own && voice.ready(), greeting: s.voice.own ? library.soundOf(s.greeting) : null }, video: s.video.on && !!s.video.permission && video.ready() && canThink() && videoLeft() > 60,
-    minutes: s.limits.minutes, idleSeconds: s.limits.idleSeconds, keep: s.keep.on ? s.keep.days : 0,
+    smart: canThink(), voice: { speed: s.voice.speed, own: s.voice.own, live: s.voice.own && voice.ready(), greeting: s.voice.own ? library.soundOf(s.greeting) : null }, video: s.video.on && allowed(s) && video.ready() && (video.name === 'Anam' ? s.voice.own : canThink()) && videoLeft() > 60,
+    minutes: s.limits.minutes, idleSeconds: s.limits.idleSeconds, keep: s.keep.on ? s.keep.days : 0, learn: s.learn.on,
   };
 }
 export function start({ language, agreed } = {}) {
@@ -150,6 +159,7 @@ function fromPage(question) {
   if (best.head === 0 && best.hits < 2) return null;
   // The last part of an article was written for the story above it. Alone it only answers a question about the same subject.
   if (/\/news\//.test(best.url) && (best.head < 0.34 || best.hits < 2 || best.cover < 0.65)) return null;
+  if (best.kind === 'lesson') return best.cover >= 0.67 && best.hits >= 2 && best.head >= 0.5 && knowledge.sameLand(question, best.title, best.text) ? { text: best.text, used: best } : null;
   if (best.kind === 'answer') return best.cover >= 0.6 ? { text: best.text, used: best } : null;
   const q = new Set(knowledge.words(question)), all = best.text.replace(/\n+/g, ' ').match(/[^.!?]+(?:[.!?]+(?=\s|$)|$)|[^.!?]+[.!?]+/g) || [best.text];
   const text = best.text.replace(/\n+/g, ' ').replace(/ - /g, ' ');
@@ -208,11 +218,16 @@ export async function ask(token, question, out, signal) {
   const office = knowledge.search(q, 1)[0], ours = office?.kind === 'answer' && office.cover >= 0.6;
   // A price is read live from the shop.
   const price = office?.kind === 'shop' && office.cover >= 0.6 && /how much|price|cost/i.test(q);
-  const same = english && !fixed && !ours && !price ? library.match(q) : null;
+  const free = english && !fixed && !ours && !price, taught = free ? library.learned(q) : null;
+  let same = free ? library.match(q) : null;
+  // The lesson wins when it fits the question better than a recording.
+  const lesson = taught && taught.like > (same?.like || 0) && taught.like >= (canThink() ? 0.9 : 0.62) ? taught : null;
+  if (lesson || (canThink() && taught && taught.like > (same?.like || 0))) same = null;
   if (fixed) recorded(library.get(fixed[1]));
   else if (same && same.like >= (canThink() ? 0.72 : 0.62)) recorded(same);
   else {
-    if (canThink()) {
+    if (lesson) { first ||= Date.now(); text = lesson.text; used = { title: lesson.topic }; out({ text }); }
+    else if (canThink()) {
       // A short follow-up such as "and how much?" also brings the texts of the question before it. Its own texts come first.
       const own = knowledge.search(q, 7), more = knowledge.words(q).length < 3 && before ? knowledge.search(`${q} ${before}`, 4) : [];
       const list = [...own.slice(0, more.length ? 4 : 7), ...more.filter(m => !own.slice(0, 4).some(o => o.text === m.text))];
@@ -238,6 +253,7 @@ export async function ask(token, question, out, signal) {
   if (t.busy === stop) t.busy = null;
   if (text) { t.history.push({ from: 'visitor', text: q }, { from: 'assistant', text }); t.history = t.history.slice(-40); t.said = [...t.said, text].slice(-6); }
   count(d => { d.questions++; d[known ? 'known' : 'unknown']++; d.ms += first ? first - began : 0; if (used) d.topics[used.title] = (d.topics[used.title] || 0) + 1; });
+  if (!known && s.learn.on && !fixed) training.miss(q, [...new Set(knowledge.words(q))].sort().join(' '));
   out({ done: true, source: used?.url ? { title: used.title, url: used.url } : null });
 }
 
@@ -255,7 +271,7 @@ export async function startVideo(token) {
   if (!t || !info().video || t.video) throw new Error('The moving face is not available right now. You can go on with the voice.');
   const seconds = Math.floor(Math.min((t.until - Date.now()) / 1000, videoLeft()));
   t.video = { id: null, seconds, from: Date.now() };
-  try { const c = await video.start({ greeting: settings().greeting, seconds }); t.video.id = c.id; return { url: c.url }; }
+  try { const c = await video.start({ greeting: settings().greeting, seconds }); t.video.id = c.id; return { url: c.url, session: c.session }; }
   catch (e) { t.video = null; problem(e.message); throw new Error('The moving face is not available right now. You can go on with the voice.'); }
 }
 function stopVideo(t) {
@@ -281,7 +297,12 @@ export async function videoAnswer(messages, onText, signal) {
 }
 
 // ─── The dashboard ───────────────────────────────────────────────────────────
+const learnedAgain = () => { knowledge.forget(); library.forget(); return admin(); };
+export function decide(id, x, by) { training.decide(id, x || {}, by); return learnedAgain(); }
+export function approveReady(by) { training.approveReady(by); return learnedAgain(); }
+export function forgetMissed(id) { training.forgetMissed(id); return admin(); }
 export const admin = () => ({
+  training: training.list(), missed: training.missed(),
   settings: settings(), languages: LANGUAGES, photo: kv.get(PHOTO)?.at || null, knowledge: knowledge.size(), documents: knowledge.documents(), answers: knowledge.answers(), recorded: library.all(), month: month(), talking: talks.size, kept: kept(),
-  services: { brain: { name: brain.name, ready: brain.ready(), model: brain.model() }, voice: { name: voice.name, ready: voice.ready() }, video: { name: video.name, ready: video.ready(), perMinute: video.perMinute() } },
+  services: { brain: { name: brain.name, ready: brain.ready(), model: brain.model() }, voice: { name: voice.name, ready: voice.ready() }, video: { name: video.name, ready: video.ready(), perMinute: video.perMinute(), rule: video.rule, allowed: allowed(settings()), hasKey: video.name === 'Tavus' || video.hasKey() } },
 });
